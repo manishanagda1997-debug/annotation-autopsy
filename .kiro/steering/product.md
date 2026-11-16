@@ -1,0 +1,88 @@
+# Product: Annotation Autopsy
+
+## Purpose
+Annotation Autopsy is a platform-independent, retrospective audit workbench. It reconstructs
+disputed annotation decisions from the worker's submission, the reviewer's rationale and the
+versioned guideline. It adds peer, expert and timing evidence when suitable data is available,
+and produces a traceable investigation report for a human to review.
+Timing comparisons use task-specific reference data. DICES timing results are used only for the
+DICES demonstration and benchmark.
+
+## Users
+- QA leads and project managers at AI data service companies
+- Reviewers and annotators who want a fair check of a disputed decision
+
+## Main workflow (MVP)
+1. Import: a normalised CSV or a Label Studio JSON export, plus a QC decision sidecar CSV and a guideline file with its version.
+2. Select one disputed or rejected submission.
+3. Retrieve the relevant guideline clauses and show the exact source passages.
+4. Investigate: compare the submission with the reviewer's reason; add the available evidence cards.
+5. Produce a dossier: provisional outcome, supporting evidence, contradicting evidence, missing information and a recommended human action.
+
+## Input requirements
+QC decision sidecar fields:
+- Required: task_id, annotation_id, reviewer_id, reviewer_decision, reviewer_reason, guideline_version, reviewed_at
+
+Join rules for review records:
+- Join on both task_id and annotation_id whenever both exist.
+- If annotation_id is missing, join on task_id only when it identifies exactly one annotation.
+- If several annotations match, the QC evidence is marked ambiguous. The application never guesses.
+
+If the sidecar is missing, the application shows: "Annotation information imported. QC decision
+evidence unavailable." It never creates review records.
+
+A guideline manifest maps each guideline_version to its file. If the requested version is not
+found, the application reports it and never falls back to another version.
+
+Timing fields, mapped from the source data where available:
+| Field | Purpose |
+|---|---|
+| worker_id | Connects several submissions from the same worker |
+| task_type | Compares similar tasks only |
+| duration_ms | A recorded task duration |
+| started_at | Task start time |
+| completed_at | Task completion time |
+| submitted_at | Intervals between submissions |
+
+Timing analysis requires an explicit task duration or reliable task start and completion events.
+Submission timestamps alone are not treated as active work duration. Start and completion times
+measure elapsed time, not necessarily active working time.
+Timing variation and submission patterns need a history window with several tasks from the same
+worker. With a single submission, the application reports that this evidence is unavailable.
+When suitable timing data is unavailable, the application shows: "Timing evidence unavailable:
+this dataset does not contain comparable duration information."
+
+## Evidence cards
+- Guideline evidence: which rule applies, with the exact clause text and version.
+- Peer and expert reference: agreement with other raters and with expert labels on the same task or a
+  clearly identified, relevant benchmark. DICES results are never used as peer or expert evidence for
+  unrelated company tasks.
+- Timing anomaly analysis: unusually short task durations, low timing variation, short intervals between
+  submissions and unusual gaps, compared with task-specific reference data.
+
+Each card states what its evidence supports and what it cannot establish.
+
+AI-reference similarity is a separate research experiment. It is not part of the main dossier and does
+not produce a worker-level AI-use judgement. Any experimental results are reported separately with the
+tested models, simulation conditions and limitations.
+
+## Outcomes
+| Internal label | Meaning |
+|---|---|
+| supported | An applicable rule requires rejection, and the submission violates it |
+| contradicted | An applicable rule or explicit evidence directly contradicts the reviewer's stated reason |
+| conflicting_or_ambiguous | Applicable rules conflict, or the relevant instruction is genuinely ambiguous |
+| insufficient_evidence | Necessary evidence or rules are missing or incomplete |
+
+A missing rule means insufficient_evidence, not contradicted.
+Expert or peer disagreement is context. It does not decide the outcome on its own.
+
+## Principles
+- The tool never accuses a person. The final decision is always a human's.
+- Missing fields are reported. Evidence is never invented.
+- Demographic fields are never used to score or rank any person.
+- Only public or constructed data goes to external AI services. Private company data needs explicit authorisation.
+
+## Out of scope for the hackathon
+Account-sharing detection, image, audio and video annotation, automatic verdicts,
+worker-level AI-use judgements and reviewer-history analytics as a separate feature.
