@@ -1,0 +1,17 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Fast tests on save",
+      "trigger": "PostFileSave",
+      "action": {
+        "type": "command",
+        "command": ".\\.venv\\Scripts\\python.exe -m pytest -m \"not real_data\" -q"
+      },
+      "description": "Runs the fast tests, excluding real-data tests, when a Python file under src/ or tests/, or pytest.ini, is saved.",
+      "matcher": "(^|[\\\\/]annotation-autopsy[\\\\/])((src|tests)[\\\\/].+\\.py|pytest\\.ini)$",
+      "timeout": 120,
+      "enabled": true
+    }
+  ]
+}

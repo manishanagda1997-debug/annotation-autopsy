@@ -8,87 +8,92 @@ The language is Python 3.13 (the design uses Python). Each property from the des
 
 Rules for every task:
 - Tasks that use the network (6.1, 24.1, 24.2, and the version lookup in 1.2) and tasks that run `git commit` (25.1, 25.3) must ask the user first and wait for an explicit yes. Never commit or push without approval.
-- Gate tasks (11.1, 22.1) must show the full draft in chat, stop, and wait for explicit approval. They write the file only after that approval. A revised draft voids the earlier approval (14.8).
+- Gate tasks (1.4, 11.1, 22.1) must show the full draft in chat, stop, and wait for explicit approval. They write the file only after that approval. A revised draft voids the earlier approval (14.8).
 - Never read, write or reference the held-out folder (13.20).
 - Run the full suite (`python -m pytest`) at each checkpoint.
 
 ## Tasks
 
 - [ ] 1. Environment and project skeleton
-  - [ ] 1.1 Verify the environment and the virtual environment
+  - [x] 1.1 Verify the environment and the virtual environment
     - Check that Python 3.13 is available and report the version of the interpreter in `.venv`, its installed packages and whether it is Python 3.13.
     - If `.venv` is missing, create it with Python 3.13. If it exists but is not Python 3.13 or its state is unclear, ask the user before deleting or recreating it, and wait for the answer.
     - Do not install anything into `.venv` yet.
     - _Requirements: 13.4_
-  - [ ] 1.2 Create `pytest.ini`, `requirements.txt`, `.gitignore` entries and package folders
+  - [x] 1.2 Create `pytest.ini`, `requirements.txt`, `.gitignore` entries and package folders
     - `pytest.ini`: `pythonpath = src scripts`, `testpaths = tests`, and the `real_data` marker.
     - `requirements.txt`: exact `==` pins for `pandas`, `pytest` and `hypothesis` only, using versions that install on Python 3.13. Ask the user before any network lookup or install, then install into `.venv` and record the versions that were installed (O8).
     - `.gitignore`: add `data/processed/`. Keep `data/raw/`. Do not add `results/dices_validation/`.
     - Create empty `src/annotation_autopsy/__init__.py` and empty `__init__.py` files in `ingest/`, `ingest/checks/`, `reference/` and `research/`, plus `tests/`, `tests/fixtures/`, `tests/support/` with `__init__.py` where needed.
     - _Requirements: 1.15, 13.4, 15.14_
-  - [ ] 1.3 Create `tests/conftest.py`
+  - [x] 1.3 Create `tests/conftest.py`
     - Register a hypothesis profile with `max_examples=100`, `derandomize=True`, `deadline=None` and load it.
     - Skip every `real_data` test with the reason `raw data is missing: data/raw/ does not exist` when `data/raw/` does not exist. If the folder exists and a file is missing, the test fails (O9).
     - _Requirements: 13.3, 13.14, 13.15_
+  - [ ] 1.4 Propose and create the fast-test Kiro hook
+    - Propose a command-based hook (action type `command`, not `agent`, to avoid agent credit use) with trigger `PostFileSave` and a matcher limited to `.py` files under the workspace's `src/` or `tests/` folders (plus `pytest.ini`/`conftest.py` if relevant), that runs the fast tests excluding real-data tests: `.venv` Python, `-m pytest -m "not real_data" -q`.
+    - Show the full hook JSON definition in chat, explain the trigger, the matcher and the command, and STOP. Create the hook only after the user's explicit approval, using the hook-creation tool rather than writing the file by hand. A revised proposal voids an earlier approval.
+    - The hook is a convenience, not a security boundary (tech.md). It does not replace the full suite at checkpoints.
+    - _Requirements: 13.14, 13.15_
 
-- [ ] 2. Pinned sources, atomic writes and downloader
-  - [ ] 2.1 Implement `ingest/sources.py` and `ingest/fileio.py`
+- [x] 2. Pinned sources, atomic writes and downloader
+  - [x] 2.1 Implement `ingest/sources.py` and `ingest/fileio.py`
     - `sources.py`: `COMMIT`, `SourceFile`, `CSV_SOURCE`, `README_SOURCE` with the pinned URLs, sizes and hashes. Standard library only.
     - `fileio.py`: `write_atomic` (temp file in the destination folder, fsync, `os.replace`, cleanup on error).
     - _Requirements: 1.1, 1.2, 1.3, 1.4, 1.14_
-  - [ ] 2.2 Implement `scripts/download_dices.py` (Stage 1)
+  - [x] 2.2 Implement `scripts/download_dices.py` (Stage 1)
     - `sha256_and_size`, `verify_file`, `default_fetch`, `download_one`, `verify_provenance`, `main`, `DownloadError`, `Provenance`. Standard library only, fetcher injectable.
     - Write the temp file, verify size and SHA-256, then move. Verify existing files without refetching. Write `<name>.provenance.json`.
     - Exit codes: 0 ok, 2 error. Do not run it against the network in this task.
     - _Requirements: 1.5, 1.6, 1.7, 1.8, 1.9, 1.10, 1.11, 1.12, 1.13, 1.14_
-  - [ ] 2.3 Write property test for the downloader
+  - [x] 2.3 Write property test for the downloader
     - **Property 1: Download stores the verified bytes or nothing**
     - File `tests/test_download.py`, injected fetcher, temporary directories.
     - **Validates: Requirements 1.5, 1.6, 1.7, 1.12**
-  - [ ] 2.4 Write property test for existing destinations
+  - [x] 2.4 Write property test for existing destinations
     - **Property 2: An existing destination is verified and never replaced**
     - File `tests/test_download.py`.
     - **Validates: Requirements 1.9, 1.10**
-  - [ ] 2.5 Write example tests for the downloader
+  - [x] 2.5 Write example tests for the downloader
     - Pinned URLs, sizes and hashes (1.1 to 1.4), retrieval failure leaves `data/raw/` unchanged (1.8), provenance content and comparison (1.11, 1.13), `.gitignore` lists `data/raw/` and `data/processed/` (1.15).
     - _Requirements: 1.1, 1.2, 1.3, 1.4, 1.8, 1.11, 1.13, 1.15_
 
-- [ ] 3. Mapping reader and frozen-file check
-  - [ ] 3.1 Implement `ingest/mapping.py`
+- [x] 3. Mapping reader and frozen-file check
+  - [x] 3.1 Implement `ingest/mapping.py`
     - `ColumnMapping`, `FieldMapping`, `MappingError`, `read_mapping`, `parse_mapping_text`. Read sections A, B, C and E only (20, 4, 4, 13 rows). Ignore section D. Fail on duplicates, missing sections and wrong counts without returning a partial mapping.
     - Read `data/demo_guideline/dices_field_mapping.md` read-only. Never modify it.
     - _Requirements: 4.1, 4.2, 4.3, 4.4, 4.5, 4.6, 4.7, 4.8, 4.10_
-  - [ ] 3.2 Write property test for the mapping reader
+  - [x] 3.2 Write property test for the mapping reader
     - **Property 8: The mapping reader accepts valid mapping text and rejects malformed text**
     - File `tests/test_mapping.py`.
     - **Validates: Requirements 4.1, 4.5, 4.7, 4.8**
-  - [ ] 3.3 Write real-mapping tests
+  - [x] 3.3 Write real-mapping tests
     - 41 columns, groups 20/4/4/13, `Q6_policy_guidelines_other` used and `_type` absent, `q2_derogation_of_the_bot` rename, section D codes absent from columns, no second copy of name pairs outside the mapping file, every name constant used by the code exists in the mapping.
     - _Requirements: 4.2, 4.3, 4.4, 4.5, 4.6, 4.9_
-  - [ ] 3.4 Write the frozen-file hash test
+  - [x] 3.4 Write the frozen-file hash test
     - File `tests/test_frozen_files.py`. SHA-256 of both frozen files after CRLF to LF normalisation, compared with the hashes parsed from `benchmark/protocol.md`. Fails if either differs.
     - _Requirements: 4.10, 4.11_
 
-- [ ] 4. Header checker and text-only loader
-  - [ ] 4.1 Implement `ingest/header.py`
+- [x] 4. Header checker and text-only loader
+  - [x] 4.1 Implement `ingest/header.py`
     - `HeaderProblems`, `HeaderError`, `read_header_line` (binary, first line only, BOM not stripped), `compare_header`, `check_header`. Report duplicates, missing and unexpected in one error. Exact match, order ignored.
     - _Requirements: 2.1, 2.2, 2.3, 2.4, 2.5, 2.6_
-  - [ ] 4.2 Implement `ingest/loader.py`
+  - [x] 4.2 Implement `ingest/loader.py`
     - `LoadError`, `load_raw_csv`, `rename_to_internal`. Header check first, then `pd.read_csv` with `dtype=str`, `keep_default_na=False`, `na_filter=False`, `skip_blank_lines=False`. Verify columns and absence of missing cells. Never open the raw file for writing. If lone `\r` does not round-trip, switch to the `csv` module (O7).
     - _Requirements: 3.1, 3.2, 3.3, 3.4, 3.5, 3.6_
-  - [ ] 4.3 Write property test for the header comparison
+  - [x] 4.3 Write property test for the header comparison
     - **Property 3: The header check reports exactly the set differences**
     - File `tests/test_header_loader.py`.
     - **Validates: Requirements 2.2, 2.3, 2.5, 2.6**
-  - [ ] 4.4 Write property test for loader fidelity
+  - [x] 4.4 Write property test for loader fidelity
     - **Property 4: The loader preserves every cell as text**
     - File `tests/test_header_loader.py`. Strategies include blanks, `NA`, `NaN`, `None`, `null`, `N/A`, leading zeros, whitespace, quotes, commas and embedded newlines.
     - **Validates: Requirements 3.1, 3.2, 3.3, 3.4, 3.5, 3.7**
-  - [ ] 4.5 Write example tests for header and loader
+  - [x] 4.5 Write example tests for header and loader
     - Empty file, BOM, duplicate header, row with too few fields, unreadable file, undecodable file.
     - _Requirements: 2.1, 2.4, 3.6_
 
-- [ ] 5. Checkpoint - Ensure all tests pass
+- [x] 5. Checkpoint - Ensure all tests pass
   - Run `python -m pytest`. Ensure all tests pass, ask the user if questions arise.
 
 - [ ] 6. Real download (network)
@@ -406,7 +411,7 @@ Rules for every task:
     { "id": 0, "tasks": ["1.1"] },
     { "id": 1, "tasks": ["1.2"] },
     { "id": 2, "tasks": ["1.3"] },
-    { "id": 3, "tasks": ["2.1", "3.1"] },
+    { "id": 3, "tasks": ["1.4", "2.1", "3.1"] },
     { "id": 4, "tasks": ["2.2", "3.2", "4.1"] },
     { "id": 5, "tasks": ["2.3", "3.3", "3.4", "4.2"] },
     { "id": 6, "tasks": ["2.4", "4.3"] },
