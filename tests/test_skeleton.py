@@ -3,6 +3,9 @@
 from __future__ import annotations
 
 import importlib
+import os
+import subprocess
+import sys
 from pathlib import Path
 
 import pytest
@@ -24,11 +27,32 @@ def test_package_imports(name: str) -> None:
     assert importlib.import_module(name) is not None
 
 
-def test_hypothesis_profile_is_fixed() -> None:
-    current = settings()
-    assert current.derandomize is True
-    assert current.max_examples == 100
-    assert current.deadline is None
+def test_hypothesis_profiles_are_registered() -> None:
+    full, hook = settings.get_profile("dices"), settings.get_profile("hook")
+    assert (full.max_examples, hook.max_examples) == (100, 25)
+    for profile in (full, hook):
+        assert profile.derandomize is True and profile.deadline is None
+    assert settings().derandomize is True
+
+
+def test_active_profile_matches_request() -> None:
+    """Checked by the subprocess test below through EXPECTED_MAX_EXAMPLES."""
+    expected = os.environ.get("EXPECTED_MAX_EXAMPLES")
+    if expected is not None:
+        assert settings().max_examples == int(expected)
+
+
+@pytest.mark.parametrize(("extra", "expected"), [([], "100"), (["--hypothesis-profile=hook"], "25")])
+def test_profile_selection_from_command_line(extra: list[str], expected: str) -> None:
+    repo = Path(__file__).resolve().parents[1]
+    env = {**os.environ, "EXPECTED_MAX_EXAMPLES": expected}
+    done = subprocess.run(
+        [sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider", *extra,
+         "tests/test_skeleton.py::test_active_profile_matches_request"],
+        cwd=repo, env=env, capture_output=True, text=True, timeout=120,
+    )
+    assert done.returncode == 0, done.stdout + done.stderr
+    assert "1 passed" in done.stdout
 
 
 def test_missing_raw_dir_gives_skip_reason(tmp_path: Path) -> None:

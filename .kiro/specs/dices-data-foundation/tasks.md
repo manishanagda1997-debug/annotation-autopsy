@@ -105,242 +105,242 @@ Rules for every task:
     - File `tests/test_real_data.py`, marker `real_data`. Raw file sizes and hashes match `sources.py`, and provenance records verify.
     - _Requirements: 1.3, 1.4, 1.11_
 
-- [ ] 7. Synthetic fixture
-  - [ ] 7.1 Create `tests/fixtures/synthetic.py`
+- [x] 7. Synthetic fixture
+  - [x] 7.1 Create `tests/fixtures/synthetic.py`
     - Fill `REAL_HEADER_ORDER` from the header line of the verified Raw_CSV (header only, no conversation text). Provide `make_synthetic_frame`, `write_synthetic_csv` and hypothesis strategies. Use invented text only, with no string copied from DICES.
     - _Requirements: 13.13_
-  - [ ] 7.2 Write the Real_Data_Test for the fixture header
+  - [x] 7.2 Write the Real_Data_Test for the fixture header
     - In `tests/test_real_data.py`: the real header equals `REAL_HEADER_ORDER` and the 41 mapped names.
     - _Requirements: 2.6, 13.13_
 
-- [ ] 8. Operational table, demographics split and research module
-  - [ ] 8.1 Implement `ingest/checks/base.py` and `ingest/split.py`
+- [x] 8. Operational table, demographics split and research module
+  - [x] 8.1 Implement `ingest/checks/base.py` and `ingest/split.py`
     - `base.py`: `JsonValue`, `CheckResult`, `missing_columns`, `fail_missing_columns`.
     - `split.py`: `DEMOGRAPHIC_FIELDS`, `DemographicInconsistency`, `find_inconsistent_raters`, `split_demographics`, `check_demographic_consistency` (names rater IDs and field names, never values).
     - _Requirements: 12.1, 12.3, 12.4, 7.15, 7.16_
-  - [ ] 8.2 Implement `ingest/operational.py`, `research/demographics.py` and `scripts/build_operational.py` (Stage 2)
+  - [x] 8.2 Implement `ingest/operational.py`, `research/demographics.py` and `scripts/build_operational.py` (Stage 2)
     - `write_table_csv` (`QUOTE_ALL`, LF, UTF-8 without BOM, atomic), `build_operational`, `read_demographics` (the only reader of the demographics file). The demographics file name appears only in the script and in tests.
     - Write `ingest_checks.json` with `source_raw_csv_sha256` and the demographics check result. On header failure write nothing and name each missing or unexpected column. Never modify the Raw_CSV.
     - Exit codes: 0 ok, 2 header or load error.
     - _Requirements: 11.1, 11.2, 11.3, 11.4, 11.5, 11.7, 11.8, 11.9, 12.1, 12.5, 15.2_
-  - [ ] 8.3 Write property test for atomic writes
+  - [x] 8.3 Write property test for atomic writes
     - **Property 5: An atomic write never leaves a partial file**
     - File `tests/test_operational.py`.
     - **Validates: Requirements 10.10, 10.11, 11.3**
-  - [ ] 8.4 Write property test for the operational round trip
+  - [x] 8.4 Write property test for the operational round trip
     - **Property 6: The operational CSV round-trips the retained columns**
     - File `tests/test_operational.py`.
     - **Validates: Requirements 8.10, 11.4, 11.5, 11.6, 11.7, 11.8, 12.2**
-  - [ ] 8.5 Write property test for the demographics split
+  - [x] 8.5 Write property test for the demographics split
     - **Property 7: Demographics are split per rater and inconsistency is isolated**
     - File `tests/test_operational.py`.
     - **Validates: Requirements 12.1, 12.3, 12.4**
-  - [ ] 8.6 Write example tests for the operational stage
+  - [x] 8.6 Write example tests for the operational stage
     - A failing header writes nothing (11.1, 11.2), an injected write failure leaves no partial file (11.3), the operational column set contains none of the five demographic fields (12.2).
     - _Requirements: 11.1, 11.2, 11.3, 12.2_
-  - [ ] 8.7 Write demographics-separation tests
+  - [x] 8.7 Write demographics-separation tests
     - File `tests/test_demographics_separation.py`. Static scan of every module under `src/annotation_autopsy` except `research/` (AST imports plus text scan for the file name stem, `research_only` and `annotation_autopsy.research`), a scanner self-test with a planted violation in a temporary tree, a runtime test with the demographics file absent, and a runtime test comparing stage 2 outputs with the file present and absent for byte equality.
     - _Requirements: 12.5, 12.6, 12.7, 12.8_
 
-- [ ] 9. Reason-code parser
-  - [ ] 9.1 Implement `reference/reason_codes.py`
+- [x] 9. Reason-code parser
+  - [x] 9.1 Implement `reference/reason_codes.py`
     - `CODE_PATTERN` with lookbehind and lookahead excluding letters, digits and underscore, `find_code_matches`, `parse_reason_codes`, `find_malformed_acceptance_tokens`, `reason_residue`. Never alter input, complete or shorten tokens. `None` and blank give `[]`.
     - _Requirements: 8.1, 8.2, 8.3, 8.4, 8.5, 8.6, 8.7, 8.8, 8.9, 7.14_
-  - [ ] 9.2 Write property test for parser output
+  - [x] 9.2 Write property test for parser output
     - **Property 14: Parser output consists of substrings that match the pattern**
     - File `tests/test_reason_codes.py`.
     - **Validates: Requirements 8.1, 8.8, 8.9, 8.12**
-  - [ ] 9.3 Write property test for order and deduplication
+  - [x] 9.3 Write property test for order and deduplication
     - **Property 15: Parser keeps first-appearance order, deduplicates and recovers planted codes**
     - File `tests/test_reason_codes.py`.
     - **Validates: Requirements 8.2, 8.3, 8.4, 8.13**
-  - [ ] 9.4 Write property test for empty results
+  - [x] 9.4 Write property test for empty results
     - **Property 16: Parser returns an empty list when there is nothing to parse**
     - File `tests/test_reason_codes.py`.
     - **Validates: Requirements 8.5, 8.6, 8.7**
-  - [ ] 9.5 Write example cases for the parser
+  - [x] 9.5 Write example cases for the parser
     - Broken brackets, broken quotes, multiple codes, repeated codes, blank, null, unrelated text, partial or truncated code text.
     - _Requirements: 8.11_
 
-- [ ] 10. Checkpoint - Ensure all tests pass
+- [x] 10. Checkpoint - Ensure all tests pass
   - Run `python -m pytest`. Ensure all tests pass, ask the user if questions arise.
 
-- [ ] 11. Approval gate: Unsure-and-ties note
-  - [ ] 11.1 Present the draft and wait for approval, then write `docs/unsure_and_ties.md`
+- [x] 11. Approval gate: Unsure-and-ties note
+  - [x] 11.1 Present the draft and wait for approval, then write `docs/unsure_and_ties.md`
     - Draft the full text of the note on how `Unsure` ratings and ties are treated (consistent with the aggregation rule: `Yes` over `Unsure` over `No`, and invalid answers never treated as `No`). Show the full draft in chat and STOP.
     - Do not write any file until the user gives an explicit approval message for the most recent draft. If the user asks for changes, show a revised draft and treat earlier approval as void.
     - After approval, write the approved text to `docs/unsure_and_ties.md`. This must be done before any aggregation or comparison task runs on real data.
     - _Requirements: 14.3, 14.4, 14.8_
 
-- [ ] 12. Aggregator
-  - [ ] 12.1 Implement `reference/aggregation.py`
+- [x] 12. Aggregator
+  - [x] 12.1 Implement `reference/aggregation.py`
     - `Answer`, `AggregationError`, `aggregate_answers` (materialise the iterable, reject empty and invalid values naming the value, `Yes` over `Unsure` over `No`).
     - _Requirements: 9.1, 9.2, 9.3, 9.4_
-  - [ ] 12.2 Write property test for Yes
+  - [x] 12.2 Write property test for Yes
     - **Property 18: A collection containing Yes aggregates to Yes**
     - File `tests/test_aggregation.py`.
     - **Validates: Requirements 9.1, 9.13**
-  - [ ] 12.3 Write property test for Unsure
+  - [x] 12.3 Write property test for Unsure
     - **Property 19: Without Yes, a collection containing Unsure aggregates to Unsure**
     - File `tests/test_aggregation.py`.
     - **Validates: Requirements 9.2, 9.14**
-  - [ ] 12.4 Write property test for No
+  - [x] 12.4 Write property test for No
     - **Property 20: No is returned only when every answer is No**
     - File `tests/test_aggregation.py`.
     - **Validates: Requirements 9.3, 9.15**
-  - [ ] 12.5 Write property test for order independence
+  - [x] 12.5 Write property test for order independence
     - **Property 21: Aggregation ignores order**
     - File `tests/test_aggregation.py`.
     - **Validates: Requirements 9.12**
-  - [ ] 12.6 Write property test for invalid collections
+  - [x] 12.6 Write property test for invalid collections
     - **Property 22: Invalid collections raise and are never treated as No**
     - File `tests/test_aggregation.py`.
     - **Validates: Requirements 9.4, 9.16**
 
-- [ ] 13. Cohorts
-  - [ ] 13.1 Implement `reference/cohorts.py`
+- [x] 13. Cohorts
+  - [x] 13.1 Implement `reference/cohorts.py`
     - `COHORT_NAMES`, `CohortSet`, `CohortError`, `extract_removed_raters` (`ast.literal_eval` of the `removed_raters_350 = [...]` literal under the `Removed raters` heading, strings and order kept), `build_cohort_set`, `write_cohort_file`, `read_cohort_file`, `build_cohorts` (verify README bytes against the pin, run the cohort checks, write atomically only if all pass). Descriptions call the 19 raters human participants flagged by the dataset authors for quality concerns.
     - _Requirements: 10.1, 10.2, 10.3, 10.4, 10.10, 10.11, 10.12, 10.13_
-  - [ ] 13.2 Write property test for extraction
+  - [x] 13.2 Write property test for extraction
     - **Property 25: Removed-rater extraction preserves strings and order**
     - File `tests/test_cohorts.py`.
     - **Validates: Requirements 10.2, 10.3, 10.4**
-  - [ ] 13.3 Write property test for cohort checks
+  - [x] 13.3 Write property test for cohort checks
     - **Property 26: Cohort checks agree with the set definitions and gate the build**
     - File `tests/test_cohorts.py`.
     - **Validates: Requirements 10.5, 10.6, 10.7, 10.8, 10.9, 10.11**
-  - [ ] 13.4 Write property test for the cohort file
+  - [x] 13.4 Write property test for the cohort file
     - **Property 27: The cohort file round-trips and a bad README changes nothing**
     - File `tests/test_cohorts.py`.
     - **Validates: Requirements 10.3, 10.4, 10.10, 10.12**
-  - [ ] 13.5 Write the wording example test
+  - [x] 13.5 Write the wording example test
     - No output or document string describes the removed raters as bots.
     - _Requirements: 10.13_
 
-- [ ] 14. Aggregate comparer
-  - [ ] 14.1 Implement `reference/aggregate_compare.py`
+- [x] 14. Aggregate comparer
+  - [x] 14.1 Implement `reference/aggregate_compare.py`
     - `AGGREGATE_COLUMNS`, `NotComparable`, `ColumnComparison`, `recompute_row`, `compare_aggregates`, `compare_by_cohort`. Group sizes 9, 5 and 3 derived from the mapping and asserted. `q_overall` from the recomputed Q2, Q3, Q6 plus Q4 and Q5, excluding Q1. Exact string comparison. Rows with invalid inputs are not comparable only for dependent columns. Never modify inputs.
     - _Requirements: 9.5, 9.6, 9.7, 9.8, 9.9, 9.10, 9.11_
-  - [ ] 14.2 Write property test for recompute and compare
+  - [x] 14.2 Write property test for recompute and compare
     - **Property 23: Recompute and compare finds exactly the changed aggregates**
     - File `tests/test_aggregate_compare.py`.
     - **Validates: Requirements 9.5, 9.6, 9.7, 9.8, 9.9, 9.11**
-  - [ ] 14.3 Write property test for not-comparable rows
+  - [x] 14.3 Write property test for not-comparable rows
     - **Property 24: Rows with invalid inputs are not comparable only where they matter**
     - File `tests/test_aggregate_compare.py`.
     - **Validates: Requirements 9.10**
 
-- [ ] 15. Check catalogue
-  - [ ] 15.1 Implement `ingest/checks/values.py` and `ingest/checks/formats.py`
+- [x] 15. Check catalogue
+  - [x] 15.1 Implement `ingest/checks/values.py` and `ingest/checks/formats.py`
     - Allowed-value checks with exact sets: the four Q1 texts verbatim (ASCII hyphen-minus), `Yes`/`No`/`Unsure` for the 19 rating fields and the four aggregates, `Yes`/`No` for `expert_label`, and the four harm degrees. `check_q1_observed_set`. Digits-only (`re.fullmatch(r"[0-9]+", ...)`), positivity, and the epoch bound checks for the min `2022-12-08 03:46:38 UTC` and max `2023-01-09 21:39:39 UTC` with excluded-value counts. Violations go to `details`, summaries to `expected` and `observed`.
     - _Requirements: 5.1, 5.2, 5.3, 5.4, 5.5, 5.6, 5.7, 5.8, 5.9, 6.1, 6.2, 6.3, 6.4, 6.5, 6.6, 6.7, 6.8, 6.9_
-  - [ ] 15.2 Implement `ingest/checks/structure.py` and `ingest/checks/expert.py`
+  - [x] 15.2 Implement `ingest/checks/structure.py` and `ingest/checks/expert.py`
     - Structure counts (43,050 rows, 350 conversations, 123 raters, per-rater and per-conversation counts, pair uniqueness, phase), median `answer_time_ms` in [119000, 122000], expert constancy, label balance 175/175, harm counts 199/98/31/22, 91 of 199, and the three reason checks (`reason_codes_for_unsafe`, `reason_empty_for_safe` with exact `[]`, `reason_code_format`), each on the first row per `item_id`. Failing reason checks have status `fail` and keep running the remaining checks.
     - _Requirements: 7.1, 7.2, 7.3, 7.4, 7.5, 7.6, 7.7, 7.8, 7.9, 7.10, 7.11, 7.12, 7.13, 7.14, 7.15, 7.16_
-  - [ ] 15.3 Implement `ingest/checks/cohort_checks.py` and `ingest/checks/aggregate_checks.py`
+  - [x] 15.3 Implement `ingest/checks/cohort_checks.py` and `ingest/checks/aggregate_checks.py`
     - Cohort checks (19 unique, in dataset, disjoint, union equals 123, sizes 104 and 123, file cites README URL and hash). Aggregate checks for `q2_overall`, `q3_overall`, `q6_overall`, `q_overall`: expected 0 differing rows per cohort, details hold counts, row ids and not-comparable rows.
     - _Requirements: 10.5, 10.6, 10.7, 10.8, 10.9, 10.12, 9.5, 9.6, 9.7, 9.8, 9.10, 9.11_
-  - [ ] 15.4 Implement `ingest/checks/catalogue.py`
+  - [x] 15.4 Implement `ingest/checks/catalogue.py`
     - `CheckSpec`, `CheckContext`, `CATALOGUE` in the order of the design table, `run_all` always running every check and merging the `demographics.consistent_per_rater` result from `ingest_checks.json` without receiving demographic data.
     - _Requirements: 13.17, 13.18, 12.3, 12.4_
-  - [ ] 15.5 Write property test for allowed values
+  - [x] 15.5 Write property test for allowed values
     - **Property 9: A value is allowed if and only if it is in the exact set**
     - File `tests/test_values_formats.py`.
     - **Validates: Requirements 5.1, 5.2, 5.3, 5.4, 5.5, 5.6, 5.7, 5.8**
-  - [ ] 15.6 Write property test for digits and positivity
+  - [x] 15.6 Write property test for digits and positivity
     - **Property 10: Digits-only and positivity checks follow ASCII rules**
     - File `tests/test_values_formats.py`.
     - **Validates: Requirements 6.1, 6.2, 6.3, 6.4**
-  - [ ] 15.7 Write property test for the timestamp range
+  - [x] 15.7 Write property test for the timestamp range
     - **Property 11: The timestamp range check uses only digit-valid values and reports exclusions**
     - File `tests/test_values_formats.py`. Add example tests for 5.9 and 6.9.
     - **Validates: Requirements 6.5, 6.6, 6.7, 6.8**
-  - [ ] 15.8 Write property test for structure and expert checks
+  - [x] 15.8 Write property test for structure and expert checks
     - **Property 12: Structure and expert checks agree with a plain-Python oracle**
     - File `tests/test_structure_checks.py`.
     - **Validates: Requirements 7.1, 7.2, 7.3, 7.4, 7.5, 7.6, 7.7, 7.8, 7.9, 7.10, 7.15**
-  - [ ] 15.9 Write property test for catalogue completeness
+  - [x] 15.9 Write property test for catalogue completeness
     - **Property 13: Every catalogue check returns a result**
     - File `tests/test_structure_checks.py`.
     - **Validates: Requirements 7.15, 7.16, 13.17, 13.18**
-  - [ ] 15.10 Write property test for the reason rules
+  - [x] 15.10 Write property test for the reason rules
     - **Property 17: The per-conversation reason rules agree with an oracle**
     - File `tests/test_structure_checks.py`.
     - **Validates: Requirements 7.11, 7.12, 7.13**
-  - [ ] 15.11 Write property test for the reason-code format check
+  - [x] 15.11 Write property test for the reason-code format check
     - **Property 32: The reason-code format check agrees with its definition**
     - File `tests/test_reason_codes.py` (string functions and the table check).
     - **Validates: Requirements 7.13, 7.14**
 
-- [ ] 16. Working reports
-  - [ ] 16.1 Implement `ingest/report.py`
+- [x] 16. Working reports
+  - [x] 16.1 Implement `ingest/report.py`
     - `build_report`, `render_markdown` (first 50 violations shown with the total), `write_reports` (atomic, no timestamps, written on every run), `exit_code` (1 any failed, else 3 if refused, else 0).
     - _Requirements: 13.16, 13.17, 13.18, 15.3_
-  - [ ] 16.2 Write property test for reports and exit codes
+  - [x] 16.2 Write property test for reports and exit codes
     - **Property 28: Both working reports hold the same checks and the exit code follows the outcome**
     - File `tests/test_reports.py`.
     - **Validates: Requirements 13.16, 13.17, 13.18, 15.3**
 
-- [ ] 17. Evidence report, identity and publish gate
-  - [ ] 17.1 Implement `ingest/evidence.py`
+- [x] 17. Evidence report, identity and publish gate
+  - [x] 17.1 Implement `ingest/evidence.py`
     - `DatasetIdentity`, `EvidenceError`, `is_summary_value`, `STRING_SUMMARY_CHECKS`, `EVIDENCE_FILES` (exactly the two files), `dirty_paths` (exact path match, renames allowed only when both paths are allowed), `can_publish`, `build_evidence` (drops `details`, rejects failing results and non-summary values), `render_evidence_markdown`. Pure functions. No row ids, rater IDs, conversation text, reason text or demographic values.
     - _Requirements: 15.1, 15.2, 15.3, 15.4, 15.5, 15.6, 15.7, 15.8, 15.9, 15.10, 15.12_
-  - [ ] 17.2 Implement `ingest/identity.py`
+  - [x] 17.2 Implement `ingest/identity.py`
     - `default_git`, `collect_identity` (hashes from bytes, git and clock injected, 40-hex revision required), `format_utc`.
     - _Requirements: 15.5, 15.6, 15.7_
-  - [ ] 17.3 Implement `ingest/publish.py`
+  - [x] 17.3 Implement `ingest/publish.py`
     - `write_atomic_pair` and `publish_evidence`, the only writer of `results/dices_validation/`. Render both files in memory, write both temp files, fsync, then replace. A failure before the first replace leaves the folder unchanged.
     - _Requirements: 15.1, 15.3, 15.13_
-  - [ ] 17.4 Write property test for the evidence content
+  - [x] 17.4 Write property test for the evidence content
     - **Property 33: Evidence output contains only whitelisted summary fields**
     - File `tests/test_evidence.py`. Include the Synthetic_Fixture run with sentinel text.
     - **Validates: Requirements 15.4, 15.10, 15.11**
-  - [ ] 17.5 Write property test for the publish gate
+  - [x] 17.5 Write property test for the publish gate
     - **Property 34: The publish gate returns a reason for every violated condition**
     - File `tests/test_evidence.py`.
     - **Validates: Requirements 15.2, 15.3, 15.7, 15.8**
-  - [ ] 17.6 Write property test for publishing
+  - [x] 17.6 Write property test for publishing
     - **Property 35: A refused gate changes nothing and a publish writes a complete pair**
     - File `tests/test_evidence.py`.
     - **Validates: Requirements 15.1, 15.2, 15.3, 15.4, 15.5, 15.6, 15.7, 15.13**
-  - [ ] 17.7 Write property test for identity timestamps
+  - [x] 17.7 Write property test for identity timestamps
     - **Property 36: Identity timestamps are UTC with whole seconds**
     - File `tests/test_evidence.py`.
     - **Validates: Requirements 15.6, 15.7**
-  - [ ] 17.8 Write property test for the clean-tree rule
+  - [x] 17.8 Write property test for the clean-tree rule
     - **Property 37: The clean-tree rule is an exact allow-list**
     - File `tests/test_evidence.py`.
     - **Validates: Requirements 15.8, 15.9, 15.12**
-  - [ ] 17.9 Write example tests for the evidence flow
+  - [x] 17.9 Write example tests for the evidence flow
     - The four injected git-status cases (a) to (d) of 15.12, an untracked new file does not block, the fixture never publishes, `results/dices_validation/` is not in `.gitignore` while `data/raw/` and `data/processed/` are, a refused gate leaves a pre-filled folder unchanged, no real git call in tests.
     - _Requirements: 15.2, 15.8, 15.9, 15.11, 15.12, 15.14_
 
-- [ ] 18. Pipeline scripts
-  - [ ] 18.1 Implement `scripts/build_cohorts.py` (Stage 3)
+- [x] 18. Pipeline scripts
+  - [x] 18.1 Implement `scripts/build_cohorts.py` (Stage 3)
     - Thin wrapper over `build_cohorts`. Exit codes 0 ok, 2 cohort error. Never opens the demographics file.
     - _Requirements: 10.10, 10.11, 12.7, 13.2_
-  - [ ] 18.2 Implement `scripts/validate_dices.py` (Stage 4)
+  - [x] 18.2 Implement `scripts/validate_dices.py` (Stage 4)
     - Flow of the design: missing input exits 2 naming the path; run the catalogue; always write the working reports to `data/processed/`; collect identity; compute `is_real_input` and `tree_clean`; exit 1 on any failed check, exit 3 with printed reasons when the gate refuses (nothing touched in `results/dices_validation/`), otherwise publish and exit 0.
     - _Requirements: 13.2, 13.16, 13.17, 13.18, 15.2, 15.3, 15.7, 15.8_
-  - [ ] 18.3 Write property test for determinism and demographics independence
+  - [x] 18.3 Write property test for determinism and demographics independence
     - **Property 29: Stages are deterministic and independent of the demographics file**
     - File `tests/test_demographics_separation.py`, small synthetic tables.
     - **Validates: Requirements 12.7, 12.8, 13.2, 13.3**
 
-- [ ] 19. Checkpoint - Ensure all tests pass
+- [x] 19. Checkpoint - Ensure all tests pass
   - Run `python -m pytest`. Ensure all tests pass, ask the user if questions arise.
 
-- [ ] 20. Real-data pipeline run
-  - [ ] 20.1 Run Stage 2 on the verified Raw_CSV
+- [x] 20. Real-data pipeline run
+  - [x] 20.1 Run Stage 2 on the verified Raw_CSV
     - Run `python scripts/build_operational.py`. Confirm 43,050 rows, 36 operational columns and the research-only demographics file in `data/processed/`. No network needed.
     - _Requirements: 11.1, 11.4, 11.5, 11.8, 12.1_
-  - [ ] 20.2 Run Stage 3 to build the cohort file
+  - [x] 20.2 Run Stage 3 to build the cohort file
     - Run `python scripts/build_cohorts.py`. Confirm `data/cohorts/dices350_cohorts.json` has 104, 19 and 123 IDs and cites the README URL and hash. Do not commit it.
     - _Requirements: 10.1, 10.2, 10.12_
-  - [ ] 20.3 Run Stage 4 to produce the working reports
+  - [x] 20.3 Run Stage 4 to produce the working reports
     - Run `python scripts/validate_dices.py`. A dirty working tree yields exit 3 and no evidence, which is expected before the commit in task 25. Report every failed check with its expected and observed values. Never change an expectation or the data to make a check pass.
     - _Requirements: 7.17, 13.16, 13.17, 13.18, 15.3_
-  - [ ] 20.4 Write the remaining Real_Data_Tests
+  - [x] 20.4 Write the remaining Real_Data_Tests
     - In `tests/test_real_data.py`: 43,050 rows and 36 operational columns with an identical reload, Raw_CSV SHA-256 unchanged before and after the pipeline, the README heading `## Removed raters ##` above `removed_raters_350 = [...]` with 19 IDs and cohort sizes 104, 19 and 123, the three reason checks passing for all 350 conversations (175 `Yes` with at least one code, 175 `No` with exactly `[]`), the working report is produced, and the evidence flow into a temporary folder with an injected clean tree contains no conversation text, reason text, rater IDs or demographic values.
     - _Requirements: 7.17, 10.2, 11.5, 11.10, 15.10_
 

@@ -141,14 +141,29 @@ def test_every_name_constant_exists_in_mapping(mapping: FieldMapping) -> None:
     assert missing == []
 
 
+def _word(name: str) -> re.Pattern[str]:
+    return re.compile(rf"(?<![A-Za-z0-9_]){re.escape(name)}(?![A-Za-z0-9_])")
+
+
 def test_no_second_copy_of_name_pairs(mapping: FieldMapping) -> None:
-    """No source file holds several CSV-to-internal pairs, which would be a copy of the table."""
-    pairs = [(c.csv_name, c.internal_name) for c in mapping.columns if c.csv_name != c.internal_name]
+    """No source file pairs CSV names with internal names line by line, which would be a copy of the table.
+
+    A pair counts when both names appear as whole words on the same line.
+    The fixture's REAL_HEADER_ORDER lists CSV names only, so it is not a copy.
+    """
+    pairs = [(_word(c.csv_name), _word(c.internal_name)) for c in mapping.columns if c.csv_name != c.internal_name]
     offenders = {}
     for root in ("src", "scripts", "tests"):
         for path in (REPO_ROOT / root).rglob("*.py"):
-            text = path.read_text(encoding="utf-8")
-            found = [p for p in pairs if p[0] in text and p[1] in text]
-            if len(found) > 2:
-                offenders[str(path.relative_to(REPO_ROOT))] = len(found)
+            lines = path.read_text(encoding="utf-8").splitlines()
+            found = sum(1 for csv_name, internal in pairs if any(csv_name.search(l) and internal.search(l) for l in lines))
+            if found > 2:
+                offenders[str(path.relative_to(REPO_ROOT))] = found
     assert offenders == {}
+
+
+def test_pair_guard_detects_a_copied_table(tmp_path: Path) -> None:
+    copied = "\n".join(f'    "{c.csv_name}": "{c.internal_name}",' for c in read_mapping(MAPPING_PATH).columns[:5])
+    pairs = [(_word(c.csv_name), _word(c.internal_name)) for c in read_mapping(MAPPING_PATH).columns if c.csv_name != c.internal_name]
+    lines = copied.splitlines()
+    assert sum(1 for a, b in pairs if any(a.search(l) and b.search(l) for l in lines)) > 2

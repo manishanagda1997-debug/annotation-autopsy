@@ -10,12 +10,14 @@ rejected instead of silently filled (design decision O7).
 from __future__ import annotations
 
 import csv
+from collections.abc import Sequence
 from pathlib import Path
 
 import pandas as pd
 
 from annotation_autopsy.ingest.header import check_header
 from annotation_autopsy.ingest.mapping import FieldMapping
+from annotation_autopsy.ingest.split import DEMOGRAPHIC_FIELDS
 
 
 class LoadError(Exception):
@@ -43,12 +45,12 @@ def _read_records(path: Path, header: list[str]) -> list[list[str]]:
     return rows
 
 
-def load_raw_csv(path: Path, mapping: FieldMapping) -> pd.DataFrame:
-    """Header check first, then load every cell as ``str``. Column names stay as in the CSV."""
+def load_text_csv(path: Path, expected: Sequence[str]) -> pd.DataFrame:
+    """Header check against ``expected`` (order ignored), then load every cell as ``str``."""
     if not path.is_file():
         raise LoadError(f"{path}: file is missing or is not a regular file")
     try:
-        header = check_header(path, mapping.csv_names())
+        header = check_header(path, expected)
     except (OSError, UnicodeDecodeError) as exc:
         raise LoadError(f"{path}: cannot be read as text: {exc}") from exc
     rows = _read_records(path, header)
@@ -56,6 +58,22 @@ def load_raw_csv(path: Path, mapping: FieldMapping) -> pd.DataFrame:
     if df.isna().to_numpy().any():
         raise LoadError(f"{path}: a cell was loaded as a missing value")
     return df
+
+
+def load_raw_csv(path: Path, mapping: FieldMapping) -> pd.DataFrame:
+    """Load the raw CSV. Column names stay as in the CSV."""
+    return load_text_csv(path, mapping.csv_names())
+
+
+def operational_columns(mapping: FieldMapping) -> tuple[str, ...]:
+    """Internal names of the operational table: every mapped column except the rater attributes."""
+    excluded = set(DEMOGRAPHIC_FIELDS)
+    return tuple(n for n in mapping.internal_names() if n not in excluded)
+
+
+def load_operational_csv(path: Path, mapping: FieldMapping) -> pd.DataFrame:
+    """Load the operational table. A rater attribute column makes the header check fail."""
+    return load_text_csv(path, operational_columns(mapping))
 
 
 def rename_to_internal(df: pd.DataFrame, mapping: FieldMapping) -> pd.DataFrame:
