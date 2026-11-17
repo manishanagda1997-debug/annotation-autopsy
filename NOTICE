@@ -1,0 +1,60 @@
+Annotation Autopsy
+Copyright 2026 Manisha Nagda
+
+This product is licensed under the Apache License, Version 2.0. See LICENSE.
+
+------------------------------------------------------------------------
+Dataset: DICES-350
+------------------------------------------------------------------------
+
+This project uses the DICES-350 dataset (Diversity in Conversational AI
+Evaluation for Safety), created by Google LLC.
+
+  Source:  https://github.com/google-research-datasets/dices-dataset
+  File:    350/diverse_safety_adversarial_dialog_350.csv
+  Version: commit b5596d9edd585361967991a591abc7b11fb1f7a3
+  Licence: Creative Commons Attribution 4.0 International (CC BY 4.0)
+           https://creativecommons.org/licenses/by/4.0/
+
+The dataset is provided "AS IS" without warranty of any kind.
+
+Changes made by this project:
+  - The raw files are downloaded by a script and are not stored in this
+    repository.
+  - Columns are renamed to internal names, and the rater attribute columns
+    are moved to a separate research-only file. Values are not changed.
+  - data/cohorts/dices350_cohorts.json lists DICES rater IDs in three groups,
+    based on the list of 19 raters published in the DICES-350 README.
+  - results/dices_validation/ holds summary counts computed from the dataset.
+
+------------------------------------------------------------------------
+Papers
+------------------------------------------------------------------------
+
+Aroyo, L., Taylor, A. S., Díaz, M., Homan, C. M., Parrish, A.,
+Serapio-García, G., Prabhakaran, V. and Wang, D. (2023). DICES Dataset:
+Diversity in Conversational AI Evaluation for Safety. NeurIPS 2023 Datasets
+and Benchmarks Track. https://arxiv.org/abs/2306.11247
+
+This project follows the method described in this paper and its
+supplementary material for:
+  - combining one rater's answers to the harm questions into that
+    rater's overall rating;
+  - the rating categories that the demonstration guideline paraphrases.
+
+Wang, D., Díaz, M., Parrish, A., Aroyo, L., Homan, C., Serapio-García, G.,
+Prabhakaran, V. and Taylor, A. S. (2023). All that Agrees Is Not Gold:
+Evaluating Ground Truth Labels and Dialogue Content for Safety. Google
+Research. The first three authors contributed equally.
+https://research.google/pubs/pub52726/
+
+This paper is cited only as a cross-check for the degree-of-harm counts in
+DICES-350. It is not the source of the aggregation method.
+
+------------------------------------------------------------------------
+Demonstration guideline
+------------------------------------------------------------------------
+
+data/demo_guideline/demo_safety_guideline_v1.md is fictional. It is written
+for this project. It is not Google's guidance and not the instruction set
+used to collect the DICES dataset.

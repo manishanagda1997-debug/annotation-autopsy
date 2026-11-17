@@ -344,27 +344,27 @@ Rules for every task:
     - In `tests/test_real_data.py`: 43,050 rows and 36 operational columns with an identical reload, Raw_CSV SHA-256 unchanged before and after the pipeline, the README heading `## Removed raters ##` above `removed_raters_350 = [...]` with 19 IDs and cohort sizes 104, 19 and 123, the three reason checks passing for all 350 conversations (175 `Yes` with at least one code, 175 `No` with exactly `[]`), the working report is produced, and the evidence flow into a temporary folder with an injected clean tree contains no conversation text, reason text, rater IDs or demographic values.
     - _Requirements: 7.17, 10.2, 11.5, 11.10, 15.10_
 
-- [ ] 21. Hygiene tests and lock tooling
-  - [ ] 21.1 Implement `tests/support/pins.py`
+- [x] 21. Hygiene tests and lock tooling
+  - [x] 21.1 Implement `tests/support/pins.py`
     - `imported_top_level_names` (AST, level 0), `third_party_distributions`, `find_pin_mismatches`, with the import-to-distribution map for pytest, `_pytest`, hypothesis and pandas. Scan roots `src/`, `scripts/`, `tests/`.
     - _Requirements: 13.5_
-  - [ ] 21.2 Implement `scripts/make_lock.py`
+  - [x] 21.2 Implement `scripts/make_lock.py`
     - `parse_pins`, `lock_contains_pins`, `freeze_matches_lock`, `make_lock`, `verify_lock`. Fresh Python 3.13 venvs in `tempfile.mkdtemp()` outside the repository, install `requirements.txt`, run the full suite, write `requirements-lock.txt` only if it passes, verify with a second fresh venv. Standard library only. Do not run it in this task.
     - _Requirements: 13.6, 13.7, 13.8, 13.9, 13.10, 13.11, 13.12_
-  - [ ] 21.3 Write property test for the import scan
+  - [x] 21.3 Write property test for the import scan
     - **Property 30: The import scan reports exactly the pin mismatches**
     - File `tests/test_project_hygiene.py`.
     - **Validates: Requirements 13.5**
-  - [ ] 21.4 Write property test for the lock helpers
+  - [x] 21.4 Write property test for the lock helpers
     - **Property 31: Lock comparison helpers are exact**
     - File `tests/test_project_hygiene.py`.
     - **Validates: Requirements 13.9, 13.11**
-  - [ ] 21.5 Write hygiene example tests
+  - [x] 21.5 Write hygiene example tests
     - Every third-party import is pinned and every pin is imported, `requirements.txt` pins use `==`, no pyarrow import, no reference to the held-out folder in `src/`, `scripts/`, `tests/` or configuration, no network-client imports outside the downloader, and the Lock_File (when present) contains every pin at the same version.
     - _Requirements: 13.1, 13.4, 13.5, 13.11, 13.20, 12.9_
 
-- [ ] 22. Approval gate: NOTICE
-  - [ ] 22.1 Present the NOTICE draft and wait for approval, then write `NOTICE`
+- [x] 22. Approval gate: NOTICE
+  - [x] 22.1 Present the NOTICE draft and wait for approval, then write `NOTICE`
     - Draft the full text: CC BY 4.0 attribution of the DICES data and the citation of Aroyo et al. (2023). Show it in chat and STOP.
     - Do not write the file until the user gives an explicit approval message for the most recent draft. A revised draft voids earlier approval.
     - After approval, write the approved text to `NOTICE`. Do not create or modify `README.md`.
