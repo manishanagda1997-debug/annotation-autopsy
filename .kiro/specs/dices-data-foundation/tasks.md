@@ -14,7 +14,7 @@ Rules for every task:
 
 ## Tasks
 
-- [ ] 1. Environment and project skeleton
+- [x] 1. Environment and project skeleton
   - [x] 1.1 Verify the environment and the virtual environment
     - Check that Python 3.13 is available and report the version of the interpreter in `.venv`, its installed packages and whether it is Python 3.13.
     - If `.venv` is missing, create it with Python 3.13. If it exists but is not Python 3.13 or its state is unclear, ask the user before deleting or recreating it, and wait for the answer.
@@ -30,7 +30,7 @@ Rules for every task:
     - Register a hypothesis profile with `max_examples=100`, `derandomize=True`, `deadline=None` and load it.
     - Skip every `real_data` test with the reason `raw data is missing: data/raw/ does not exist` when `data/raw/` does not exist. If the folder exists and a file is missing, the test fails (O9).
     - _Requirements: 13.3, 13.14, 13.15_
-  - [ ] 1.4 Propose and create the fast-test Kiro hook
+  - [x] 1.4 Propose and create the fast-test Kiro hook
     - Propose a command-based hook (action type `command`, not `agent`, to avoid agent credit use) with trigger `PostFileSave` and a matcher limited to `.py` files under the workspace's `src/` or `tests/` folders (plus `pytest.ini`/`conftest.py` if relevant), that runs the fast tests excluding real-data tests: `.venv` Python, `-m pytest -m "not real_data" -q`.
     - Show the full hook JSON definition in chat, explain the trigger, the matcher and the command, and STOP. Create the hook only after the user's explicit approval, using the hook-creation tool rather than writing the file by hand. A revised proposal voids an earlier approval.
     - The hook is a convenience, not a security boundary (tech.md). It does not replace the full suite at checkpoints.
@@ -96,12 +96,12 @@ Rules for every task:
 - [x] 5. Checkpoint - Ensure all tests pass
   - Run `python -m pytest`. Ensure all tests pass, ask the user if questions arise.
 
-- [ ] 6. Real download (network)
-  - [ ] 6.1 Run the downloader against the pinned commit
+- [x] 6. Real download (network)
+  - [x] 6.1 Run the downloader against the pinned commit
     - Ask the user for permission to use the network, and wait for an explicit yes.
     - Run `python scripts/download_dices.py`. Confirm both files and both provenance records exist in `data/raw/`. If verification fails, report expected and observed values and stop.
     - _Requirements: 1.1, 1.2, 1.5, 1.6, 1.9, 1.11_
-  - [ ] 6.2 Write Real_Data_Tests for the download
+  - [x] 6.2 Write Real_Data_Tests for the download
     - File `tests/test_real_data.py`, marker `real_data`. Raw file sizes and hashes match `sources.py`, and provenance records verify.
     - _Requirements: 1.3, 1.4, 1.11_
 
