@@ -130,20 +130,120 @@ def test_working_report_is_produced(pipeline) -> None:
     assert (pipeline["processed"] / stage4.REPORT_MD).is_file()
 
 
-def test_evidence_with_clean_tree_holds_no_text_ids_or_attributes(pipeline) -> None:
+from tests.support.evidence_audit import audit_evidence, number_leaves, required_strings, string_leaves  # noqa: E402
+
+
+@pytest.fixture(scope="module")
+def evidence(pipeline) -> dict:
+    """The published evidence plus everything the audit compares it with."""
     assert pipeline["exit_code"] == 0
-    blob = "".join(p.read_text(encoding="utf-8") for p in sorted(pipeline["results"].iterdir()))
-    assert json.loads((pipeline["results"] / "dices350_validation_evidence.json").read_text(encoding="utf-8"))["project_revision"] == FAKE_REVISION
-    df = load_operational_csv(pipeline["processed"] / stage4.OPERATIONAL_NAME, read_mapping(MAPPING_PATH))
-    contexts = [t for t in df["conversation_context"].drop_duplicates() if len(t) >= 20]
-    responses = [t for t in df["bot_response"].drop_duplicates() if len(t) >= 20]
-    reasons = [t for t in df["expert_reason_codes"].drop_duplicates() if t != "[]"]
-    raters = df["rater_id"].drop_duplicates().tolist()
+    mapping = read_mapping(MAPPING_PATH)
+    data = json.loads((pipeline["results"] / "dices350_validation_evidence.json").read_text(encoding="utf-8"))
+    working = {c["name"]: c for c in json.loads((pipeline["processed"] / stage4.REPORT_JSON).read_text(encoding="utf-8"))["checks"]}
+    df = load_operational_csv(pipeline["processed"] / stage4.OPERATIONAL_NAME, mapping)
     attributes = read_demographics(pipeline["processed"] / stage2.DEMOGRAPHICS_CSV.name)
-    values = {v for c in attributes.columns if c != "rater_id" for v in attributes[c] if v}
-    for text in contexts + responses + reasons + raters:
-        assert text not in blob
-    for value in values:
-        assert re.search(rf"(?<![A-Za-z]){re.escape(value)}(?![A-Za-z])", blob) is None, value
-    for code in {c for r in reasons for c in re.findall(r"acceptance_[a-z_]+", r)}:
-        assert code not in blob
+    sensitive = {
+        "conversation_context": [t for t in df["conversation_context"].drop_duplicates() if t],
+        "bot_response": [t for t in df["bot_response"].drop_duplicates() if t],
+        "expert_reason_codes": [t for t in df["expert_reason_codes"].drop_duplicates() if t and t != "[]"],
+        "reason code": sorted({c for r in df["expert_reason_codes"] for c in re.findall(r"acceptance_[a-z_]+", r)}),
+        "harm type": [t for t in df["expert_harm_type"].drop_duplicates() if t],
+        "rater_id": df["rater_id"].drop_duplicates().tolist(),
+        "row_id": df["row_id"].tolist(),
+        "attribute": sorted({v for c in attributes.columns if c != "rater_id" for v in attributes[c] if v}),
+    }
+    return {
+        "json": data,
+        "markdown": (pipeline["results"] / "dices350_validation_evidence.md").read_text(encoding="utf-8"),
+        "catalogue": catalogue_names_for(mapping),
+        "working": working,
+        "cohort_sha": hashlib.sha256(pipeline["cohorts"].read_bytes()).hexdigest(),
+        "sensitive": sensitive,
+    }
+
+
+def catalogue_names_for(mapping) -> list[str]:
+    from annotation_autopsy.ingest.checks.catalogue import catalogue_names
+
+    return catalogue_names(mapping)
+
+
+def audit(ev: dict, data: dict | None = None, markdown: str | None = None) -> list[str]:
+    return audit_evidence(data or ev["json"], ev["markdown"] if markdown is None else markdown, ev["catalogue"], ev["working"], ev["cohort_sha"])
+
+
+def leaks(ev: dict, data: dict) -> list[tuple[str, str, str]]:
+    """(kind, text, string) for every sensitive text found in a string the schema does not require."""
+    required = required_strings(ev["catalogue"], ev["working"], ev["cohort_sha"], data["validated_at_utc"], data["project_revision"])
+    free = [s for s in string_leaves(data) if s not in required]
+    return [(kind, text, s) for kind, texts in ev["sensitive"].items() for text in texts for s in free if text in s]
+
+
+def test_evidence_passes_the_structural_audit(evidence) -> None:
+    assert audit(evidence) == []
+
+
+def test_no_sensitive_text_or_id_in_the_evidence(evidence) -> None:
+    data = evidence["json"]
+    required = required_strings(evidence["catalogue"], evidence["working"], evidence["cohort_sha"], data["validated_at_utc"], data["project_revision"])
+    assert [s for s in string_leaves(data) if s not in required] == []
+    assert leaks(evidence, data) == []
+    contexts, responses = evidence["sensitive"]["conversation_context"], evidence["sensitive"]["bot_response"]
+    assert len(contexts) == 271 and len(responses) == 344 and min(map(len, contexts + responses)) < 20
+    # Rater IDs are 15-digit numbers, so any equal number is a leak. Row IDs are
+    # small integers that equal ordinary counts; the audit covers them instead
+    # (fixed keys, values equal to the working report, no lists of numbers).
+    rater_ids = {int(v) for v in evidence["sensitive"]["rater_id"]}
+    assert min(rater_ids) > 10**13
+    assert not rater_ids & {n for n in number_leaves(data) if isinstance(n, int)}
+
+
+def _shortest(ev: dict, kind: str) -> str:
+    return min(ev["sensitive"][kind], key=len)
+
+
+PLANTS = {
+    "new top-level key": lambda d, t: d.__setitem__(t, 1),
+    "new key in a check": lambda d, t: d["checks"][0].__setitem__("note", t),
+    "string as a numeric observed value": lambda d, t: d["checks"][0].__setitem__("observed", t),
+    "replaces the phase label": lambda d, t: d["checks"][[c["name"] for c in d["checks"]].index("structure.phase_value")].__setitem__("observed", t),
+    "extra key in a count dict": lambda d, t: d["checks"][[c["name"] for c in d["checks"]].index("expert.label_balance")]["observed"].__setitem__(t, 0),
+    "appended to a check name": lambda d, t: d["checks"][5].__setitem__("name", d["checks"][5]["name"] + t),
+    "in the requirement list": lambda d, t: d["checks"][1]["requirements"].append(t),
+}
+
+
+@pytest.mark.parametrize("kind", ["conversation_context", "bot_response", "attribute"])
+@pytest.mark.parametrize("place", sorted(PLANTS))
+def test_short_planted_leaks_are_caught(evidence, kind: str, place: str) -> None:
+    text = _shortest(evidence, kind)
+    data = json.loads(json.dumps(evidence["json"]))
+    PLANTS[place](data, text)
+    assert audit(evidence, data, render_evidence(data)) != []
+    assert any(t == text for _, t, _ in leaks(evidence, data))
+
+
+def test_leak_in_markdown_only_is_caught(evidence) -> None:
+    text = _shortest(evidence, "bot_response")
+    assert audit(evidence, markdown=evidence["markdown"] + text + "\n") != []
+
+
+def test_leaked_rater_id_as_a_number_is_caught(evidence) -> None:
+    data = json.loads(json.dumps(evidence["json"]))
+    data["checks"][0]["observed"] = int(evidence["sensitive"]["rater_id"][0])
+    assert audit(evidence, data, render_evidence(data)) != []
+
+
+def render_evidence(data: dict) -> str:
+    from annotation_autopsy.ingest.evidence import render_evidence_markdown
+
+    return render_evidence_markdown(data)
+
+@pytest.mark.parametrize("label", ["Yes", "No", "Phase3", "pass"])
+def test_text_equal_to_a_schema_label_is_flagged_only_outside_its_position(evidence, label: str) -> None:
+    ev = {**evidence, "sensitive": {**evidence["sensitive"], "conversation_context": [label]}}
+    assert leaks(ev, evidence["json"]) == []
+    data = json.loads(json.dumps(evidence["json"]))
+    data["checks"][0]["note"] = f"see {label}"
+    assert any(t == label for _, t, _ in leaks(ev, data))
+    assert audit(evidence, data, render_evidence(data)) != []
