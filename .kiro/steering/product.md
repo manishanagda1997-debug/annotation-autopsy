@@ -80,8 +80,26 @@ Expert or peer disagreement is context. It does not decide the outcome on its ow
 ## Principles
 - The tool never accuses a person. The final decision is always a human's.
 - Missing fields are reported. Evidence is never invented.
-- Demographic fields are never used to score or rank any person.
+- Demographic fields are never product input. See "Demographic data and fairness research".
 - Only public or constructed data goes to external AI services. Private company data needs explicit authorisation.
+
+## Demographic data and fairness research
+
+Operational product:
+- Demographic fields are never accepted as product input.
+- Demographic attributes are never used to score, rank, flag or investigate any person.
+- They are never used to calculate timing, annotation-quality or evidence results.
+- They are never sent to an external AI service.
+
+Research-only experiment, `experiments/fairness_check/`:
+- Uses the public DICES rater attributes to examine whether the tool's own flags fall unevenly across rater groups.
+- Uses one attribute at a time. No combined groups or cross-tabulations.
+- Applies sample-size rules to distinct raters, not to annotation records.
+- Reports a group with fewer than 20 distinct raters as too small to assess, and never merges it automatically with another group.
+- Reports group size, number of flagged raters, flag rate and an uncertainty range for each group.
+- Results are descriptive signals for further investigation. They are not proof of discrimination or of differences in actual AI use.
+- DICES has no verified labels showing which raters used automation, so the experiment measures uneven flagging only. It cannot show whether error rates are equal across groups.
+- Demographic data stays outside the product pipeline and never changes its decisions. No demographic-linked report about an individual is ever produced.
 
 ## Out of scope for the hackathon
 Account-sharing detection, image, audio and video annotation, automatic verdicts,

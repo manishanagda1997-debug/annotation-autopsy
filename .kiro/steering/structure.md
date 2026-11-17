@@ -15,7 +15,7 @@ annotation-autopsy/
 │   └── report/          dossier assembly
 ├── data/
 │   ├── scripts/         download scripts for public datasets
-│   └── demo_guideline/  the demonstration guideline, marked as fictional
+│   └── demo_guideline/  the frozen demonstration guideline (fictional) and the DICES field mapping
 ├── benchmark/
 │   ├── protocol.md      frozen case-construction rules and outcome definitions
 │   └── dev/             the 20 development cases
@@ -23,9 +23,13 @@ annotation-autopsy/
 │   ├── timing_analysis/
 │   │   ├── protocol.md  frozen testing method
 │   │   └── results/
-│   └── ai_pattern/
-│       ├── protocol.md  frozen testing method: AI-use percentages, model mismatch,
-│       │                prompt variation, evaluation unit, thresholds, reporting
+│   ├── ai_pattern/
+│   │   ├── protocol.md  frozen testing method: AI-use percentages, model mismatch,
+│   │   │                prompt variation, evaluation unit, thresholds, reporting
+│   │   └── results/
+│   └── fairness_check/
+│       ├── protocol.md  frozen method: one attribute at a time, 20-rater minimum,
+│       │                flag rates with uncertainty ranges
 │       └── results/
 ├── results/             tables and charts produced by experiments
 ├── tests/
