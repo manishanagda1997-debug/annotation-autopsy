@@ -1,0 +1,5 @@
+# Keep LF line endings so file hashes stay stable on every system
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.pdf binary
