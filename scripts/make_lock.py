@@ -69,16 +69,29 @@ def _run(args: Sequence[str | Path], step: str) -> str:
     return done.stdout
 
 
+def _remove_quietly(folder: Path) -> None:
+    """Remove a temporary folder. A failure here must not hide the error that caused the cleanup."""
+    try:
+        shutil.rmtree(folder)
+    except Exception:
+        pass
+
+
 def _fresh_env(requirements: Path) -> tuple[Path, Path]:
+    """Create a temporary environment and install ``requirements``. On any failure the folder is removed."""
     if sys.version_info[:2] != (3, 13):
         raise LockError(f"Python 3.13 is required, this is {sys.version.split()[0]}")
     folder = Path(tempfile.mkdtemp(prefix="aa-lock-"))
-    if REPO_ROOT in folder.parents:
-        raise LockError("the temporary environment must be outside the repository")
-    venv = folder / "venv"
-    _run([sys.executable, "-m", "venv", venv], "create virtual environment")
-    python = _python(venv)
-    _run([python, "-m", "pip", "install", "--disable-pip-version-check", "-r", requirements], f"install {requirements.name}")
+    try:
+        if REPO_ROOT in folder.parents:
+            raise LockError("the temporary environment must be outside the repository")
+        venv = folder / "venv"
+        _run([sys.executable, "-m", "venv", venv], "create virtual environment")
+        python = _python(venv)
+        _run([python, "-m", "pip", "install", "--disable-pip-version-check", "-r", requirements], f"install {requirements.name}")
+    except BaseException:
+        _remove_quietly(folder)
+        raise
     return folder, python
 
 
@@ -113,8 +126,16 @@ def verify_lock() -> None:
         raise LockError("the second environment's freeze output differs from requirements-lock.txt")
 
 
+MODES: tuple[str, ...] = ("make", "verify", "both")
+USAGE = "usage: python scripts/make_lock.py [make|verify|both]   (default: both)"
+
+
 def main(argv: Sequence[str] | None = None) -> int:
-    mode = (list(argv) if argv is not None else sys.argv[1:] or ["both"])[0]
+    args = list(sys.argv[1:] if argv is None else argv)
+    if len(args) > 1 or (args and args[0] not in MODES):
+        print(USAGE, file=sys.stderr)
+        return 2
+    mode = args[0] if args else "both"
     try:
         if mode in ("make", "both"):
             make_lock()

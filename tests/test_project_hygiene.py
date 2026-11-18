@@ -12,6 +12,7 @@ import pytest
 from hypothesis import given
 from hypothesis import strategies as st
 
+import make_lock as ml
 from make_lock import LockError, freeze_matches_lock, lock_contains_pins, parse_pins
 from tests.support.pins import SCAN_ROOTS, find_pin_mismatches, first_party_names, imported_top_level_names, third_party_distributions
 
@@ -103,3 +104,73 @@ def test_no_reference_to_the_held_out_folder() -> None:
     files += list((REPO_ROOT / ".kiro" / "hooks").glob("*.json"))
     offenders = [str(p.relative_to(REPO_ROOT)) for p in files if HELD_OUT in p.read_text(encoding="utf-8").lower()]
     assert offenders == []
+
+# ---------------------------------------------------------------- make_lock.py: arguments and cleanup (no network, no venvs)
+
+
+@pytest.fixture()
+def fake_steps(monkeypatch: pytest.MonkeyPatch) -> list[str]:
+    calls: list[str] = []
+    monkeypatch.setattr(ml, "make_lock", lambda: calls.append("make") or "")
+    monkeypatch.setattr(ml, "verify_lock", lambda: calls.append("verify"))
+    return calls
+
+
+@pytest.mark.parametrize("argv", [["mak"], ["make", "verify"], ["both", "both"], [""]])
+def test_bad_arguments_print_usage_and_exit_2(argv: list[str], fake_steps: list[str], capsys: pytest.CaptureFixture[str]) -> None:
+    assert ml.main(argv) == 2
+    assert capsys.readouterr().err.startswith("usage: python scripts/make_lock.py")
+    assert fake_steps == []
+
+
+@pytest.mark.parametrize(("argv", "expected"), [([], ["make", "verify"]), (["make"], ["make"]), (["verify"], ["verify"]), (["both"], ["make", "verify"])])
+def test_valid_modes_run_the_right_steps(argv: list[str], expected: list[str], fake_steps: list[str]) -> None:
+    assert ml.main(argv) == 0
+    assert fake_steps == expected
+
+
+def test_no_arguments_on_the_command_line_means_both(fake_steps: list[str], monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(ml.sys, "argv", ["make_lock.py"])
+    assert ml.main() == 0
+    assert fake_steps == ["make", "verify"]
+
+
+def _fake_failure(step: str):
+    def run(args, name: str) -> str:
+        if name.startswith(step):
+            raise LockError(f"{name} failed (fake)")
+        return ""
+
+    return run
+
+
+@pytest.mark.parametrize("failing", ["outside-repository check", "create virtual environment", "install"])
+@pytest.mark.parametrize("cleanup_fails", [False, True])
+def test_fresh_env_removes_folder_and_keeps_the_original_error(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, failing: str, cleanup_fails: bool
+) -> None:
+    folder = tmp_path / "aa-lock-fake"
+    folder.mkdir()
+    (folder / "partial").write_text("x", encoding="utf-8")
+    monkeypatch.setattr(ml.tempfile, "mkdtemp", lambda prefix: str(folder))
+    if failing == "outside-repository check":
+        monkeypatch.setattr(ml, "REPO_ROOT", tmp_path)
+        monkeypatch.setattr(ml, "_run", lambda args, name: pytest.fail("no step may run after the check fails"))
+        expected = "outside the repository"
+    else:
+        monkeypatch.setattr(ml, "_run", _fake_failure(failing))
+        expected = f"{failing}.* failed \\(fake\\)"
+    removed: list[Path] = []
+    real_rmtree = ml.shutil.rmtree
+
+    def rmtree(path) -> None:
+        removed.append(Path(path))
+        if cleanup_fails:
+            raise PermissionError("cleanup failed (fake)")
+        real_rmtree(path)
+
+    monkeypatch.setattr(ml.shutil, "rmtree", rmtree)
+    with pytest.raises(LockError, match=expected):
+        ml._fresh_env(Path("requirements.txt"))
+    assert removed == [folder]
+    assert folder.exists() == cleanup_fails
