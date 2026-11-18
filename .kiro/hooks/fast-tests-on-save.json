@@ -6,7 +6,7 @@
       "trigger": "PostFileSave",
       "action": {
         "type": "command",
-        "command": ".\\.venv\\Scripts\\python.exe -m pytest -m \"not real_data\" -q"
+        "command": ".\\.venv\\Scripts\\python.exe -m pytest -m \"not real_data\" --hypothesis-profile=hook -q"
       },
       "description": "Runs the fast tests, excluding real-data tests, when a Python file under src/ or tests/, or pytest.ini, is saved.",
       "matcher": "(^|[\\\\/]annotation-autopsy[\\\\/])((src|tests)[\\\\/].+\\.py|pytest\\.ini)$",
