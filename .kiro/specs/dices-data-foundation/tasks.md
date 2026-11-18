@@ -370,7 +370,7 @@ Rules for every task:
     - After approval, write the approved text to `NOTICE`. Do not create or modify `README.md`.
     - _Requirements: 14.1, 14.2, 14.7, 14.8, 13.19_
 
-- [ ] 23. Checkpoint - Ensure all tests pass
+- [x] 23. Checkpoint - Ensure all tests pass
   - Run `python -m pytest`. Ensure all tests pass, ask the user if questions arise.
 
 - [ ] 24. Lock file generation and verification (network)
