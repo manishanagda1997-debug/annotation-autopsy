@@ -392,7 +392,7 @@ Rules for every task:
     - Show the two evidence files as the only changed tracked files, and commit them only after an explicit yes. Never push.
     - _Requirements: 15.1, 15.8, 15.9_
 
-- [ ] 26. Final checkpoint - Ensure all tests pass
+- [x] 26. Final checkpoint - Ensure all tests pass
   - Run `python -m pytest`. Ensure all tests pass, ask the user if questions arise.
 
 ## Notes
