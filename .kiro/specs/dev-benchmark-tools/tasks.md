@@ -18,34 +18,34 @@ Rules for every task:
 
 ## Tasks
 
-- [ ] 1. Package scaffold
-  - [ ] 1.1 Create the `benchmark` package skeleton and `vocab.py`
+- [x] 1. Package scaffold
+  - [x] 1.1 Create the `benchmark` package skeleton and `vocab.py`
     - Create `src/annotation_autopsy/benchmark/` with empty `__init__.py` files in `tools/`, `case/`, `plan/`, `gold/`, `review/`, `commands/`.
     - `vocab.py`: enums (Outcome, Split, QcDirection, Pattern, Decision), safe string types `CaseId`, `FamilyId`, `FieldName`, `FileLabel`, and the closed message catalogue ids.
     - Add a small unit test file `tests/test_benchmark_vocab.py` for the safe-type constructors (valid and invalid values).
     - _Requirements: 21.2, 26.2, 26.5_
 
-- [ ] 2. Pydantic pin and validator change (Requirement 27)
-  - [ ] 2.1 Pin `pydantic` and update the pin tests
+- [x] 2. Pydantic pin and validator change (Requirement 27)
+  - [x] 2.1 Pin `pydantic` and update the pin tests
     - Ask the user before any network lookup or install. Install into `.venv`, then add an exact `==` pin to `requirements.txt`.
     - Update `tests/test_project_hygiene.py::test_requirements_pins_are_exact_and_match_imports` to expect `pydantic`, and add the `pydantic` import name to `IMPORT_TO_DISTRIBUTION` in `tests/support/pins.py`.
     - Expect `test_lock_file_contains_every_pin_when_present` to fail until task 2.5 regenerates the lock file.
     - _Requirements: 26.1, 26.14_
-  - [ ] 2.2 Change the validator and report builder
+  - [x] 2.2 Change the validator and report builder
     - `scripts/validate_dices.py`: add `csv_source=CSV_SOURCE` parameter to `main`; add `source_hash_problem` (missing file: "source CSV missing", exit 2; size or hash differs: "source hash differs" with both values, exit 4, no report written); compute `sha256_file(operational)` in the same run.
     - `ingest/report.py`: `build_report(results, extra=None)` appends `operational_table_sha256` and `source_raw_csv_sha256` after the existing keys; existing keys, order and values unchanged; check count stays 58.
     - Leave `build_evidence`, `can_publish`, `publish_evidence` and `input_problems` untouched.
     - Update `tests/support/pipeline.py::stage4_run` to pass the fixture `csv_source`.
     - _Requirements: 27.1, 27.2, 27.3, 27.6, 27.7, 27.10, 27.11, 27.12, 27.13, 27.14, 26.13_
-  - [ ] 2.3 Write property test for the validator report additions
+  - [x] 2.3 Write property test for the validator report additions
     - **Property 34: Validator report additions**
     - File `tests/test_validator_hashes.py`. Cover identical hashes across runs, removal of the two keys gives the old report, one-byte table change makes hashes differ, missing or different source writes no report (exit 2 and exit 4).
     - **Validates: Requirements 27.1, 27.2, 27.3, 27.7, 27.8, 27.9, 27.12, 27.13, 27.14**
-  - [ ] 2.4 Write property test for unchanged evidence output
+  - [x] 2.4 Write property test for unchanged evidence output
     - **Property 35: Evidence output unchanged**
     - File `tests/test_evidence_unchanged.py`. Build evidence from the same results with and without the extra fields and compare bytes (JSON and Markdown). Update existing report tests to expect the two new keys.
     - **Validates: Requirements 27.4, 27.5, 27.6**
-  - [ ] 2.5 Regenerate and verify `requirements-lock.txt`
+  - [x] 2.5 Regenerate and verify `requirements-lock.txt`
     - Ask the user before running (it may use the network). Run `scripts/make_lock.py` in a clean environment as the existing tooling requires, then run the lock-file hygiene tests.
     - Report only pass or fail and the list of changed package names. The owner reviews the result in task 3.
     - _Requirements: 26.14_

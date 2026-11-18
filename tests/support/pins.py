@@ -7,7 +7,7 @@ import sys
 from collections.abc import Mapping, Sequence
 from pathlib import Path
 
-IMPORT_TO_DISTRIBUTION: dict[str, str] = {"pytest": "pytest", "_pytest": "pytest", "hypothesis": "hypothesis", "pandas": "pandas"}
+IMPORT_TO_DISTRIBUTION: dict[str, str] = {"pytest": "pytest", "_pytest": "pytest", "hypothesis": "hypothesis", "pandas": "pandas", "pydantic": "pydantic"}
 SCAN_ROOTS: tuple[str, ...] = ("src", "scripts", "tests")
 
 

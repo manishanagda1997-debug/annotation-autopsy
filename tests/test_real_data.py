@@ -127,6 +127,8 @@ def test_reason_checks_pass_for_all_350_conversations(pipeline) -> None:
 def test_working_report_is_produced(pipeline) -> None:
     report = json.loads((pipeline["processed"] / stage4.REPORT_JSON).read_text(encoding="utf-8"))
     assert report["summary"] == {"total": 58, "passed": 58, "failed": 0}
+    assert report["source_raw_csv_sha256"] == CSV_SOURCE.sha256
+    assert report["operational_table_sha256"] == hashlib.sha256((pipeline["processed"] / stage4.OPERATIONAL_NAME).read_bytes()).hexdigest()
     assert (pipeline["processed"] / stage4.REPORT_MD).is_file()
 
 

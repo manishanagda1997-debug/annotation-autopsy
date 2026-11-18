@@ -83,11 +83,21 @@ def stage3_run(run: SyntheticRun, source: SourceFile) -> int:
     )
 
 
-def stage4_run(run: SyntheticRun, git=None) -> int:
+def fixture_csv_source(run: SyntheticRun) -> SourceFile:
+    """A source pin that matches the synthetic raw CSV, in place of the real pinned one."""
+    data = (run.raw / CSV_SOURCE.name).read_bytes()
+    return SourceFile(CSV_SOURCE.name, CSV_SOURCE.url, len(data), hashlib.sha256(data).hexdigest())
+
+
+def stage4_run(run: SyntheticRun, git=None, csv_source: SourceFile | None = None) -> int:
+    raw_csv = run.raw / CSV_SOURCE.name
+    if csv_source is None:
+        csv_source = fixture_csv_source(run) if raw_csv.is_file() else CSV_SOURCE
     return stage4.main(
         ["--raw-dir", str(run.raw), "--processed-dir", str(run.processed), "--cohort-file", str(run.cohort_file), "--results-dir", str(run.results)],
         git=git or fake_git(),
         now=lambda: FIXED_NOW,
+        csv_source=csv_source,
     )
 
 

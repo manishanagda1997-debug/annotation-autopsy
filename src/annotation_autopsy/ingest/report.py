@@ -7,7 +7,7 @@ and no timestamps, so reruns on the same input give identical bytes.
 from __future__ import annotations
 
 import json
-from collections.abc import Sequence
+from collections.abc import Mapping, Sequence
 from pathlib import Path
 
 from annotation_autopsy.ingest.checks.base import CheckResult, JsonValue
@@ -21,8 +21,14 @@ def summary(results: Sequence[CheckResult]) -> dict[str, int]:
     return {"total": len(results), "passed": len(results) - failed, "failed": failed}
 
 
-def build_report(results: Sequence[CheckResult]) -> dict[str, JsonValue]:
-    return {"schema_version": 1, "summary": summary(results), "checks": [r.to_json() for r in results]}
+def build_report(results: Sequence[CheckResult], extra: Mapping[str, JsonValue] | None = None) -> dict[str, JsonValue]:
+    """The working report. ``extra`` keys are appended after the existing keys, which never change."""
+    report: dict[str, JsonValue] = {"schema_version": 1, "summary": summary(results), "checks": [r.to_json() for r in results]}
+    for key, value in (extra or {}).items():
+        if key in report:
+            raise ValueError(f"extra report key {key!r} would replace an existing key")
+        report[key] = value
+    return report
 
 
 def _cell(value: JsonValue) -> str:
@@ -66,9 +72,11 @@ def render_markdown(results: Sequence[CheckResult]) -> str:
     return "\n".join(lines).rstrip("\n") + "\n"
 
 
-def write_reports(results: Sequence[CheckResult], json_path: Path, md_path: Path) -> None:
+def write_reports(
+    results: Sequence[CheckResult], json_path: Path, md_path: Path, extra: Mapping[str, JsonValue] | None = None
+) -> None:
     json_path.parent.mkdir(parents=True, exist_ok=True)
-    text = json.dumps(build_report(results), indent=2, ensure_ascii=False) + "\n"
+    text = json.dumps(build_report(results, extra), indent=2, ensure_ascii=False) + "\n"
     write_bytes_atomic(json_path, text.encode("utf-8"))
     write_bytes_atomic(md_path, render_markdown(results).encode("utf-8"))
 
