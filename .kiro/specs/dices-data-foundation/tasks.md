@@ -381,14 +381,14 @@ Rules for every task:
     - Ask the user again for network permission if the earlier approval does not cover it. Install the lock file into a second fresh venv, require `pip freeze` to match, run the full suite there, and remove both venvs.
     - _Requirements: 13.9, 13.10, 13.12_
 
-- [ ] 25. Evidence publication (only after a clean commit and full pass)
-  - [ ] 25.1 Ask the user to approve a commit of the implementation
+- [x] 25. Evidence publication (only after a clean commit and full pass)
+  - [x] 25.1 Ask the user to approve a commit of the implementation
     - Show `git status` and propose the files to stage by name (no `git add -A`). Commit only after an explicit yes. Never push. This makes the working tree clean for the publish gate.
     - _Requirements: 15.7, 15.8_
-  - [ ] 25.2 Run the validator to publish the Evidence_Report
+  - [x] 25.2 Run the validator to publish the Evidence_Report
     - Run `python scripts/validate_dices.py` on the clean tree. Expect exit 0 and the two files in `results/dices_validation/`. If exit is 1 or 3, report the failed checks or refusal reasons and do not publish by any other route.
     - _Requirements: 15.1, 15.2, 15.5, 15.6, 15.7, 15.13_
-  - [ ] 25.3 Ask the user to approve a commit of the evidence files
+  - [x] 25.3 Ask the user to approve a commit of the evidence files
     - Show the two evidence files as the only changed tracked files, and commit them only after an explicit yes. Never push.
     - _Requirements: 15.1, 15.8, 15.9_
 
