@@ -373,11 +373,11 @@ Rules for every task:
 - [x] 23. Checkpoint - Ensure all tests pass
   - Run `python -m pytest`. Ensure all tests pass, ask the user if questions arise.
 
-- [ ] 24. Lock file generation and verification (network)
-  - [ ] 24.1 Generate `requirements-lock.txt`
+- [x] 24. Lock file generation and verification (network)
+  - [x] 24.1 Generate `requirements-lock.txt`
     - Ask the user for permission to use the network, and wait for an explicit yes. Run `python scripts/make_lock.py` in a fresh Python 3.13 venv outside the repository. If the suite fails there, stop without writing the lock file and report the failure.
     - _Requirements: 13.6, 13.7, 13.8, 13.11, 13.12_
-  - [ ] 24.2 Verify the lock file in a second fresh environment
+  - [x] 24.2 Verify the lock file in a second fresh environment
     - Ask the user again for network permission if the earlier approval does not cover it. Install the lock file into a second fresh venv, require `pip freeze` to match, run the full suite there, and remove both venvs.
     - _Requirements: 13.9, 13.10, 13.12_
 
