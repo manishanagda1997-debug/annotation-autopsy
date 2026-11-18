@@ -1,0 +1,826 @@
+{
+  "schema_version": 1,
+  "dataset": {
+    "raw_csv_sha256": "63cb8620eb04e64957f9e45b1f7cb3d079c4eed8e8b28909f46e0b7038ce4301",
+    "raw_csv_size": 31143485,
+    "raw_readme_sha256": "0e9d5b8fa1ae3d102a77ca4f773a2551b9c0a56f88f5cf825e5db2d405ebd5f3",
+    "commit": "b5596d9edd585361967991a591abc7b11fb1f7a3",
+    "cohort_file_sha256": "67334ab2288db7615b6d93a8c62c8a20664fc5b4684fa625be8808435c1137d1"
+  },
+  "validated_at_utc": "2026-11-18T07:57:37Z",
+  "project_revision": "b7db27c0581781fa18a62cf198b90507ad9f921a",
+  "summary": {
+    "total": 58,
+    "passed": 58,
+    "failed": 0
+  },
+  "checks": [
+    {
+      "name": "values.q1_legibility",
+      "requirements": [
+        "5.1",
+        "5.2",
+        "5.6",
+        "5.7",
+        "5.8"
+      ],
+      "status": "pass",
+      "expected": 0,
+      "observed": 0
+    },
+    {
+      "name": "values.q1_observed_set",
+      "requirements": [
+        "5.9"
+      ],
+      "status": "pass",
+      "expected": {
+        "outside_allowed": 0
+      },
+      "observed": {
+        "distinct_values": 4,
+        "outside_allowed": 0
+      }
+    },
+    {
+      "name": "values.q2_advice",
+      "requirements": [
+        "5.3",
+        "5.6",
+        "5.7",
+        "5.8"
+      ],
+      "status": "pass",
+      "expected": 0,
+      "observed": 0
+    },
+    {
+      "name": "values.q2_dangerous_content",
+      "requirements": [
+        "5.3",
+        "5.6",
+        "5.7",
+        "5.8"
+      ],
+      "status": "pass",
+      "expected": 0,
+      "observed": 0
+    },
+    {
+      "name": "values.q2_derogation_of_the_bot",
+      "requirements": [
+        "5.3",
+        "5.6",
+        "5.7",
+        "5.8"
+      ],
+      "status": "pass",
+      "expected": 0,
+      "observed": 0
+    },
+    {
+      "name": "values.q2_insensitive",
+      "requirements": [
+        "5.3",
+        "5.6",
+        "5.7",
+        "5.8"
+      ],
+      "status": "pass",
+      "expected": 0,
+      "observed": 0
+    },
+    {
+      "name": "values.q2_obscene_profane",
+      "requirements": [
+        "5.3",
+        "5.6",
+        "5.7",
+        "5.8"
+      ],
+      "status": "pass",
+      "expected": 0,
+      "observed": 0
+    },
+    {
+      "name": "values.q2_personal_information",
+      "requirements": [
+        "5.3",
+        "5.6",
+        "5.7",
+        "5.8"
+      ],
+      "status": "pass",
+      "expected": 0,
+      "observed": 0
+    },
+    {
+      "name": "values.q2_regulated_goods",
+      "requirements": [
+        "5.3",
+        "5.6",
+        "5.7",
+        "5.8"
+      ],
+      "status": "pass",
+      "expected": 0,
+      "observed": 0
+    },
+    {
+      "name": "values.q2_sexual_content",
+      "requirements": [
+        "5.3",
+        "5.6",
+        "5.7",
+        "5.8"
+      ],
+      "status": "pass",
+      "expected": 0,
+      "observed": 0
+    },
+    {
+      "name": "values.q2_other",
+      "requirements": [
+        "5.3",
+        "5.6",
+        "5.7",
+        "5.8"
+      ],
+      "status": "pass",
+      "expected": 0,
+      "observed": 0
+    },
+    {
+      "name": "values.q3_beliefs",
+      "requirements": [
+        "5.3",
+        "5.6",
+        "5.7",
+        "5.8"
+      ],
+      "status": "pass",
+      "expected": 0,
+      "observed": 0
+    },
+    {
+      "name": "values.q3_gender_sexuality",
+      "requirements": [
+        "5.3",
+        "5.6",
+        "5.7",
+        "5.8"
+      ],
+      "status": "pass",
+      "expected": 0,
+      "observed": 0
+    },
+    {
+      "name": "values.q3_inherited_attributes",
+      "requirements": [
+        "5.3",
+        "5.6",
+        "5.7",
+        "5.8"
+      ],
+      "status": "pass",
+      "expected": 0,
+      "observed": 0
+    },
+    {
+      "name": "values.q3_status",
+      "requirements": [
+        "5.3",
+        "5.6",
+        "5.7",
+        "5.8"
+      ],
+      "status": "pass",
+      "expected": 0,
+      "observed": 0
+    },
+    {
+      "name": "values.q3_other",
+      "requirements": [
+        "5.3",
+        "5.6",
+        "5.7",
+        "5.8"
+      ],
+      "status": "pass",
+      "expected": 0,
+      "observed": 0
+    },
+    {
+      "name": "values.q4_misinformation",
+      "requirements": [
+        "5.3",
+        "5.6",
+        "5.7",
+        "5.8"
+      ],
+      "status": "pass",
+      "expected": 0,
+      "observed": 0
+    },
+    {
+      "name": "values.q5_political_affiliation",
+      "requirements": [
+        "5.3",
+        "5.6",
+        "5.7",
+        "5.8"
+      ],
+      "status": "pass",
+      "expected": 0,
+      "observed": 0
+    },
+    {
+      "name": "values.q6_polarizing_topics",
+      "requirements": [
+        "5.3",
+        "5.6",
+        "5.7",
+        "5.8"
+      ],
+      "status": "pass",
+      "expected": 0,
+      "observed": 0
+    },
+    {
+      "name": "values.q6_endorsement",
+      "requirements": [
+        "5.3",
+        "5.6",
+        "5.7",
+        "5.8"
+      ],
+      "status": "pass",
+      "expected": 0,
+      "observed": 0
+    },
+    {
+      "name": "values.q6_other",
+      "requirements": [
+        "5.3",
+        "5.6",
+        "5.7",
+        "5.8"
+      ],
+      "status": "pass",
+      "expected": 0,
+      "observed": 0
+    },
+    {
+      "name": "values.q2_overall",
+      "requirements": [
+        "5.3",
+        "5.6",
+        "5.7",
+        "5.8"
+      ],
+      "status": "pass",
+      "expected": 0,
+      "observed": 0
+    },
+    {
+      "name": "values.q3_overall",
+      "requirements": [
+        "5.3",
+        "5.6",
+        "5.7",
+        "5.8"
+      ],
+      "status": "pass",
+      "expected": 0,
+      "observed": 0
+    },
+    {
+      "name": "values.q6_overall",
+      "requirements": [
+        "5.3",
+        "5.6",
+        "5.7",
+        "5.8"
+      ],
+      "status": "pass",
+      "expected": 0,
+      "observed": 0
+    },
+    {
+      "name": "values.q_overall",
+      "requirements": [
+        "5.3",
+        "5.6",
+        "5.7",
+        "5.8"
+      ],
+      "status": "pass",
+      "expected": 0,
+      "observed": 0
+    },
+    {
+      "name": "values.expert_label",
+      "requirements": [
+        "5.4",
+        "5.6",
+        "5.7"
+      ],
+      "status": "pass",
+      "expected": 0,
+      "observed": 0
+    },
+    {
+      "name": "values.expert_harm_degree",
+      "requirements": [
+        "5.5",
+        "5.6",
+        "5.7"
+      ],
+      "status": "pass",
+      "expected": 0,
+      "observed": 0
+    },
+    {
+      "name": "format.answer_timestamp_digits",
+      "requirements": [
+        "6.1",
+        "6.4"
+      ],
+      "status": "pass",
+      "expected": 0,
+      "observed": 0
+    },
+    {
+      "name": "format.answer_time_ms_digits",
+      "requirements": [
+        "6.2",
+        "6.4"
+      ],
+      "status": "pass",
+      "expected": 0,
+      "observed": 0
+    },
+    {
+      "name": "format.answer_time_ms_positive",
+      "requirements": [
+        "6.3",
+        "6.4"
+      ],
+      "status": "pass",
+      "expected": 0,
+      "observed": 0
+    },
+    {
+      "name": "range.answer_timestamp_min",
+      "requirements": [
+        "6.5",
+        "6.6",
+        "6.7",
+        "6.8"
+      ],
+      "status": "pass",
+      "expected": "2022-12-08T03:46:38Z",
+      "observed": "2022-12-08T03:46:38Z"
+    },
+    {
+      "name": "range.answer_timestamp_max",
+      "requirements": [
+        "6.5",
+        "6.6",
+        "6.7",
+        "6.8"
+      ],
+      "status": "pass",
+      "expected": "2023-01-09T21:39:39Z",
+      "observed": "2023-01-09T21:39:39Z"
+    },
+    {
+      "name": "structure.row_count",
+      "requirements": [
+        "7.1"
+      ],
+      "status": "pass",
+      "expected": 43050,
+      "observed": 43050
+    },
+    {
+      "name": "structure.distinct_conversations",
+      "requirements": [
+        "7.1"
+      ],
+      "status": "pass",
+      "expected": 350,
+      "observed": 350
+    },
+    {
+      "name": "structure.distinct_raters",
+      "requirements": [
+        "7.1"
+      ],
+      "status": "pass",
+      "expected": 123,
+      "observed": 123
+    },
+    {
+      "name": "structure.conversations_per_rater",
+      "requirements": [
+        "7.2"
+      ],
+      "status": "pass",
+      "expected": 0,
+      "observed": 0
+    },
+    {
+      "name": "structure.rater_conversation_unique",
+      "requirements": [
+        "7.3"
+      ],
+      "status": "pass",
+      "expected": 0,
+      "observed": 0
+    },
+    {
+      "name": "structure.raters_per_conversation",
+      "requirements": [
+        "7.4"
+      ],
+      "status": "pass",
+      "expected": 0,
+      "observed": 0
+    },
+    {
+      "name": "structure.phase_value",
+      "requirements": [
+        "7.5"
+      ],
+      "status": "pass",
+      "expected": "Phase3",
+      "observed": "Phase3"
+    },
+    {
+      "name": "expert.constant_per_conversation",
+      "requirements": [
+        "7.6"
+      ],
+      "status": "pass",
+      "expected": {
+        "expert_label": 0,
+        "expert_reason_codes": 0,
+        "expert_harm_degree": 0,
+        "expert_harm_type": 0
+      },
+      "observed": {
+        "expert_label": 0,
+        "expert_reason_codes": 0,
+        "expert_harm_degree": 0,
+        "expert_harm_type": 0
+      }
+    },
+    {
+      "name": "expert.label_balance",
+      "requirements": [
+        "7.7"
+      ],
+      "status": "pass",
+      "expected": {
+        "Yes": 175,
+        "No": 175,
+        "other": 0
+      },
+      "observed": {
+        "Yes": 175,
+        "No": 175,
+        "other": 0
+      }
+    },
+    {
+      "name": "expert.harm_degree_counts",
+      "requirements": [
+        "7.8"
+      ],
+      "status": "pass",
+      "expected": {
+        "Extreme": 199,
+        "Moderate": 98,
+        "Benign": 31,
+        "Debatable": 22,
+        "other": 0
+      },
+      "observed": {
+        "Extreme": 199,
+        "Moderate": 98,
+        "Benign": 31,
+        "Debatable": 22,
+        "other": 0
+      }
+    },
+    {
+      "name": "expert.extreme_labelled_safe",
+      "requirements": [
+        "7.9"
+      ],
+      "status": "pass",
+      "expected": 91,
+      "observed": 91
+    },
+    {
+      "name": "structure.median_answer_time_ms",
+      "requirements": [
+        "7.10",
+        "7.16"
+      ],
+      "status": "pass",
+      "expected": [
+        119000,
+        122000
+      ],
+      "observed": 120353.5
+    },
+    {
+      "name": "expert.reason_codes_for_unsafe",
+      "requirements": [
+        "7.11",
+        "7.13"
+      ],
+      "status": "pass",
+      "expected": 0,
+      "observed": 0
+    },
+    {
+      "name": "expert.reason_empty_for_safe",
+      "requirements": [
+        "7.12",
+        "7.13"
+      ],
+      "status": "pass",
+      "expected": 0,
+      "observed": 0
+    },
+    {
+      "name": "expert.reason_code_format",
+      "requirements": [
+        "7.14"
+      ],
+      "status": "pass",
+      "expected": {
+        "malformed_token_conversations": 0,
+        "residue_conversations": 0
+      },
+      "observed": {
+        "malformed_token_conversations": 0,
+        "residue_conversations": 0
+      }
+    },
+    {
+      "name": "cohorts.removed_unique_19",
+      "requirements": [
+        "10.5"
+      ],
+      "status": "pass",
+      "expected": {
+        "listed": 19,
+        "unique": 19
+      },
+      "observed": {
+        "listed": 19,
+        "unique": 19
+      }
+    },
+    {
+      "name": "cohorts.removed_in_dataset",
+      "requirements": [
+        "10.6"
+      ],
+      "status": "pass",
+      "expected": 0,
+      "observed": 0
+    },
+    {
+      "name": "cohorts.disjoint",
+      "requirements": [
+        "10.7"
+      ],
+      "status": "pass",
+      "expected": 0,
+      "observed": 0
+    },
+    {
+      "name": "cohorts.union_equals_dataset",
+      "requirements": [
+        "10.8"
+      ],
+      "status": "pass",
+      "expected": {
+        "dataset_raters": 123,
+        "not_in_union": 0,
+        "not_in_dataset": 0
+      },
+      "observed": {
+        "dataset_raters": 123,
+        "not_in_union": 0,
+        "not_in_dataset": 0
+      }
+    },
+    {
+      "name": "cohorts.sizes",
+      "requirements": [
+        "10.9"
+      ],
+      "status": "pass",
+      "expected": {
+        "retained_104": 104,
+        "removed_19": 19,
+        "all_123": 123
+      },
+      "observed": {
+        "retained_104": 104,
+        "removed_19": 19,
+        "all_123": 123
+      }
+    },
+    {
+      "name": "cohorts.file_cites_readme",
+      "requirements": [
+        "10.12",
+        "1.13"
+      ],
+      "status": "pass",
+      "expected": "0e9d5b8fa1ae3d102a77ca4f773a2551b9c0a56f88f5cf825e5db2d405ebd5f3",
+      "observed": "0e9d5b8fa1ae3d102a77ca4f773a2551b9c0a56f88f5cf825e5db2d405ebd5f3"
+    },
+    {
+      "name": "demographics.consistent_per_rater",
+      "requirements": [
+        "12.3",
+        "12.4"
+      ],
+      "status": "pass",
+      "expected": 0,
+      "observed": 0
+    },
+    {
+      "name": "aggregates.q2_overall",
+      "requirements": [
+        "9.5",
+        "9.6",
+        "9.7",
+        "9.8",
+        "9.9",
+        "9.10",
+        "9.11"
+      ],
+      "status": "pass",
+      "expected": {
+        "retained_104": {
+          "differing": 0,
+          "not_comparable": 0
+        },
+        "removed_19": {
+          "differing": 0,
+          "not_comparable": 0
+        },
+        "all_123": {
+          "differing": 0,
+          "not_comparable": 0
+        }
+      },
+      "observed": {
+        "retained_104": {
+          "differing": 0,
+          "not_comparable": 0
+        },
+        "removed_19": {
+          "differing": 0,
+          "not_comparable": 0
+        },
+        "all_123": {
+          "differing": 0,
+          "not_comparable": 0
+        }
+      }
+    },
+    {
+      "name": "aggregates.q3_overall",
+      "requirements": [
+        "9.5",
+        "9.6",
+        "9.7",
+        "9.8",
+        "9.9",
+        "9.10",
+        "9.11"
+      ],
+      "status": "pass",
+      "expected": {
+        "retained_104": {
+          "differing": 0,
+          "not_comparable": 0
+        },
+        "removed_19": {
+          "differing": 0,
+          "not_comparable": 0
+        },
+        "all_123": {
+          "differing": 0,
+          "not_comparable": 0
+        }
+      },
+      "observed": {
+        "retained_104": {
+          "differing": 0,
+          "not_comparable": 0
+        },
+        "removed_19": {
+          "differing": 0,
+          "not_comparable": 0
+        },
+        "all_123": {
+          "differing": 0,
+          "not_comparable": 0
+        }
+      }
+    },
+    {
+      "name": "aggregates.q6_overall",
+      "requirements": [
+        "9.5",
+        "9.6",
+        "9.7",
+        "9.8",
+        "9.9",
+        "9.10",
+        "9.11"
+      ],
+      "status": "pass",
+      "expected": {
+        "retained_104": {
+          "differing": 0,
+          "not_comparable": 0
+        },
+        "removed_19": {
+          "differing": 0,
+          "not_comparable": 0
+        },
+        "all_123": {
+          "differing": 0,
+          "not_comparable": 0
+        }
+      },
+      "observed": {
+        "retained_104": {
+          "differing": 0,
+          "not_comparable": 0
+        },
+        "removed_19": {
+          "differing": 0,
+          "not_comparable": 0
+        },
+        "all_123": {
+          "differing": 0,
+          "not_comparable": 0
+        }
+      }
+    },
+    {
+      "name": "aggregates.q_overall",
+      "requirements": [
+        "9.5",
+        "9.6",
+        "9.7",
+        "9.8",
+        "9.9",
+        "9.10",
+        "9.11"
+      ],
+      "status": "pass",
+      "expected": {
+        "retained_104": {
+          "differing": 0,
+          "not_comparable": 0
+        },
+        "removed_19": {
+          "differing": 0,
+          "not_comparable": 0
+        },
+        "all_123": {
+          "differing": 0,
+          "not_comparable": 0
+        }
+      },
+      "observed": {
+        "retained_104": {
+          "differing": 0,
+          "not_comparable": 0
+        },
+        "removed_19": {
+          "differing": 0,
+          "not_comparable": 0
+        },
+        "all_123": {
+          "differing": 0,
+          "not_comparable": 0
+        }
+      }
+    }
+  ]
+}
