@@ -50,14 +50,14 @@ Rules for every task:
     - Report only pass or fail and the list of changed package names. The owner reviews the result in task 3.
     - _Requirements: 26.14_
 
-- [ ] 3. Human step: lock review and real validator run (owner, not the agent)
+- [x] 3. Human step: lock review and real validator run (owner, not the agent)
   - The owner reviews the regenerated `requirements-lock.txt` (task 2.5) and commits it with Git.
   - The owner runs `scripts/validate_dices.py --results-dir <temporary folder outside the repository>` on the real data so that the working report `data/processed/validation_report.json` holds the two new fields (`operational_table_sha256`, `source_raw_csv_sha256`). Publishing then goes to the temporary folder, so the committed evidence report in `results/dices_validation` is not overwritten. This touches real data under `data/` and is run by the owner, not the agent.
   - Check after the run: the owner confirms with `git status` and `git diff` that nothing under `results/dices_validation` changed.
   - The agent does not run this step. Later tasks use only synthetic fixtures.
   - _Requirements: 7.5, 7.14, 27.1, 27.10_
 
-- [ ] 4. Checkpoint - Ensure all tests pass
+- [x] 4. Checkpoint - Ensure all tests pass
   - Run the full suite. Ask the user if questions arise.
 
 - [ ] 5. Shared infrastructure: output safety, output folder, canonical bytes
