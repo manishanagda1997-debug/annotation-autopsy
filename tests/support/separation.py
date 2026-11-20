@@ -20,7 +20,7 @@ from pathlib import Path
 RESEARCH_PACKAGE = "annotation_autopsy.research"
 FORBIDDEN_TEXT: tuple[str, ...] = (
     "dices350_demographics_research_only",
-    "research_only",
+    "research_only.csv",
     "annotation_autopsy.research",
     "read_demographics",
 )

@@ -199,7 +199,7 @@ Tasks in one wave are independent. The same lists are in the Task Dependency Gra
   - Depends on: 1.2
   - Gates: G8-C1, G8-C2 (this task clears them)
   - Approval: APPROVAL REQUIRED: both amendments; where: 2.1 and 2.2 (a requested change means a REVISED draft is shown and any earlier approval is void, R18.6)
-  - [ ] 2.1 Approval gate G8-C2: narrow the DICES separation scan
+  - [x] 2.1 Approval gate G8-C2: narrow the DICES separation scan
     - Depends on: 1.2
     - Gates: G8-C2 (this task clears it)
     - Approval: APPROVAL REQUIRED: the exact one-constant change in `tests/support/separation.py` (remove `research_only`, add `research_only.csv` in `FORBIDDEN_TEXT`) and the study research-only file name `<id>_attributes_research_only.csv`; where: show the BEFORE and AFTER text in chat and stop; edit only after an explicit yes; a requested change means a REVISED draft is shown and any earlier approval is void (R18.6)
