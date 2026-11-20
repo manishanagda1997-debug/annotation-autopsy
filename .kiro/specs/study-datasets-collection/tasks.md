@@ -195,7 +195,7 @@ Tasks in one wave are independent. The same lists are in the Task Dependency Gra
     - Done: the test passes now and fails if any of these changes.
     - _Requirements: 17.3, 17.4, 18.8_
 
-- [ ] 2. Approval gates for test-support amendments
+- [x] 2. Approval gates for test-support amendments
   - Depends on: 1.2
   - Gates: G8-C1, G8-C2 (this task clears them)
   - Approval: APPROVAL REQUIRED: both amendments; where: 2.1 and 2.2 (a requested change means a REVISED draft is shown and any earlier approval is void, R18.6)
@@ -206,7 +206,7 @@ Tasks in one wave are independent. The same lists are in the Task Dependency Gra
     - After approval, apply the change and create `tests/support/study_scans.py` (code-reference scan of operational source, D8, C14) with `tests/study/test_study_separation.py`: a planted module holding only the Field_Class tuple is not flagged; planted `x_attributes_research_only.csv`, `read_study_attributes`, `study_attributes` import, `read_demographics` and every import form of the research package are flagged. State in the test docstring that this is a code-reference scan, not runtime access control.
     - Done: the existing DICES scan tests and the new tests pass.
     - _Requirements: 5.9, 5.10, 17.3_
-  - [ ] 2.2 Approval gate G8-C1: network allow-list
+  - [x] 2.2 Approval gate G8-C1: network allow-list
     - Depends on: 1.2
     - Gates: G8-C1 (this task clears it)
     - Approval: APPROVAL REQUIRED: amend `test_no_network_client_outside_the_downloader` in `tests/test_project_hygiene.py` to allow `scripts/download_dices.py` and `scripts/fetch_study.py`; where: show the exact change in chat, edit only after an explicit yes; a requested change means a REVISED draft is shown and any earlier approval is void (R18.6)
