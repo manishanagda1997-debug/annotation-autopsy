@@ -168,18 +168,18 @@ Tasks in one wave are independent. The same lists are in the Task Dependency Gra
 
 ## Tasks
 
-- [ ] 1. Environment and package skeleton
+- [x] 1. Environment and package skeleton
   - Depends on: none
   - Gates: none
   - Approval: none
-  - [ ] 1.1 Verify the environment and the DICES baseline
+  - [x] 1.1 Verify the environment and the DICES baseline
     - Depends on: none
     - Gates: none
     - Approval: none
     - Report the `.venv` interpreter (Python 3.13) and installed packages (pandas, pytest, hypothesis, pydantic). Run `python -m pytest` and record the baseline. Install nothing.
     - Done: baseline is green or its failures are reported to the owner.
     - _Requirements: 14.4, 17.3_
-  - [ ] 1.2 Create the package skeleton, test folder and marker
+  - [x] 1.2 Create the package skeleton, test folder and marker
     - Depends on: 1.1
     - Gates: none
     - Approval: none
@@ -187,7 +187,7 @@ Tasks in one wave are independent. The same lists are in the Task Dependency Gra
     - Tested by: `tests/study/test_paths.py` (pure: version-folder paths, Generation_Record_Path names) and the conftest skip (example test with a temporary root).
     - Done: new tests pass, existing suite unchanged.
     - _Requirements: 12.21, 14.4, 14.5, 14.9_
-  - [ ] 1.3 Record baseline hashes of frozen DICES files
+  - [x] 1.3 Record baseline hashes of frozen DICES files
     - Depends on: 1.2
     - Gates: none
     - Approval: none
