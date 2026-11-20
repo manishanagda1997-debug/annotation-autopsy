@@ -11,8 +11,9 @@
 
 ## External AI use
 - The application works without an external AI provider.
-- One provider may be used for optional features and experiments if a suitable free tier is available.
-- Total project spending on external AI services must not exceed 3 US dollars.
+- Three providers are used for the Stage 4 model-answer study and later experiments: OpenAI (ChatGPT), Google (Gemini) and Anthropic (Claude).
+- The application itself never requires an external AI provider.
+- Total project spending on external AI services must not exceed 10 US dollars.
 - Private company data is never sent to an external provider without explicit authorisation.
 - API keys live only in a local .env file. The .env file is never committed.
 - Each AI call stores the exact request and response, provider, model identifier, available model

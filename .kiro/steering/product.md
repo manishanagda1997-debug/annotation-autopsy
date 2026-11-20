@@ -102,5 +102,25 @@ Research-only experiment, `experiments/fairness_check/`:
 - Demographic data stays outside the product pipeline and never changes its decisions. No demographic-linked report about an individual is ever produced.
 
 ## Out of scope for the hackathon
-Account-sharing detection, image, audio and video annotation, automatic verdicts,
-worker-level AI-use judgements and reviewer-history analytics as a separate feature.
+Account-sharing detection; image, audio and video annotation; automatic verdicts;
+worker-level AI-use judgements; and reviewer-history analytics as a separate feature.
+The project studies the records of transcription, video and screen-based tasks (labels,
+text, timing and accessibility text) and never opens, decodes or sends image, audio or
+video files.
+
+## Project stages
+1. DICES foundation
+2. Benchmark tools, part 1
+3. Collect all datasets
+4. Model answers (ChatGPT, Gemini, Claude) with reasons
+5. Pattern analysis on all datasets, including false alerts and fairness
+6. Annotator pattern report on all datasets
+7. Benchmark tools, part 2
+8. Twenty development cases, labelled blind
+9. Investigation engine
+10. Held-out test
+11. App
+12. Submission
+
+Stage 4: each model run is kept separate and records the model, version, prompt, settings
+and date. Models never see human labels, human reasons or gold labels.

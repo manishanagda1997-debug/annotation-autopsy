@@ -13,6 +13,7 @@ __pycache__/
 # Raw data, downloaded by scripts
 data/raw/
 data/processed/
+data/simulated/generated/
 
 # System files
 Thumbs.db

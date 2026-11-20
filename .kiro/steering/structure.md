@@ -7,23 +7,39 @@ annotation-autopsy/
 │   ├── specs/           one folder per feature: requirements, design, tasks
 │   └── hooks/           test-on-save hooks
 ├── scripts/             pipeline scripts: download_dices.py, build_operational.py,
-│                        build_cohorts.py, validate_dices.py, and make_lock.py
+│                        build_cohorts.py, validate_dices.py, and make_lock.py, plus the
+│                        study-dataset download, pin-capture, load, validate, sample, split
+│                        and simulate scripts
 ├── src/annotation_autopsy/
 │   ├── ingest/          CSV, Label Studio JSON and QC sidecar import; missing-field report;
-│   │                    DICES loading and evidence report publishing
+│   │                    DICES loading and evidence report publishing; study-dataset loading,
+│   │                    pins, checks and evidence summary publishing
 │   │   └── checks/      data-validation checks and the check catalogue
 │   ├── guideline/       guideline parsing into numbered clauses; clause search
 │   ├── evidence/        reviewer-reason check and citation guard
 │   ├── reference/       peer and expert statistics (DICES mapping), reason-code parser,
 │   │                    aggregation, cohorts
-│   ├── research/        research-only code; the only reader of the demographics file
+│   ├── research/        research-only code; the only reader of the demographics file and of
+│   │                    the study-dataset research-only files
+│   ├── simulation/      simulated-worker generator (timing, labelling, writing and video-test
+│   │                    patterns); reads no real data
 │   ├── timing/          timing anomaly analysis
 │   └── report/          dossier assembly
 ├── data/
-│   ├── raw/             downloaded DICES files and provenance records (gitignored)
-│   ├── processed/       working outputs: operational CSV, research-only demographics file,
-│   │                    full validation reports (gitignored)
-│   ├── cohorts/         committed cohort file dices350_cohorts.json
+│   ├── raw/             downloaded DICES and study-dataset files (raw/<dataset_id>/) and
+│   │                    provenance records (gitignored)
+│   ├── processed/       working outputs: operational CSV, research-only demographics files,
+│   │                    processed/<dataset_id>/ tables, full validation reports, and split and
+│   │                    sample files of a dataset whose worker IDs may not be committed (gitignored)
+│   ├── cohorts/         committed cohort file dices350_cohorts.json and the worker split files
+│   │                    (the DICES split and one split per study dataset)
+│   ├── study_datasets/  committed, one folder per dataset (<dataset_id>/): dataset record, scope
+│   │                    decision, pin file, field mapping, sampling plan and split plan
+│   ├── samples/         committed, one folder per dataset (<dataset_id>/): task sample, worker
+│   │                    sample, counts files and the final comparison sample
+│   ├── simulated/
+│   │   ├── plans/       committed simulation plans and the video test plan
+│   │   └── generated/   generated simulated records and ground-truth tables (gitignored)
 │   └── demo_guideline/  the frozen demonstration guideline (fictional) and the DICES field mapping
 ├── benchmark/
 │   ├── protocol.md      frozen case-construction rules and outcome definitions
@@ -41,10 +57,12 @@ annotation-autopsy/
 │       │                flag rates with uncertainty ranges
 │       └── results/
 ├── results/             tables and charts produced by experiments
-│   └── dices_validation/  committed evidence report: dices350_validation_evidence.json and .md
+│   ├── dices_validation/  committed evidence report: dices350_validation_evidence.json and .md
+│   └── study_datasets_validation/  committed evidence summary per study dataset (.json and .md),
+│                          counts and summary values only
 ├── docs/                notes on how Unsure answers and ties are handled
 ├── tests/
-│   ├── fixtures/        synthetic DICES-shaped fixture
+│   ├── fixtures/        synthetic DICES-shaped fixture and synthetic study-dataset fixtures
 │   └── support/         test helpers
 ├── requirements.txt     pinned dependency versions
 ├── requirements-lock.txt  exact versions of the tested environment, including transitive packages
@@ -56,7 +74,7 @@ annotation-autopsy/
 
 Download and pipeline scripts live in the single top-level `scripts/` folder. The former `data/scripts/` folder is removed from the structure.
 
-`data/raw/` and `data/processed/` are listed in `.gitignore`. `results/dices_validation/` is committed and must not be listed in `.gitignore`.
+`data/raw/`, `data/processed/` and `data/simulated/generated/` are listed in `.gitignore`. `data/study_datasets/`, `data/samples/` and `data/simulated/plans/` are committed. `results/dices_validation/` and `results/study_datasets_validation/` are committed and must not be listed in `.gitignore`.
 
 The held-out test set is not part of this structure. It stays outside the repository and outside
 the development workspace.
