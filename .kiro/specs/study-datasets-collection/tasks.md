@@ -23,7 +23,8 @@ Criteria that needed an explicit deliverable. Notation: Requirement.criterion. "
 
 | Criterion | Covered by (task id, or global rule) | Work or test |
 |---|---|---|
-| 3.42 | 4.2, 5.3 | R3.42 limitation in the module docstrings of `snapshot.py` and `download.py` (design S9); `test_r342_limitation.py`; tests assert every check and refusal still runs and fails closed, none asserts preservation under a simulated race |
+| 3.42 | 4.2, 5.3, 5.14 | R3.42 limitation in the module docstrings of `snapshot.py` and `download.py` (design S9); `test_r342_limitation.py`; tests assert every check and refusal still runs and fails closed, none asserts preservation under a simulated race. 5.14 adds the destination preflight (Property 44; `test_download_preflight.py`, `test_download_preflight_fs.py`); it narrows but does not close the window, and the per-file checks stay |
+| 3.36, 3.37 | 4.2, 5.14 | `safe_destination` (4.2); the 5.14 preflight applies it to every Raw_File, captured, Capture_Record and provenance destination before any fetch or write (Property 44; `test_download_preflight.py`, `test_download_preflight_fs.py`) |
 | 5.14 | 6.1, 6.12 | `test_derived_columns_rules` in `test_field_mapping.py`; `test_derived_values_not_in_label_value` in `test_loader.py` |
 | 6.8 | 3.1, 7.3, n.1 | `missing_reasons` in the Dataset_Record model (`test_docs.py`); check `missing.reason_recorded` (`test_generic_checks.py`); each Dataset_Record lists its all-missing fields with source |
 | 6.9 | 7.3 | check `missing.counts_by_field`; `test_missing_counts_partial_fields` in `test_generic_checks.py` |
@@ -43,6 +44,30 @@ Criteria that needed an explicit deliverable. Notation: Requirement.criterion. "
 | 21.3 | 3.1, 3.4, n.1 | `human_reasons` model (`exist`, `do_not_exist`, `unconfirmed`) with Author_Source; `test_dataset_records.py` |
 | 23.28 | 18.15 (and 9.5) | `test_mobilejudgebench_no_images.py` over an explicit file list (every source module, script, fixture, helper and test file of the MobileJudgeBench pipeline, listed in 18.15) |
 | 25.19 | 13.11 (and 9.5) | `test_privacyalign_final_sample_separation.py` (no held-out reference, no Evaluation_B file named, no shared item, `benchmark/` not read) |
+| 1.4 | 5.13, 5.14 (and 5.16) | `test_pin_script_order.py`, `test_download_script_order.py`: `data/raw/` absent after every refusal |
+| 1.12 | 5.11, 5.13, 5.14 | gated fetch passes the stream through; licence gate before any fetch or listing read; six licence cases |
+| 1.13 | 5.8, 5.11 | `safe_host`; `UnclearedUrlError` and `LicenceRefused` host-only (`test_error_text.py`, `test_licence_gate.py`) |
+| 3.40 | 5.13, 5.14 | script order, anchor last, list mode never creates `data/raw/` |
+| 3.41 | 5.13, 5.14 | anchor created only after every check; anchor tests stay in `test_anchor.py` |
+| 3.43 | 5.9, 5.13 | Scope_Decision `allowed_redirect_hosts` model and validation; list copied by `pin_study.py` |
+| 3.44 | 5.12, 5.13 | `scope_is_committed` with a fake runner; used in `list` and `capture` |
+| 3.45 | 5.9, 5.13, 5.14 | host-list equality as sets; policy built from the list |
+| 3.46 to 3.48 | 5.9, 5.14 | `pin_digest`, model rule, `check_pin_file` digest check for all three revision kinds |
+| 3.49 | 5.9, 5.16 | limit stated in the `pin_digest` docstring and Pin_File documentation; checked at 5.16 |
+| 3.50 | 5.9, 5.14 | tamper-every-protected-field tests |
+| 3.51 | 5.13 | `--mode digest` writes nothing, no fetch, no git |
+| 3.52 | 5.9, 5.13 | `parse_checksum_file`, both line formats; used by the script |
+| 3.53 | 5.13, 5.15 | strict `SourcesFile` schema; `.gitignore` line and commit conditions; publication caveat (a passing token-name check or `no_query` is not sufficient to publish; owner review decides) tested in the `SourcesFile` docstring and the `--sources` help text (5.15) |
+| 4.4 | 5.8, 5.10, 5.11 | host-only retrieval error text |
+| 4.8 | 5.10, 5.11, 5.14 | `final_host` and `redirect_count` on the stream and in the Provenance_Record |
+| 4.15 | 5.8, 5.9, 5.10, 5.13, 5.14 | `https_url_problem` at every URL source and inside the fetch module |
+| 4.16 | 5.10, 5.13, 5.14 | redirect policy, five-handler opener, final-URL check |
+| 4.17 | 5.8, 5.10 | host-pattern grammar and label-boundary matching |
+| 4.18 | 5.8, 5.10, 5.11, 5.13, 5.14 | no URL path, query, fragment or user information in any text |
+| 4.19 | 5.10, 5.11, 5.13 | stream closure on every stop |
+| 4.20 | 5.9, 5.11, 5.13, 5.14 | Capture_Record, reserved suffixes, adoption, rollback |
+| 4.21 | 5.10, 5.11, 5.13, 5.14 | fake-network tests of (a) to (f) |
+| 15.12 | 5.8, 5.10 | `urltext.py` imports only `urllib.parse`; scan unchanged |
 
 ## Rules for every task
 
@@ -52,6 +77,7 @@ Criteria that needed an explicit deliverable. Notation: Requirement.criterion. "
 - Tests that expect identical output use a pure function twice, separate output folders, or the verification rerun. They never use a normal second run on the same plan version (design, "Rule for identical output tests").
 - Real-data tests carry the `real_data` marker and `study_dataset("<id>")` and skip with a visible reason when `data/raw/<id>/` is missing.
 - Run the full suite (`python -m pytest`) at each checkpoint. Do not edit `data/cohorts/dices350_cohorts.json`.
+- Group 5 amendment (tasks 5.8 to 5.16): tests use fake fetches, fake responses and fake redirect chains only, and the `no_real_network` guard stays in force. A test file may import `urllib.request` or `urllib.error` only if it is `tests/study/test_fetch_study.py` (the file already in the scan allow-list), because `tests/support/network_scan.py` is not edited. No install, no dependency change. `scripts/download_dices.py`, `tests/support/network_scan.py`, the approved hygiene-test change and `tasks.meta.json` are not edited. A dataset pin task (n.3) waits for 5.13, and a dataset download task (n.5) waits for 5.14; the wave table already respects this.
 - A gate listed on a task also blocks every task that depends on it. A dependent lists a gate only when it acts on it directly. "Blocks start" means the task cannot begin. "Blocks completion" means code and tests may be written but the task cannot be marked done or committed.
 - Ordering aid only: the NOTICE tasks of the dataset groups are chained so that no two tasks edit `NOTICE` in the same wave.
 
@@ -95,13 +121,15 @@ Dataset task ids use the pattern `n.k` with `n` the dataset group. Per-dataset g
 | G11 Missing codes (per dataset) | none | n.1 of that dataset | other datasets, foundation tasks |
 | G12 closed | none | none | n/a |
 | G13 Plan parameters (per dataset; also the DICES seed and the simulation and video plans) | n.9, n.10, n.11 of that dataset; 8.12; 24.2; 26.2 | none | other datasets |
+| G14 Amendments to existing project files for the fetch hardening (the `.gitignore` line of R3.53; any existing test that injects an opener or asserts URL text, C18 and C22 of the design) | none | 5.15 (the `.gitignore` edit) | all other tasks |
+| G15 Owner steps per dataset: approve `allowed_redirect_hosts` through the committed Scope_Decision (new `scope_version` on any change); fill the approval block, run `pin_study.py --mode digest`, paste the digest, commit | none | none | 5.13 and 5.14 build the tools; the steps happen inside each dataset's n.4 |
 
 ## Approval register
 
 | Id | Task | What is approved | Where it is required | Who |
 |---|---|---|---|---|
 | A1 | 2.1 | G8-C2: one constant in `tests/support/separation.py` | before the edit is applied | owner |
-| A2 | 2.2 | G8-C1: allow-list change in `tests/test_project_hygiene.py` and the `fetch_study.py` commit | before the edit is applied | owner |
+| A2 | 2.2 | G8-C1: the one allow-list change to `test_no_network_client_outside_the_downloader` in `tests/test_project_hygiene.py` (adds `scripts/fetch_study.py` next to `scripts/download_dices.py`). This approval does not cover implementing, using or committing `scripts/fetch_study.py`; committing that file is a separate decision of the owner, taken after task 5.5 is reviewed | before the edit is applied | owner |
 | A3 | 8.11 | DICES split seed (R16.5) | before 8.12 writes any file | owner |
 | A4 | 11.1 | G2: Parquet library and exact version; G8-C3/C4 test edits; `requirements.txt` and `tech.md` edits | before 11.2 | owner |
 | A5 | 11.3 | network use for lock regeneration; commit of the lock file | before `make_lock.py` runs | owner |
@@ -138,12 +166,12 @@ Tasks in one wave are independent. The same lists are in the Task Dependency Gra
 | 6 | 4.6, 5.1, 6.12, 8.2, 8.3, 8.6, 9.2 |
 | 7 | 5.2, 5.3, 5.6, 6.13, 6.14, 6.15, 6.16, 6.17, 7.3, 8.7, 8.9 |
 | 8 | 5.4, 5.7, 6.18, 7.4, 8.8, 8.10, 8.14 |
-| 9 | 7.6, 7.7, 8.15, 8.16, 8.18, 8.19, 9.5 |
-| 10 | 8.17, 11.1 |
-| 11 | 11.2, 12.1, 13.1, 14.1, 15.1, 16.1, 17.1, 18.1, 19.1, 20.1 |
-| 12 | 11.3, 12.2, 13.2, 13.11, 14.2, 15.2, 16.2, 17.2, 18.2, 19.2 |
-| 13 | 12.3, 13.3, 14.3, 15.3, 16.3, 17.3, 18.3, 19.3 |
-| 14 | 12.4, 13.4, 14.4, 15.4, 16.4, 16.13, 17.4, 18.4, 19.4 |
+| 9 | 7.6, 7.7, 8.15, 8.16, 8.18, 8.19, 9.5, 5.8 |
+| 10 | 8.17, 11.1, 5.9, 5.10, 5.12 |
+| 11 | 11.2, 12.1, 13.1, 14.1, 15.1, 16.1, 17.1, 18.1, 19.1, 20.1, 5.11 |
+| 12 | 11.3, 12.2, 13.2, 13.11, 14.2, 15.2, 16.2, 17.2, 18.2, 19.2, 5.13 |
+| 13 | 12.3, 13.3, 14.3, 15.3, 16.3, 17.3, 18.3, 19.3, 5.14, 5.15 |
+| 14 | 12.4, 13.4, 14.4, 15.4, 16.4, 16.13, 17.4, 18.4, 19.4, 5.16 |
 | 15 | 12.5, 13.5, 14.5, 15.5, 16.5, 17.5, 18.5, 19.5 |
 | 16 | 12.6, 13.6, 14.6, 15.6, 16.6, 17.6, 18.6, 19.6 |
 | 17 | 12.7, 12.8, 13.7, 13.8, 14.7, 14.8, 15.7, 15.8, 16.7, 16.8, 17.7, 17.8, 18.7, 19.7, 19.8 |
@@ -296,60 +324,159 @@ Tasks in one wave are independent. The same lists are in the Task Dependency Gra
     - File `tests/study/test_snapshot_manifest.py`.
     - **Validates: Requirements 3.15, 3.16, 3.17, 3.18, 3.19, 3.20, 3.21, 3.22, 3.23, 3.24, 3.25, 3.26, 3.27**
 
-- [ ] 5. Pin procedure, fetch module and verified downloader
+- [x] 5. Pin procedure, fetch module and verified downloader
   - Depends on: 2.2, 3.1, 4.5
   - Gates: G8-C1 (blocks completion of 5.5)
   - Approval: none
-  - [ ] 5.1 Pin decisions and Pin_File checks
+  - [x] 5.1 Pin decisions and Pin_File checks
     - Depends on: 3.1, 4.5
     - Gates: none
     - Approval: none
     - Create `ingest/study/pinning.py`: `decide_pin_route`, `parse_checksum_file`, `build_proposed_pin_file`, `check_pin_file` (includes the equal-Revision rule and the unapproved or tampered refusal), `check_url_has_no_token` (never changes a URL), `raw_root`.
     - Tested by: `tests/study/test_pinning.py`, `tests/study/test_pin_url_check.py` (userinfo and credential-like names give `token_suspected`, message names host, path and parameter names only), `tests/study/test_scope_pin_files.py` (R3.5, R3.8, R3.11, R3.26).
+    - Amended by 5.8 to 5.15 (owner review of group 5)
     - _Requirements: 3.4 to 3.14, 3.21, 3.26_
-  - [ ] 5.2 Write property test for pin routes
+  - [x] 5.2 Write property test for pin routes
     - Depends on: 5.1
     - Gates: none
     - Approval: none
     - **Property 2: Pin route is decided per file**
     - File `tests/study/test_pinning.py`.
     - **Validates: Requirements 3.4, 3.5, 3.6, 3.12, 3.13, 3.14**
-  - [ ] 5.3 Verified downloader library
+  - [x] 5.3 Verified downloader library
     - Depends on: 4.3, 5.1
     - Gates: none
     - Approval: none
     - Create `ingest/study/download.py`: `PinEntry`, `Provenance`, `download_one` (single-pass hashing, temp file in the destination folder, `safe_destination` before directory creation, before the temp write and before `os.replace`), `adopt_captured`, `verify_raw`. Standard library only, injected `Fetch` and clock.
     - Tested by: `tests/study/test_download_study.py` (success, size mismatch, hash mismatch, retrieval failure, existing valid file, existing invalid file) and `tests/study/test_content_pinned_download.py` (unapproved, tampered entry, tampered `revision`, tampered `approved_revision`, missing remote file, changed bytes leave existing snapshot and provenance byte-identical, a second capture uses a distinct snapshot folder).
     - R3.42 limitation (design S9): the module docstring of `download.py` carries the same note as `snapshot.py` (4.2), and the tests here, like those of 4.2, assert that every check and refusal runs and fails closed and make no claim about preservation under a simulated race. `test_r342_limitation.py` (created in 4.2) is extended to the `download.py` docstring.
+    - Amended by 5.8 to 5.15 (owner review of group 5)
     - _Requirements: 3.21 to 3.25, 3.42, 4.1 to 4.10, 4.13, 4.14_
-  - [ ] 5.4 Write property test for verified storage
+  - [x] 5.4 Write property test for verified storage
     - Depends on: 5.3
     - Gates: none
     - Approval: none
     - **Property 3: Verified storage or no change**
     - File `tests/study/test_download_study.py`.
     - **Validates: Requirements 4.1, 4.2, 4.3, 4.4, 4.5, 4.6, 4.7, 4.8, 4.13, 4.14**
-  - [ ] 5.5 Network module `scripts/fetch_study.py`
+  - [x] 5.5 Network module `scripts/fetch_study.py`
     - Depends on: 2.2
     - Gates: G8-C1 (blocks completion: the hygiene test fails until the allow-list is amended)
     - Approval: none (G8-C1 approval is task 2.2); commit of the file waits for the owner
     - Create `scripts/fetch_study.py` with `default_fetch` and `fetch_text` (standard library, the only new module that imports `urllib.request`). No network call in tests.
     - Tested by: the amended hygiene test and a test that no other study module imports a network library (R15.2).
+    - Amended by 5.8 to 5.15 (owner review of group 5)
     - _Requirements: 4.10, 15.2, 15.3_
-  - [ ] 5.6 Script `scripts/pin_study.py`
+  - [x] 5.6 Script `scripts/pin_study.py`
     - Depends on: 3.2, 4.3, 5.1, 5.5
     - Gates: none
     - Approval: none (running it on a real dataset needs the network yes of the dataset task)
     - Modes `list` and `capture`; order: `check_path_set` on the whole `collect` list, then `ensure_anchor`, then the URL check, then licence gate and fetch. `main(argv, fetch=...)` accepts an injected fetch. Exit codes per the Scripts table (2 invalid or unsafe list, 3 gate or link, 4 identifier conflict). Content-pinned capture goes to `snapshots/.pending-<pin_version>/.captured/` then one guarded rename.
     - Tested by: `tests/study/test_pin_script.py` (bad list creates nothing and fetch is never called, proposed status only, duplicate snapshot stops, `token_suspected` stops).
+    - Amended by 5.8 to 5.15 (owner review of group 5)
     - _Requirements: 1.12, 3.7, 3.11, 3.12, 3.21, 3.25, 3.34, 3.39, 3.40_
-  - [ ] 5.7 Script `scripts/download_study.py`
+  - [x] 5.7 Script `scripts/download_study.py`
     - Depends on: 3.2, 5.3, 5.5
     - Gates: none
     - Approval: none (running it on a real dataset needs the network yes of the dataset task)
     - Order of the design (paths, anchor, licence gate, approved pin, scope version, revision recompute, scope restriction, approval-required groups, per-file download). No `--raw-dir` option.
     - Tested by: `tests/study/test_download_script.py` (refusals before any fetch, approval-required group refused, exit codes).
+    - Amended by 5.8 to 5.15 (owner review of group 5)
     - _Requirements: 1.8, 3.8, 3.11, 3.22, 3.34, 3.40, 23.10_
+  - [x] 5.8 URL text module `ingest/study/urltext.py`
+    - Depends on: 5.7
+    - Gates: none
+    - Approval: none
+    - Files: create `src/annotation_autopsy/ingest/study/urltext.py`, `tests/study/test_urltext.py`, `tests/study/test_host_patterns.py`. No other file is edited. `tests/support/network_scan.py` is NOT edited.
+    - Functions (standard library only; of `urllib`, only `urllib.parse`): `safe_host(url)` (lower-case host only, `<unparseable URL>` otherwise), `https_url_problem(url)` (R4.15: https only, port absent or 443, no user information, no control character or lone surrogate, ASCII host, no IP literal in dotted decimal, octal, hexadecimal, undotted or bracketed form, not `localhost`, not single-label, no trailing dot; the reason names the host only), `validate_host_pattern(pattern)` (R4.17: exact host of at least two labels or `*.<suffix>` with at least two suffix labels; refuses `*`, `*.com`, other wildcards, scheme, port, path, user information, trailing dot, empty label, IP literal; the error names the pattern), `host_matches(host, pattern)` (label-boundary, case-insensitive), `scrub(text, url)` and `retrieval_error_text(path, url, exc)` (R4.4, R4.18: Canonical_Path, host, exception type name and a text `safe_message` only, never `str(exc)` or `repr(exc)`; `scrub` removes the whole URL, path, query, each query value of 3 or more characters, fragment and user information, also percent-decoded). Design note: the design lists `host_matches` in `fetch_study.py` (C3a); it is written here as a pure function so the property test can run without the network module, and `fetch_study.py` (5.10) re-exports it, so the design's interface is kept.
+    - Tested by: `test_urltext.py` (every refusal of `https_url_problem` with the reason naming the host only: `http`, `ftp`, `file`, another port, `:443` accepted, user information, control characters, lone surrogate, non-ASCII host, IPv4 in decimal, octal, hexadecimal and undotted forms, bracketed IPv6, `localhost`, single-label host, trailing dot; `scrub` and `retrieval_error_text` with dummy secrets (3 or more characters) in the path, query values, user information and fragment, and in an exception message, none of which appears in the output; an AST test that `urltext.py` imports no `urllib` module other than `urllib.parse` and no module outside the standard library) and `test_host_patterns.py` (pattern grammar accept and reject lists including `*.hf.co`, `*.com`, `*`, `a.*.co`, `*.co.uk` accepted as documented limitation S18; hypothesis property test, profile `dices`: for any accepted pattern and generated host, `host_matches` for `*.<suffix>` is true if and only if the lower-cased host ends with `.` plus the lower-cased suffix, never for the bare suffix or a look-alike such as `evilhf.co`, and exact patterns match only the equal host, independent of letter case).
+    - Scan check (no edit of `network_scan.py`): run the existing network-import test (`tests/test_project_hygiene.py::test_no_network_client_outside_the_downloader`) with `urltext.py` present and show that it passes. IF the scan flags `urltext.py` or any test of this task, STOP and report the conflict to the owner; do not change `network_scan.py` or any hygiene test.
+    - Tests use no network and import neither `urllib.request` nor `urllib.error` (those imports are allowed only in `tests/study/test_fetch_study.py`).
+    - **Property 34: Host patterns validate and match on label boundaries** (matching part); parts of Properties 35 and 38.
+    - **Validates: Requirements 4.15, 4.17, 4.18, 4.4, 1.13, 15.12**
+  - [x] 5.9 Documents and pin checks: redirect hosts, Pin_Digest, checksum lines, reserved suffixes
+    - Depends on: 5.8, 5.1, 4.5
+    - Gates: none
+    - Approval: none
+    - Files: edit `src/annotation_autopsy/ingest/study/docs.py` (Scope_Decision `allowed_redirect_hosts`, default empty, each pattern validated by `validate_host_pattern`, duplicates after lower-casing refused; PinFile `allowed_redirect_hosts` and `approval.approved_pin_sha256`: 64 lowercase hex or null, a `proposed` Pin_File with a non-null digest refused by the model, "required when approved" NOT enforced by the model so `--mode digest` can load an approved file with a null digest), `ingest/study/pinning.py` (`pin_digest`, `pin_url_problems`, additions to `check_pin_file`, `parse_checksum_file`), `ingest/study/snapshot.py` (`canonical_json_bytes` factored out of `manifest_bytes` as the one canonical encoder; `check_path_set` refuses the reserved suffixes `.capture.json` and `.provenance.json`, compared after `str.casefold()`, rule `reserved_suffix`); tests `tests/study/test_docs.py`, `tests/study/test_pinning.py`, `tests/study/test_scope_pin_files.py`, `tests/study/test_path_set.py`, `tests/study/test_snapshot_manifest.py` (golden unchanged), and new `tests/study/test_pin_digest.py`, `tests/study/test_pin_host_list.py`, `tests/study/test_checksum_formats.py`; fixtures `tests/fixtures/study_synthetic.py` and a helper `tests/support/study_pin_digest.py` that computes the digest for approved synthetic Pin_Files.
+    - `check_pin_file` additions, in this order after the existing checks: every entry URL passes `https_url_problem` (via `pin_url_problems`, also callable alone); `allowed_redirect_hosts` of the Pin_File equal to those of the Scope_Decision as sets after lower-casing, a duplicate after lower-casing or an invalid pattern refused naming the pattern (R3.45); when `status` is `approved`, `approval.approved_pin_sha256` present and equal to `pin_digest(pin)` for `commit`, `doi` and `content_pinned` alike, otherwise a problem naming the stored and the recomputed value (R3.48). `pin_digest` = SHA-256 of `canonical_json_bytes` of `pin.model_dump(mode="json")` with only `approval.approved_pin_sha256` removed (R3.47). The docstring of `pin_digest` and the Pin_File documentation state the limit of R3.49 (integrity check, not a signature, not authentication of the owner).
+    - `parse_checksum_file` accepts exactly `<64 hex>  <path>` and `<64 hex> *<path>` and refuses every other line naming its line number (R3.52).
+    - Existing golden and fixture updates: the Snapshot_Manifest golden test stays unchanged; approved Pin_File fixtures of `test_pinning.py`, `test_scope_pin_files.py`, `test_content_pinned_download.py` and `test_pin_script.py` gain the two new fields and a computed digest; one new golden test fixes the Pin_Digest of one synthetic Pin_File (constants in the test only).
+    - Tested by: `test_pin_digest.py` (for each of `commit`, `doi` and `content_pinned`: change each protected field without updating the digest (status, revision kind, revision, `pin_version`, `scope_version`, each capture field, `allowed_redirect_hosts`, each entry field and the order of entries, `approved_revision`, `by`, `date`, `confirmed_query_urls`) and `check_pin_file` refuses naming both digests; a wrong digest is refused; a missing digest on an approved Pin_File is refused; a correct recomputation passes; key order of the input does not change the digest; only changing `approved_pin_sha256` itself does not change the digest; the Revision test of R3.22 and R3.26 still runs; hypothesis property for Property 36), `test_pin_host_list.py` (sets equal after lower-casing pass, case variants pass, difference refused, duplicate refused, invalid pattern refused; hypothesis property for Property 37), `test_checksum_formats.py` (both line formats, every other shape refused with the line number; hypothesis property for Property 42), `test_path_set.py` (reserved suffixes in any letter case refused, ordinary names ending similarly accepted), `test_docs.py` (digest field format, proposed-with-digest refused, approved-without-digest loads).
+    - **Property 36: Pin_Digest covers every field except its own**
+    - **Property 37: Redirect host lists are equal as sets**
+    - **Property 42: Checksum-file lines**
+    - **Validates: Requirements 3.43, 3.45, 3.46, 3.47, 3.48, 3.49, 3.50, 3.52, 4.15, 4.20**
+  - [x] 5.10 Fetch module hardening `scripts/fetch_study.py`
+    - Depends on: 5.5, 5.8
+    - Gates: G8-C1 (inherited from 5.5; the allow-list amendment is task 2.2; blocks completion until the hygiene test passes with the amended module)
+    - Approval: none (commit of the file waits for the owner, as in 5.5)
+    - Files: edit `scripts/fetch_study.py` and extend `tests/study/test_fetch_study.py`. This is the ONLY test file that imports `urllib.request` or `urllib.error` (it is the allow-listed one; `network_scan.py` is not edited). The module imports no `ssl`, `socket` or `http.client`.
+    - Create in the module: frozen `RedirectPolicy(allowed_hosts=(), max_redirects=5)` (patterns validated at construction), `FetchError(OSError)` with `safe_message` (host-only text, `str(exc)` equal to it), `check_https_url`, `host_matches` (re-export of the `urltext` function), `check_redirect(origin_host, new_url, policy)` (https rule, host equal to the originally requested host or matching the list), `_PolicyRedirectHandler` (`redirect_request` builds a fresh GET `Request` with no headers, counts hops, refuses more than `max_redirects` or a refused target, closes `fp` quietly), `build_opener(policy, https_handler=None)` assembled from a bare `OpenerDirector()` with exactly five handlers (HTTPS, `ProxyHandler`, the policy redirect handler, `HTTPDefaultErrorHandler`, `HTTPErrorProcessor`; no FTP, file, data, plain-HTTP or unknown-scheme handler), `FetchStream` (iterator; connection opens on first `__next__`; a None result from `open` is a refusal; status 200 required; the final response URL is checked with the https rule and `check_redirect` BEFORE the first body byte is read, also for an injected opener; `final_host` (host only) and `redirect_count` set as soon as the response is open; idempotent `close()` that never raises and leaves both attributes readable), `default_fetch(url, policy, opener, timeout, chunk_size)` (calls `check_https_url` first, so a refusal opens no connection) and `fetch_text(...)` (closes the stream in `finally`, strict decoding, `max_bytes` limit with a host-only text). Every `FetchError` text names the host only; any foreign exception becomes "retrieval failed from host H: TypeName" built inside the `except` block and raised after it.
+    - Tested by (fake responses and fake redirect chains only, through the real `build_opener(policy, https_handler=fake)` with a fake `https_open`; the existing `no_real_network` guard stays in force and a test asserts it is active): HTTPS-to-HTTP downgrade, redirect to FTP, to an IP literal in each form, to another port, to an unlisted host, to an exact listed host, to a wildcard-listed host, a relative `Location`, a loop, too many hops (limit 5), a signed query on a hop (host-only message, no query text anywhere), non-redirect status codes; each follow-up request is a GET with no `Authorization`, `Cookie` or other header carried over; a fake opener whose `geturl()` returns a hostile URL (http, IP literal, unlisted host, user information) is refused before the first body byte; the opener holds exactly the five handlers (and `ProxyHandler` is kept); `FetchStream` attributes `final_host` and `redirect_count`; `close()` idempotent and silent when the response `close` raises; a `None` result from `open` is a refusal; `check_https_url` refusal opens no connection (spy); error texts free of dummy secrets in path, query, user information and an injected exception message; `fetch_text` limit and decoding.
+    - **Property 35: URL rule and redirect decisions**
+    - **Property 39: Streams are closed on every stop** (stream part)
+    - **Validates: Requirements 4.4, 4.8, 4.15, 4.16, 4.17, 4.18, 4.19, 4.21, 15.12**
+  - [x] 5.11 Downloader closure, host-only errors, Capture_Record and gate text (`download.py`, `licence.py`)
+    - Depends on: 5.3, 5.8, 5.9, 5.10
+    - Gates: none
+    - Approval: none
+    - Files: edit `src/annotation_autopsy/ingest/study/download.py` and `ingest/study/licence.py`; tests `tests/study/test_download_study.py`, `tests/study/test_content_pinned_download.py`, `tests/study/test_licence_gate.py` (extended) and new `tests/study/test_error_text.py`, `tests/study/test_stream_closure.py`, `tests/study/test_capture_record.py`. These tests import neither `urllib.request` nor `urllib.error`; they inject plain exception classes and iterator doubles, and reach `fetch_study` only as a module (HTTP-level cases stay in `test_fetch_study.py`).
+    - Create or change: `close_quietly(*streams)` (closes each distinct stream once, ignores errors from `close`); `_receive`, `_capture_to_temp` (through `contextlib.closing` around a `_capture_chunks` wrapper whose own `finally` closes the inner iterator) and the text reader share the shape of the design (C3c): the failure text is built from `urltext.retrieval_error_text` inside the `except` block and raised after the block where practical, otherwise `raise ... from None`; `close_quietly(stream, result)` in `finally`; `Provenance_Record` gains `final_host` and `redirect_count` (default null, `_record_matches` ignores both, an old record still loads); `download_one` reads both from the stream with `getattr` default None; `capture_one` writes the Capture_Record `<captured path>.capture.json` (final_host, redirect_count, size, SHA-256; `safe_destination` checked for the record path too), `read_capture_record`, `rollback_captures` removes file and record, `adopt_captured` copies `final_host` and `redirect_count` only when the record's size and SHA-256 equal the verified file's and otherwise stores null for both, then removes the record best effort; `UnclearedUrlError` and `make_gated_fetch` name the host only (never path, query, fragment or user information) and return the inner stream object itself so `final_host`, `redirect_count` and `close` reach the caller; `LicenceRefused` text holds no URL.
+    - Tested by: `test_error_text.py` (dummy secrets of 3 or more characters in the URL path, query, user information, fragment and in the message of an injected exception: none appears in `str`, `repr`, `traceback.format_exception` output or captured standard error of any error from `download_one`, `capture_one`, the text reader, `UnclearedUrlError` and `LicenceRefused`; the docstring states accurately that `raise ... from None` hides the cause from the displayed traceback but leaves `__context__` set, which is why the error is raised after the `except` block and a separate assertion checks that `__cause__` and `__context__` are both None for the normal path), `test_stream_closure.py` (iterator double that records `close`, with and without a raising `close`, for each stop reason: size limit, invalid chunk, mid-stream error, SHA-256 mismatch after exhaustion, size mismatch, write failure, decode failure, capture variants of each, a checksum or text file above 4 MiB, and the original fetch result closed when it differs from the `iter()` result; the error that reaches the caller is always the original one; hypothesis property for Property 39), `test_capture_record.py` (write, read, unparseable record gives None, rollback removes both files, capture-to-adoption preserves `final_host` and `redirect_count` into the Provenance_Record, a Capture_Record with a different size or SHA-256 gives null for both, a missing record gives null, a Provenance_Record written before the amendment still loads, `final_host` and `redirect_count` are in no hash, manifest or Revision), `test_licence_gate.py` (host-only uncleared-URL text, stream attributes pass through the gated fetch).
+    - **Property 38: Error text never carries URL parts or exception messages**
+    - **Property 39: Streams are closed on every stop**
+    - **Property 40: Capture metadata is kept only when it matches**
+    - **Validates: Requirements 1.12, 1.13, 4.4, 4.8, 4.18, 4.19, 4.20, 4.21**
+  - [x] 5.12 Committed Scope_Decision check `ingest/study/gitstate.py`
+    - Depends on: 1.2, 3.1
+    - Gates: none
+    - Approval: none
+    - Files: create `src/annotation_autopsy/ingest/study/gitstate.py` and `tests/study/test_gitstate.py`.
+    - Create `CommitCheck(ok, reason)` and `scope_is_committed(path, repo_root, run=None)`: three fixed argument lists only (`["rev-parse", "--is-inside-work-tree"]` must print `true`, `["ls-files", "--error-unmatch", "--", rel]` must succeed, `["status", "--porcelain", "--", rel]` must print nothing), `rel` the repository-relative POSIX path (a file outside `repo_root` is refused without any git call), default runner `identity.make_git_runner(repo_root)` unchanged. Any exception from the runner (git missing, non-zero exit, OS error) is a refusal. The reasons come from a fixed list (git unavailable or failed, not inside a work tree, not tracked, uncommitted changes) and never contain git's own output. Module docstring states the limit (shows equality with committed content only; not who committed; `assume-unchanged` and `skip-worktree` can hide a change; covers the Scope_Decision only).
+    - Tested by (fake runner only, no real git call): clean tracked file passes; untracked, modified, staged, deleted and renamed (a status line is printed), not a work tree, `rev-parse` printing `false`, git missing (runner raises `FileNotFoundError`), non-zero exit, file outside the repository, a runner that records its calls so the test shows only the three fixed lists are passed; the refusal text names the file and a fixed reason and never git output; hypothesis property over the outcomes of the three commands for Property 43. The design assumption A14 (real git behaviour) is not tested here because this task makes no real git call; it is reported to the owner at 5.16.
+    - **Property 43: Committed Scope_Decision check**
+    - **Validates: Requirements 3.44**
+  - [x] 5.13 Script `scripts/pin_study.py`: new order, modes, redirect list, Capture_Records
+    - Depends on: 5.6, 5.9, 5.10, 5.11, 5.12
+    - Gates: G8-C1 (inherited from 5.10, blocks completion); G15 (owner steps per dataset, blocks nothing here)
+    - Approval: none (running it on a real dataset needs the network yes of the dataset task)
+    - Files: edit `scripts/pin_study.py`; tests `tests/study/test_pin_script.py`, `tests/study/test_scope_pin_files.py`, `tests/study/test_pin_url_check.py` (extended) and new `tests/study/test_pin_script_order.py`, `tests/study/test_sources_file.py`. Tests import neither `urllib.request` nor `urllib.error`.
+    - Order for `list` and `capture` (R3.40, R1.4, R1.12): read documents (patterns validated); read the Sources_File (strict schema, one entry per collect path, no redirect-host key, unknown keys refused); `scope_is_committed` on the Scope_Decision (refusal exit 3); `--out` check; `check_path_set` on the whole collect list (exit 2); URL checks on every Sources_File URL (`https_url_problem` exit 2, then `check_url_has_no_token` exit 3); licence gate and gated fetch; in `capture` the approval-required groups; then, in `capture` only, `ensure_anchor(whole_list_ok=True)`; then the fetch built with `RedirectPolicy(allowed_hosts=scope.allowed_redirect_hosts)` and per-file `safe_destination` and `capture_one`. `list` mode never calls `ensure_anchor` and never creates `data/` or `data/raw/`; it writes a proposed Pin_File only when every file has a published SHA-256 and a size and the revision kind is not `content_pinned`, with `allowed_redirect_hosts` copied exactly from the Scope_Decision and `approved_pin_sha256` null. `capture` writes Capture_Records, rolls all captures back on any failure, and keeps the pending-folder rename of 5.6 (`safe_snapshot_rename` twice). New mode `digest --pin-file FILE` (R3.51): loads the Pin_File with the model, prints `pin_digest(pin)`, exit 0; writes nothing, uses no fetch, runs no git command, does not read the Scope_Decision and needs no other option; an unreadable or invalid file gives exit 2. Checksum files are read through `fetch_text` and `parse_checksum_file` (both line formats, R3.52); the reader closes its stream in `finally` and builds errors with `retrieval_error_text` (host only). The `--sources` schema is unchanged and has no redirect-host key (R3.53). Replace `_failure_text` and `url_check_message` by `urltext.safe_host` and `retrieval_error_text`.
+    - Tested by: `test_pin_script_order.py` (fetch double that fails the test when called, spy on directory creation and file writes, spy on `ensure_anchor`, fake git runner): for each of the six licence cases (`unconfirmed`, `blocked`, missing record, incomplete `confirmed` record, file covered by two entries of which one is unconfirmed, uncovered file), `token_suspected` URL, non-https URL, an unapproved `approval_required_for_download` group, an uncommitted Scope_Decision, an unsafe path list, an existing `--out`, an invalid host pattern: mapped exit code, fetch never called, `ensure_anchor` never called, spy shows no directory creation and `data/raw/` does not exist; `list` mode never creates `data/raw/` for any outcome; when every precondition passes `ensure_anchor` runs after the last check and before the first fetch; `digest` mode writes nothing, calls no fetch and no git runner and needs no other option, prints the same value as `pin_digest`; hypothesis property for Property 41 (pin side); `test_pin_script.py` (proposed Pin_File carries the Scope_Decision host list, a Pin_File with `token_suspected` is never written, Capture_Records written beside captured files, rollback removes them, the fake fetch is built with the Scope_Decision policy, redirect refusal gives exit 4 naming the host only, checksum files in both formats); `test_sources_file.py` (strict schema, unknown key and a redirect-host key refused, one-to-one match with the collect paths, the one-time `.gitignore` check is in 5.15); `test_pin_url_check.py` (host-only messages).
+    - **Property 41: data/raw is created last** (pin side)
+    - **Property 42: Checksum-file lines** (script use)
+    - **Validates: Requirements 1.4, 1.12, 3.40, 3.41, 3.43, 3.44, 3.45, 3.51, 3.52, 3.53, 4.4, 4.15, 4.16, 4.18, 4.19, 4.20, 4.21**
+  - [x] 5.14 Script `scripts/download_study.py`: new order, redirect list, provenance
+    - Depends on: 5.7, 5.9, 5.10, 5.11
+    - Gates: G8-C1 (inherited from 5.10, blocks completion); G15 (blocks nothing here)
+    - Approval: none (running it on a real dataset needs the network yes of the dataset task)
+    - Files: edit `scripts/download_study.py`; tests `tests/study/test_download_script.py` (extended) and new `tests/study/test_download_script_order.py`, `tests/study/test_content_pinned_download.py` (extended). Tests import neither `urllib.request` nor `urllib.error`.
+    - Order (R1.4, R3.40): read documents; `check_path_set`; `pin_url_problems` BEFORE the licence gate (R4.15); licence gate; full `check_pin_file` (status `approved`, `scope_version`, entry rules, host-list equality, Pin_Digest, Revision recompute, confirmed query URLs) with no network call; restrict to collect files; approval-required groups; then `ensure_anchor(whole_list_ok=True)` and `raw_root(pin, <root>/data/raw)` (the raw base comes from `--root`, never from `anchor.parent.parent`); then the fetch built with `RedirectPolicy(allowed_hosts=tuple(pin.allowed_redirect_hosts))` wrapped by the gate; per file `safe_destination`, download, checks, `safe_destination` before `os.replace`; adoption of captured files copies `final_host` and `redirect_count` under the 5.11 rule; no `--raw-dir` option and no git check (limitation S14 stays documented in the module docstring).
+    - Tested by: `test_download_script_order.py` (fetch double that fails the test when called, directory-creation spy, `ensure_anchor` spy): exit code as mapped, fetch never called and `data/raw/` absent after each refusal: the six licence cases, a non-https entry URL, an unapproved Pin_File, `scope_version` mismatch, a host list that differs from the Scope_Decision's, a duplicate host, a tampered digest (each protected field changed without recomputation, for `commit`, `doi` and `content_pinned`), a missing digest, a Revision that does not reproduce, an unconfirmed query URL, an unapproved approval-required group, an unsafe path list; with every precondition passing, `ensure_anchor` runs after the last check and before the first fetch; hypothesis property for Property 41 (download side); `test_download_script.py` (policy from the Pin_File list, redirect refusal gives exit 4 and names the host only, Provenance_Record holds `final_host` and `redirect_count` from the stream or from a matching Capture_Record, a mismatching Capture_Record gives nulls, a failed run leaves existing verified files and provenance byte-identical, no `--raw-dir` option).
+    - Owner amendment (after 5.14 first completed): destination preflight. After `ensure_anchor` and `raw_root` and before the fetch is built, preflight with `safe_destination` every Raw_File destination, its captured path, its Capture_Record path and its provenance record path for all restricted entries (design C3 step 8b, "Destination preflight"). Any unsafe destination refuses the whole run with exit 3 before any fetch or write, and lists all unsafe destinations (dataset file path, unsafe component, reason; no URL part). The preflight creates nothing. The per-file `safe_destination` checks stay (R3.42). The earlier download-loop behaviour "an unsafe file does not stop the other files" now applies only to a destination that becomes unsafe after the preflight. Update the module docstring of `scripts/download_study.py` to describe the preflight and the remaining R3.42 window.
+      - Files: edit `scripts/download_study.py`; create `tests/study/test_download_preflight.py` (injected Inspector, runs on every OS) and `tests/study/test_download_preflight_fs.py` (real symbolic links and Windows junctions, skipped with a visible reason when links cannot be created). Tests import neither `urllib.request` nor `urllib.error`.
+      - Tested by: an unsafe destination at the SECOND file, at its provenance path and at its `.captured` path, each after a valid first file: exit 3, fetch double never called, no Raw_File, provenance record or Capture_Record written, no unexpected directory (tree comparison before and after; `data/raw/` excepted when `ensure_anchor` created it); all unsafe destinations are listed; an inspector that answers safe at the preflight and unsafe at the later per-file check is still caught for that file (exit 3 for that file, temp file deleted, existing verified files byte-identical, other files continue); hypothesis property for Property 44.
+    - **Property 41: data/raw is created last** (download side)
+    - **Property 36: Pin_Digest covers every field except its own** (script refusal)
+    - **Property 44: Destination preflight refuses the whole run before any effect**
+    - **Validates: Requirements 1.4, 1.12, 3.36, 3.37, 3.40, 3.41, 3.42, 3.45, 3.48, 3.50, 4.8, 4.15, 4.16, 4.18, 4.20, 4.21**
+  - [x] 5.15 `.gitignore` line for the Sources_File and its commit conditions
+    - Depends on: 5.13
+    - Gates: G14 (blocks completion: edit of an existing project file)
+    - Approval: none beyond the owner's amendment instruction; the exact one-line diff of `.gitignore` is shown in chat before any commit
+    - Files: edit `.gitignore` (add the single line `data/study_datasets/*/pin_sources.json`; no other line is changed; `data/study_datasets/`, `data/samples/` and `results/study_datasets_validation/` stay unlisted); edit the docstring of the `SourcesFile` model and the `--sources` help text in `scripts/pin_study.py` (written once in 5.13, text only here); create `tests/support/gitignore_text.py` (pure helper `gitignore_covers(lines, path)`: exact-line and one-segment `*` matching, comments and blank lines skipped, no git call) and `tests/study/test_gitignore_sources.py`.
+    - The documentation states: the Sources_File is a pin-time input and never an approval; it is uncommitted by default; the conventional name is `pin_sources.json` and a differently named file is not covered by the `.gitignore` line; it may be committed only if every URL has no query and no fragment (`url_check` `no_query`), it holds no credential, no signed URL and no other sensitive query value, and the owner has reviewed it. Credentials, signed URLs and sensitive query values are never committed anywhere. Passing the token-name check does not make a URL safe to publish: `no_query` is necessary, not sufficient, because a path can carry a key, a private bucket or project name, or an internal host. The owner's review decides. The `SourcesFile` docstring and the `--sources` help text state this caveat and never imply that a URL that passes the check is safe to publish.
+    - Tested by: a test that the `SourcesFile` docstring and the `--sources` help text each contain the caveat (passing the check or `no_query` is not sufficient to publish; owner review decides) and contain no wording that says a passing URL is safe to publish; `.gitignore` contains the exact line; `gitignore_covers` finds `data/study_datasets/<id>/pin_sources.json` for several ids and does not match `data/study_datasets/<id>/pin_file.json`, `dataset_record.json`, `scope_decision.json`, `field_mapping.md`, nested paths or another folder; `.gitignore` does not list `data/study_datasets/`, `data/samples/`, `data/simulated/plans/` or `results/study_datasets_validation/`; the `SourcesFile` docstring names each commit condition and the never-commit rule; a pure scan of the committed study documents (`data/study_datasets/`) finds no `pin_sources.json` with a query string, userinfo or a credential-like parameter name (passes when none exist).
+    - **Validates: Requirements 3.53**
+  - [x] 5.16 Group 5 re-verification and owner checkpoint
+    - Depends on: 5.8, 5.9, 5.10, 5.11, 5.12, 5.13, 5.14, 5.15, 9.5
+    - Gates: none
+    - Approval: none (the owner reviews the result; nothing is committed without a yes)
+    - Files: create `tests/study/test_group5_encoding.py` (explicit list `GROUP5_FILES` of every file created or changed by 5.8 to 5.15, including `tests/study/test_download_preflight.py` and `tests/study/test_download_preflight_fs.py` from the 5.14 amendment, found by name; each is read as bytes and fails on a UTF-8 byte order mark, on a `\r\n` sequence, on invalid UTF-8, or on a missing file); no other new file. Do not edit `scripts/download_dices.py`, `tests/support/network_scan.py`, the approved hygiene-test change or `tasks.meta.json`.
+    - Steps: run `python -m pytest` (the full suite) and report the result; run the static-scan test (`tests/study/test_static_scans.py` of 9.5) and the project hygiene tests and confirm that `urllib.request` and `urllib.error` are imported only in `scripts/fetch_study.py` and `tests/study/test_fetch_study.py` (plus the existing DICES script and its tests), that `urltext.py` imports only `urllib.parse`, and that `ssl`, `socket` and `http.client` are imported nowhere; confirm with `git status --porcelain` and `git diff --name-only HEAD` that none of `scripts/download_dices.py`, `tests/support/network_scan.py`, `tasks.meta.json`, `requirements.txt`, `requirements-lock.txt`, `README.md` and `NOTICE` changed; confirm no real network call occurred (the `no_real_network` guard stayed active in every test); G8-C1 wording check: the gate matrix row of G8-C1 is left unchanged because the design's G8 text says the same (only the commit of `scripts/fetch_study.py` waits, now also covering 5.10); report the A14 assumption (real git behaviour of `ls-files --error-unmatch` and `status --porcelain`) as untested, because 5.12 uses a fake runner only; substitution for 9.5: 5.16 lists 9.5 as a dependency, but `tests/study/test_static_scans.py` does not exist until group 9 has run, so 5.16 runs `tests/study/test_no_network_outside_fetch.py` and `tests/test_project_hygiene.py` in its place and reports the substitution as an open item to be re-run when 9.5 is done; report the accurate limitations (design S14, S19, S20) without describing any of them as solved: host-list equality of the Pin_File with the Scope_Decision catches a host-list mismatch only, and does not authenticate the whole Scope_Decision or detect every uncommitted edit; `download_study.py` has no git check; the pin-time git check proves committed content only and can be hidden (`assume-unchanged`, `skip-worktree`); the Pin_Digest is an integrity check, not a signature; the destination preflight of 5.14 narrows but does not close the R3.42 window (a destination can still change after the preflight and is then caught only per file); list the requirement-to-task mapping below as satisfied or open.
+    - Ensure all tests pass, ask the user if questions arise. Propose a commit of the group 5 files by name (no `git add -A`) and wait for a yes.
+    - **Validates: Requirements 1.4, 1.12, 1.13, 3.36, 3.37, 3.42, 3.40, 3.43, 3.44, 3.45, 3.46, 3.47, 3.48, 3.49, 3.50, 3.51, 3.52, 3.53, 4.4, 4.8, 4.15, 4.16, 4.17, 4.18, 4.19, 4.20, 4.21, 15.12** (verification, no new behaviour)
 
 - [ ] 6. Field mapping, readers, tables, timing and loader
   - Depends on: 2.1, 3.1
@@ -1569,6 +1696,41 @@ Tasks in one wave are independent. The same lists are in the Task Dependency Gra
 - Foundation tasks (groups 1 to 9) run on fixtures only and list no per-dataset gate. Per-dataset gates apply to that dataset's tasks and their dependents only.
 - Tasks that wait on an approval are distinct approval sub-tasks placed before their dependents (2.1, 2.2, 8.11, 11.1, n.2, n.4, n.8, n.12, 18.9, 18.11, 22.4, 24.1, 24.11, 26.1). The G4 branch and the network yes are approval lines inside the tasks that use them.
 - No task runs Stage 4 or Stage 5 work, a model call, the PrivacyAlign final comparison, or creates `README.md`.
+- Tasks 5.8 to 5.16 are the owner-approved correction set for group 5 (fetch hardening and pin integrity). The parent task 5 stays checked because 5.1 to 5.7 are done; 5.8 to 5.16 are open sub-tasks of it.
+
+## Group 5 amendment: criterion to task mapping
+
+Every new or changed criterion of the amendment appears in at least one task. "Main" is the task that creates the behaviour; "Also" tasks use or verify it.
+
+| Criterion | Main task | Also |
+|---|---|---|
+| R1.4 | 5.13 (pin script order), 5.14 (download script order) | 5.16 |
+| R1.12 | 5.11 (gated fetch passes the stream through) | 5.13, 5.14 |
+| R1.13 | 5.11 (`UnclearedUrlError`, `LicenceRefused`) | 5.8 (`safe_host`) |
+| R3.40 | 5.13, 5.14 | 5.16 |
+| R3.41 | 5.13, 5.14 | existing `test_anchor.py` |
+| R3.36, R3.37, R3.42 (download preflight, Property 44) | 5.14 | 4.2, 5.3, 5.16 |
+| R3.43 | 5.9 | 5.13 |
+| R3.44 | 5.12 | 5.13 |
+| R3.45 | 5.9 | 5.13, 5.14 |
+| R3.46 | 5.9 | 5.14 |
+| R3.47 | 5.9 | 5.14 |
+| R3.48 | 5.9 | 5.14 |
+| R3.49 | 5.9 | 5.16 |
+| R3.50 | 5.9 | 5.14 |
+| R3.51 | 5.13 | 5.16 |
+| R3.52 | 5.9 | 5.13 |
+| R3.53 | 5.15 | 5.13 |
+| R4.4 | 5.10, 5.11 | 5.8 |
+| R4.8 | 5.11 | 5.10, 5.14 |
+| R4.15 | 5.8 | 5.9, 5.10, 5.13, 5.14 |
+| R4.16 | 5.10 | 5.13, 5.14 |
+| R4.17 | 5.8 | 5.10 |
+| R4.18 | 5.8, 5.11 | 5.10, 5.13, 5.14 |
+| R4.19 | 5.10, 5.11 | 5.13 |
+| R4.20 | 5.11 | 5.9 (reserved suffixes), 5.13, 5.14 |
+| R4.21 | 5.10, 5.11 | 5.13, 5.14 |
+| R15.12 | 5.8 | 5.10, 5.16 |
 
 ## Task Dependency Graph
 
@@ -1584,12 +1746,12 @@ Tasks in one wave are independent. The same lists are in the Task Dependency Gra
     { "id": 6, "tasks": ["4.6", "5.1", "6.12", "8.2", "8.3", "8.6", "9.2"] },
     { "id": 7, "tasks": ["5.2", "5.3", "5.6", "6.13", "6.14", "6.15", "6.16", "6.17", "7.3", "8.7", "8.9"] },
     { "id": 8, "tasks": ["5.4", "5.7", "6.18", "7.4", "8.8", "8.10", "8.14"] },
-    { "id": 9, "tasks": ["7.6", "7.7", "8.15", "8.16", "8.18", "8.19", "9.5"] },
-    { "id": 10, "tasks": ["8.17", "11.1"] },
-    { "id": 11, "tasks": ["11.2", "12.1", "13.1", "14.1", "15.1", "16.1", "17.1", "18.1", "19.1", "20.1"] },
-    { "id": 12, "tasks": ["11.3", "12.2", "13.2", "13.11", "14.2", "15.2", "16.2", "17.2", "18.2", "19.2"] },
-    { "id": 13, "tasks": ["12.3", "13.3", "14.3", "15.3", "16.3", "17.3", "18.3", "19.3"] },
-    { "id": 14, "tasks": ["12.4", "13.4", "14.4", "15.4", "16.4", "16.13", "17.4", "18.4", "19.4"] },
+    { "id": 9, "tasks": ["7.6", "7.7", "8.15", "8.16", "8.18", "8.19", "9.5", "5.8"] },
+    { "id": 10, "tasks": ["8.17", "11.1", "5.9", "5.10", "5.12"] },
+    { "id": 11, "tasks": ["11.2", "12.1", "13.1", "14.1", "15.1", "16.1", "17.1", "18.1", "19.1", "20.1", "5.11"] },
+    { "id": 12, "tasks": ["11.3", "12.2", "13.2", "13.11", "14.2", "15.2", "16.2", "17.2", "18.2", "19.2", "5.13"] },
+    { "id": 13, "tasks": ["12.3", "13.3", "14.3", "15.3", "16.3", "17.3", "18.3", "19.3", "5.14", "5.15"] },
+    { "id": 14, "tasks": ["12.4", "13.4", "14.4", "15.4", "16.4", "16.13", "17.4", "18.4", "19.4", "5.16"] },
     { "id": 15, "tasks": ["12.5", "13.5", "14.5", "15.5", "16.5", "17.5", "18.5", "19.5"] },
     { "id": 16, "tasks": ["12.6", "13.6", "14.6", "15.6", "16.6", "17.6", "18.6", "19.6"] },
     { "id": 17, "tasks": ["12.7", "12.8", "13.7", "13.8", "14.7", "14.8", "15.7", "15.8", "16.7", "16.8", "17.7", "17.8", "18.7", "19.7", "19.8"] },

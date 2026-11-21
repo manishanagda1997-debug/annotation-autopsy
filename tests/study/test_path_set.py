@@ -103,3 +103,30 @@ def test_no_file_system_or_network_io(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(socket, "socket", forbidden)
     problems = check_path_set(["A", "a/b", "x.csv", "X.CSV", "COM1"])
     assert problems
+
+
+# ---------------------------------------------------------------- reserved suffixes (R4.20, task 5.9)
+
+
+@pytest.mark.parametrize(
+    "path",
+    ["data/a.capture.json", "data/a.provenance.json", "A.CAPTURE.JSON", "x/B.Provenance.Json", ".capture.json",
+     "data/a.csv.capture.json", "data/a.csv.provenance.json"],
+)
+def test_reserved_suffixes_are_refused_in_any_letter_case(path: str) -> None:
+    problems = check_path_set([path])
+    assert {(p.path, p.rule) for p in problems} == {(ascii(path), "reserved_suffix")}
+
+
+@pytest.mark.parametrize(
+    "path",
+    ["data/a.capture.json.csv", "data/capture.json", "data/provenance.json", "data/a.capture_json", "data/a.json",
+     "data/a-capture.json.txt", "data/acapture.jsonl"],
+)
+def test_ordinary_names_that_only_look_similar_are_accepted(path: str) -> None:
+    assert check_path_set([path]) == []
+
+
+def test_a_reserved_suffix_is_reported_even_in_a_longer_list() -> None:
+    problems = check_path_set(["data/a.csv", "data/b.capture.json", "data/c.csv"])
+    assert [(p.path, p.rule) for p in problems] == [(ascii("data/b.capture.json"), "reserved_suffix")]

@@ -21,3 +21,4 @@ Thumbs.db
 
 # Held-out benchmark, never stored in the repository
 autopsy-heldout/
+data/study_datasets/*/pin_sources.json

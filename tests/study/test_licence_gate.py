@@ -422,3 +422,71 @@ def test_download_gate_source_does_not_mention_route_fields() -> None:
     source = "\n".join(parts)
     for name in _ROUTE_ONLY_NAMES:
         assert name not in source
+
+
+# ---------------------------------------------------------------- host-only text and stream pass-through (task 5.11)
+
+_SECRET_URL = "https://usersecret42:passsecret42@example.org/pathsecret42/f.csv?token=querysecret42#fragsecret42"
+_SECRET_PARTS = ("usersecret42", "passsecret42", "pathsecret42", "querysecret42", "fragsecret42")
+
+
+def test_uncleared_url_error_names_the_host_only() -> None:
+    gated = make_gated_fetch(Spy().fetch, {FILE: "https://example.org/cleared.csv"})
+    with pytest.raises(UnclearedUrlError) as info:
+        gated(_SECRET_URL)
+    text, shown = str(info.value), repr(info.value)
+    assert "example.org" in text and "not the URL of a cleared file" in text
+    assert not [s for s in _SECRET_PARTS if s in text or s in shown]
+    assert "https://" not in text
+    assert info.value.safe_message == text
+
+
+def test_uncleared_url_error_for_an_unparseable_url_does_not_echo_it() -> None:
+    gated = make_gated_fetch(Spy().fetch, {})
+    with pytest.raises(UnclearedUrlError) as info:
+        gated("https://[pathsecret42/querysecret42")
+    assert "<unparseable URL>" in str(info.value) and "secret42" not in str(info.value)
+
+
+def test_licence_refused_text_contains_no_url() -> None:
+    error = _assert_refused(_record(fx.licence_entry_data(status="unconfirmed", source_url="https://example.org/licence")), fx.scope_decision())
+    assert "https://" not in str(error) and "https://" not in repr(error)
+
+
+class _StreamWithAttributes:
+    """A fetch result that carries ``final_host``, ``redirect_count`` and ``close`` like a FetchStream."""
+
+    final_host = "cdn.example.org"
+    redirect_count = 2
+
+    def __init__(self) -> None:
+        self.closed = 0
+
+    def __iter__(self) -> _StreamWithAttributes:
+        return self
+
+    def __next__(self) -> bytes:
+        raise StopIteration
+
+    def close(self) -> None:
+        self.closed += 1
+
+
+def test_gated_fetch_returns_the_inner_stream_object_itself() -> None:
+    inner = _StreamWithAttributes()
+    gated = make_gated_fetch(lambda url: inner, {FILE: URL})
+    result = gated(URL)
+    assert result is inner
+    assert (result.final_host, result.redirect_count) == ("cdn.example.org", 2)  # type: ignore[attr-defined]
+    result.close()  # type: ignore[attr-defined]
+    assert inner.closed == 1
+
+
+def test_gated_fetch_passes_a_plain_list_through_unchanged() -> None:
+    chunks = [b"a", b"b"]
+    assert make_gated_fetch(lambda url: chunks, {FILE: URL})(URL) is chunks
+
+
+def test_the_gate_approves_licence_status_only() -> None:
+    doc = " ".join((make_gated_fetch.__doc__ or "").split())
+    assert "LICENCE STATUS only" in doc

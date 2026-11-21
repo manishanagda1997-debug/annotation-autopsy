@@ -25,6 +25,16 @@ def test_module_docstring_names_the_limitation() -> None:
     assert "race" in doc
 
 
+def test_download_module_docstring_names_the_limitation() -> None:
+    from annotation_autopsy.ingest.study import download
+
+    doc = download.__doc__ or ""
+    assert "R3.42" in doc
+    assert "race" in doc
+    assert "still runs and fails closed" in doc
+    assert "platform-specific no-follow handling" in doc
+
+
 def _failing(path: Path) -> Inspection:
     raise PermissionError("injected")
 

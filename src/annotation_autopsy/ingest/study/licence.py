@@ -33,6 +33,7 @@ from dataclasses import dataclass
 from typing import Literal
 
 from annotation_autopsy.ingest.study.docs import DatasetRecord, LicenceEntry, ScopeDecision, WorkerIdBasis
+from annotation_autopsy.ingest.study.urltext import safe_host
 
 Fetch = Callable[[str], Iterable[bytes]]
 
@@ -60,7 +61,7 @@ class GateRefusal:
 
 
 class LicenceRefused(Exception):
-    """The gate refused at least one file. The message names Dataset_ID, file and each status."""
+    """The gate refused at least one file. The message names Dataset_ID, file and each status, and no URL (R1.13)."""
 
     def __init__(self, refusals: Sequence[GateRefusal]) -> None:
         self.refusals: list[GateRefusal] = list(refusals)
@@ -68,7 +69,15 @@ class LicenceRefused(Exception):
 
 
 class UnclearedUrlError(Exception):
-    """A gated fetch was asked for a URL that is not the URL of a cleared file."""
+    """A gated fetch was asked for a URL that is not the URL of a cleared file.
+
+    The text names the HOST only (``safe_message``), never the path, query, fragment or user
+    information of the URL (R1.13). The URL itself is not stored on the exception.
+    """
+
+    def __init__(self, host: str) -> None:
+        self.safe_message: str = f"URL is not the URL of a cleared file (host {host})"
+        super().__init__(self.safe_message)
 
 
 def _describe(refusal: GateRefusal) -> str:
@@ -176,13 +185,18 @@ def require_cleared(
 def make_gated_fetch(fetch: Fetch, cleared_urls: Mapping[str, str]) -> Fetch:
     """Wrap ``fetch`` so it reaches only the URLs in ``cleared_urls`` (file path -> URL).
 
-    Any other URL raises ``UnclearedUrlError`` before ``fetch`` is called.
+    Any other URL raises ``UnclearedUrlError`` before ``fetch`` is called; its text names the host
+    only. The inner stream object is returned itself, so its ``final_host``, ``redirect_count``
+    and ``close`` reach the caller.
+
+    The gate approves LICENCE STATUS only. It does not check the URL against the https rule or the
+    Redirect_Host_List; those checks run in the script and in the fetch module.
     """
     allowed = frozenset(cleared_urls.values())
 
     def gated(url: str) -> Iterable[bytes]:
         if url not in allowed:
-            raise UnclearedUrlError(f"URL is not the URL of a cleared file: {url!r}")
+            raise UnclearedUrlError(safe_host(url))
         return fetch(url)
 
     return gated

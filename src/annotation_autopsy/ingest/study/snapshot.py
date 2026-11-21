@@ -159,15 +159,27 @@ def _sort_key(p: PathProblem) -> tuple[str, str, str, str, str]:
     return (p.path, p.rule, p.other_path or "", p.segment or "", p.detail or "")
 
 
+RESERVED_SUFFIXES: tuple[str, ...] = (".capture.json", ".provenance.json")
+
+
+def _reserved_suffix_problems(path: str) -> list[PathProblem]:
+    """A collected path may not end in a suffix owned by the Capture_Record or Provenance_Record (R4.20)."""
+    folded = path.casefold()
+    return [_problem(path, "reserved_suffix", None, suffix) for suffix in RESERVED_SUFFIXES if folded.endswith(suffix)]
+
+
 def check_path_set(paths: Sequence[str]) -> list[PathProblem]:
     """Check a whole list of paths; the result does not depend on the input order.
 
     ``str.casefold()`` is stricter than Windows: ``ss`` and ``ß`` collide here.
+    A path ending in ``.capture.json`` or ``.provenance.json`` (compared after ``str.casefold()``)
+    is refused with the rule ``reserved_suffix`` (R4.20).
     """
     problems: list[PathProblem] = []
     unique = sorted(set(paths))
     for path in unique:
         problems.extend(canonical_path_problems(path))
+        problems.extend(_reserved_suffix_problems(path))
     counts = Counter(paths)
     for path in unique:
         if counts[path] > 1:
@@ -482,6 +494,15 @@ def _validated_entry(entry: Mapping[str, object]) -> dict[str, object]:
     return {"path": path, "sha256": entry["sha256"], "size": entry["size"], "url": entry["url"]}
 
 
+def canonical_json_bytes(value: object) -> bytes:
+    """The one canonical JSON encoder (R3.18, R3.47): sorted keys, no spaces, no ASCII escaping, UTF-8.
+
+    The Snapshot_Manifest and the Pin_Digest both use it, so the two cannot drift apart.
+    A lone surrogate in ``value`` raises ``UnicodeEncodeError``.
+    """
+    return json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
+
+
 def manifest_bytes(entries: Iterable[Mapping[str, object]]) -> bytes:
     """Return the canonical bytes of a Snapshot_Manifest (design: exact encoding, no normalisation).
 
@@ -505,8 +526,7 @@ def manifest_bytes(entries: Iterable[Mapping[str, object]]) -> bytes:
             raise ManifestError(f"path {_esc(path)}: duplicate path in the manifest")
         seen.add(path)
     ordered = sorted(checked, key=lambda e: str(e["path"]).encode("utf-8"))
-    manifest = {"entries": ordered, "format": MANIFEST_FORMAT}
-    return json.dumps(manifest, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
+    return canonical_json_bytes({"entries": ordered, "format": MANIFEST_FORMAT})
 
 
 def content_revision(manifest: bytes) -> str:

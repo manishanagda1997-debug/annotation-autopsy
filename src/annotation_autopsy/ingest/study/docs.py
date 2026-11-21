@@ -10,6 +10,7 @@ entry and top-level Pin_File revision equality) belong to later tasks.
 from __future__ import annotations
 
 import json
+from collections.abc import Sequence
 from pathlib import Path
 from typing import Annotated, Literal, TypeVar
 
@@ -17,6 +18,7 @@ from pydantic import BaseModel, ConfigDict, Field, StringConstraints, Validation
 
 from annotation_autopsy.ingest.fileio import write_bytes_atomic
 from annotation_autopsy.ingest.study.paths import check_dataset_id, check_plan_version
+from annotation_autopsy.ingest.study.urltext import validate_host_pattern
 
 GROUP_LEVEL_STATEMENT: str = "No usable individual worker IDs are available in the collected source files."
 SNAPSHOT_MANIFEST_FORMAT: str = "snapshot-manifest-v1"
@@ -238,11 +240,36 @@ class ScopeFile(_Doc):
         return self
 
 
+def duplicate_hosts(patterns: Sequence[str]) -> list[str]:
+    """Patterns that occur more than once after lower-casing (first spelling of each), in list order."""
+    seen: set[str] = set()
+    duplicates: list[str] = []
+    for pattern in patterns:
+        key = pattern.lower()
+        if key in seen and pattern not in duplicates:
+            duplicates.append(pattern)
+        seen.add(key)
+    return duplicates
+
+
 class ScopeDecision(_Doc):
     scope_version: Text
     source_type: Text
     files: Annotated[list[ScopeFile], Field(min_length=1)]
     audio_policy: Text | None = None
+    allowed_redirect_hosts: list[Text] = Field(default_factory=list)
+    """Host patterns a fetch may follow a redirect to (R3.43). Default empty: no redirect to another host.
+    Each pattern satisfies ``urltext.validate_host_pattern`` and none repeats after lower-casing."""
+
+    @field_validator("allowed_redirect_hosts")
+    @classmethod
+    def _redirect_hosts(cls, value: list[str]) -> list[str]:
+        for pattern in value:
+            validate_host_pattern(pattern)
+        repeated = duplicate_hosts(value)
+        if repeated:
+            raise ValueError(f"allowed_redirect_hosts repeats {', '.join(ascii(p) for p in repeated)} after lower-casing")
+        return value
 
 
 # ---------------------------------------------------------------- Pin_File
@@ -281,6 +308,11 @@ class PinApproval(_Doc):
     date: Text | None
     approved_revision: Text | None
     confirmed_query_urls: list[Text]
+    approved_pin_sha256: Sha256Hex | None = None
+    """The Pin_Digest the owner pasted after approval (R3.46): 64 lowercase hex or null.
+
+    The model does not require it for an approved file, so ``pin_study.py --mode digest`` can load
+    an approved file that has no digest yet; ``check_pin_file`` requires and verifies it."""
 
 
 class PinFile(_Doc):
@@ -291,12 +323,17 @@ class PinFile(_Doc):
     revision: Text
     manifest_format: Literal["snapshot-manifest-v1"] | None = None
     revision_note: Text | None = None
+    allowed_redirect_hosts: list[Text] = Field(default_factory=list)
+    """Copy of the Scope_Decision list (R3.45). Patterns are not validated here, so ``check_pin_file``
+    can report a bad pattern by name; it also compares this list with the Scope_Decision's."""
     capture: PinCapture
     approval: PinApproval
     entries: list[PinEntry]
 
     @model_validator(mode="after")
     def _kind_and_status_rules(self) -> PinFile:
+        if self.status == "proposed" and self.approval.approved_pin_sha256 is not None:
+            raise ValueError("a proposed Pin_File keeps approval approved_pin_sha256 null")
         pinned = self.revision_kind == "content_pinned"
         if pinned and (self.manifest_format is None or self.revision_note is None):
             raise ValueError("a content_pinned Pin_File needs manifest_format and revision_note")

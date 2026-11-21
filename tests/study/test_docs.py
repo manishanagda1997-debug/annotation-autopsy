@@ -379,3 +379,69 @@ def test_dataset_record_with_route_fields_round_trips_byte_for_byte(tmp_path: Pa
     second = tmp_path / "second.json"
     write_document(second, loaded)
     assert second.read_bytes() == first.read_bytes()
+
+
+# ---------------------------------------------------------------- redirect hosts and the Pin_Digest field (task 5.9)
+
+
+def _pin_approval(**changes: Any) -> dict[str, Any]:
+    base = {"by": "synthetic-owner", "date": "synthetic-date", "approved_revision": fx.REVISION,
+            "confirmed_query_urls": [], "approved_pin_sha256": None}
+    return {**base, **changes}
+
+
+def test_scope_decision_redirect_hosts_default_to_empty() -> None:
+    data = fx.scope_decision_data()
+    data.pop("allowed_redirect_hosts")
+    assert ScopeDecision.model_validate(data).allowed_redirect_hosts == []
+
+
+def test_scope_decision_keeps_valid_redirect_patterns_as_written() -> None:
+    scope = fx.scope_decision(allowed_redirect_hosts=["*.Example.invalid", "cdn.example.invalid"])
+    assert scope.allowed_redirect_hosts == ["*.Example.invalid", "cdn.example.invalid"]
+
+
+@pytest.mark.parametrize("hosts", [["*"], ["*.com"], ["a.*.co"], ["https://x.example.invalid"], ["localhost"], ["10.0.0.1"]])
+def test_scope_decision_refuses_an_invalid_redirect_pattern_naming_it(hosts: list[str]) -> None:
+    with pytest.raises(ValidationError, match="invalid host pattern"):
+        fx.scope_decision(allowed_redirect_hosts=hosts)
+
+
+def test_scope_decision_refuses_a_duplicate_after_lower_casing() -> None:
+    with pytest.raises(ValidationError, match="repeats"):
+        fx.scope_decision(allowed_redirect_hosts=["hf.co", "HF.Co"])
+
+
+def test_pin_digest_field_format() -> None:
+    assert fx.pin_file(status="approved", approval=_pin_approval(approved_pin_sha256="a" * 64))
+    for bad in ("A" * 64, "a" * 63, "a" * 65, "xyz", ""):
+        with pytest.raises(ValidationError):
+            fx.pin_file(status="approved", approval=_pin_approval(approved_pin_sha256=bad))
+
+
+def test_a_proposed_pin_file_with_a_digest_is_refused() -> None:
+    approval = {"by": None, "date": None, "approved_revision": None, "confirmed_query_urls": [], "approved_pin_sha256": "a" * 64}
+    with pytest.raises(ValidationError, match="proposed"):
+        fx.pin_file(approval=approval)
+
+
+def test_an_approved_pin_file_without_a_digest_loads() -> None:
+    """The model does not require the digest, so ``--mode digest`` can load a file that has none yet."""
+    assert fx.pin_file(status="approved", approval=_pin_approval()).approval.approved_pin_sha256 is None
+
+
+def test_pin_file_redirect_hosts_default_empty_and_patterns_are_not_validated_by_the_model() -> None:
+    data = fx.pin_file_data()
+    data.pop("allowed_redirect_hosts")
+    assert PinFile.model_validate(data).allowed_redirect_hosts == []
+    # check_pin_file reports a bad pattern by name, so the model must let it through
+    assert fx.pin_file(allowed_redirect_hosts=["*.com"]).allowed_redirect_hosts == ["*.com"]
+
+
+def test_pin_file_round_trips_with_the_new_fields(tmp_path: Path) -> None:
+    pin = fx.pin_file(allowed_redirect_hosts=["*.example.invalid"], status="approved",
+                      approval=_pin_approval(approved_pin_sha256="c" * 64))
+    path = tmp_path / "pin_file.json"
+    write_document(path, pin)
+    assert read_document(path, PinFile) == pin
+    assert '"allowed_redirect_hosts"' in path.read_text(encoding="utf-8")

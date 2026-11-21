@@ -395,3 +395,20 @@ def test_property_32_no_md5_or_etag(entry: list[dict[str, object]], other: str) 
     """**Validates: Requirements 3.15, 3.16, 3.17, 3.18, 3.19, 3.20, 3.21, 3.22, 3.23, 3.24, 3.25, 3.26, 3.27**"""
     with pytest.raises(ManifestError, match="sha256"):
         manifest_bytes([{**entry[0], "sha256": other}])
+
+
+# ---------------------------------------------------------------- the one canonical encoder (task 5.9)
+
+
+def test_manifest_bytes_is_built_by_canonical_json_bytes() -> None:
+    """The Pin_Digest and the manifest share one encoder; the golden example above is unchanged."""
+    from annotation_autopsy.ingest.study.snapshot import canonical_json_bytes
+
+    entry = {"path": "a.csv", "sha256": "a" * 64, "size": 1, "url": "https://example.invalid/a"}
+    assert manifest_bytes([entry]) == canonical_json_bytes({"entries": [entry], "format": "snapshot-manifest-v1"})
+
+
+def test_canonical_json_bytes_sorts_keys_and_keeps_non_ascii() -> None:
+    from annotation_autopsy.ingest.study.snapshot import canonical_json_bytes
+
+    assert canonical_json_bytes({"b": [1, None], "a": "\u00e9"}) == '{"a":"\u00e9","b":[1,null]}'.encode("utf-8")

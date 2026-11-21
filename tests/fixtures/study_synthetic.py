@@ -115,7 +115,12 @@ def scope_file_data(**overrides: Any) -> dict[str, Any]:
 
 def scope_decision_data(**overrides: Any) -> dict[str, Any]:
     excluded = scope_file_data(path="synthetic/skip.csv", role="exclude", licence_entries=[], reason="synthetic-reason")
-    base = {"scope_version": "scope-v1", "source_type": "synthetic-source-type", "files": [scope_file_data(), excluded]}
+    base = {
+        "scope_version": "scope-v1",
+        "source_type": "synthetic-source-type",
+        "files": [scope_file_data(), excluded],
+        "allowed_redirect_hosts": [],
+    }
     return _with(base, overrides)
 
 
@@ -144,7 +149,14 @@ def pin_file_data(**overrides: Any) -> dict[str, Any]:
         "manifest_format": "snapshot-manifest-v1",
         "revision_note": "synthetic-note",
         "capture": {"captured_at_utc": "synthetic-time", "tool_revision": "synthetic-rev", "captured_by": "synthetic-person"},
-        "approval": {"by": None, "date": None, "approved_revision": None, "confirmed_query_urls": []},
+        "allowed_redirect_hosts": [],
+        "approval": {
+            "by": None,
+            "date": None,
+            "approved_revision": None,
+            "confirmed_query_urls": [],
+            "approved_pin_sha256": None,
+        },
         "entries": [pin_entry_data()],
     }
     return _with(base, overrides)
