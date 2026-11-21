@@ -214,11 +214,11 @@ Tasks in one wave are independent. The same lists are in the Task Dependency Gra
     - Done: hygiene test passes with the new allow-list (checked again when 5.5 exists).
     - _Requirements: 15.2, 17.3_
 
-- [ ] 3. Committed documents and licence gate
+- [x] 3. Committed documents and licence gate
   - Depends on: 1.2
   - Gates: none
   - Approval: none
-  - [ ] 3.1 Document models and plans
+  - [x] 3.1 Document models and plans
     - Depends on: 1.2
     - Gates: none
     - Approval: none
@@ -226,21 +226,21 @@ Tasks in one wave are independent. The same lists are in the Task Dependency Gra
     - The Dataset_Record model also holds: `missing_reasons` (one Missing_Reason_Record per all-missing Shared_Table field: field, reason, Author_Source; a record without a source is invalid, R6.8); `worker_id_basis` with the route (`hash_only` or `committed`), or a Group_Level_Dataset statement (R2.17, R14.14); `human_reasons` as exactly `exist`, `do_not_exist` or `unconfirmed` with an Author_Source (R21.3). SamplingPlan and SplitPlan require an integer seed in every seed field (not a bool, not missing) and a non-empty `method` string (R14.2).
     - Tested by: `tests/study/test_docs.py` (pure: valid and invalid documents, required sections, round trip; `test_missing_reason_needs_source`, `test_human_reasons_values`, `test_route_and_basis_required`; `test_plan_requires_integer_seed` for SamplingPlan and SplitPlan, the Simulation_Plan and Video_Test_Plan cases are added in 24.2 and 26.2).
     - _Requirements: 1.1, 1.2, 2.1 to 2.9, 3.1, 3.4, 6.8, 11.1, 12.1, 12.21, 14.2, 14.14, 20.1, 20.25, 21.3_
-  - [ ] 3.2 Licence gate
+  - [x] 3.2 Licence gate
     - Depends on: 3.1
     - Gates: none
     - Approval: none
     - Create `ingest/study/licence.py`: `is_complete_confirmed`, `gate_files`, `require_cleared`, `make_gated_fetch` (C1). Cases: unconfirmed, blocked, missing record, incomplete confirmed record, file covered by two entries (one unconfirmed), uncovered file. A test fails if any module opens a Dataset_Record for writing.
     - Tested by: `tests/study/test_licence_gate.py` with a fetch that fails the test when called.
     - _Requirements: 1.3 to 1.10, 1.12_
-  - [ ] 3.3 Write property test for the licence gate
+  - [x] 3.3 Write property test for the licence gate
     - Depends on: 3.2
     - Gates: none
     - Approval: none
     - **Property 1: Licence gate refuses unless every covering entry is a complete confirmed entry**
     - File `tests/study/test_licence_gate.py`.
     - **Validates: Requirements 1.3, 1.4, 1.5, 1.7, 1.8, 1.10, 1.12**
-  - [ ] 3.4 Dataset_Record test harness
+  - [x] 3.4 Dataset_Record test harness
     - Depends on: 3.1
     - Gates: none
     - Approval: none
@@ -248,18 +248,18 @@ Tasks in one wave are independent. The same lists are in the Task Dependency Gra
     - Done: harness passes on synthetic records and fails on each planted defect.
     - _Requirements: 2.10 to 2.18, 6.8, 14.14, 14.19, 21.3_
 
-- [ ] 4. Path safety and snapshot manifest
+- [x] 4. Path safety and snapshot manifest
   - Depends on: 1.2
   - Gates: none
   - Approval: none
-  - [ ] 4.1 Pure path rules
+  - [x] 4.1 Pure path rules
     - Depends on: 1.2
     - Gates: none
     - Approval: none
     - Create `ingest/study/snapshot.py` with `PathProblem`, `canonical_path_problems`, `canonical_path`, `check_path_set` as pure text functions (no `os.path`, `pathlib`, `ntpath`), including `lone_surrogate` (S2).
     - Tested by: `tests/study/test_canonical_path.py` and `tests/study/test_path_set.py` (cross-OS cases of R3.38(a) and (b): reserved characters, controls, device names with superscripts and `CON .txt`, trailing space and dot, case-fold collisions, file and directory conflicts, accepted `é.csv`).
     - _Requirements: 3.9, 3.28 to 3.33, 3.35, 3.38_
-  - [ ] 4.2 Destination checks
+  - [x] 4.2 Destination checks
     - Depends on: 4.1
     - Gates: none
     - Approval: none
@@ -267,28 +267,28 @@ Tasks in one wave are independent. The same lists are in the Task Dependency Gra
     - Tested by: `tests/study/test_path_containment_fs.py` (symbolic link cases, Windows junction, link at root, parent and final snapshot destination, skipped with a visible reason when links cannot be created) and cross-OS tests with an injected inspector (`PermissionError`, generic `OSError`, `FileNotFoundError` accepted as missing).
     - R3.42 limitation (design S9): the module docstring of `snapshot.py` states that the preservation outcomes hold only while no other process changes a relevant path, that a path check and the following operation can be separated by a race, that every check and refusal still runs and fails closed, and that a shared or production setting would need platform-specific no-follow handling. `tests/study/test_r342_limitation.py` checks that the docstring names R3.42 and the race, and that every check and refusal of this task still runs and fails closed (injected inspector failures refuse and write nothing). No test simulates a race or asserts preservation outcomes under one.
     - _Requirements: 3.36, 3.37, 3.38(c), 3.38(d), 3.39, 3.42_
-  - [ ] 4.3 Anchor
+  - [x] 4.3 Anchor
     - Depends on: 4.2
     - Gates: none
     - Approval: none
     - Add `ensure_anchor(repo_root, whole_list_ok, inspect, make_dir)` to `snapshot.py`: `data/` and `data/raw/` ordinary folders inside the repository, `data/raw/` created only when `whole_list_ok`, `data/` never created, fail closed on inspection errors.
     - Tested by: `tests/study/test_anchor.py` (injected inspector and spy `make_dir`, cross-OS) and link cases in `test_path_containment_fs.py` (skip reason as above).
     - _Requirements: 3.40, 3.41_
-  - [ ] 4.4 Write property test for path safety
+  - [x] 4.4 Write property test for path safety
     - Depends on: 4.3
     - Gates: none
     - Approval: none
     - **Property 33: Canonical paths are Windows-safe and destinations stay inside their root**
     - File `tests/study/test_path_safety_property.py`.
     - **Validates: Requirements 3.28, 3.29, 3.30, 3.31, 3.32, 3.33, 3.34, 3.35, 3.36, 3.37, 3.38, 3.39, 3.40, 3.41**
-  - [ ] 4.5 Snapshot manifest and golden example
+  - [x] 4.5 Snapshot manifest and golden example
     - Depends on: 4.3
     - Gates: none
     - Approval: none
     - Add `manifest_bytes`, `content_revision`, `check_revision` to `snapshot.py` (exact encoding of the design, no normalisation). Create `tests/study/test_snapshot_manifest.py` with `test_golden_manifest` holding the golden bytes length 501, SHA-256 `d16fee7d...819d`, the `ensure_ascii=True` difference, the NFD difference and the unchanged Revision for a changed capture date. Golden constants live in the test only.
     - Done: golden test passes on Python 3.13 (A12).
     - _Requirements: 3.15 to 3.20, 3.27_
-  - [ ] 4.6 Write property test for the content-pinned Revision
+  - [x] 4.6 Write property test for the content-pinned Revision
     - Depends on: 4.5
     - Gates: none
     - Approval: none

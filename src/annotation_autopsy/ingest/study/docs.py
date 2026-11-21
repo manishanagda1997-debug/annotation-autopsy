@@ -1,0 +1,501 @@
+"""Committed study-dataset documents: models, JSON writer and reader (design C1, C2, Data Models).
+
+Every model is frozen, rejects unknown fields and validates in strict mode, so a seed
+that is a bool, a float or a string is refused. JSON files are written with sorted keys,
+2-space indent, LF, UTF-8 without BOM and a trailing newline, through an atomic write.
+This module checks the shape of one document only. Cross-document checks (for example
+entry and top-level Pin_File revision equality) belong to later tasks.
+"""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+from typing import Annotated, Literal, TypeVar
+
+from pydantic import BaseModel, ConfigDict, Field, StringConstraints, ValidationError, field_validator, model_validator
+
+from annotation_autopsy.ingest.fileio import write_bytes_atomic
+from annotation_autopsy.ingest.study.paths import check_dataset_id, check_plan_version
+
+GROUP_LEVEL_STATEMENT: str = "No usable individual worker IDs are available in the collected source files."
+SNAPSHOT_MANIFEST_FORMAT: str = "snapshot-manifest-v1"
+
+Text = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1)]
+Seed = Annotated[int, Field(strict=True)]
+IdClassification = Literal["pseudonymous", "non_identifying", "other", "unknown"]
+Sha256Hex = Annotated[str, StringConstraints(pattern=r"^[0-9a-f]{64}$")]
+UtcTime = Annotated[str, StringConstraints(pattern=r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$")]
+FileName = Annotated[str, StringConstraints(min_length=1, pattern=r"^[^/\\]+$")]
+
+
+class _Doc(BaseModel):
+    """Base of every document model."""
+
+    model_config = ConfigDict(frozen=True, extra="forbid", strict=True)
+
+
+# ---------------------------------------------------------------- Dataset_Record
+
+
+class LicenceEntry(_Doc):
+    entry_id: Text
+    licence_id: Text
+    covers: Annotated[list[Text], Field(min_length=1)]
+    source_url: Text | None
+    checked_on: Text | None
+    recorded_by: Text | None
+    recorded_on: Text | None
+    attribution: Text | None
+    status: Literal["confirmed", "unconfirmed", "blocked"]
+    permits_redistribution: bool | None = None
+    """None means unknown. It never defaults to True or False. Committing worker IDs needs an explicit True (R14.13)."""
+
+
+class SourcedValue(_Doc):
+    value: Text
+    source: Text
+
+
+class CollectionPeriod(_Doc):
+    """``value`` is None when the authors do not give a period; otherwise a source is required."""
+
+    value: Text | None
+    author_source: Text | None
+
+    @model_validator(mode="after")
+    def _source_for_value(self) -> CollectionPeriod:
+        if self.value is not None and self.author_source is None:
+            raise ValueError("collection period value needs an author_source")
+        return self
+
+
+class InstructionSource(_Doc):
+    source: Text
+    parts_taken: Text
+
+
+class Instructions(_Doc):
+    kind: Literal["original", "reconstructed"]
+    summary: Text
+    author_source: Text | None
+    location: Text | None
+    sources: list[InstructionSource]
+
+    @model_validator(mode="after")
+    def _kind_rules(self) -> Instructions:
+        if self.kind == "reconstructed" and not self.sources:
+            raise ValueError("reconstructed instructions need a non-empty source list")
+        if self.kind == "original" and self.location is None:
+            raise ValueError("original instructions need a location")
+        return self
+
+
+class Annotators(_Doc):
+    description: Text
+    reported_count: Annotated[int, Field(strict=True, ge=0)] | None
+    author_source: Text
+
+
+class Acknowledgement(_Doc):
+    on: Text
+    by: Text
+
+
+class Uncertainty(_Doc):
+    id: Text
+    item: Text
+    text: Text
+    acknowledged: Acknowledgement | None
+
+
+class AuthorFigure(_Doc):
+    figure_id: Text
+    value: int | float
+    unit: Text
+    version: Text
+    author_source: Text
+    definition_status: Literal["checked", "definition_unchecked"]
+
+
+class HumanReasons(_Doc):
+    state: Literal["exist", "do_not_exist", "unconfirmed"]
+    author_source: Text
+
+
+class OwnerApproval(_Doc):
+    by: Text
+    date: Text
+    acknowledges_ids_not_anonymous: bool | None = None
+    """R18.9: the approval says pseudonymous worker IDs are not anonymous. None means not recorded, which counts as no."""
+    acknowledges_stable_ids_link_records: bool | None = None
+    """R18.9: the approval says stable worker IDs can link the records of one person. None means not recorded, which counts as no."""
+
+
+class WorkerIdBasis(_Doc):
+    author_source: Text
+    location: Text
+    id_classification: IdClassification = "unknown"
+    """How the documentation classifies the IDs. Only pseudonymous and non_identifying can support the committed route. unknown fails closed."""
+    licence_entry: Text
+    route: Literal["hash_only", "committed"]
+    owner_approval: OwnerApproval | None
+    committed_route_justification: Text | None = None
+    """R18.9: the specific justification of the committed route. May stay None for a hash-only record."""
+
+
+class GroupLevelDataset(_Doc):
+    statement: Literal["No usable individual worker IDs are available in the collected source files."]
+
+
+class TimingMeaning(_Doc):
+    field: Text
+    meaning: Text
+    unit: Text
+    author_source: Text
+
+
+class MissingReason(_Doc):
+    field: Text
+    reason: Text
+    author_source: Text
+
+
+class Statement(_Doc):
+    text: Text
+    author_source: Text
+
+
+class ScreenshotsSection(_Doc):
+    statement: Text
+    text_accessibility_condition: Text
+    author_source: Text
+
+
+class PublishedCount(_Doc):
+    figure_id: Text
+    value: int | float
+    unit: Text
+    version: Text
+    author_source: Text
+    definition_status: Literal["checked", "definition_unchecked"]
+
+
+class DatasetRecord(_Doc):
+    dataset_id: Text
+    revision: Text
+    release_date: SourcedValue
+    collection_period: CollectionPeriod
+    instructions: Instructions
+    annotators: Annotators
+    uncertainties: list[Uncertainty]
+    author_figures: list[AuthorFigure]
+    licence_entries: Annotated[list[LicenceEntry], Field(min_length=1)]
+    human_reasons: HumanReasons
+    worker_id_basis: WorkerIdBasis | GroupLevelDataset
+    timing: list[TimingMeaning]
+    missing_reasons: list[MissingReason]
+    required_output_labels: list[Text]
+    strata_forbidden: list[Text] = Field(default_factory=list)
+    revision_note: Text | None = None
+    released_subset: Statement | None = None
+    gold_definition: Statement | None = None
+    author_split: Statement | None = None
+    screenshots: ScreenshotsSection | None = None
+    counts: list[PublishedCount] | None = None
+
+    @field_validator("dataset_id")
+    @classmethod
+    def _dataset_id(cls, value: str) -> str:
+        return check_dataset_id(value)
+
+
+# ---------------------------------------------------------------- Scope_Decision
+
+
+class ScopeApproval(_Doc):
+    by: Text
+    date: Text
+
+
+class ScopeFile(_Doc):
+    path: Text
+    role: Literal["collect", "exclude"]
+    group: Text
+    format: Text
+    delimiter: Text | None
+    licence_entries: list[Text]
+    approval_required_for_download: bool
+    approval: ScopeApproval | None
+    reason: Text | None
+
+    @model_validator(mode="after")
+    def _role_rules(self) -> ScopeFile:
+        if self.role == "exclude" and self.reason is None:
+            raise ValueError(f"excluded file {self.path!r} needs a reason")
+        if self.role == "collect" and not self.licence_entries:
+            raise ValueError(f"collected file {self.path!r} needs at least one licence entry")
+        return self
+
+
+class ScopeDecision(_Doc):
+    scope_version: Text
+    source_type: Text
+    files: Annotated[list[ScopeFile], Field(min_length=1)]
+    audio_policy: Text | None = None
+
+
+# ---------------------------------------------------------------- Pin_File
+
+
+class PinIdentifier(_Doc):
+    type: Literal["lfs_sha256", "git_blob_id", "xet_hash", "author_sha256_file"]
+    value: Text
+
+
+class Unclassified(_Doc):
+    kind: Text
+    value: Text
+
+
+class PinEntry(_Doc):
+    path: Text
+    url: Text
+    size: Annotated[int, Field(strict=True, ge=0)]
+    sha256: Sha256Hex
+    sha256_label: Literal["computed_by_download", "lfs_sha256", "author_sha256_file"]
+    identifiers: list[PinIdentifier]
+    unclassified: list[Unclassified] = Field(default_factory=list)
+    url_check: Literal["no_query", "query_confirmed_by_owner"]
+    revision: Text
+
+
+class PinCapture(_Doc):
+    captured_at_utc: Text
+    tool_revision: Text
+    captured_by: Text
+
+
+class PinApproval(_Doc):
+    by: Text | None
+    date: Text | None
+    approved_revision: Text | None
+    confirmed_query_urls: list[Text]
+
+
+class PinFile(_Doc):
+    pin_version: Text
+    scope_version: Text
+    status: Literal["proposed", "approved"]
+    revision_kind: Literal["commit", "doi", "content_pinned"]
+    revision: Text
+    manifest_format: Literal["snapshot-manifest-v1"] | None = None
+    revision_note: Text | None = None
+    capture: PinCapture
+    approval: PinApproval
+    entries: list[PinEntry]
+
+    @model_validator(mode="after")
+    def _kind_and_status_rules(self) -> PinFile:
+        pinned = self.revision_kind == "content_pinned"
+        if pinned and (self.manifest_format is None or self.revision_note is None):
+            raise ValueError("a content_pinned Pin_File needs manifest_format and revision_note")
+        if not pinned and self.manifest_format is not None:
+            raise ValueError("manifest_format appears only for content_pinned")
+        approval = (self.approval.by, self.approval.date, self.approval.approved_revision)
+        if self.status == "proposed" and any(v is not None for v in approval):
+            raise ValueError("a proposed Pin_File keeps approval by, date and approved_revision null")
+        if self.status == "approved" and any(v is None for v in approval):
+            raise ValueError("an approved Pin_File needs approval by, date and approved_revision")
+        return self
+
+
+# ---------------------------------------------------------------- plans
+
+
+class EligibleRule(_Doc):
+    require_fields: list[Text]
+
+
+class TaskSamplePlan(_Doc):
+    seed: Seed
+    sample_size: Annotated[int, Field(strict=True, ge=0)]
+    strata_fields: list[Text]
+    eligible_rule: EligibleRule
+    allocation: Text
+    development_splits: list[Text]
+
+
+class PerGroup(_Doc):
+    low: Annotated[int, Field(strict=True, ge=0)]
+    medium: Annotated[int, Field(strict=True, ge=0)]
+    high: Annotated[int, Field(strict=True, ge=0)]
+
+
+class WorkerSamplePlan(_Doc):
+    seed: Seed
+    per_group: PerGroup
+
+
+class SamplingVolumeRule(_Doc):
+    kind: Text
+    low_max: int | float | None
+    medium_max: int | float | None
+    tie_rule: Text
+
+
+class FinalComparisonPlan(_Doc):
+    enabled: bool
+    final_splits: list[Text]
+
+
+def _check_version(value: str, prefix: str) -> str:
+    check_plan_version(value)
+    if not value.startswith(prefix):
+        raise ValueError(f"plan version {value!r} must start with {prefix!r}")
+    return value
+
+
+class SamplingPlan(_Doc):
+    plan_kind: Literal["sampling"]
+    plan_version: Text
+    dataset_id: Text
+    method: Text
+    task_sample: TaskSamplePlan
+    worker_sample: WorkerSamplePlan
+    volume_group_rule: SamplingVolumeRule
+    final_comparison_sample: FinalComparisonPlan
+
+    @field_validator("plan_version")
+    @classmethod
+    def _version(cls, value: str) -> str:
+        return _check_version(value, "sampling-")
+
+    @field_validator("dataset_id")
+    @classmethod
+    def _dataset_id(cls, value: str) -> str:
+        return check_dataset_id(value)
+
+
+class SplitVolumeRule(_Doc):
+    kind: Text
+    tie_rule: Text
+
+
+class SplitPlan(_Doc):
+    plan_kind: Literal["split"]
+    plan_version: Text
+    dataset_id: Text
+    method: Text
+    seed: Seed
+    sampling_plan_version: Text
+    volume_group_rule: SplitVolumeRule
+    odd_count_rule: Text
+
+    @field_validator("plan_version")
+    @classmethod
+    def _version(cls, value: str) -> str:
+        return _check_version(value, "split-")
+
+    @field_validator("sampling_plan_version")
+    @classmethod
+    def _sampling_version(cls, value: str) -> str:
+        return _check_version(value, "sampling-")
+
+    @field_validator("dataset_id")
+    @classmethod
+    def _dataset_id(cls, value: str) -> str:
+        return check_dataset_id(value)
+
+
+# ---------------------------------------------------------------- generation records
+
+
+class GenerationEntry(_Doc):
+    file: FileName
+    sha256: Sha256Hex
+    seed: Seed
+
+
+class _GenerationRecord(_Doc):
+    """Shared shape of the three records. It has no worker ID field."""
+
+    schema_version: Literal[1]
+    dataset_id: Text
+    plan_version: Text
+    plan_sha256: Sha256Hex
+    generation_base_revision: Text
+    generated_at_utc: UtcTime
+    entries: Annotated[list[GenerationEntry], Field(min_length=1)]
+
+    @field_validator("plan_version")
+    @classmethod
+    def _version(cls, value: str) -> str:
+        return check_plan_version(value)
+
+    @field_validator("dataset_id")
+    @classmethod
+    def _dataset_id(cls, value: str) -> str:
+        return check_dataset_id(value)
+
+
+class HashRecord(_GenerationRecord):
+    pass
+
+
+class SplitGenerationRecord(_GenerationRecord):
+    pass
+
+
+class SampleGenerationRecord(_GenerationRecord):
+    pass
+
+
+# ---------------------------------------------------------------- JSON writer and reader
+
+DocT = TypeVar("DocT", bound=BaseModel)
+
+
+class DocumentError(ValueError):
+    """A document file cannot be read: the message names the file and the problem."""
+
+
+def dumps_document(model: BaseModel) -> str:
+    """Canonical JSON text: sorted keys, 2-space indent, LF, trailing newline."""
+    data = model.model_dump(mode="json")
+    return json.dumps(data, sort_keys=True, indent=2, ensure_ascii=False) + "\n"
+
+
+def write_document(path: Path, model: BaseModel) -> None:
+    """Write ``model`` as UTF-8 (no BOM) atomically, creating the parent folder."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    write_bytes_atomic(path, dumps_document(model).encode("utf-8"))
+
+
+def _reject_constant(name: str) -> object:
+    raise ValueError(f"constant {name} is not valid JSON")
+
+
+def _describe_error(error: ValidationError) -> str:
+    parts: list[str] = []
+    for item in error.errors():
+        where = ".".join(str(p) for p in item["loc"]) or "document"
+        kind = {"missing": "missing section or field", "extra_forbidden": "unknown field"}.get(item["type"], "invalid value")
+        parts.append(f"{kind} '{where}': {item['msg']}")
+    return "; ".join(parts)
+
+
+def read_document(path: Path, model_type: type[DocT]) -> DocT:
+    """Read and validate one document, raising ``DocumentError`` that names ``path``."""
+    try:
+        text = path.read_bytes().decode("utf-8")
+    except (OSError, UnicodeDecodeError) as exc:
+        raise DocumentError(f"{path}: cannot read file: {exc}") from exc
+    try:
+        data = json.loads(text, parse_constant=_reject_constant)
+    except ValueError as exc:
+        raise DocumentError(f"{path}: invalid JSON: {exc}") from exc
+    try:
+        return model_type.model_validate(data)
+    except ValidationError as exc:
+        raise DocumentError(f"{path}: {_describe_error(exc)}") from exc
