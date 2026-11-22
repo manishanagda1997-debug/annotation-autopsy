@@ -37,7 +37,7 @@ Criteria that needed an explicit deliverable. Notation: Requirement.criterion. "
 | 17.1 | rule; 22.7 | `test_layout.py` |
 | 17.5 | rule; 22.8 | `test_function_hygiene.py` (annotations; `MAX_FUNCTION_STATEMENTS`, a default in a constant, no approval needed; unit tests of the coverage helpers on a synthetic project) and `scripts/check_function_coverage.py` (every in-scope function body runs in at least one test function; needs the `coverage` package approval in 22.8) |
 | 17.6 | rule; 24.10, 24.11, 6.12, n.1, n.6 | `docs/study_methods.md` and `test_methods_doc.py`; NOTICE credit approval A21; reconstruction sources in each Dataset_Record; review item in each load task |
-| 18.4 | 12.12 (run again in 13.10 to 19.12), 20.1 | `test_notice_entries.py`; the AgentRewardBench record never gets an entry |
+| 18.4 | 13.10 (creates the test; run again in 16.12, 12.12, 14.12, 15.12, 17.12, 18.14, 19.12 and 24.11), 20.1 | `test_notice_entries.py`; the AgentRewardBench record never gets an entry |
 | 18.6 | 2.1, 2.2, 11.1, n.2, n.12, 24.11 | the Approval line of each draft-presenting task states that a revised draft voids the earlier approval (22.4 already does) |
 | 18.7 | rule; 22.9, 27 | checklist: `git status --porcelain -- README.md` and `git diff --name-only HEAD -- README.md` print nothing |
 | 20.13 | 8.9, 8.12 | `test_splitter_refuses_dices350` in `test_splitting.py`; `test_dices_split_sizes_fixed` in `test_dices_split.py` |
@@ -67,6 +67,7 @@ Criteria that needed an explicit deliverable. Notation: Requirement.criterion. "
 | 4.19 | 5.10, 5.11, 5.13 | stream closure on every stop |
 | 4.20 | 5.9, 5.11, 5.13, 5.14 | Capture_Record, reserved suffixes, adoption, rollback |
 | 4.21 | 5.10, 5.11, 5.13, 5.14 | fake-network tests of (a) to (f) |
+| 4.22 | 5.14 | destination preflight before the fetch is built: every Raw_File, captured, Capture_Record and provenance destination of every restricted entry, any unsafe destination refuses the whole run with exit 3 before any fetch or write, per-file checks stay (R3.42); Property 44; `test_download_preflight.py`, `test_download_preflight_fs.py` |
 | 15.12 | 5.8, 5.10 | `urltext.py` imports only `urllib.parse`; scan unchanged |
 
 ## Rules for every task
@@ -79,7 +80,7 @@ Criteria that needed an explicit deliverable. Notation: Requirement.criterion. "
 - Run the full suite (`python -m pytest`) at each checkpoint. Do not edit `data/cohorts/dices350_cohorts.json`.
 - Group 5 amendment (tasks 5.8 to 5.16): tests use fake fetches, fake responses and fake redirect chains only, and the `no_real_network` guard stays in force. A test file may import `urllib.request` or `urllib.error` only if it is `tests/study/test_fetch_study.py` (the file already in the scan allow-list), because `tests/support/network_scan.py` is not edited. No install, no dependency change. `scripts/download_dices.py`, `tests/support/network_scan.py`, the approved hygiene-test change and `tasks.meta.json` are not edited. A dataset pin task (n.3) waits for 5.13, and a dataset download task (n.5) waits for 5.14; the wave table already respects this.
 - A gate listed on a task also blocks every task that depends on it. A dependent lists a gate only when it acts on it directly. "Blocks start" means the task cannot begin. "Blocks completion" means code and tests may be written but the task cannot be marked done or committed.
-- Ordering aid only: the NOTICE tasks of the dataset groups are chained so that no two tasks edit `NOTICE` in the same wave.
+- Ordering aid only: the NOTICE tasks of the dataset groups are chained so that no two tasks edit `NOTICE` in the same wave. The order for the vertical slice is PrivacyAlign (13.10) first, then JudgmentBench (16.12), then 12.12, 14.12, 15.12, 17.12, 18.14 and 19.12. 13.10 creates `tests/study/test_notice_entries.py`; every later NOTICE task only runs it.
 
 ## Dataset group shape (S1 to S12)
 
@@ -175,11 +176,11 @@ Tasks in one wave are independent. The same lists are in the Task Dependency Gra
 | 15 | 12.5, 13.5, 14.5, 15.5, 16.5, 17.5, 18.5, 19.5 |
 | 16 | 12.6, 13.6, 14.6, 15.6, 16.6, 17.6, 18.6, 19.6 |
 | 17 | 12.7, 12.8, 13.7, 13.8, 14.7, 14.8, 15.7, 15.8, 16.7, 16.8, 17.7, 17.8, 18.7, 19.7, 19.8 |
-| 18 | 12.9, 12.10, 12.12, 13.9, 14.9, 14.10, 15.9, 15.10, 16.9, 16.10, 17.9, 17.10, 18.8, 19.9, 19.10 |
-| 19 | 12.11, 13.10, 14.11, 15.11, 16.11, 17.11, 18.9, 19.11 |
-| 20 | 14.12, 18.10 |
-| 21 | 15.12, 18.11 |
-| 22 | 16.12, 18.12 |
+| 18 | 12.9, 12.10, 13.9, 13.10, 14.9, 14.10, 15.9, 15.10, 16.9, 16.10, 17.9, 17.10, 18.8, 19.9, 19.10 |
+| 19 | 12.11, 14.11, 15.11, 16.11, 16.12, 17.11, 18.9, 19.11 |
+| 20 | 12.12, 18.10 |
+| 21 | 14.12, 18.11 |
+| 22 | 15.12, 18.12 |
 | 23 | 17.12, 18.13 |
 | 24 | 18.14, 18.15 |
 | 25 | 19.12 |
@@ -219,7 +220,7 @@ Tasks in one wave are independent. The same lists are in the Task Dependency Gra
     - Depends on: 1.2
     - Gates: none
     - Approval: none
-    - Create `tests/study/test_notice_and_docs_unchanged.py`: SHA-256 of `data/demo_guideline/demo_safety_guideline_v1.md` and `dices_field_mapping.md`, of `data/cohorts/dices350_cohorts.json` and the DICES evidence files, and the text of the DICES section of `NOTICE` (copied from the current file). Fixture-free, runs always.
+    - Create `tests/study/test_notice_and_docs_unchanged.py`: SHA-256 of `data/demo_guideline/demo_safety_guideline_v1.md` and `dices_field_mapping.md`, of `data/cohorts/dices350_cohorts.json` and the DICES evidence files, and the original `NOTICE` as an immutable byte prefix (a fixed byte length and a fixed SHA-256, never computed from the current file). The test enforces that the original NOTICE bytes stay unchanged and that new entries are only appended after them. Fixture-free, runs always.
     - Done: the test passes now and fails if any of these changes.
     - _Requirements: 17.3, 17.4, 18.8_
 
@@ -842,7 +843,7 @@ Tasks in one wave are independent. The same lists are in the Task Dependency Gra
     - Depends on: 5.5, 6.12, 8.8, 9.1, 9.3
     - Gates: none
     - Approval: none
-    - Extend `tests/support/study_scans.py` and create `tests/study/test_static_scans.py` (C14): network imports only in the two allowed scripts, AI libraries, `.env`, held-out name (built from two parts), image libraries over `src/`, `scripts/`, `tests/`, archive libraries other than `tarfile`, record names and `read_record` use, simulator isolation, no import of `simulation.video` from core modules, timing column names, writers of governed documents, no `--raw-dir`-style option or `data/raw/` environment variable in study scripts, scripts call `check_path_set`, then `ensure_anchor`, then the URL check. Each scan has a planted-violation self-test.
+    - Extend `tests/support/study_scans.py` and create `tests/study/test_static_scans.py` (C14): network imports only in the two allowed scripts, AI libraries, `.env`, held-out name (built from two parts), image libraries over `src/`, `scripts/`, `tests/`, archive libraries other than `tarfile`, record names and `read_record` use, simulator isolation, no import of `simulation.video` from core modules, timing column names, writers of governed documents, no `--raw-dir`-style option or `data/raw/` environment variable in study scripts, scripts call `check_path_set`, then the URL checks and the other gates, and `ensure_anchor` last, after every gate (design D24, R3.40; group 5 decision). Each scan has a planted-violation self-test.
     - _Requirements: 5.10, 7.5, 12.27, 13.14, 15.1 to 15.11, 19.1, 23.18, 23.23, 23.29, 3.40_
   - [x] 9.6 Freeze_Record format check
     - Depends on: 3.1
@@ -947,10 +948,10 @@ Tasks in one wave are independent. The same lists are in the Task Dependency Gra
     - Approval: optional: same as 12.10
     - _Requirements: 20.1 to 20.8, 20.22, 20.27, 20.28_
   - [ ] 12.12 CrowdSpeech S12: NOTICE draft approval
-    - Depends on: 12.7
+    - Depends on: 12.7, 16.12
     - Gates: G5 (licence must be confirmed)
-    - Approval: APPROVAL REQUIRED: full NOTICE draft (source, Revision, licence, attribution, changes); where: before `NOTICE` is edited; DICES section unchanged. A requested change means a REVISED draft is shown and any earlier approval is void (R18.6). No entry is drafted for a dataset whose Licence_Status is `unconfirmed` or `blocked` (R18.4).
-    - Create `tests/study/test_notice_entries.py` (R18.4): for every committed Dataset_Record whose covering Licence_Entry is not `confirmed`, `NOTICE` holds no entry naming that dataset (by Dataset_ID or name); the committed `agentrewardbench` record (`blocked`) never has one. The test passes before any entry exists and is run again after every NOTICE edit (13.10, 14.12, 15.12, 16.12, 17.12, 18.14, 19.12). It checks entries by dataset name text only.
+    - Approval: APPROVAL REQUIRED: full NOTICE draft (source, Revision, licence, attribution, changes); where: before `NOTICE` is edited; the original NOTICE bytes stay unchanged and the new entry is only appended after them. A requested change means a REVISED draft is shown and any earlier approval is void (R18.6). No entry is drafted for a dataset whose Licence_Status is `unconfirmed` or `blocked` (R18.4).
+    - After the edit, run `tests/study/test_notice_entries.py` (created in 13.10, not created here) and `tests/study/test_notice_and_docs_unchanged.py`. The second test enforces that the original NOTICE bytes stay unchanged and that new entries are only appended after them.
     - _Requirements: 18.2, 18.3, 18.4, 18.6, 18.8_
 
 - [ ] 13. PrivacyAlign (group-level, author split, Final_Comparison_Sample)
@@ -1007,10 +1008,11 @@ Tasks in one wave are independent. The same lists are in the Task Dependency Gra
     - Approval: APPROVAL REQUIRED: commit of `plans/sampling-v1/` and the generated files; where: plan committed before the run
     - One generator run writes both samples and the Sample_Generation_Record. No worker tasks: the worker scripts report the Group_Level_Dataset statement. Test items never enter the development sample, both counts are reported if the test count differs from the author figure. No comparison is run (Freeze_Record is a later stage, G10).
     - _Requirements: 11.13, 12.8, 20.10, 25.5, 25.13, 25.16, 25.17, 25.22, 25.26_
-  - [ ] 13.10 PrivacyAlign S12: NOTICE draft approval
-    - Depends on: 12.12, 13.7
+  - [ ] 13.10 PrivacyAlign S12: NOTICE draft approval (first NOTICE task of the dataset groups)
+    - Depends on: 13.7
     - Gates: G5 (licence must be confirmed)
-    - Approval: APPROVAL REQUIRED: NOTICE draft; where: before `NOTICE` is edited. A requested change means a REVISED draft is shown and any earlier approval is void (R18.6). No entry for a dataset whose Licence_Status is `unconfirmed` or `blocked` (R18.4); run `test_notice_entries.py` after the edit.
+    - Approval: APPROVAL REQUIRED: NOTICE draft; where: before `NOTICE` is edited. A requested change means a REVISED draft is shown and any earlier approval is void (R18.6). No entry for a dataset whose Licence_Status is `unconfirmed` or `blocked` (R18.4); run `test_notice_entries.py` and `test_notice_and_docs_unchanged.py` after the edit. The second test enforces that the original NOTICE bytes stay unchanged and that new entries are only appended after them.
+    - Create `tests/study/test_notice_entries.py` (R18.4) before the first NOTICE edit: for every committed Dataset_Record whose covering Licence_Entry is not `confirmed`, `NOTICE` holds no entry naming that dataset (by Dataset_ID or name); the committed `agentrewardbench` record (`blocked`) never has one. The test passes before any entry exists and is run again after every later NOTICE edit (16.12, 12.12, 14.12, 15.12, 17.12, 18.14, 19.12, 24.11). It checks entries by dataset name text only.
     - _Requirements: 18.2, 18.3, 18.4, 18.6, 18.8_
   - [ ] 13.11 PrivacyAlign: Final_Comparison_Sample separation tests
     - Depends on: 13.1, 8.14
@@ -1085,9 +1087,9 @@ Tasks in one wave are independent. The same lists are in the Task Dependency Gra
     - Approval: optional: same as 14.10
     - _Requirements: 20.1 to 20.8, 20.22, 20.28_
   - [ ] 14.12 GoEmotions S12: NOTICE draft approval
-    - Depends on: 13.10, 14.7
+    - Depends on: 12.12, 14.7
     - Gates: G5 (licence must be confirmed)
-    - Approval: APPROVAL REQUIRED: NOTICE draft stating the Revision is a project snapshot, not an official release; where: before `NOTICE` is edited. A requested change means a REVISED draft is shown and any earlier approval is void (R18.6). No entry for a dataset whose Licence_Status is `unconfirmed` or `blocked` (R18.4); run `test_notice_entries.py` after the edit.
+    - Approval: APPROVAL REQUIRED: NOTICE draft stating the Revision is a project snapshot, not an official release; where: before `NOTICE` is edited. A requested change means a REVISED draft is shown and any earlier approval is void (R18.6). No entry for a dataset whose Licence_Status is `unconfirmed` or `blocked` (R18.4); run `test_notice_entries.py` and `test_notice_and_docs_unchanged.py` after the edit. The second test enforces that the original NOTICE bytes stay unchanged and that new entries are only appended after them.
     - _Requirements: 3.15, 18.2, 18.3, 18.4, 18.6, 18.8_
 
 - [ ] 15. Summarize from Feedback (content_pinned, two licences)
@@ -1156,7 +1158,7 @@ Tasks in one wave are independent. The same lists are in the Task Dependency Gra
   - [ ] 15.12 Summarize S12: NOTICE draft approval
     - Depends on: 14.12, 15.7
     - Gates: G5 (licence must be confirmed)
-    - Approval: APPROVAL REQUIRED: NOTICE draft with both licences and the snapshot wording; where: before `NOTICE` is edited. A requested change means a REVISED draft is shown and any earlier approval is void (R18.6). No entry unless every covering Licence_Entry is `confirmed` (R18.4); run `test_notice_entries.py` after the edit.
+    - Approval: APPROVAL REQUIRED: NOTICE draft with both licences and the snapshot wording; where: before `NOTICE` is edited. A requested change means a REVISED draft is shown and any earlier approval is void (R18.6). No entry unless every covering Licence_Entry is `confirmed` (R18.4); run `test_notice_entries.py` and `test_notice_and_docs_unchanged.py` after the edit. The second test enforces that the original NOTICE bytes stay unchanged and that new entries are only appended after them.
     - _Requirements: 3.15, 18.2, 18.3, 18.4, 18.6, 18.8_
 
 - [ ] 16. JudgmentBench (CRLF CSV, research-only annotators, model evaluations, timing)
@@ -1222,10 +1224,10 @@ Tasks in one wave are independent. The same lists are in the Task Dependency Gra
     - Gates: G13 (blocks start); G4 (committed-route branch only)
     - Approval: optional: same as 16.10
     - _Requirements: 20.1 to 20.8, 20.22, 20.28_
-  - [ ] 16.12 JudgmentBench S12: NOTICE draft approval
-    - Depends on: 15.12, 16.7
+  - [ ] 16.12 JudgmentBench S12: NOTICE draft approval (second NOTICE task of the dataset groups)
+    - Depends on: 13.10, 16.7
     - Gates: G5 (licence must be confirmed)
-    - Approval: APPROVAL REQUIRED: NOTICE draft; where: before `NOTICE` is edited. A requested change means a REVISED draft is shown and any earlier approval is void (R18.6). No entry for a dataset whose Licence_Status is `unconfirmed` or `blocked` (R18.4); run `test_notice_entries.py` after the edit.
+    - Approval: APPROVAL REQUIRED: NOTICE draft; where: before `NOTICE` is edited. A requested change means a REVISED draft is shown and any earlier approval is void (R18.6). No entry for a dataset whose Licence_Status is `unconfirmed` or `blocked` (R18.4); run `test_notice_entries.py` and `test_notice_and_docs_unchanged.py` after the edit. The second test enforces that the original NOTICE bytes stay unchanged and that new entries are only appended after them.
     - _Requirements: 18.2, 18.3, 18.4, 18.6, 18.8_
   - [ ] 16.13 JudgmentBench: record the PDF exclusion
     - Depends on: 16.3
@@ -1299,9 +1301,9 @@ Tasks in one wave are independent. The same lists are in the Task Dependency Gra
     - Approval: optional: same as 17.10. Applies only if IDs exist; otherwise report Group_Level_Dataset.
     - _Requirements: 20.10, 22.6_
   - [ ] 17.12 HelpSteer3 S12: NOTICE draft approval
-    - Depends on: 16.12, 17.7
+    - Depends on: 15.12, 17.7
     - Gates: G5 (licence must be confirmed)
-    - Approval: APPROVAL REQUIRED: NOTICE draft; where: before `NOTICE` is edited. A requested change means a REVISED draft is shown and any earlier approval is void (R18.6). No entry for a dataset whose Licence_Status is `unconfirmed` or `blocked` (R18.4); run `test_notice_entries.py` after the edit.
+    - Approval: APPROVAL REQUIRED: NOTICE draft; where: before `NOTICE` is edited. A requested change means a REVISED draft is shown and any earlier approval is void (R18.6). No entry for a dataset whose Licence_Status is `unconfirmed` or `blocked` (R18.4); run `test_notice_entries.py` and `test_notice_and_docs_unchanged.py` after the edit. The second test enforces that the original NOTICE bytes stay unchanged and that new entries are only appended after them.
     - _Requirements: 18.2, 18.3, 18.4, 18.6, 18.8_
 
 - [ ] 18. MobileJudgeBench (group-level, tar archives, size approval)
@@ -1384,7 +1386,7 @@ Tasks in one wave are independent. The same lists are in the Task Dependency Gra
   - [ ] 18.14 MobileJudgeBench S12: NOTICE draft approval
     - Depends on: 17.12, 18.13
     - Gates: G5 (licence must be confirmed)
-    - Approval: APPROVAL REQUIRED: NOTICE draft; where: before `NOTICE` is edited. A requested change means a REVISED draft is shown and any earlier approval is void (R18.6). No entry for a dataset whose Licence_Status is `unconfirmed` or `blocked` (R18.4); run `test_notice_entries.py` after the edit.
+    - Approval: APPROVAL REQUIRED: NOTICE draft; where: before `NOTICE` is edited. A requested change means a REVISED draft is shown and any earlier approval is void (R18.6). No entry for a dataset whose Licence_Status is `unconfirmed` or `blocked` (R18.4); run `test_notice_entries.py` and `test_notice_and_docs_unchanged.py` after the edit. The second test enforces that the original NOTICE bytes stay unchanged and that new entries are only appended after them.
     - _Requirements: 18.2, 18.3, 18.4, 18.6, 18.8_
   - [ ] 18.15 MobileJudgeBench: no image library and no image processing in the pipeline
     - Depends on: 18.13, 9.5
@@ -1463,7 +1465,7 @@ Tasks in one wave are independent. The same lists are in the Task Dependency Gra
   - [ ] 19.12 MHS S12: NOTICE draft approval
     - Depends on: 18.14, 19.7
     - Gates: G5 (licence must be confirmed)
-    - Approval: APPROVAL REQUIRED: NOTICE draft; where: before `NOTICE` is edited. A requested change means a REVISED draft is shown and any earlier approval is void (R18.6). No entry for a dataset whose Licence_Status is `unconfirmed` or `blocked` (R18.4); run `test_notice_entries.py` after the edit.
+    - Approval: APPROVAL REQUIRED: NOTICE draft; where: before `NOTICE` is edited. A requested change means a REVISED draft is shown and any earlier approval is void (R18.6). No entry for a dataset whose Licence_Status is `unconfirmed` or `blocked` (R18.4); run `test_notice_entries.py` and `test_notice_and_docs_unchanged.py` after the edit. The second test enforces that the original NOTICE bytes stay unchanged and that new entries are only appended after them.
     - _Requirements: 18.2, 18.3, 18.4, 18.6, 18.8_
 
 - [ ] 20. AgentRewardBench (blocked, no collection)
@@ -1474,7 +1476,7 @@ Tasks in one wave are independent. The same lists are in the Task Dependency Gra
     - Depends on: 3.2, 3.4, 10
     - Gates: G5 (stays `blocked`; no later task depends on it)
     - Approval: APPROVAL REQUIRED: commit of `data/study_datasets/agentrewardbench/dataset_record.json` and `scope_decision.json`; where: after the owner reads them
-    - Create the Dataset_Record with one `blocked` Licence_Entry (research-only terms are not permission) and a Scope_Decision with nothing in `collect`. Create `tests/study/test_agentrewardbench_blocked.py`: runs the real committed record through `gate_files` and `download_study.py` with a fetch that fails the test when called; the download is refused. No Field_Mapping, catalogue, pin or download. This dataset never gets a NOTICE entry (R18.4): `tests/study/test_notice_entries.py` (created in 12.12) covers it while the entry stays `blocked`.
+    - Create the Dataset_Record with one `blocked` Licence_Entry (research-only terms are not permission) and a Scope_Decision with nothing in `collect`. Create `tests/study/test_agentrewardbench_blocked.py`: runs the real committed record through `gate_files` and `download_study.py` with a fetch that fails the test when called; the download is refused. No Field_Mapping, catalogue, pin or download. This dataset never gets a NOTICE entry (R18.4): `tests/study/test_notice_entries.py` (created in 13.10) covers it while the entry stays `blocked`.
     - _Requirements: 1.6, 1.7, 1.11, 2.1, 18.4_
 
 - [ ] 21. Checkpoint - Dataset collection complete
@@ -1637,8 +1639,8 @@ Tasks in one wave are independent. The same lists are in the Task Dependency Gra
   - [ ] 24.11 Approval: NOTICE credit for the research methods
     - Depends on: 24.10
     - Gates: none
-    - Approval: APPROVAL REQUIRED: the exact NOTICE credit text for the papers and dataset cards behind `docs/study_methods.md`, and its location; where: show the draft in chat, stop, edit `NOTICE` only after an explicit yes (like the dataset drafts, R18.2, R18.3, `tech.md`); a requested change means a REVISED draft is shown and any earlier approval is void (R18.6); the DICES section of `NOTICE` stays unchanged
-    - After approval, apply only the approved text to `NOTICE` and run `tests/study/test_notice_and_docs_unchanged.py` and `tests/study/test_notice_entries.py`.
+    - Approval: APPROVAL REQUIRED: the exact NOTICE credit text for the papers and dataset cards behind `docs/study_methods.md`, and its location; where: show the draft in chat, stop, edit `NOTICE` only after an explicit yes (like the dataset drafts, R18.2, R18.3, `tech.md`); a requested change means a REVISED draft is shown and any earlier approval is void (R18.6); the original NOTICE bytes stay unchanged and the new credit is only appended after them
+    - After approval, apply only the approved text to `NOTICE`, appended after the existing text, and run `tests/study/test_notice_and_docs_unchanged.py` and `tests/study/test_notice_entries.py`. The first test enforces that the original NOTICE bytes stay unchanged and that new entries are only appended after them.
     - _Requirements: 17.6, 18.2, 18.3, 18.6, 18.8_
 
 - [ ] 25. Checkpoint - Simulator
@@ -1755,11 +1757,11 @@ Every new or changed criterion of the amendment appears in at least one task. "M
     { "id": 15, "tasks": ["12.5", "13.5", "14.5", "15.5", "16.5", "17.5", "18.5", "19.5"] },
     { "id": 16, "tasks": ["12.6", "13.6", "14.6", "15.6", "16.6", "17.6", "18.6", "19.6"] },
     { "id": 17, "tasks": ["12.7", "12.8", "13.7", "13.8", "14.7", "14.8", "15.7", "15.8", "16.7", "16.8", "17.7", "17.8", "18.7", "19.7", "19.8"] },
-    { "id": 18, "tasks": ["12.9", "12.10", "12.12", "13.9", "14.9", "14.10", "15.9", "15.10", "16.9", "16.10", "17.9", "17.10", "18.8", "19.9", "19.10"] },
-    { "id": 19, "tasks": ["12.11", "13.10", "14.11", "15.11", "16.11", "17.11", "18.9", "19.11"] },
-    { "id": 20, "tasks": ["14.12", "18.10"] },
-    { "id": 21, "tasks": ["15.12", "18.11"] },
-    { "id": 22, "tasks": ["16.12", "18.12"] },
+    { "id": 18, "tasks": ["12.9", "12.10", "13.9", "13.10", "14.9", "14.10", "15.9", "15.10", "16.9", "16.10", "17.9", "17.10", "18.8", "19.9", "19.10"] },
+    { "id": 19, "tasks": ["12.11", "14.11", "15.11", "16.11", "16.12", "17.11", "18.9", "19.11"] },
+    { "id": 20, "tasks": ["12.12", "18.10"] },
+    { "id": 21, "tasks": ["14.12", "18.11"] },
+    { "id": 22, "tasks": ["15.12", "18.12"] },
     { "id": 23, "tasks": ["17.12", "18.13"] },
     { "id": 24, "tasks": ["18.14", "18.15"] },
     { "id": 25, "tasks": ["19.12"] },

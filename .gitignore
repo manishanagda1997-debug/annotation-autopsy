@@ -14,6 +14,8 @@ __pycache__/
 data/raw/
 data/processed/
 data/simulated/generated/
+# Sources_File of pin_study.py: pin-time input, kept uncommitted by default (R3.53)
+data/study_datasets/*/pin_sources.json
 
 # System files
 Thumbs.db
@@ -21,4 +23,4 @@ Thumbs.db
 
 # Held-out benchmark, never stored in the repository
 autopsy-heldout/
-data/study_datasets/*/pin_sources.json
+.kiro/specs/*/tasks.meta.json
