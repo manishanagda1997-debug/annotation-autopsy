@@ -478,11 +478,11 @@ Tasks in one wave are independent. The same lists are in the Task Dependency Gra
     - Ensure all tests pass, ask the user if questions arise. Propose a commit of the group 5 files by name (no `git add -A`) and wait for a yes.
     - **Validates: Requirements 1.4, 1.12, 1.13, 3.36, 3.37, 3.42, 3.40, 3.43, 3.44, 3.45, 3.46, 3.47, 3.48, 3.49, 3.50, 3.51, 3.52, 3.53, 4.4, 4.8, 4.15, 4.16, 4.17, 4.18, 4.19, 4.20, 4.21, 15.12** (verification, no new behaviour)
 
-- [ ] 6. Field mapping, readers, tables, timing and loader
+- [x] 6. Field mapping, readers, tables, timing and loader
   - Depends on: 2.1, 3.1
   - Gates: G8-C2 (blocks completion of the tasks that import `classes.py`)
   - Approval: none
-  - [ ] 6.1 Field class constants and mapping reader
+  - [x] 6.1 Field class constants and mapping reader
     - Depends on: 2.1, 3.1
     - Gates: G8-C2 (blocks completion: `classes.py` spells the plain `"research_only"` literal)
     - Approval: none (G8-C2 approval is task 2.1)
@@ -490,14 +490,14 @@ Tasks in one wave are independent. The same lists are in the Task Dependency Gra
     - Tested by: `tests/study/test_field_mapping.py` (unknown or absent column, derived rules, dropped needs a reason, Missing_Code_Note required, human-reason target needs a source).
     - Named test `test_derived_columns_rules` in the same file, with a Synthetic_Fixture that has `derived` true columns. It fails if a mapping entry has no `derived` value, if an entry with `derived` true has Field_Class `shared`, or if `derived` is accepted as a Field_Class. The value-level part (a derived value never appears in the Shared_Table label value) needs the loader and is `test_derived_values_not_in_label_value` in task 6.12.
     - _Requirements: 5.1 to 5.5, 5.14, 5.15, 7.3, 9.3, 21.1, 21.2_
-  - [ ] 6.2 Write property test for mapping rules
+  - [x] 6.2 Write property test for mapping rules
     - Depends on: 6.1
     - Gates: G8-C2 (blocks completion)
     - Approval: none
     - **Property 8: Field_Mapping rules**
     - File `tests/study/test_field_mapping.py`.
     - **Validates: Requirements 5.1, 5.2, 5.5, 5.15, 25.15**
-  - [ ] 6.3 Write property test for missing codes and worker ID usability
+  - [x] 6.3 Write property test for missing codes and worker ID usability
     - Depends on: 6.1
     - Gates: G8-C2 (blocks completion)
     - Approval: none
@@ -505,63 +505,63 @@ Tasks in one wave are independent. The same lists are in the Task Dependency Gra
     - **Property 5: Missing codes convert exactly**
     - File `tests/study/test_missing_codes.py`.
     - **Validates: Requirements 5.15, 5.16, 9.4, 9.11, 20.19**
-  - [ ] 6.4 Write property test for the demographic vocabulary
+  - [x] 6.4 Write property test for the demographic vocabulary
     - Depends on: 6.1
     - Gates: G8-C2 (blocks completion)
     - Approval: none
     - Create `tests/support/study_demographic_vocab.py` (explicit names plus the annotator-prefix pattern) and `tests/study/test_demographic_vocab.py` (regression: `annotator_race` flagged, `target_race` not; a flagged column must be research-only).
     - **Property 10: Demographic vocabulary is annotator-scoped**
     - **Validates: Requirements 5.4, 5.13**
-  - [ ] 6.5 Tabular readers
+  - [x] 6.5 Tabular readers
     - Depends on: 1.2
     - Gates: none
     - Approval: none
     - Create `ingest/study/tabular.py`: `read_header_line`, `read_records` (delimiter-aware, strict, CRLF-safe), `read_json_records` (exact number text, nested values as compact JSON text).
     - Tested by: `tests/study/test_tabular.py` and `tests/study/test_crlf_and_tsv.py` (CRLF fixture with an embedded CRLF in a quoted cell, TSV, JSONL, header-with-colon names, empty or unreadable file).
     - _Requirements: 9.1 to 9.3, 9.5, 9.6, 9.9, 9.10_
-  - [ ] 6.6 Write property test for text-only loading
+  - [x] 6.6 Write property test for text-only loading
     - Depends on: 6.5
     - Gates: none
     - Approval: none
     - **Property 6: Text-only loading preserves cells**
     - File `tests/study/test_tabular.py`.
     - **Validates: Requirements 6.11, 9.1, 9.4, 9.5, 9.9**
-  - [ ] 6.7 Table writer and reader
+  - [x] 6.7 Table writer and reader
     - Depends on: 1.2
     - Gates: none (earlier plan gated it on G8-C2 through an assumed `tables.py` import of `classes.py`; the design gives `tables.py` only table schemas, `StudyTableWriter/Reader` and simulated-record rejection, so no such import is established)
     - Approval: none
     - Create `ingest/study/tables.py`: Shared_Table and Linked_Table schemas, `write_table` and reader with `csv.QUOTE_NOTNULL`, atomic write through `write_atomic`, `SimulatedRecordError` for `SIM-`, `simulated_` and `is_simulated` (R13.6). The module imports neither `classes.py` nor `field_mapping.py` and does not spell the plain literal `research_only`; the loader (6.12) routes columns by Field_Class. If this module ever needs either, restore the G8-C2 gate here and on 6.8, 6.10 and 24.5.
     - Tested by: `tests/study/test_tables_missing_values.py` (None, empty, `0`, `NA`, `" na "`, no partial file after an injected write failure, Dataset_ID in every row). Tests use literal fixture rows and import no field class value.
     - _Requirements: 6.1, 6.2, 6.3, 6.6, 6.7, 6.12, 9.7, 9.8, 13.6_
-  - [ ] 6.8 Write property test for Missing_Value round trip
+  - [x] 6.8 Write property test for Missing_Value round trip
     - Depends on: 6.7
     - Gates: none (follows 6.7: the test uses literal row values, no `classes.py`)
     - Approval: none
     - **Property 4: Missing_Value round trip**
     - File `tests/study/test_tables_missing_values.py`.
     - **Validates: Requirements 6.6, 6.7, 6.10, 9.4**
-  - [ ] 6.9 Timing registry
+  - [x] 6.9 Timing registry
     - Depends on: 1.2
     - Gates: none
     - Approval: none
     - Create `ingest/study/timing.py`: `TimingMeaning`, `TimingSeries`, `MixedTimingError`, `timing_series`. Meaning key `<dataset_id>:<source_column>`.
     - Tested by: `tests/study/test_timing.py` (GoEmotions-shaped fixture gives no timing, submission-only fixture gives no timing, a mixed input raises).
     - _Requirements: 7.1 to 7.8_
-  - [ ] 6.10 Write property test for timing
+  - [x] 6.10 Write property test for timing
     - Depends on: 6.7, 6.9
     - Gates: none (follows 6.7: it uses table rows and `timing.py`, not `classes.py`)
     - Approval: none
     - **Property 13: Timing is never pooled**
     - File `tests/study/test_timing.py`; includes a static check that timing column names appear only in `tables.py`, `loader.py` and `timing.py`.
     - **Validates: Requirements 7.1, 7.2, 7.3, 7.4, 7.5, 7.7, 7.8**
-  - [ ] 6.11 Research-only reader
+  - [x] 6.11 Research-only reader
     - Depends on: 6.5, 6.7
     - Gates: G8-C2 (blocks completion: file name pattern and scan)
     - Approval: none
     - Create `research/study_attributes.py` with `read_study_attributes(path, dataset_id, expected_columns)` (header must equal `dataset_id`, `worker_id`, expected columns; text-only). The only reader of study research-only files.
     - Tested by: `tests/study/test_study_attributes.py` (header rule, text preservation, wrong header refused).
     - _Requirements: 5.6, 5.9_
-  - [ ] 6.12 Loader
+  - [x] 6.12 Loader
     - Depends on: 3.1, 6.1, 6.5, 6.7, 6.9, 6.11
     - Gates: G8-C2 (blocks completion)
     - Approval: none
@@ -569,42 +569,42 @@ Tasks in one wave are independent. The same lists are in the Task Dependency Gra
     - Tested by: `tests/study/test_loader.py` (failing header writes nothing, injected write failure leaves no partial file, one shared row per judgement, linked-table join key). Also `test_derived_values_not_in_label_value` (a fixture with `derived` true columns: none of their values appears in the Shared_Table label value, R5.14) and `test_processed_tables_identical` (R14.2, mechanism B: two separate output roots, byte comparison).
     - Review item (not testable): loader written from the paper, dataset card or README; no code copied from a repository without an open-source licence (R17.6).
     - _Requirements: 5.3, 5.6, 5.7, 5.14, 6.3, 8.1, 8.4, 8.6, 8.7, 9.1, 9.2, 9.5, 9.6, 9.7, 9.9, 9.11, 21.4, 21.5_
-  - [ ] 6.13 Write property test for header and mapping completeness
+  - [x] 6.13 Write property test for header and mapping completeness
     - Depends on: 6.12
     - Gates: G8-C2 (blocks completion)
     - Approval: none
     - **Property 7: Header and mapping completeness**
     - File `tests/study/test_loader.py`.
     - **Validates: Requirements 5.3, 9.1, 9.2, 9.10**
-  - [ ] 6.14 Write property test for demographic separation
+  - [x] 6.14 Write property test for demographic separation
     - Depends on: 6.12
     - Gates: G8-C2 (blocks completion)
     - Approval: none
     - **Property 9: Demographic fields never leave the research-only file**
     - File `tests/study/test_study_separation.py`; runs the pipeline into two separate output folders, with and without the research-only file.
     - **Validates: Requirements 5.6, 5.8, 5.11, 5.12**
-  - [ ] 6.15 Write property test for Worker_Key isolation
+  - [x] 6.15 Write property test for Worker_Key isolation
     - Depends on: 6.12
     - Gates: G8-C2 (blocks completion)
     - Approval: none
     - **Property 11: Worker_Keys never merge across datasets**
     - File `tests/study/test_worker_keys.py` (IDs with leading zeros, case, spaces, `NA`, and an ID shared by two datasets).
     - **Validates: Requirements 6.4, 6.5, 14.11, 14.18**
-  - [ ] 6.16 Write property test for model rows
+  - [x] 6.16 Write property test for model rows
     - Depends on: 6.12
     - Gates: G8-C2 (blocks completion)
     - Approval: none
     - **Property 12: Model rows are never workers**
     - File `tests/study/test_model_rows.py` (JudgmentBench-shaped fixture with `corresponding_annotator_id`).
     - **Validates: Requirements 8.1, 8.2, 8.3, 8.5, 21.4, 21.5, 21.6, 21.8**
-  - [ ] 6.17 Write property test for human reasons
+  - [x] 6.17 Write property test for human reasons
     - Depends on: 6.12
     - Gates: G8-C2 (blocks completion)
     - Approval: none
     - **Property 31: Human reasons and explanations stay apart**
     - File `tests/study/test_human_reasons.py` (also covers `has_human_reason` bookkeeping).
     - **Validates: Requirements 21.1, 21.2, 21.7, 21.8**
-  - [ ] 6.18 Script `scripts/load_study.py`
+  - [x] 6.18 Script `scripts/load_study.py`
     - Depends on: 5.3, 6.12
     - Gates: none
     - Approval: none
@@ -612,25 +612,25 @@ Tasks in one wave are independent. The same lists are in the Task Dependency Gra
     - Tested by: `tests/study/test_load_script.py` (synthetic raw folder, exit codes).
     - _Requirements: 9.6, 14.1_
 
-- [ ] 7. Validation, reports and Evidence_Summary
+- [x] 7. Validation, reports and Evidence_Summary
   - Depends on: 3.1, 6.12
   - Gates: none direct (G8-C2 inherited through 6.12)
   - Approval: none
-  - [ ] 7.1 Check results and status function
+  - [x] 7.1 Check results and status function
     - Depends on: 3.1
     - Gates: none
     - Approval: none
     - Create `ingest/study/checks/base.py`: `StudyCheckResult` (four statuses), `resolve_figures`, `status_for`, `is_study_summary_value`.
     - Tested by: `tests/study/test_checks_status.py` (no figure, `definition_unchecked`, equal, acknowledged difference, unacknowledged difference, two author values).
     - _Requirements: 10.1 to 10.8, 10.19_
-  - [ ] 7.2 Write property test for the status function
+  - [x] 7.2 Write property test for the status function
     - Depends on: 7.1
     - Gates: none
     - Approval: none
     - **Property 14: Check status function**
     - File `tests/study/test_checks_status.py`.
     - **Validates: Requirements 10.3, 10.4, 10.5, 10.6, 10.7, 10.8, 10.19**
-  - [ ] 7.3 Generic checks and catalogue runner
+  - [x] 7.3 Generic checks and catalogue runner
     - Depends on: 6.12, 7.1
     - Gates: none
     - Approval: none
@@ -639,28 +639,28 @@ Tasks in one wave are independent. The same lists are in the Task Dependency Gra
     - `missing.counts_by_field` reports, in the Validation_Report, the count of Missing_Values for each field that is missing in some rows but not all (R6.9). Named test `test_missing_counts_partial_fields` with a fixture holding one all-missing, one partly missing and one complete field.
     - `missing.reason_recorded` (named check, an addition to the generic list of design C7) fails for each Shared_Table field that is a Missing_Value in every row and has no Missing_Reason_Record in the Dataset_Record (R6.8). Named test `test_all_missing_field_needs_reason`: fixture without the record fails, with the record passes.
     - _Requirements: 6.8, 6.9, 10.1, 10.2, 10.11, 17.2, 20.18_
-  - [ ] 7.4 Working report writer
+  - [x] 7.4 Working report writer
     - Depends on: 7.1, 7.3
     - Gates: none
     - Approval: none
     - Add to `ingest/study/checks/catalogue.py` (created in 7.3; no new module): `write_working_report`, `render_working_markdown` and `working_exit_code`, the generalised `ingest/report.write_reports`, `render_markdown` and `exit_code` of the reuse map. JSON and Markdown working report with row-level diagnostics, no timestamps, written even when a check fails, `warnings` section counting Suspicious_Missing_Code_Values by column and exact value without changing any cell, exit code rule. Why here: design C7 puts the complete-on-failure working report in the same bullet as `run_catalogue` and names `checks/`, `evidence.py` and `publish.py` as the only modules; `evidence.py` and `publish.py` are for the committed Evidence_Summary, whose gate must never be mixed with this gitignored report, so `checks/catalogue.py` is the module that fits. This reading of C7 is listed for the owner to confirm.
     - Tested by: `tests/study/test_study_reports.py`.
     - _Requirements: 10.9, 10.10, 20.20_
-  - [ ] 7.5 Identity, evidence builder and publisher
+  - [x] 7.5 Identity, evidence builder and publisher
     - Depends on: 7.1
     - Gates: none
     - Approval: none
     - Create `ingest/study/identity.py`, `evidence.py`, `publish.py` (reuse `write_atomic_pair`, `dirty_paths`, `is_summary_value`): Evidence_Summary holds counts and summary values only; nothing is written on a failed check, unverified input or a dirty tree; HelpSteer3 label and the PrivacyAlign gold wording come from `required_output_labels`.
     - Tested by: `tests/study/test_study_evidence.py` (four injected git-status cases, refused gate leaves a pre-filled folder unchanged, fixture run never publishes).
     - _Requirements: 10.12 to 10.18, 22.3, 25.9_
-  - [ ] 7.6 Write property test for Evidence_Summary content
+  - [x] 7.6 Write property test for Evidence_Summary content
     - Depends on: 7.4, 7.5
     - Gates: none
     - Approval: none
     - **Property 15: Evidence_Summary holds summary values only**
     - File `tests/study/test_study_evidence.py` with `tests/support/study_evidence_audit.py` helper (sentinel row text, worker IDs, demographic values, row ids).
     - **Validates: Requirements 10.12, 10.13, 10.14, 10.15, 10.16**
-  - [ ] 7.7 Script `scripts/validate_study.py`
+  - [x] 7.7 Script `scripts/validate_study.py`
     - Depends on: 5.3, 7.3, 7.4, 7.5
     - Gates: none
     - Approval: none
@@ -668,11 +668,11 @@ Tasks in one wave are independent. The same lists are in the Task Dependency Gra
     - Tested by: `tests/study/test_validate_script.py` (synthetic dataset run, all exit codes).
     - _Requirements: 10.9 to 10.15_
 
-- [ ] 8. Generation machinery: guard, samplers, splitters, records and reruns
+- [x] 8. Generation machinery: guard, samplers, splitters, records and reruns
   - Depends on: 1.2, 3.1, 6.12
   - Gates: none direct (G8-C2 inherited through 6.12)
   - Approval: APPROVAL REQUIRED: DICES split seed; where: 8.11
-  - [ ] 8.1 Task counts, volume groups and samplers
+  - [x] 8.1 Task counts, volume groups and samplers
     - Depends on: 6.1, 6.3, 6.7
     - Gates: G8-C2 (blocks completion: `validate_plan_against_mapping` reads field classes)
     - Approval: none
@@ -680,76 +680,76 @@ Tasks in one wave are independent. The same lists are in the Task Dependency Gra
     - Tested by: `tests/study/test_sampling.py` (equal counts all in one group, boundary ties, shortfall without borrowing, excluded rows counted, forbidden strata refused, test item refused in a development sample).
     - Named test `test_development_sample_stratified_only` (R11.11): the development Task_Sample is drawn from the plan's stratified rule only, and with a PrivacyAlign-shaped fixture no item of the `test` author split is ever drawn into it (`SplitLeakError`). The Final_Comparison_Sample tests are in task 13.11.
     - _Requirements: 11.2, 11.5, 11.6, 11.8, 11.11, 12.2 to 12.7, 12.14, 12.15, 25.5, 25.16_
-  - [ ] 8.2 Write property test for the Task_Sample
+  - [x] 8.2 Write property test for the Task_Sample
     - Depends on: 8.1
     - Gates: none
     - Approval: none
     - **Property 16: Task_Sample is eligible, unique, planned and deterministic**
     - File `tests/study/test_sampling.py` (mechanism: pure function twice).
     - **Validates: Requirements 11.2, 11.4, 11.5, 11.6, 11.9, 11.10, 25.9**
-  - [ ] 8.3 Write property test for volume groups and Worker_Sample
+  - [x] 8.3 Write property test for volume groups and Worker_Sample
     - Depends on: 8.1
     - Gates: none
     - Approval: none
     - **Property 17: Volume groups and Worker_Sample**
     - File `tests/study/test_sampling.py`.
     - **Validates: Requirements 12.3, 12.4, 12.7, 12.11, 12.12, 12.15**
-  - [ ] 8.4 Generation guard
+  - [x] 8.4 Generation guard
     - Depends on: 1.2
     - Gates: none
     - Approval: none
     - Create `ingest/study/guard.py`: `parse_porcelain_z`, `guarded_changes`, `GuardSpec`, `GuardError`, `is_record_path`, `existing_paths` (existence only). Uses `git status --porcelain=v1 -z --untracked-files=all`, fails closed when git cannot run, no exemption for DICES.
     - Tested by: `tests/study/test_guard.py` with canned porcelain text plus one `git_repo` test on a temporary repository (A4).
     - _Requirements: 11.12, 11.14, 12.19, 12.23, 16.13_
-  - [ ] 8.5 Write property test for the guard
+  - [x] 8.5 Write property test for the guard
     - Depends on: 8.4
     - Gates: none
     - Approval: none
     - **Property 20: Generation guard**
     - File `tests/study/test_guard.py`.
     - **Validates: Requirements 11.12, 11.14, 12.19, 12.20, 12.23, 16.13, 16.14, 20.23, 20.24**
-  - [ ] 8.6 Records and generation core
+  - [x] 8.6 Records and generation core
     - Depends on: 3.1, 8.1, 8.4
     - Gates: none
     - Approval: none
     - Create `ingest/study/records.py` (`write_record`, `read_record`, record names only here and in `paths.py`) and the shared part of `ingest/study/generation.py`: route from the Dataset_Record basis, guard, no-overwrite on owned paths only (existence check), Generation_Base_Revision read before any write, atomic writes with cleanup, Hash_Only and committed folders (R12.21, R14.13).
     - Tested by: `tests/study/test_records.py` (record shapes, missing basis refused, cleanup after an injected failure).
     - _Requirements: 12.16, 12.18, 12.21, 12.24, 12.25, 14.13, 20.22_
-  - [ ] 8.7 Write property test for routes
+  - [x] 8.7 Write property test for routes
     - Depends on: 8.6
     - Gates: none
     - Approval: none
     - **Property 25: Route and worker-ID files**
     - File `tests/study/test_routes.py` (also the committed-tree check for email-like text and worker IDs outside permitted files, R14.16, on a fixture tree).
     - **Validates: Requirements 2.17, 2.18, 14.10, 14.12, 14.13, 14.16, 14.19**
-  - [ ] 8.8 Write property test for records never changing data
+  - [x] 8.8 Write property test for records never changing data
     - Depends on: 8.6, 8.9
     - Gates: none
     - Approval: none
     - **Property 21: Records never change generated data**
     - File `tests/study/test_record_independence.py`; also a static scan failing when any module other than `generation.py` and `splitting_input.py` imports `read_record` or opens a record file.
     - **Validates: Requirements 12.24, 12.27, 20.28, 20.30**
-  - [ ] 8.9 Dataset splitter
+  - [x] 8.9 Dataset splitter
     - Depends on: 8.1, 8.6
     - Gates: none
     - Approval: none
     - Create `ingest/study/splitting.py` (`order_by_seed`, `split_group`, `split_workers`, odd-count rule) and `ingest/study/splitting_input.py` (`verify_worker_count_file`, the only reader of a stored SHA-256, R20.28). Refusals: unmet conditions of R20.2, results file for the Dataset_ID under `experiments/*/results/` (assumption A6), no Usable_Worker_ID (Group_Level_Dataset), a missing or changed Worker_Count_File or record. The Dataset_ID `dices350` is refused with the named error `Dices350SplitRefused` (R20.13: the DICES split of R16 is built only by 8.12).
     - Tested by: `tests/study/test_splitting.py` (equal counts, odd-sized groups, rows without a usable ID excluded, one-byte change refused with both hashes, missing file and missing record refused, files and records byte-identical before and after; `test_splitter_refuses_dices350` checks the error name and that nothing is written).
     - _Requirements: 20.2 to 20.11, 20.13, 20.14, 20.17 to 20.19, 20.21, 20.27 to 20.30_
-  - [ ] 8.10 Write property test for the dataset split
+  - [x] 8.10 Write property test for the dataset split
     - Depends on: 8.9
     - Gates: none
     - Approval: none
     - **Property 18: Dataset worker split is a balanced partition**
     - File `tests/study/test_splitting.py` (mechanism: pure function twice).
     - **Validates: Requirements 20.4, 20.6, 20.7, 20.16, 20.17, 20.19**
-  - [ ] 8.11 Approval gate: DICES split seed
+  - [x] 8.11 Approval gate: DICES split seed
     - Depends on: 1.2
     - Gates: G13 (applies to the DICES seed only; this task clears it)
     - Approval: APPROVAL REQUIRED: the fixed integer seed of the DICES worker split (R16.5; the design does not choose it); where: show the proposed value in chat, edit nothing until an explicit yes
     - Record the approved seed as the default constant in `scripts/build_dices_split.py` (task 8.12 writes it).
     - _Requirements: 16.5_
-  - [ ] 8.12 DICES worker split builder
+  - [x] 8.12 DICES worker split builder
     - Depends on: 8.4, 8.11
     - Gates: G13 (blocks start, cleared by 8.11)
     - Approval: none (the generated split file is committed only after the owner's yes)
@@ -757,101 +757,101 @@ Tasks in one wave are independent. The same lists are in the Task Dependency Gra
     - Tested by: `tests/study/test_dices_split.py` (hash before and after the run, bad cohort file leaves any existing split unchanged, wording "human participants", no version folder, no demographic read). `test_dices_split_sizes_fixed` asserts the literal sizes 52 and 52 for `retained_104` and 9 and 10 for `removed_19`, and that the bytes of `data/cohorts/dices350_cohorts.json` are unchanged (R20.13).
     - Identical-output mechanism (R14.2): A for values, B for the file, plus the idempotent rewrite check on one root.
     - _Requirements: 16.1 to 16.8, 16.10 to 16.15, 14.15, 20.13_
-  - [ ] 8.13 Write property test for the DICES split
+  - [x] 8.13 Write property test for the DICES split
     - Depends on: 8.12
     - Gates: none
     - Approval: none
     - **Property 19: DICES split is a cohort-stratified partition**
     - File `tests/study/test_dices_split.py`.
     - **Validates: Requirements 16.3, 16.4, 16.5, 16.9, 16.10**
-  - [ ] 8.14 Generator scripts
+  - [x] 8.14 Generator scripts
     - Depends on: 6.12, 8.6, 8.9
     - Gates: none
     - Approval: none
     - Create `scripts/sample_study.py` (Task_Sample, Final_Comparison_Sample, Sample_Generation_Record), `scripts/sample_study_workers.py` (Worker_Sample, Worker_Count_File, Hash_Record or Split_Generation_Record), `scripts/split_study.py`, and the drivers in `generation.py`. Each writes only its owned files and refuses on its own existing paths only. Group-level datasets: the worker scripts print the required statement and write nothing.
     - Tested by: `tests/study/test_generator_scripts.py` (both routes, files at the version paths of R12.21, committed samples hold no worker ID, no time or revision in data files, exit codes). Also `test_generator_refuses_dirty_plan` (R12.10, covered together with the guard of R12.19 in 8.4 and 8.5): with a fake git serving porcelain text that shows the Sampling_Plan file modified or untracked, `sample_study.py` refuses, names the plan path and writes nothing. `split_study.py` exits 3 for `dices350`. Identical-output mechanism (R14.2): B, two separate output roots compared byte for byte.
     - _Requirements: 11.7, 11.13, 12.2, 12.8, 12.9, 12.10, 12.16 to 12.18, 12.25, 14.2, 20.8, 20.10, 20.13_
-  - [ ] 8.15 Write property test for generator independence
+  - [x] 8.15 Write property test for generator independence
     - Depends on: 8.14
     - Gates: none
     - Approval: none
     - **Property 22: Generators are independent and never overwrite**
     - File `tests/study/test_generation_independence.py` (both orders, both routes, `privacyalign` fixture).
     - **Validates: Requirements 11.13, 12.25, 12.28, 20.24**
-  - [ ] 8.16 Verification rerun
+  - [x] 8.16 Verification rerun
     - Depends on: 8.14
     - Gates: none
     - Approval: none
     - Add `verify_generation` to `generation.py` and create `scripts/verify_study_generation.py`: same guard, temporary folder outside the repository, compare bytes and SHA-256 with on-disk files and records (records read from disk, no commit check), delete the folder in `finally`.
     - Tested by: `tests/study/test_rerun.py` (repository files byte-identical before and after, mismatch names file and both hashes, splitter rerun applies R20.29).
     - _Requirements: 12.26, 14.13, 14.17, 20.15, 20.22, 20.29_
-  - [ ] 8.17 Write property test for the verification rerun
+  - [x] 8.17 Write property test for the verification rerun
     - Depends on: 8.16
     - Gates: none
     - Approval: none
     - **Property 23: Verification rerun is read-only and exact**
     - File `tests/study/test_rerun.py` (identical-output mechanism C, the verification rerun).
     - **Validates: Requirements 12.26, 14.13, 14.17, 20.15, 20.22**
-  - [ ] 8.18 Write property test for plan version retention
+  - [x] 8.18 Write property test for plan version retention
     - Depends on: 8.14
     - Gates: none
     - Approval: none
     - **Property 24: Plan versions are retained**
     - File `tests/study/test_version_retention.py` (first and second plan version, no non-governed table in a version folder).
     - **Validates: Requirements 12.21, 12.22, 20.12, 20.25, 20.26**
-  - [ ] 8.19 Worker sample and worker split generated independently
+  - [x] 8.19 Worker sample and worker split generated independently
     - Depends on: 8.9, 8.14
     - Gates: none
     - Approval: none
     - Create `tests/study/test_worker_files_independent.py` (R12.13). Runtime spy: with open calls recorded, the worker-sample generator (`sample_study_workers.py` and the sampling functions) never opens a Dataset_Worker_Split_File, and the splitter (`split_study.py`, `splitting.py`, `splitting_input.py`) never opens a Worker_Sample; the splitter may open only the Worker_Count_File and its record. Static scan: the split file name and `worker_split` attribute never appear in the worker-sample modules, and the worker-sample file name and `worker_sample` attribute never appear in the splitter modules (names are matched as text, so a path built at run time is covered only by the spy).
     - _Requirements: 12.13_
 
-- [ ] 9. Model inputs, archive reader, static scans and Freeze_Record format
+- [x] 9. Model inputs, archive reader, static scans and Freeze_Record format
   - Depends on: 1.2, 3.1, 6.12
   - Gates: none direct (G8-C2 inherited through 6.12)
   - Approval: none
-  - [ ] 9.1 Model_Input builder
+  - [x] 9.1 Model_Input builder
     - Depends on: 6.1, 6.7
     - Gates: G8-C2 (blocks completion)
     - Approval: none
     - Create `ingest/study/model_input.py` (`build_model_input`): reads only columns whose mapping target is `model_input.*`; keeps the authors' A/B order; makes no model call. MobileJudgeBench variant takes goal, actions, reasoning and accessibility elements only.
     - Tested by: `tests/study/test_model_input.py` (forbidden fields and their values never appear, order kept, derived columns excluded, no image data).
     - _Requirements: 23.19, 25.20, 25.21, 25.24, 25.25_
-  - [ ] 9.2 Write property test for PrivacyAlign handling
+  - [x] 9.2 Write property test for PrivacyAlign handling
     - Depends on: 9.1
     - Gates: none
     - Approval: none
     - **Property 30: PrivacyAlign handling**
     - File `tests/study/test_privacyalign_synthetic.py` with `tests/fixtures/study_synthetic.py` additions (six preference values, leak and omission fields, gold, `model_a`, `model_b`, split labels).
     - **Validates: Requirements 25.4, 25.5, 25.7, 25.8, 25.9, 25.14, 25.16, 25.20, 25.21, 25.22, 25.24**
-  - [ ] 9.3 Archive reader
+  - [x] 9.3 Archive reader
     - Depends on: 1.2
     - Gates: none
     - Approval: none
     - Create `ingest/study/archives.py` (`open_archive` with format verification, `read_permitted` with an exact-path permit-list, `tarfile` only, never `extract` or `extractall`).
     - Tested by: `tests/study/test_archives.py` (wrong format raises with the archive name, `.tar` and `.tar.gz` fixtures, every image extension of R23.26 present and none opened, a counting file wrapper). The archive-building helper is a function in `tests/study/test_archives.py` that writes the `.tar` and `.tar.gz` fixtures into `tmp_path`; task 18.15 lists that file.
     - _Requirements: 23.12, 23.20 to 23.26_
-  - [ ] 9.4 Write property test for archive reading
+  - [x] 9.4 Write property test for archive reading
     - Depends on: 9.3
     - Gates: none
     - Approval: none
     - **Property 29: Archive reading uses the permit-list**
     - File `tests/study/test_archives.py`.
     - **Validates: Requirements 23.12, 23.16, 23.17, 23.19, 23.22, 23.25, 23.26, 23.27**
-  - [ ] 9.5 Static scans
+  - [x] 9.5 Static scans
     - Depends on: 5.5, 6.12, 8.8, 9.1, 9.3
     - Gates: none
     - Approval: none
     - Extend `tests/support/study_scans.py` and create `tests/study/test_static_scans.py` (C14): network imports only in the two allowed scripts, AI libraries, `.env`, held-out name (built from two parts), image libraries over `src/`, `scripts/`, `tests/`, archive libraries other than `tarfile`, record names and `read_record` use, simulator isolation, no import of `simulation.video` from core modules, timing column names, writers of governed documents, no `--raw-dir`-style option or `data/raw/` environment variable in study scripts, scripts call `check_path_set`, then `ensure_anchor`, then the URL check. Each scan has a planted-violation self-test.
     - _Requirements: 5.10, 7.5, 12.27, 13.14, 15.1 to 15.11, 19.1, 23.18, 23.23, 23.29, 3.40_
-  - [ ] 9.6 Freeze_Record format check
+  - [x] 9.6 Freeze_Record format check
     - Depends on: 3.1
     - Gates: G10 (blocks nothing here; the real record is the owner's later and no task waits for it)
     - Approval: none
     - Add a `FreezeRecord` model to `docs.py` (prompt version, rules, model versions, settings, date) and `tests/study/test_freeze_record.py` (valid and invalid examples, no model call). No Freeze_Record is created.
     - _Requirements: 25.18_
 
-- [ ] 10. Checkpoint - Foundation complete
+- [x] 10. Checkpoint - Foundation complete
   - Depends on: 1.1 to 9.6
   - Gates: none
   - Approval: none

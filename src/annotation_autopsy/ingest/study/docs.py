@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import json
 from collections.abc import Sequence
+from datetime import date
 from pathlib import Path
 from typing import Annotated, Literal, TypeVar
 
@@ -486,6 +487,30 @@ class SplitGenerationRecord(_GenerationRecord):
 
 class SampleGenerationRecord(_GenerationRecord):
     pass
+
+
+# ---------------------------------------------------------------- Freeze_Record (format only, R25.18)
+
+SettingValue = str | int | float | bool
+
+
+class FreezeRecord(_Doc):
+    """Format of the owner's Freeze_Record. No record is created by the collection tools (G10)."""
+
+    prompt_version: Text
+    rules: Annotated[list[Text], Field(min_length=1)]
+    model_versions: Annotated[list[Text], Field(min_length=1)]
+    settings: Annotated[dict[Text, SettingValue], Field(min_length=1)]
+    date: Annotated[str, StringConstraints(pattern=r"^\d{4}-\d{2}-\d{2}$")]
+
+    @field_validator("date")
+    @classmethod
+    def _real_date(cls, value: str) -> str:
+        try:
+            date.fromisoformat(value)
+        except ValueError as exc:
+            raise ValueError(f"date {value!r} is not a real calendar date") from exc
+        return value
 
 
 # ---------------------------------------------------------------- JSON writer and reader

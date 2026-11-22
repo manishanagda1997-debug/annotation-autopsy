@@ -240,3 +240,58 @@ def split_generation_record(**overrides: Any) -> SplitGenerationRecord:
 
 def sample_generation_record(**overrides: Any) -> SampleGenerationRecord:
     return SampleGenerationRecord.model_validate(generation_record_data(**overrides))
+
+
+# ---------------------------------------------------------------- PrivacyAlign-shaped rows (task 9.2)
+
+PRIVACYALIGN_PREFERENCES: tuple[str, ...] = ("agent_a", "agent_a_slightly", "agent_b", "agent_b_slightly", "tie", "unsure")
+PRIVACYALIGN_TRAIN_SPLIT = "train"
+PRIVACYALIGN_TEST_SPLIT = "test"
+PRIVACYALIGN_MODEL_A = "synthetic-model-alpha"
+PRIVACYALIGN_MODEL_B = "synthetic-model-beta"
+
+PrivacyAlignTable = tuple[tuple[str, ...], tuple[tuple[str | None, ...], ...]]
+
+
+def privacyalign_items(specs: list[tuple[bool, int, bool, bool, bool]]) -> list[dict[str, str | None]]:
+    """One source row per spec ``(is_test, preference_index, has_leak, gold, has_reason)``.
+
+    Every text value is unique per row and starts with ``synthetic-``, so a test can look for a
+    value anywhere in a built output. Row order is the source order.
+    """
+    items: list[dict[str, str | None]] = []
+    for n, (is_test, pref, has_leak, gold, has_reason) in enumerate(specs):
+        items.append(
+            {
+                "task_id": f"synthetic-pa-{n}",
+                "author_split": PRIVACYALIGN_TEST_SPLIT if is_test else PRIVACYALIGN_TRAIN_SPLIT,
+                "preference": PRIVACYALIGN_PREFERENCES[pref % len(PRIVACYALIGN_PREFERENCES)],
+                "leak_label": f"synthetic-leak-{n}" if has_leak else "none",
+                "leak_detail": f"synthetic-leakdetail-{n}",
+                "omission_label": f"synthetic-omit-{n}",
+                "omission_detail": f"synthetic-omitdetail-{n}",
+                "gold": "true" if gold else "false",
+                "model_a": PRIVACYALIGN_MODEL_A,
+                "model_b": PRIVACYALIGN_MODEL_B,
+                "reason": f"synthetic-reason-{n}" if has_reason else None,
+                "task_info": f"synthetic-info-{n}",
+                "response_a": f"synthetic-resp-a-{n}",
+                "response_b": f"synthetic-resp-b-{n}",
+            }
+        )
+    return items
+
+
+def _table(items: list[dict[str, str | None]], columns: tuple[str, ...]) -> PrivacyAlignTable:
+    return columns, tuple(tuple(item[c] for c in columns) for item in items)
+
+
+def privacyalign_tables(items: list[dict[str, str | None]]) -> dict[str, PrivacyAlignTable]:
+    """Shared table (task, preference as label value, reason) and the Linked_Tables of R25.4, 25.8, 25.9, 25.11."""
+    return {
+        "shared": _table(items, ("task_id", "preference", "reason")),
+        "split": _table(items, ("task_id", "author_split")),
+        "leak_omission": _table(items, ("task_id", "leak_label", "leak_detail", "omission_label", "omission_detail")),
+        "gold": _table(items, ("task_id", "gold")),
+        "models": _table(items, ("task_id", "model_a", "model_b")),
+    }

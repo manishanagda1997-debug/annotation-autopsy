@@ -85,3 +85,41 @@ def test_dices_scan_narrowing_keeps_file_names_and_drops_bare_word(tmp_path: Pat
     assert "research_only" not in separation.FORBIDDEN_TEXT
     root = make_root(tmp_path, {"ingest/path.py": 'P = "data/processed/dices350_demographics_research_only.csv"\n'})
     assert {v.module for v in scan_operational_code(root)} == {"annotation_autopsy.ingest.path"}
+
+
+# ---------------------------------------------------------------- Property 9 (loader output)
+
+
+def _marker_run(markers: tuple[str, str]) -> None:
+    import tempfile
+
+    from hypothesis import assume
+
+    from tests.support.study_loader_env import FileSpec, build_env, toy_files, toy_mapping
+
+    assume(markers[0] != markers[1])
+    first = toy_files()[0]
+    text = first.text.replace(",F,", f",{markers[0]},").replace(",M,", f",{markers[1]},")
+    files = [FileSpec(first.path, first.group, text), *toy_files()[1:]]
+    with tempfile.TemporaryDirectory() as folder:
+        root = Path(folder)
+        env = build_env(root, mapping=toy_mapping(), files=files)
+        attributes = root / "attrs" / "toy_attributes.csv"
+        with_file = env.load(output_dir=root / "run_a", attributes_path=attributes)
+        without = env.load(output_dir=root / "run_b")
+        assert all(m in attributes.read_text(encoding="utf-8") for m in markers)
+        names = sorted(p.name for p in with_file.output_dir.iterdir())
+        assert names == sorted(p.name for p in without.output_dir.iterdir())
+        for name in names:
+            first_bytes = (with_file.output_dir / name).read_bytes()
+            assert first_bytes == (without.output_dir / name).read_bytes(), name
+            assert not any(m.encode() in first_bytes for m in markers), name
+
+
+def test_property_9_markers_stay_in_the_research_only_file() -> None:
+    """**Validates: Requirements 5.6, 5.8, 5.11, 5.12**"""
+    from hypothesis import given, settings
+    from hypothesis import strategies as st
+
+    token = st.text(alphabet="abcdefghijklmnopqrstuvwxyz0123456789", min_size=4, max_size=10).map(lambda t: "ZQMARK" + t)
+    given(st.tuples(token, token))(settings(max_examples=15, deadline=None)(_marker_run))()

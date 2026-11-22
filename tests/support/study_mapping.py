@@ -1,0 +1,110 @@
+"""Render and parse helpers for the study Field_Mapping file (design "Field_Mapping file format").
+
+``render_mapping`` does not validate, so tests can write broken mappings and check that the
+reader refuses them.
+"""
+
+from __future__ import annotations
+
+from collections.abc import Iterable
+
+from annotation_autopsy.ingest.study.classes import NONE_DOCUMENTED, derived_text
+from annotation_autopsy.ingest.study.field_mapping import (
+    GROUP_PREFIX,
+    MAPPING_COLUMNS,
+    TABLES_COLUMNS,
+    TABLES_HEADING,
+    TITLE_PREFIX,
+    GroupMapping,
+    LinkedTableSpec,
+    MappedColumn,
+    StudyMapping,
+    codes_cell,
+    parse_study_mapping,
+)
+
+
+def make_column(
+    source_column: str,
+    *,
+    field_class: str = "shared",
+    target: str | None = None,
+    derived: bool = False,
+    internal_name: str | None = None,
+    source_location: str = "paper section 3",
+    missing_codes: tuple[object, ...] = (),
+    missing_code_source: str | None = None,
+    marker: str = "",
+    note: str = "",
+) -> MappedColumn:
+    """A column with sensible defaults: research_only targets ``research``, dropped needs a note."""
+    if target is None:
+        target = {"research_only": "research", "dropped": "dropped"}.get(field_class, f"shared.{source_column.lower().replace(':', '_')}")
+    if field_class == "dropped" and not note:
+        note = "not needed"
+    if missing_code_source is None:
+        missing_code_source = "paper table 2" if missing_codes else NONE_DOCUMENTED
+    return MappedColumn(
+        source_column=source_column,
+        internal_name=internal_name or source_column.lower().replace(":", "_"),
+        field_class=field_class,
+        target=target,
+        derived=derived,
+        source_location=source_location,
+        missing_codes=missing_codes,  # type: ignore[arg-type]
+        missing_code_source=missing_code_source,
+        marker=marker,
+        note=note,
+    )
+
+
+def make_mapping(
+    columns: Iterable[MappedColumn],
+    *,
+    dataset_id: str = "synthetic",
+    group_id: str = "main",
+    tables: Iterable[LinkedTableSpec] = (),
+) -> StudyMapping:
+    return StudyMapping(
+        dataset_id,
+        {group_id: GroupMapping(group_id, tuple(columns))},
+        {t.name: t for t in tables},
+    )
+
+
+def _row(cells: Iterable[str]) -> str:
+    return "| " + " | ".join(cells) + " |"
+
+
+def _column_cells(column: MappedColumn) -> list[str]:
+    cells = [
+        column.source_column,
+        column.internal_name,
+        column.field_class,
+        column.target,
+        derived_text(column.derived),
+        column.source_location,
+        codes_cell(column.missing_codes),
+        column.missing_code_source,
+        column.marker,
+        column.note,
+    ]
+    for index, cell in enumerate(cells):
+        if index != 6 and (any(ch in cell for ch in "|\r\n") or cell != cell.strip()):
+            raise ValueError(f"cell {cell!r} cannot be written to a mapping table")
+    return cells
+
+
+def render_mapping(mapping: StudyMapping) -> str:
+    lines = [f"{TITLE_PREFIX}{mapping.dataset_id}", ""]
+    for group in mapping.groups.values():
+        lines += [f"{GROUP_PREFIX}{group.group_id}", "", _row(MAPPING_COLUMNS), _row("---" for _ in MAPPING_COLUMNS)]
+        lines += [_row(_column_cells(c)) for c in group.columns]
+        lines.append("")
+    lines += [TABLES_HEADING, "", _row(TABLES_COLUMNS), _row("---" for _ in TABLES_COLUMNS)]
+    lines += [_row([t.name, t.grain]) for t in mapping.linked_tables.values()]
+    return "\n".join(lines) + "\n"
+
+
+def parse_mapping(text: str) -> StudyMapping:
+    return parse_study_mapping(text)
