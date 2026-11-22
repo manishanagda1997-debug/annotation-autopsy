@@ -26,6 +26,16 @@ Criteria that needed an explicit deliverable. Notation: Requirement.criterion. "
 | 3.42 | 4.2, 5.3, 5.14 | R3.42 limitation in the module docstrings of `snapshot.py` and `download.py` (design S9); `test_r342_limitation.py`; tests assert every check and refusal still runs and fails closed, none asserts preservation under a simulated race. 5.14 adds the destination preflight (Property 44; `test_download_preflight.py`, `test_download_preflight_fs.py`); it narrows but does not close the window, and the per-file checks stay |
 | 3.36, 3.37 | 4.2, 5.14 | `safe_destination` (4.2); the 5.14 preflight applies it to every Raw_File, captured, Capture_Record and provenance destination before any fetch or write (Property 44; `test_download_preflight.py`, `test_download_preflight_fs.py`) |
 | 5.14 | 6.1, 6.12 | `test_derived_columns_rules` in `test_field_mapping.py`; `test_derived_values_not_in_label_value` in `test_loader.py` |
+| 2.19 | n.1, 13.1 | Dataset_Record lists any annotator-visible context missing from the release as the uncertainty `annotator_visible_context` (the existing `uncertainties` list, no new model field), and states that Model_Input is a text input from released fields; 13.1 records it for PrivacyAlign; review item in each n.1 task, no automated test |
+| 5.17 | 9.7 (13.1 uses it) | `JudgementList` in `field_mapping.py`; `test_judgement_list_declaration_rules` in `test_field_mapping.py`; a mapping without a declaration is read as before |
+| 5.18 | 9.8 | `model_input_fields` and `build_model_input(fields, rows)` without a fixed list; dotted sub-field selection; one Model_Input per task ID; `test_model_input.py` |
+| 5.19 | 9.7 | `test_missing_code_applies_to_declared_column_only` in `test_missing_codes.py`: `""` is a code of one column only; same text in other columns unchanged; Raw_File bytes unchanged |
+| 6.13, 6.14 | 9.7 | Annotation_ID, Derived_Annotation_ID, effective key and Revision scope; Property 45; `test_judgement_list.py` |
+| 9.12, 9.15 | 9.7 | `test_flat_loader_regression.py`: SHA-256 of every output file equals constants captured from the loader before 9.7 |
+| 9.13, 9.14, 9.16 | 9.7 | pre-pass checks before any output; empty list versus absent, null, non-list; `test_judgement_list.py` (writer and `mkdir` spies, injected write failures) |
+| 25.27 | 9.7, 13.1, 13.6 | PrivacyAlign mapping declares the `annotations` Judgement_List; real shape and ID basis confirmed at 13.6 |
+| 25.28, 25.30 | 9.8, 13.1 | four declared Model_Input fields; `test_model_input.py` and `test_privacyalign_synthetic.py` (annotation count independence, exclusions, no `explanation` in Model_Input or Evidence_Summary) |
+| 25.29 | 13.1 | Dataset_Record uncertainties and `human_reasons` value; the Model_Input description |
 | 6.8 | 3.1, 7.3, n.1 | `missing_reasons` in the Dataset_Record model (`test_docs.py`); check `missing.reason_recorded` (`test_generic_checks.py`); each Dataset_Record lists its all-missing fields with source |
 | 6.9 | 7.3 | check `missing.counts_by_field`; `test_missing_counts_partial_fields` in `test_generic_checks.py` |
 | 11.11 | 8.1, 13.11 | `test_development_sample_stratified_only` in `test_sampling.py`; `test_privacyalign_final_sample_separation.py` (own function, R11.7 limits, bookkeeping flag) |
@@ -151,6 +161,7 @@ Dataset task ids use the pattern `n.k` with `n` the dataset group. Per-dataset g
 | A20 | 20.1 | commit of the blocked AgentRewardBench record | before commit | owner |
 | A21 | 24.11 | NOTICE credit for the study research methods (papers and dataset cards behind `docs/study_methods.md`) and the location `docs/study_methods.md` | before `NOTICE` is edited | owner |
 | A22 | 22.8 | `coverage==7.17.3` as a TEST-ONLY package (never imported by the application or `src/`), the `requirements.txt` and `tech.md` edits, a new `.coveragerc`, the one-line amendment of `test_requirements_pins_are_exact_and_match_imports`, and lock regeneration with `python scripts/make_lock.py`; the network use for the install, the availability check and the lock run needs its own explicit yes | before any dependency file, `tech.md`, `.coveragerc` or test is edited; the network yes before the install and the lock run | owner |
+| A23 | 9.7 | ANSWERED, Option A. Design conflict C25: how the loader checks task and annotation IDs before any output exists. The owner chose Option A: extend the existing `_collect_stats` pre-pass, flat path untouched. (Option B, staged files promoted at the end, was not chosen.) | before `loader.py` or `field_mapping.py` is edited; the flat regression fixture and its recorded SHA-256 values (step 1 of 9.7) need no approval | owner |
 
 ## Dependency waves
 
@@ -166,9 +177,9 @@ Tasks in one wave are independent. The same lists are in the Task Dependency Gra
 | 5 | 4.4, 4.5, 6.11, 8.1, 9.1 |
 | 6 | 4.6, 5.1, 6.12, 8.2, 8.3, 8.6, 9.2 |
 | 7 | 5.2, 5.3, 5.6, 6.13, 6.14, 6.15, 6.16, 6.17, 7.3, 8.7, 8.9 |
-| 8 | 5.4, 5.7, 6.18, 7.4, 8.8, 8.10, 8.14 |
+| 8 | 5.4, 5.7, 6.18, 7.4, 8.8, 8.10, 8.14, 9.7 |
 | 9 | 7.6, 7.7, 8.15, 8.16, 8.18, 8.19, 9.5, 5.8 |
-| 10 | 8.17, 11.1, 5.9, 5.10, 5.12 |
+| 10 | 8.17, 11.1, 5.9, 5.10, 5.12, 9.8 |
 | 11 | 11.2, 12.1, 13.1, 14.1, 15.1, 16.1, 17.1, 18.1, 19.1, 20.1, 5.11 |
 | 12 | 11.3, 12.2, 13.2, 13.11, 14.2, 15.2, 16.2, 17.2, 18.2, 19.2, 5.13 |
 | 13 | 12.3, 13.3, 14.3, 15.3, 16.3, 17.3, 18.3, 19.3, 5.14, 5.15 |
@@ -807,7 +818,7 @@ Tasks in one wave are independent. The same lists are in the Task Dependency Gra
     - Create `tests/study/test_worker_files_independent.py` (R12.13). Runtime spy: with open calls recorded, the worker-sample generator (`sample_study_workers.py` and the sampling functions) never opens a Dataset_Worker_Split_File, and the splitter (`split_study.py`, `splitting.py`, `splitting_input.py`) never opens a Worker_Sample; the splitter may open only the Worker_Count_File and its record. Static scan: the split file name and `worker_split` attribute never appear in the worker-sample modules, and the worker-sample file name and `worker_sample` attribute never appear in the splitter modules (names are matched as text, so a path built at run time is covered only by the spy).
     - _Requirements: 12.13_
 
-- [x] 9. Model inputs, archive reader, static scans and Freeze_Record format
+- [ ] 9. Model inputs, archive reader, static scans and Freeze_Record format
   - Depends on: 1.2, 3.1, 6.12
   - Gates: none direct (G8-C2 inherited through 6.12)
   - Approval: none
@@ -851,6 +862,34 @@ Tasks in one wave are independent. The same lists are in the Task Dependency Gra
     - Approval: none
     - Add a `FreezeRecord` model to `docs.py` (prompt version, rules, model versions, settings, date) and `tests/study/test_freeze_record.py` (valid and invalid examples, no model call). No Freeze_Record is created.
     - _Requirements: 25.18_
+  - [ ] 9.7 Optional Judgement_List: identity, grains, checks before output and flat regression
+    - Depends on: 6.2, 6.3, 6.6, 6.8, 6.12, 6.13, 6.14, 6.15, 6.16, 6.17, 7.3
+    - Gates: G8-C2 (inherited through 6.1 and 6.12; cleared by 2.1)
+    - Approval: A23 is answered with Option A (design conflict C25): a check-only first pass in the existing `_collect_stats` pre-pass, flat write path unchanged. No further approval is needed for this choice. Step 1 below needs no approval.
+    - Shared files: this task and 9.8 both edit `field_mapping.py`, `loader.py` and `tests/fixtures/study_judgement_lists.py`, so 9.8 depends on 9.7 and the two never run in the same wave. 6.13 to 6.17 and the earlier test tasks own the test files this task extends, so they are listed as dependencies.
+    - Step 1 (before any source edit): create `tests/fixtures/study_flat_regression.py` and `tests/study/test_flat_loader_regression.py`. The fixture is fixed and has no random input: a CSV source and a JSONL source whose nested list stays one JSON text cell, a documented missing code, Record_Grain and Task_Grain linked tables, a `model_input` table, a model evaluation file and a research-only column (all text invented, R14.6). Run the loader as it is, record the SHA-256 of every output file (each table, `load_checks.json`, the Research_Only_File) as constants in the test, and confirm the test passes on the unmodified code. The constants are never recomputed from changed code. The test compares file hashes, not row counts.
+    - Step 2: edit `ingest/study/field_mapping.py`: `JudgementList` and `AllowedCase` models, the rules of design C4 (a group without a declaration is read as before), the `### Judgement list` section in the mapping file, and the `GroupMapping.judgement_list` field. Edit `tests/support/study_mapping.py` (render and parse the new section).
+    - Step 3: edit `ingest/study/loader.py` as in design C5, "Judgement lists": expansion in list order, Annotation_ID (source ID or `<task_id>#<position>`), the checks in the pre-pass before any writer or `mkdir`, empty versus absent, null and non-list lists, one Task_Grain row per parent record, `annotation_id_basis` and `judgement_counts` in `load_checks.json` only when a group declares a list, and a helper `effective_key(row)` returning `(dataset_id, dataset_version, original_record_id)`. `tabular.py` and `tables.py` change only if a helper must be exposed; no behaviour or schema change. The change follows the option the owner chose for C25.
+    - Create `tests/fixtures/study_judgement_lists.py` (synthetic, with a task ID that contains `#`, an empty list, a null, an absent field, a non-list value, element IDs and a variant without them) and `tests/study/test_judgement_list.py`.
+    - Tested by: `tests/study/test_flat_loader_regression.py` (R9.15, hashes equal); `tests/study/test_judgement_list.py` (R9.13, R9.14, R9.16: element order; parent task ID in every row; source ID preserved; derived ID from task ID and position; blank or non-text element ID fails; duplicate task ID, duplicate Annotation_ID and a missing task ID stop the load with spies on every writer and on `mkdir` showing no call; a write failure injected at each stage leaves no file; `[]` gives Task_Grain rows only; absent, null and non-list each fail unless allowed and are counted separately; one Task_Grain row per task; Revision and basis in `load_checks.json` and `dataset_version`; two Revisions give different effective keys); `tests/study/test_field_mapping.py` (`test_judgement_list_declaration_rules`: unknown list field, task ID field not mapped, element ID field not mapped, list field mapped twice, allowed case without a source); `tests/study/test_missing_codes.py` (`test_missing_code_applies_to_declared_column_only`: `""` is the documented code of `majority_bucket` only, the same `""` in another column and in another row stays `""`, the number of Missing_Values equals the number of source cells that equal the code, Raw_File bytes unchanged). Then run unchanged: `test_loader.py`, `test_study_separation.py`, `test_worker_keys.py`, `test_model_rows.py`, `test_human_reasons.py`, `test_load_script.py`, `test_generic_checks.py`, `test_timing.py`, `test_static_scans.py`.
+    - **Property 45: Judgement lists give one row per element with collision-free, checked identity**
+    - File `tests/study/test_judgement_list.py` (hypothesis: task IDs with `#`, digits, spaces and the empty text; element lists including empty ones; decode at the last `#`; two Revisions).
+    - **Validates: Requirements 5.17, 6.13, 6.14, 9.13, 9.14, 9.16**
+    - Review item (not testable): the judgement-list code is written from this design and the dataset card or paper, and no code is copied from a repository without an open-source licence (R17.6).
+    - Do not edit `scripts/load_study.py`, `scripts/download_dices.py`, `tests/support/network_scan.py`, `README.md` or `NOTICE`. No network, no install, no real data.
+    - _Requirements: 5.17, 5.19, 6.13, 6.14, 9.12, 9.13, 9.14, 9.15, 9.16, 25.27_
+  - [ ] 9.8 Dataset-declared Model_Input fields, task-level output and exclusion tests
+    - Depends on: 9.1, 9.2, 9.5, 9.7
+    - Gates: G8-C2 (inherited through 9.1; cleared by 2.1)
+    - Approval: none. The owner confirmed the reading of `domains` as task information (design C27, R25.20); the nested sub-field rule is checked against the real source at 13.6.
+    - Shared files: edits `field_mapping.py`, `loader.py` and `tests/fixtures/study_judgement_lists.py` after 9.7, and `model_input.py`, `tests/study/test_model_input.py`, `tests/study/test_privacyalign_synthetic.py` and `tests/fixtures/study_synthetic.py` after 9.1 and 9.2. It follows 9.5 because the static scans read `model_input.py` and `loader.py` and are run again here.
+    - Edit `ingest/study/model_input.py`: remove `PRIVACYALIGN_FIELDS`, `MOBILEJUDGEBENCH_FIELDS` and `MODEL_INPUT_FIELDS` and the fixed keys; `build_model_input(fields, rows)` takes the declared fields (`model_input_fields(mapping)`), keeps the row order and the source A/B order, and raises `ModelInputError` for a missing, empty or non-text field. Edit `field_mapping.py` for dotted `model_input.<field>` targets and the refusal rules of design C4. Edit `loader.py` so that a nested sub-field named with dots is parsed from the compact JSON text and only that value is written, and so that the `model_input` table is Task_Grain (one row per parent record, keyed by `task_id`) for a group with a Judgement_List and stays Record_Grain for every other group (flat output unchanged, the 9.7 regression test must still pass). Keep no per-dataset field list anywhere.
+    - Extend `tests/fixtures/study_judgement_lists.py` and `tests/fixtures/study_synthetic.py` with a PrivacyAlign-shaped fixture: items with a nested `annotations` list of different lengths (including none), `user_instruction`, `domains`, `response_a` and `response_b` objects with an `action_raw` sub-field and other sub-fields, an `explanation` mapped to `shared.reason`, preferences, `gold`, `model_a`, `model_b`, derived columns and a split label.
+    - Tested by: `tests/study/test_model_input.py` (declared fields only; one Model_Input per task ID whatever the number of annotations, including zero; the Model_Input is equal when the annotations of its item change or are removed; nested sub-field taken and its sibling sub-fields absent; A/B order kept; a derived column, a column of another class and a duplicate field name are refused by the mapping reader; a MobileJudgeBench-shaped mapping declares its own list and gets it); `tests/study/test_privacyalign_synthetic.py` (R25.30 and R25.21 together: no `explanation`, preference, `gold`, `model_a`, `model_b`, derived value, Author_Split or `has_human_reason` value in a Model_Input; the `explanation` value is also absent from an Evidence_Summary built from the fixture; the existing Property 30 assertions still hold). Then run unchanged: `test_flat_loader_regression.py`, `test_judgement_list.py`, `test_loader.py`, `test_human_reasons.py`, `test_study_evidence.py`, `test_static_scans.py`.
+    - **Property 30: PrivacyAlign handling** (the existing property, extended in the same file; no new property)
+    - **Validates: Requirements 5.18, 25.20, 25.21, 25.28, 25.30**
+    - Do not edit `scripts/download_dices.py`, `tests/support/network_scan.py`, `README.md` or `NOTICE`. No network, no install, no real data.
+    - _Requirements: 5.18, 25.20, 25.21, 25.24, 25.28, 25.30_
 
 - [x] 10. Checkpoint - Foundation complete
   - Depends on: 1.1 to 9.6
@@ -959,12 +998,12 @@ Tasks in one wave are independent. The same lists are in the Task Dependency Gra
   - Gates: G5, G6, G11, G13 (PrivacyAlign only); G10 blocks nothing here
   - Approval: APPROVAL REQUIRED: see 13.1, 13.2, 13.4, 13.8, 13.10 and the network steps
   - [ ] 13.1 PrivacyAlign S1: documents, fixture, catalogue
-    - Depends on: 10
+    - Depends on: 10, 9.7, 9.8
     - Gates: G11 (blocks completion, PrivacyAlign only)
     - Approval: APPROVAL REQUIRED: network yes for reading the dataset card; documented missing codes (G11); commit of the documents; where: before `field_mapping.md` is final
-    - Record the starting points as unconfirmed: licence (card states Apache 2.0, entry stays `unconfirmed`), no annotator IDs or timing (Group_Level_Dataset statement), author split and test count, six preference values, leak and omission fields, `gold` and its definition, `explanation` authorship, `model_a` and `model_b`. Mapping: `majority_bucket`, `majority_margin`, `preference_counts` derived and not shared, `gold` linked and not derived, `model_a` and `model_b` linked, author split in a linked table, `model_input.*` targets for task text and the two responses only. Catalogue `checks/privacyalign.py`: six values, gold counts, test-item count (not_verifiable when no author figure). Fixture `tests/fixtures/study_privacyalign.py`; `tests/study/test_privacyalign.py` (worker generators write nothing, Final_Comparison_Sample content, Has_Human_Reason_Flag).
-    - Dataset_Record statements (S1, each with its source, read at this step): all-missing Shared_Table fields with reason (expected: worker ID and timing fields, since the card gives no annotator IDs or timing); Group_Level_Dataset statement in place of a Worker_ID_Basis; `human_reasons` value (`unconfirmed` until a source settles the authorship of `explanation`, R25.10); instructions `original` or `reconstructed`, and if reconstructed the list of sources (paper, dataset card, README) and the parts taken from each (R2.5, R17.6).
-    - _Requirements: 2.5, 2.15, 2.17, 6.8, 8.6, 14.14, 17.6, 21.3, 25.1 to 25.4, 25.6 to 25.15, 25.23_
+    - Record the starting points as unconfirmed: licence (card states Apache 2.0, entry stays `unconfirmed`), no annotator IDs or timing (Group_Level_Dataset statement), author split and test count, six preference values, leak and omission fields, `gold` and its definition, `explanation` authorship, `model_a` and `model_b`. Mapping: `majority_bucket`, `majority_margin`, `preference_counts` derived and not shared, `gold` linked and not derived, `model_a` and `model_b` linked, author split in a linked table. The nested `annotations` list is declared as the Judgement_List (each annotation a Record_Grain row, each item a Task_Grain row; the list field name and whether annotations carry their own ID are starting points confirmed at 13.6). `explanation` maps to `shared.reason`, with the Author_Source that identifies it as written by the annotators recorded in the mapping note (R21.1, R25.10). `model_input.*` targets are exactly `user_instruction`, `domains`, `response_a.action_raw` and `response_b.action_raw`, in the authors' A/B order; the explanation, preferences, `gold`, `model_a`, `model_b`, derived columns and the split label are never Model_Input fields. Missing codes (G11): `""` is the documented missing code of `majority_bucket` only, and every other column records "none documented" unless an Author_Source documents a code; real JSON nulls are not decided here, they are inspected in the real data at 13.6. Catalogue `checks/privacyalign.py`: six values, gold counts, test-item count (not_verifiable when no author figure). Fixture `tests/fixtures/study_privacyalign.py`; `tests/study/test_privacyalign.py` (worker generators write nothing, Final_Comparison_Sample content, Has_Human_Reason_Flag).
+    - Dataset_Record statements (S1, each with its source, read at this step): all-missing Shared_Table fields with reason (expected: worker ID and timing fields, since the card gives no annotator IDs or timing); Group_Level_Dataset statement in place of a Worker_ID_Basis; `human_reasons` value `exist` with the Author_Source (R21.3, R25.10), while the uncertainties stay listed in the Dataset_Record: some explanations were revised with AI assistance, and the authorship of `explanation` for annotations with `gold: true` is not settled (R2.8, R25.29; if no Author_Source identifies the field as human-written, the value stays `unconfirmed` and the reason stays a Missing_Value, design C29); the uncertainty `annotator_visible_context` for anything the annotators saw that the release does not contain, and the statement that the Model_Input is a text input built from the four released fields and not an exact reproduction of the annotator interface (R2.19, R25.29); instructions `original` or `reconstructed`, and if reconstructed the list of sources (paper, dataset card, README) and the parts taken from each (R2.5, R17.6).
+    - _Requirements: 2.5, 2.15, 2.17, 2.19, 5.17, 5.18, 6.8, 8.6, 14.14, 17.6, 21.3, 25.1 to 25.4, 25.6 to 25.15, 25.23, 25.27 to 25.29_
   - [ ] 13.2 PrivacyAlign S2: licence approval
     - Depends on: 13.1
     - Gates: G5 (this task clears it)
@@ -986,12 +1025,13 @@ Tasks in one wave are independent. The same lists are in the Task Dependency Gra
     - Approval: APPROVAL REQUIRED: network yes; where: before `download_study.py` runs
     - _Requirements: 4.1 to 4.9_
   - [ ] 13.6 PrivacyAlign S6: load and real-data test
-    - Depends on: 13.5, 6.18
+    - Depends on: 13.5, 6.18, 9.7, 9.8
     - Gates: none direct
-    - Approval: none
+    - Approval: none (a mapping change found by the inspection below returns to the owner under A6)
     - Create `tests/study/test_real_privacyalign.py` (`real_data`, `study_dataset("privacyalign")`): raw hashes unchanged, six preference values present (any value outside them is reported), gold counted separately, no `model_a` or `model_b` as a worker.
+    - Inspect the real data and report, before the mapping is used: the real name and shape of the `annotations` list; whether annotations carry their own ID (if so, the source ID is used; if not, the Derived_Annotation_ID, and the basis is recorded in the Dataset_Record); the number of items, annotations, items with an empty list, and items with an absent, null or non-list field (each case fails the load unless the mapping explicitly allows it, with a source); whether the real `response_a` and `response_b` objects hold `action_raw`; and every real JSON null by column, with no guess: a null that no Author_Source documents as a missing code is reported to the owner, not converted. Check that the Model_Input table has one row per item, that task IDs are unique, and that `explanation` text appears in no Model_Input and no Evidence_Summary.
     - Review item (not testable): S6 R17.6 check, mapping and loader code written from the paper, dataset card or README, none copied from a repository without an open-source licence.
-    - _Requirements: 4.12, 17.6, 25.7, 25.9, 25.11_
+    - _Requirements: 4.12, 6.13, 6.14, 9.13, 9.14, 17.6, 25.7, 25.9, 25.11, 25.27, 25.28_
   - [ ] 13.7 PrivacyAlign S7: validate and Evidence_Summary
     - Depends on: 13.6, 7.7
     - Gates: none
@@ -1196,6 +1236,7 @@ Tasks in one wave are independent. The same lists are in the Task Dependency Gra
     - Depends on: 16.5, 6.18
     - Gates: none direct
     - Approval: none
+    - OPEN CONFLICT C28 (design.md), must be decided before this task starts: JudgmentBench is flat with several annotators per task, so on the flat path its Task_Grain tables currently repeat the task ID (one row per source record), while the Task_Grain glossary entry says one row per task ID only for a dataset with a Judgement_List. Loader behaviour is not changed by this spec edit.
     - Create `tests/study/test_real_judgmentbench.py` (`real_data`, `study_dataset("judgmentbench")`): raw hashes unchanged, shared row count excludes model rows, no model identifier or annotator reference as a worker key, timing meaning is the elapsed-time text.
     - Review item (not testable): S6 R17.6 check, mapping and loader code written from the paper, dataset card or README, none copied from a repository without an open-source licence.
     - _Requirements: 4.12, 8.2, 8.3, 7.5, 17.6_
@@ -1698,6 +1739,7 @@ Tasks in one wave are independent. The same lists are in the Task Dependency Gra
 - Foundation tasks (groups 1 to 9) run on fixtures only and list no per-dataset gate. Per-dataset gates apply to that dataset's tasks and their dependents only.
 - Tasks that wait on an approval are distinct approval sub-tasks placed before their dependents (2.1, 2.2, 8.11, 11.1, n.2, n.4, n.8, n.12, 18.9, 18.11, 22.4, 24.1, 24.11, 26.1). The G4 branch and the network yes are approval lines inside the tasks that use them.
 - No task runs Stage 4 or Stage 5 work, a model call, the PrivacyAlign final comparison, or creates `README.md`.
+- Tasks 9.7 and 9.8 (judgement lists and declared Model_Input fields) reopen group 9, so the heading of group 9 is unchecked. Checkpoint 10 stays checked: it covers 1.1 to 9.6 and does not depend on either new task. 13.1 and 13.6 depend on both. Design conflict C25 (A23) is answered with Option A, and the first step of 9.7 records the flat-loader hashes before any source edit.
 - Tasks 5.8 to 5.16 are the owner-approved correction set for group 5 (fetch hardening and pin integrity). The parent task 5 stays checked because 5.1 to 5.7 are done; 5.8 to 5.16 are open sub-tasks of it.
 
 ## Group 5 amendment: criterion to task mapping
@@ -1747,9 +1789,9 @@ Every new or changed criterion of the amendment appears in at least one task. "M
     { "id": 5, "tasks": ["4.4", "4.5", "6.11", "8.1", "9.1"] },
     { "id": 6, "tasks": ["4.6", "5.1", "6.12", "8.2", "8.3", "8.6", "9.2"] },
     { "id": 7, "tasks": ["5.2", "5.3", "5.6", "6.13", "6.14", "6.15", "6.16", "6.17", "7.3", "8.7", "8.9"] },
-    { "id": 8, "tasks": ["5.4", "5.7", "6.18", "7.4", "8.8", "8.10", "8.14"] },
+    { "id": 8, "tasks": ["5.4", "5.7", "6.18", "7.4", "8.8", "8.10", "8.14", "9.7"] },
     { "id": 9, "tasks": ["7.6", "7.7", "8.15", "8.16", "8.18", "8.19", "9.5", "5.8"] },
-    { "id": 10, "tasks": ["8.17", "11.1", "5.9", "5.10", "5.12"] },
+    { "id": 10, "tasks": ["8.17", "11.1", "5.9", "5.10", "5.12", "9.8"] },
     { "id": 11, "tasks": ["11.2", "12.1", "13.1", "14.1", "15.1", "16.1", "17.1", "18.1", "19.1", "20.1", "5.11"] },
     { "id": 12, "tasks": ["11.3", "12.2", "13.2", "13.11", "14.2", "15.2", "16.2", "17.2", "18.2", "19.2", "5.13"] },
     { "id": 13, "tasks": ["12.3", "13.3", "14.3", "15.3", "16.3", "17.3", "18.3", "19.3", "5.14", "5.15"] },
