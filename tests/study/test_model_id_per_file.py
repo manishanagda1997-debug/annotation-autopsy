@@ -13,7 +13,7 @@ import pytest
 from pydantic import ValidationError
 
 from annotation_autopsy.ingest.loader import LoadError
-from annotation_autopsy.ingest.study import docs, field_mapping
+from annotation_autopsy.ingest.study import docs
 from annotation_autopsy.ingest.study.docs import ScopeDecision
 from annotation_autopsy.ingest.study.field_mapping import GroupMapping, LinkedTableSpec, StudyMapping
 from annotation_autopsy.ingest.study.tables import read_table
@@ -179,10 +179,9 @@ def test_model_id_on_a_collected_model_file_validates_and_is_kept_as_written() -
     assert scope.files[0].model_id == "gpt-5.4-mini"
 
 
-@pytest.mark.parametrize("group", ["main", "human_ratings", "synthetic-group-1", "documentation"])
-def test_model_id_on_a_collected_file_in_another_group_is_refused(group: str) -> None:
-    with pytest.raises(ValidationError, match="data/f.csv"):
-        _scope_with(group=group, model_id="gpt-5.4")
+@pytest.mark.parametrize("group", ["main", "human_ratings", "synthetic-group-1", "documentation", "layout_a"])
+def test_model_id_on_a_collected_file_validates_in_any_group(group: str) -> None:
+    assert _scope_with(group=group, model_id="gpt-5.4").files[0].model_id == "gpt-5.4"
 
 
 @pytest.mark.parametrize("group", [GROUP, "main"])
@@ -196,9 +195,6 @@ def test_empty_whitespace_only_and_padded_model_ids_are_refused(value: str) -> N
     with pytest.raises(ValidationError, match="data/f.csv"):
         _scope_with(group=GROUP, model_id=value)
 
-
-def test_group_constant_in_docs_is_the_loader_constant() -> None:
-    assert docs.MODEL_EVALUATION_GROUP_ID == field_mapping.MODEL_EVALUATION_GROUP_ID == GROUP
 
 
 # ------------------------------------------------------------------ a declared model_id is never ignored
@@ -284,3 +280,105 @@ def test_declared_model_id_on_a_valid_file_with_zero_data_records_is_not_refused
     out = env.load(output_dir=tmp_path / "out").output_dir
     _, rows = read_table(out / "model_evaluation.csv")
     assert rows == []
+
+
+# ------------------------------------------------------------------ a declared model_id in a group without a model route
+
+
+def _human_group_env(root: Path) -> Env:
+    """The human ratings file (group with shared targets, no model target) declares a model_id."""
+    files = toy_files(with_models=False)
+    mapping = StudyMapping("toy", {"main": GroupMapping("main", tuple(toy_columns()))}, {"extra": LinkedTableSpec("extra", "record")})
+    return _declaring_env(root, mapping, files, {"data/ratings.csv": "gpt-5.4"})
+
+
+def _linked_only_group_env(root: Path) -> Env:
+    mapping = StudyMapping(
+        "toy",
+        {"main": GroupMapping("main", tuple(toy_columns())), "linked_only": GroupMapping("linked_only", (fx_column("item", "linked.extra"),))},
+        {"extra": LinkedTableSpec("extra", "record")},
+    )
+    files = [toy_files(with_models=False)[0], FileSpec("data/side.csv", "linked_only", "item\nt1\n")]
+    return _declaring_env(root, mapping, files, {"data/side.csv": "gpt-5.4"})
+
+
+@pytest.mark.parametrize(
+    ("build", "path", "group"),
+    [(_human_group_env, "data/ratings.csv", "main"), (_linked_only_group_env, "data/side.csv", "linked_only")],
+    ids=["human_group_with_shared_targets", "linked_only_group"],
+)
+@pytest.mark.parametrize("before", ["absent", "present"])
+def test_declared_model_id_in_a_group_without_model_targets_validates_but_the_plan_refuses_it(
+    tmp_path: Path, build: Any, path: str, group: str, before: str
+) -> None:
+    env = build(tmp_path)  # the Scope_Decision itself validated: _declaring_env re-validates it
+    assert any(f.path == path and f.model_id == "gpt-5.4" for f in env.scope.files)
+    out = tmp_path / "out"
+    saved: dict[str, bytes] = {}
+    if before == "present":
+        out.mkdir()
+        for name in OUTPUT_FILES:
+            saved[name] = f"previous content of {name}\r\n\x00\xff".encode("latin-1")
+            (out / name).write_bytes(saved[name])
+    with pytest.raises(LoadError) as caught:
+        env.load(output_dir=out)
+    message = str(caught.value)
+    assert path in message and f"group {group}" in message and "no model_eval or model_expl target" in message
+    if before == "absent":
+        assert not out.exists()
+    else:
+        for name in OUTPUT_FILES:
+            assert (out / name).read_bytes() == saved[name]
+        assert sorted(p.name for p in out.iterdir()) == sorted(OUTPUT_FILES)
+
+
+# ------------------------------------------------------------------ several layouts, several model groups
+
+
+def _layout_columns() -> dict[str, tuple[Any, ...]]:
+    return {
+        "layout_a": (fx_column("item", "model_eval.task_id"), fx_column("score", "model_eval.score")),
+        "layout_b": (
+            fx_column("task", "model_eval.task_id"),
+            fx_column("verdict", "model_eval.verdict"),
+            fx_column("note", "model_expl.task_comment"),
+        ),
+        "layout_c": (
+            fx_column("tid", "model_eval.task_id"),
+            fx_column("why", "model_expl.task_comment"),
+            fx_column("detail", "model_expl.response_a"),
+        ),
+    }
+
+
+LAYOUT_FILES = {
+    "layout_a": ("item,score\nt1,4\nt2,2\n", "item,score\nt1,5\nt2,1\n"),
+    "layout_b": ("task,verdict,note\nt1,good,nb1\nt2,bad,nb2\n", "task,verdict,note\nt1,fine,mb1\nt2,poor,mb2\n"),
+    "layout_c": ("tid,why,detail\nt1,wc1,dc1\nt2,wc2,dc2\n", "tid,why,detail\nt1,xc1,ec1\nt2,xc2,ec2\n"),
+}
+BIG, SMALL = "gpt-5.4", "gpt-5.4-mini"
+
+
+def test_three_layouts_in_three_model_groups_each_file_keeps_its_identifier_and_source_file(tmp_path: Path) -> None:
+    layouts = _layout_columns()
+    groups = {"main": GroupMapping("main", tuple(toy_columns()))}
+    groups.update({g: GroupMapping(g, cols) for g, cols in layouts.items()})
+    mapping = StudyMapping("toy", groups, {"extra": LinkedTableSpec("extra", "record")})
+    files = [toy_files(with_models=False)[0]]
+    declared: dict[str, str] = {}
+    for group, (big_text, small_text) in LAYOUT_FILES.items():
+        files += [FileSpec(f"data/{group}_big.csv", group, big_text), FileSpec(f"data/{group}_small.csv", group, small_text)]
+        declared |= {f"data/{group}_big.csv": BIG, f"data/{group}_small.csv": SMALL}
+    out = _declaring_env(tmp_path, mapping, files, declared).load(output_dir=tmp_path / "out").output_dir
+
+    eval_columns, eval_rows = read_table(out / "model_evaluation.csv")
+    seen = sorted(zip(_col(eval_columns, eval_rows, "source_file"), _col(eval_columns, eval_rows, "model_id"), strict=True))
+    expected_eval = sorted((path, model) for path, model in declared.items() for _ in range(2))
+    assert seen == expected_eval
+
+    expl_columns, expl_rows = read_table(out / "model_explanation.csv")
+    seen_expl = sorted(set(zip(_col(expl_columns, expl_rows, "source_file"), _col(expl_columns, expl_rows, "model_id"), strict=True)))
+    expected_expl = sorted((p, m) for p, m in declared.items() if not p.startswith("data/layout_a"))
+    assert seen_expl == expected_expl
+    # layout_b: 2 files x 2 records x 1 explanation target; layout_c: 2 files x 2 records x 2 targets
+    assert len(expl_rows) == 2 * 2 * 1 + 2 * 2 * 2

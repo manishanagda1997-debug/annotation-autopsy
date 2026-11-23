@@ -18,7 +18,6 @@ from typing import Annotated, Literal, TypeVar
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints, ValidationError, field_validator, model_validator
 
 from annotation_autopsy.ingest.fileio import write_bytes_atomic
-from annotation_autopsy.ingest.study.field_mapping import MODEL_EVALUATION_GROUP_ID
 from annotation_autopsy.ingest.study.paths import check_dataset_id, check_plan_version
 from annotation_autopsy.ingest.study.urltext import validate_host_pattern
 
@@ -233,7 +232,7 @@ class ScopeFile(_Doc):
     approval: ScopeApproval | None
     reason: Text | None
     model_id: str | None = None
-    """Model identifier of a collected file in the model-evaluation group (never trimmed or normalised)."""
+    """Model identifier of a collected file (never trimmed or normalised). The loader plan checks the file's route."""
 
     @model_validator(mode="after")
     def _role_rules(self) -> ScopeFile:
@@ -242,11 +241,8 @@ class ScopeFile(_Doc):
         if self.role == "collect" and not self.licence_entries:
             raise ValueError(f"collected file {self.path!r} needs at least one licence entry")
         if self.model_id is not None:
-            if self.role != "collect" or self.group != MODEL_EVALUATION_GROUP_ID:
-                raise ValueError(
-                    f"file {self.path!r}: model_id is allowed only on a collected file in the "
-                    f"{MODEL_EVALUATION_GROUP_ID!r} group"
-                )
+            if self.role != "collect":
+                raise ValueError(f"file {self.path!r}: model_id is allowed only on a collected file")
             if self.model_id == "" or self.model_id != self.model_id.strip():
                 raise ValueError(
                     f"file {self.path!r}: model_id must be non-empty with no whitespace at the start or end"
