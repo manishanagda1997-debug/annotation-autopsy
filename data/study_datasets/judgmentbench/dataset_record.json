@@ -1,0 +1,276 @@
+{
+  "annotators": {
+    "author_source": "README, section Dataset Summary (53 annotators and the note on the two who do not complete a block), sections Data Construction and Files. croissant.json, field rai:personalSensitiveInformation.",
+    "description": "The README reports 53 human expert annotators. Two of them do not complete a full task-method block: they appear in the annotator metadata and the assignment records but not in the annotation tables, and 51 annotators contribute to the analyses. The annotators are practicing lawyers. The annotator metadata is collapsed into broad organization, title, experience and practice-area categories and is research-only. The README states that the dataset does not expose annotator names, exact firms or other personally identifiable information.",
+    "reported_count": 53
+  },
+  "author_figures": [
+    {
+      "author_source": "README, section Dataset Summary: Tasks 30.",
+      "definition_status": "checked",
+      "figure_id": "task_count",
+      "unit": "legal tasks",
+      "value": 30,
+      "version": "README.md at commit e4ae23e37c50065d4740b35bf7643616b709e436"
+    },
+    {
+      "author_source": "README, section Dataset Summary: Model outputs 2274.",
+      "definition_status": "checked",
+      "figure_id": "output_count",
+      "unit": "model outputs (rows of outputs/outputs.csv)",
+      "value": 2274,
+      "version": "README.md at commit e4ae23e37c50065d4740b35bf7643616b709e436"
+    },
+    {
+      "author_source": "README, section Dataset Summary: Human rubric annotations 1539.",
+      "definition_status": "checked",
+      "figure_id": "human_rubric_annotation_count",
+      "unit": "human rubric annotations",
+      "value": 1539,
+      "version": "README.md at commit e4ae23e37c50065d4740b35bf7643616b709e436"
+    },
+    {
+      "author_source": "README, section Dataset Summary: Human pairwise comparative judgments 1530.",
+      "definition_status": "checked",
+      "figure_id": "human_comparative_judgment_count",
+      "unit": "human pairwise comparative judgments",
+      "value": 1530,
+      "version": "README.md at commit e4ae23e37c50065d4740b35bf7643616b709e436"
+    },
+    {
+      "author_source": "README, section Dataset Summary: GPT-5.4 autograder rubric annotations 1539.",
+      "definition_status": "checked",
+      "figure_id": "gpt_5_4_rubric_annotation_count",
+      "unit": "GPT-5.4 autograder rubric annotations",
+      "value": 1539,
+      "version": "README.md at commit e4ae23e37c50065d4740b35bf7643616b709e436"
+    },
+    {
+      "author_source": "README, section Dataset Summary: GPT-5.4 autograder comparative judgments 1530.",
+      "definition_status": "checked",
+      "figure_id": "gpt_5_4_comparative_judgment_count",
+      "unit": "GPT-5.4 autograder comparative judgments",
+      "value": 1530,
+      "version": "README.md at commit e4ae23e37c50065d4740b35bf7643616b709e436"
+    },
+    {
+      "author_source": "README, section Dataset Summary: GPT-5.4-mini autograder rubric annotations 1539.",
+      "definition_status": "checked",
+      "figure_id": "gpt_5_4_mini_rubric_annotation_count",
+      "unit": "GPT-5.4-mini autograder rubric annotations",
+      "value": 1539,
+      "version": "README.md at commit e4ae23e37c50065d4740b35bf7643616b709e436"
+    },
+    {
+      "author_source": "README, section Dataset Summary: GPT-5.4-mini autograder comparative judgments 1530.",
+      "definition_status": "checked",
+      "figure_id": "gpt_5_4_mini_comparative_judgment_count",
+      "unit": "GPT-5.4-mini autograder comparative judgments",
+      "value": 1530,
+      "version": "README.md at commit e4ae23e37c50065d4740b35bf7643616b709e436"
+    },
+    {
+      "author_source": "README, section Dataset Summary: Human expert annotators 53.",
+      "definition_status": "checked",
+      "figure_id": "annotator_count",
+      "unit": "human expert annotators, including two without a complete block",
+      "value": 53,
+      "version": "README.md at commit e4ae23e37c50065d4740b35bf7643616b709e436"
+    }
+  ],
+  "author_split": null,
+  "collection_period": {
+    "author_source": null,
+    "value": null
+  },
+  "counts": null,
+  "dataset_id": "judgmentbench",
+  "gold_definition": null,
+  "human_reasons": {
+    "author_source": "README, Table Schema: comment in human/annotations_rubric.csv is an optional free-text comment, cleaned for release, and comment_a and comment_b in human/annotations_comparative_judgment.csv are optional comments on options A and B. No source read states whether the released text is the annotator's unchanged reason. The comment columns of the autograder files are GPT-5.4 and GPT-5.4-mini comments (README, Table Schema): they are model explanations and not human reasons.",
+    "state": "unconfirmed"
+  },
+  "instructions": {
+    "author_source": null,
+    "kind": "reconstructed",
+    "location": null,
+    "sources": [
+      {
+        "parts_taken": "Sections Data Construction (the two protocols, practicing lawyers, the shared output pool), Dataset Summary (30 tasks, complete 3-assessment task-method blocks) and Table Schema (task slots, method steps, rubric totals, item scores, preferred option and the optional comments).",
+        "source": "README.md of https://huggingface.co/datasets/judgmentbench/JudgmentBench at commit e4ae23e37c50065d4740b35bf7643616b709e436"
+      }
+    ],
+    "summary": "The original annotator instructions are not published in the sources read, so this summary is reconstructed. Practicing lawyers evaluate model-generated legal work products for 30 legal tasks under two protocols. In rubric scoring the lawyer scores a single output against the task-specific rubric, giving item-level scores, a total and an optional comment. In comparative judgment the lawyer selects the better of two outputs for the same task and may leave a comment on each option. Each annotator works through task slots and method steps, and the released annotation files hold only complete blocks of three assessments for one task and method. The wording of the instructions and the interface are not known."
+  },
+  "licence_entries": [
+    {
+      "attribution": "JudgmentBench dataset, published at https://huggingface.co/datasets/judgmentbench/JudgmentBench, distributed under the MIT License according to its dataset card. Paper: \"JudgmentBench: Comparing Rubric and Preference Evaluation for Quality Assessment\", arXiv:2605.25240.",
+      "checked_on": "2026-11-23",
+      "covers": [
+        "human/annotators.csv",
+        "human/assignment_records.csv",
+        "human/annotations_rubric.csv",
+        "human/annotations_comparative_judgment.csv",
+        "human/rubric_item_scores.csv"
+      ],
+      "entry_id": "judgmentbench-human",
+      "licence_id": "MIT",
+      "permits_redistribution": null,
+      "recorded_by": null,
+      "recorded_on": null,
+      "source_url": "https://huggingface.co/datasets/judgmentbench/JudgmentBench",
+      "status": "unconfirmed"
+    },
+    {
+      "attribution": "JudgmentBench dataset, published at https://huggingface.co/datasets/judgmentbench/JudgmentBench, distributed under the MIT License according to its dataset card. Paper: \"JudgmentBench: Comparing Rubric and Preference Evaluation for Quality Assessment\", arXiv:2605.25240.",
+      "checked_on": "2026-11-23",
+      "covers": [
+        "autograders/gpt_5_4/annotations_rubric.csv",
+        "autograders/gpt_5_4/annotations_comparative_judgment.csv",
+        "autograders/gpt_5_4/rubric_item_scores.csv",
+        "autograders/gpt_5_4_mini/annotations_rubric.csv",
+        "autograders/gpt_5_4_mini/annotations_comparative_judgment.csv",
+        "autograders/gpt_5_4_mini/rubric_item_scores.csv"
+      ],
+      "entry_id": "judgmentbench-autograders",
+      "licence_id": "MIT",
+      "permits_redistribution": null,
+      "recorded_by": null,
+      "recorded_on": null,
+      "source_url": "https://huggingface.co/datasets/judgmentbench/JudgmentBench",
+      "status": "unconfirmed"
+    },
+    {
+      "attribution": "JudgmentBench dataset, published at https://huggingface.co/datasets/judgmentbench/JudgmentBench, distributed under the MIT License according to its dataset card. Paper: \"JudgmentBench: Comparing Rubric and Preference Evaluation for Quality Assessment\", arXiv:2605.25240.",
+      "checked_on": "2026-11-23",
+      "covers": [
+        "outputs/outputs.csv"
+      ],
+      "entry_id": "judgmentbench-outputs",
+      "licence_id": "MIT",
+      "permits_redistribution": null,
+      "recorded_by": null,
+      "recorded_on": null,
+      "source_url": "https://huggingface.co/datasets/judgmentbench/JudgmentBench",
+      "status": "unconfirmed"
+    }
+  ],
+  "missing_reasons": [
+    {
+      "author_source": "README, Table Schema (base/tasks.csv, human/annotations_rubric.csv, human/annotations_comparative_judgment.csv). croissant.json, prov:wasDerivedFrom (BigLawBench).",
+      "field": "task_type",
+      "reason": "The rating files hold no task-type column. base/tasks.csv lists task_type but is not collected, because its redistribution permission is not established."
+    },
+    {
+      "author_source": "README (see instructions): the README does not publish the annotator instructions.",
+      "field": "instructions_ref",
+      "reason": "No location of the original annotator instructions is known, so there is nothing to reference."
+    },
+    {
+      "author_source": "README, Table Schema (human/annotations_rubric.csv, human/annotations_comparative_judgment.csv).",
+      "field": "human_response",
+      "reason": "The human answer is the label value: rubric_total_points for a rubric annotation and preferred_option for a comparative judgment. The rating files hold no other human answer field."
+    },
+    {
+      "author_source": "README, Table Schema (human/annotations_rubric.csv, human/annotations_comparative_judgment.csv).",
+      "field": "label_type",
+      "reason": "The rating files hold no label-type column. The Shared_Table records the source column name of each label value, which tells a rubric total from a preferred option."
+    },
+    {
+      "author_source": "README, Table Schema: comment, comment_a and comment_b are optional comments, cleaned for release.",
+      "field": "reason",
+      "reason": "The optional human comment columns are kept in Linked_Tables and are not loaded as the reason field, because human_reasons is unconfirmed."
+    }
+  ],
+  "release_date": {
+    "source": "croissant.json of https://huggingface.co/datasets/judgmentbench/JudgmentBench at commit e4ae23e37c50065d4740b35bf7643616b709e436, field datePublished.",
+    "value": "2026-05-05"
+  },
+  "released_subset": null,
+  "required_output_labels": [
+    "constructed quality level, not an annotator or attorney rating"
+  ],
+  "revision": "e4ae23e37c50065d4740b35bf7643616b709e436",
+  "revision_note": "The dataset revision is the upstream commit e4ae23e37c50065d4740b35bf7643616b709e436 of judgmentbench/JudgmentBench. The twelve collected files have the same Git blob IDs at this commit and at the earlier commit 945ff52f4c63c17006dc30ec35fefbddf3ccf58d. No Pin_File exists yet.",
+  "screenshots": null,
+  "strata_forbidden": [],
+  "timing": [
+    {
+      "author_source": "README, Table Schema (human/annotations_rubric.csv and human/annotations_comparative_judgment.csv): time spent on the evaluation, which includes potential time away from the keyboard and some high outlier values, and which is not a timestamp. The unit is seconds, as the column name states.",
+      "field": "time_spent_seconds",
+      "meaning": "elapsed time that may include time away",
+      "unit": "s"
+    }
+  ],
+  "uncertainties": [
+    {
+      "acknowledged": null,
+      "id": "licence-unconfirmed",
+      "item": "licence_entries",
+      "text": "The README front matter states license mit, its License section states that the released dataset is distributed under the MIT License, and croissant.json gives https://opensource.org/licenses/MIT. The same terms apply to the human files, the two collected autograder folders and outputs/outputs.csv. The repository at the pinned commit has no separate LICENSE file. Each Licence_Entry stays unconfirmed until it is approved."
+    },
+    {
+      "acknowledged": null,
+      "id": "biglaw-base-files",
+      "item": "excluded_files",
+      "text": "croissant.json states that BigLawBench has no public licence and that Harvey AI gave the authors permission to release the derived benchmark under the MIT License. base/tasks.csv and base/rubric_items.csv derive from BigLawBench material, so their redistribution permission is not established and they are not collected. The task prompts, task types and rubric item texts are therefore not available."
+    },
+    {
+      "acknowledged": null,
+      "id": "corresponding-annotator-ref",
+      "item": "corresponding_annotator_id",
+      "text": "The README describes corresponding_annotator_id as the human annotator ID whose completed assignment the autograder row mirrors. It is kept as corresponding_annotator_ref in the Model_Evaluation_Table only. The README links an autograder row to the mirrored human assignment through corresponding_annotator_id, annotation_order, task_slot_order and method_step_order, and does not document annotation_id as that link. The README does not state in so many words that the values use the same text as annotator_id in the human files."
+    },
+    {
+      "acknowledged": null,
+      "id": "item-score-join",
+      "item": "rubric_item_scores",
+      "text": "The README describes annotation_id of each item-score file as the rubric annotation ID of its annotation file, and gives no explicit join rule. The join of item-score rows to their rubric annotation is not established by the documentation beyond that description. The autograder item-score files have no task_id column, so their task_id stays empty."
+    },
+    {
+      "acknowledged": null,
+      "id": "comment-authorship",
+      "item": "comments",
+      "text": "The human comment columns are optional and cleaned for release. No source read states whether the cleaning changes the meaning, so human_reasons is unconfirmed and the comments are not loaded as reasons."
+    },
+    {
+      "acknowledged": null,
+      "id": "timing-meaning",
+      "item": "timing",
+      "text": "time_spent_seconds of the two human rating files includes potential time away and has some high outliers (README). It is elapsed time, not active working time. No missing code is documented for it. time_spent_seconds of human/assignment_records.csv is described only as given when available and is kept as an ordinary linked column, not as a Timing_Value."
+    },
+    {
+      "acknowledged": null,
+      "id": "assignment-annotators",
+      "item": "annotators",
+      "text": "Two of the 53 annotators appear only in the annotator metadata and the assignment records (README, Dataset Summary). The assignment records also hold skipped and partial records."
+    },
+    {
+      "acknowledged": null,
+      "id": "quality-labels",
+      "item": "quality_level",
+      "text": "The quality levels intermediate, good and excellent are constructed through generation instructions. The README states that they are not annotator or attorney ratings."
+    },
+    {
+      "acknowledged": null,
+      "id": "collection-period",
+      "item": "collection_period",
+      "text": "No source read gives a collection period. The release_date value is the datePublished field of croissant.json."
+    },
+    {
+      "acknowledged": null,
+      "id": "line-endings",
+      "item": "files",
+      "text": "Line endings and embedded line breaks of the collected files are not verified. The loader reads quoted cells with embedded line breaks unchanged."
+    }
+  ],
+  "worker_id_basis": {
+    "author_source": "README, Table Schema: annotator_id in human/annotators.csv is the dataset-native annotator ID, and the human annotation and assignment files name the annotator by annotator_id. croissant.json, fields rai:personalSensitiveInformation (raw study IDs and annotator names removed) and rai:dataSocialImpact (release-native identifiers).",
+    "committed_route_justification": null,
+    "id_classification": "pseudonymous",
+    "licence_entry": "judgmentbench-human",
+    "location": "README, Table Schema (human/annotators.csv, human/assignment_records.csv, human/annotations_rubric.csv, human/annotations_comparative_judgment.csv)",
+    "owner_approval": null,
+    "route": "hash_only"
+  }
+}

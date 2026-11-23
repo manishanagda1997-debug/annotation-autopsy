@@ -1209,7 +1209,7 @@ Tasks in one wave are independent. The same lists are in the Task Dependency Gra
   - Depends on: 10
   - Gates: G5, G6, G11, G13 (JudgmentBench only); G4 (committed-route branch only); G3 (decision stays open)
   - Approval: APPROVAL REQUIRED: see 16.1, 16.2, 16.4, 16.8, 16.12 and the network steps
-  - [ ] 16.1 JudgmentBench S1: documents, fixture, catalogue
+  - [x] 16.1 JudgmentBench S1: documents, fixture, catalogue
     - Depends on: 10
     - Gates: G11 (blocks completion, JudgmentBench only)
     - Approval: APPROVAL REQUIRED: network yes for reading the repository pages; documented missing codes (G11); commit of the documents; where: before `field_mapping.md` is final
