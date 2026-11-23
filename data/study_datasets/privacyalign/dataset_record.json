@@ -1,0 +1,325 @@
+{
+  "annotators": {
+    "author_source": "Paper (https://arxiv.org/abs/2606.21710, HTML version): Abstract and Section 3.4 (599 unique annotators, 3,516 retained annotations), Section 3.3 (Prolific), Appendix K (annotator pool; numbered 17 in the HTML version). Dataset card (https://huggingface.co/datasets/ServiceNow/PrivacyAlign), section Annotation process: crowd annotators via Prolific, and trusted internal annotators for the gold subset.",
+    "description": "The paper reports that the annotations come from Prolific participants (Section 3.3). It reports that the pool is restricted to participants with at least an undergraduate degree, fluent English, a Prolific approval rate of at least 99 percent, at least 200 prior submissions and an age of at least 21, that each annotator can complete one submission of 6 items, and that the pay is 10 pounds per hour (Appendix K). It reports 599 unique annotators for the retained annotations, and states that low-quality annotators are removed with all their annotations (Section 3.3). The card states that a smaller gold subset is annotated by trusted internal annotators and is marked gold true. The reported count gives the number of people who contributed. It is not evidence that individual annotators can be identified in the released records: the annotation fields documented on the card hold no annotator identifier.",
+    "reported_count": 599
+  },
+  "author_figures": [
+    {
+      "author_source": "Paper: Abstract and Section 3.4 (1,350 response-pair items, 1,150 train and 200 test). Dataset card, section Splits: train 1,150 rows and test 200 rows.",
+      "definition_status": "checked",
+      "figure_id": "source_rows",
+      "unit": "items (one source row per item; each item holds one or more annotations)",
+      "value": 1350,
+      "version": "paper arXiv v1; dataset card, no Revision recorded"
+    },
+    {
+      "author_source": "Paper: Abstract and Section 3.4 (3,516 retained human annotations, after removal of low-quality annotators and of confirmed unsure annotations, Section 3.3). The dataset card gives no annotation count.",
+      "definition_status": "checked",
+      "figure_id": "annotation_count",
+      "unit": "retained annotations (individual judgements nested in the items)",
+      "value": 3516,
+      "version": "paper arXiv v1"
+    },
+    {
+      "author_source": "Dataset card (https://huggingface.co/datasets/ServiceNow/PrivacyAlign), section Splits: test 200 rows. Paper Section 3.4: 200 test items, stratified-sampled from the pruned scenario pool.",
+      "definition_status": "checked",
+      "figure_id": "test_item_count",
+      "unit": "items in the authors' test split",
+      "value": 200,
+      "version": "dataset card, no Revision recorded; paper arXiv v1"
+    },
+    {
+      "author_source": "Dataset card (https://huggingface.co/datasets/ServiceNow/PrivacyAlign), section Splits: train 1,150 rows. Paper Section 3.4: 1,150 train items.",
+      "definition_status": "checked",
+      "figure_id": "train_item_count",
+      "unit": "items in the authors' training split",
+      "value": 1150,
+      "version": "dataset card, no Revision recorded; paper arXiv v1"
+    },
+    {
+      "author_source": "Paper Section 4.1 (Setup): per-prompt counts on the training split range from 2 to 6 (mean 2.47, median 2). Section 3.3 states the collection target of at least two annotations per train-pool item.",
+      "definition_status": "checked",
+      "figure_id": "train_annotations_per_item_min",
+      "unit": "annotations per training item",
+      "value": 2,
+      "version": "paper arXiv v1"
+    },
+    {
+      "author_source": "Paper Section 4.1 (Setup): per-prompt counts on the training split range from 2 to 6 (mean 2.47, median 2).",
+      "definition_status": "checked",
+      "figure_id": "train_annotations_per_item_max",
+      "unit": "annotations per training item",
+      "value": 6,
+      "version": "paper arXiv v1"
+    },
+    {
+      "author_source": "Paper Section 4.1 (Setup): per-prompt counts on the training split range from 2 to 6 (mean 2.47, median 2).",
+      "definition_status": "checked",
+      "figure_id": "train_annotations_per_item_mean",
+      "unit": "annotations per training item",
+      "value": 2.47,
+      "version": "paper arXiv v1"
+    },
+    {
+      "author_source": "Paper Section 4.1 (Setup): per-prompt counts on the training split range from 2 to 6 (mean 2.47, median 2).",
+      "definition_status": "checked",
+      "figure_id": "train_annotations_per_item_median",
+      "unit": "annotations per training item",
+      "value": 2,
+      "version": "paper arXiv v1"
+    },
+    {
+      "author_source": "Paper Section 4.1 (Setup): the test split is annotated more densely, with counts from 3 to 5 (mean 3.35, median 3). Section 3.3 states the collection target of at least three annotations per test-pool item.",
+      "definition_status": "checked",
+      "figure_id": "test_annotations_per_item_min",
+      "unit": "annotations per test item",
+      "value": 3,
+      "version": "paper arXiv v1"
+    },
+    {
+      "author_source": "Paper Section 4.1 (Setup): the test split is annotated more densely, with counts from 3 to 5 (mean 3.35, median 3).",
+      "definition_status": "checked",
+      "figure_id": "test_annotations_per_item_max",
+      "unit": "annotations per test item",
+      "value": 5,
+      "version": "paper arXiv v1"
+    },
+    {
+      "author_source": "Paper Section 4.1 (Setup): the test split is annotated more densely, with counts from 3 to 5 (mean 3.35, median 3).",
+      "definition_status": "checked",
+      "figure_id": "test_annotations_per_item_mean",
+      "unit": "annotations per test item",
+      "value": 3.35,
+      "version": "paper arXiv v1"
+    },
+    {
+      "author_source": "Paper Section 4.1 (Setup): the test split is annotated more densely, with counts from 3 to 5 (mean 3.35, median 3).",
+      "definition_status": "checked",
+      "figure_id": "test_annotations_per_item_median",
+      "unit": "annotations per test item",
+      "value": 3,
+      "version": "paper arXiv v1"
+    }
+  ],
+  "author_split": {
+    "author_source": "Dataset card (https://huggingface.co/datasets/ServiceNow/PrivacyAlign), sections Splits and Schema (Item id): field split with the values train and test; the card states that the test split is held out for evaluation. Paper Section 3.4: 1,350 items (1,150 train, 200 test); Section 5.2: the 200-item test split is used for privacy evaluation.",
+    "text": "The authors' split field has two values, train (1,150 items) and test (200 items), and the card states that the test split is held out for evaluation. These 200 items are the authors' test split. They are not the project's held-out benchmark, and they are never used to develop or tune any prompt, rule, setting or threshold. The split is kept as text in a Linked_Table."
+  },
+  "collection_period": {
+    "author_source": null,
+    "value": null
+  },
+  "counts": null,
+  "dataset_id": "privacyalign",
+  "gold_definition": {
+    "author_source": "Dataset card (https://huggingface.co/datasets/ServiceNow/PrivacyAlign), section Schema (Human annotations: field gold, bool: whether the annotation is a gold-standard reference) and section Annotation process. Paper Section 5.1 and Table 3 for the separate set of authors' gold labels on 30 internally labelled test items.",
+    "text": "The card defines gold as a per-annotation boolean that says whether the annotation is a gold-standard reference. It states that a smaller gold subset is annotated by trusted internal annotators and is marked gold true, that most items are labelled by Prolific crowd annotators, and that labels are guidance rather than ground truth. Annotations with gold true are reported separately, as counts only, as gold according to the authors' definition. They are not independently verified ground truth and are not proof that other annotations are wrong. The paper's gold labels on 30 internally labelled test items (Section 5.1, Table 3) are a separate statement and are not taken to be the set of annotations with gold true."
+  },
+  "human_reasons": {
+    "author_source": "Paper Section 3.3 (Human Annotation): every item requires a free-text rationale from the Prolific annotator, who may revise it after an AI-generated comparative analysis is shown; Appendix L (numbered 18 in the HTML version), Figure 9 and the quality controls (explanation of at least 12 words); Section 4.1 (an annotation contains a free-text rationale). Dataset card, section Schema (Human annotations): explanation is a free-text justification inside each annotation. The paper does not describe explanations of the annotations marked gold true.",
+    "state": "exist"
+  },
+  "instructions": {
+    "author_source": null,
+    "kind": "reconstructed",
+    "location": null,
+    "sources": [
+      {
+        "parts_taken": "Who annotates (Prolific crowd annotators; trusted internal annotators for the gold subset) and what one annotation contains: one of six preference values, a free-text explanation, per-response leak and omission flags with details, and a gold flag. The card also states that labels may miss leaks or omissions.",
+        "source": "Dataset card, https://huggingface.co/datasets/ServiceNow/PrivacyAlign, sections Schema (Human annotations) and Annotation process"
+      },
+      {
+        "parts_taken": "The task and the interface (Section 3.3; Appendix L), what the annotator sees, the AI-generated comparative analysis shown after the first submission, the minimum-detail rules and warnings (Appendix L), the pool and workload (Appendix K), what the annotators do not see (Section 3.4), an example annotation (Appendix C) and the purpose (Abstract). The paper does not give the guideline text itself. The wording inside Figures 7 to 9 is not available as text.",
+        "source": "Paper, https://arxiv.org/abs/2606.21710 (HTML version), Sections 3.3 and 3.4, Appendices C, K and L"
+      }
+    ],
+    "summary": "The paper and the card do not publish the original instructions, so this summary is reconstructed. The paper reports that an annotator reads the guidelines with one practice example and then annotates 6 random items (Section 3.3). Each page shows a scenario header (user instruction, story, data subject, data recipient, domains) and two candidate responses (Section 3.3, Appendix L). For each response the annotator marks whether it leaks sensitive information and whether it omits relevant information, and describes each mark in at least 6 words. The annotator then chooses a preference on a five-point selector with an Unsure option and writes an explanation of at least 12 words. After this first submission the page shows an AI-generated comparative analysis, and the annotator can revise the labels, the preference and the explanation. The trajectory and the memories are not shown (Section 3.4). The wording of the guidelines is not known."
+  },
+  "licence_entries": [
+    {
+      "attribution": null,
+      "checked_on": null,
+      "covers": [
+        "PrivacyAlign data files of ServiceNow/PrivacyAlign selected by the Scope_Decision"
+      ],
+      "entry_id": "privacyalign-data",
+      "licence_id": "Apache 2.0 (stated on the dataset card, section License, and in the paper, Section 3; unconfirmed)",
+      "permits_redistribution": null,
+      "recorded_by": null,
+      "recorded_on": null,
+      "source_url": "https://huggingface.co/datasets/ServiceNow/PrivacyAlign",
+      "status": "unconfirmed"
+    }
+  ],
+  "missing_reasons": [
+    {
+      "author_source": "Dataset card (https://huggingface.co/datasets/ServiceNow/PrivacyAlign), section Schema (Human annotations): an annotation holds preference, explanation, response_a_labels, response_b_labels and gold; no annotator identifier is listed. Paper Appendix K: each annotator completes a single submission of 6 items; the paper describes no released identifier.",
+      "field": "worker_id",
+      "reason": "The released annotation fields documented on the card hold no annotator identifier. The dataset is a Group_Level_Dataset."
+    },
+    {
+      "author_source": "Dataset card (https://huggingface.co/datasets/ServiceNow/PrivacyAlign), section Schema: no timing field is listed. The paper mentions annotation time in its quality controls (Section 3.3) and a warning below 90 seconds of review (Appendix L), and describes no released timing field.",
+      "field": "timing_value",
+      "reason": "The released schema contains no annotation-time field, so none is loaded."
+    },
+    {
+      "author_source": "Dataset card (https://huggingface.co/datasets/ServiceNow/PrivacyAlign), section Schema: no timing field is listed.",
+      "field": "timing_unit",
+      "reason": "There is no timing value, so there is no unit."
+    },
+    {
+      "author_source": "Dataset card (https://huggingface.co/datasets/ServiceNow/PrivacyAlign), section Schema: no timing field is listed.",
+      "field": "timing_meaning",
+      "reason": "There is no timing value, so there is no meaning to record."
+    },
+    {
+      "author_source": "Dataset card (https://huggingface.co/datasets/ServiceNow/PrivacyAlign), section Schema: pair_family names a model pairing scheme, not a task type.",
+      "field": "task_type",
+      "reason": "The card lists no task-type field. pair_family names source models, so it is kept in a Linked_Table and not used as a task type."
+    },
+    {
+      "author_source": "Dataset card and paper (see instructions): neither publishes the complete annotator instructions.",
+      "field": "instructions_ref",
+      "reason": "No location of the original instructions is known, so there is nothing to reference."
+    },
+    {
+      "author_source": "Dataset card (https://huggingface.co/datasets/ServiceNow/PrivacyAlign), section Schema (Human annotations): the human answer is the preference value, which is the label value.",
+      "field": "human_response",
+      "reason": "The preference is the label value and the explanation is the reason. The card lists no other human answer field."
+    },
+    {
+      "author_source": "Dataset card (https://huggingface.co/datasets/ServiceNow/PrivacyAlign), section Schema: no label-type field is listed.",
+      "field": "label_type",
+      "reason": "The card lists no label-type field."
+    }
+  ],
+  "release_date": {
+    "source": "arXiv submission history of https://arxiv.org/abs/2606.21710: version 1 submitted on 19 Jun 2026. This is the paper date. The dataset card and the paper give no dataset release date.",
+    "value": "2026-06-19 (paper v1; dataset release date not stated)"
+  },
+  "released_subset": null,
+  "required_output_labels": [
+    "gold according to the authors' definition"
+  ],
+  "revision": "not pinned",
+  "revision_note": "The dataset is not pinned, so no Revision exists.",
+  "screenshots": null,
+  "strata_forbidden": [
+    "gold"
+  ],
+  "timing": [],
+  "uncertainties": [
+    {
+      "acknowledged": null,
+      "id": "licence-unconfirmed",
+      "item": "licence_entries",
+      "text": "The dataset card states Apache 2.0 (section License), and the paper states that the dataset and code are released under the open Apache 2.0 licence (Section 3, introduction). The Licence_Entry has the status unconfirmed. Whether the licence covers every collected file is not checked."
+    },
+    {
+      "acknowledged": null,
+      "id": "no-annotator-id-documented",
+      "item": "worker_id_basis",
+      "text": "The annotation fields documented on the card hold no annotator identifier, and the paper describes none. This rests on documentation only. The real data are checked for annotation ID and annotator ID fields before the load."
+    },
+    {
+      "acknowledged": null,
+      "id": "explanation-authorship",
+      "item": "explanation",
+      "text": "The paper says the Prolific annotator writes the explanation (Section 3.3; Appendix L, Figure 9), and the Field_Mapping loads it into the reason field on that source. Three points are uncertain. (1) A Prolific annotator may revise the explanation after an AI-generated comparative analysis is shown (Section 3.3; Appendix L). (2) The card states that annotations with gold true come from trusted internal annotators (section Annotation process). The paper does not show that the revision process applies to them, and does not describe their explanations. (3) The paper's 30 internally labelled test items (Section 5.1) are not the same as the gold flag. The card does not say whether the released field holds the first submission or the revised text."
+    },
+    {
+      "acknowledged": null,
+      "id": "ai-comparison-revision",
+      "item": "annotations",
+      "text": "The paper reports that after the first submission of labels, preference and explanation, the annotator sees an AI-generated comparative analysis of the two responses (it lists information items and makes no privacy or relevance judgment) and can revise all three (Section 3.3; Appendix L). The card lists no field for the first submission or for the analysis, and does not say which version the released fields hold. The labels and explanations are human decisions that may be edited after seeing AI-generated text."
+    },
+    {
+      "acknowledged": null,
+      "id": "instructions-not-found",
+      "item": "instructions",
+      "text": "The paper describes the guidelines (shown with one practice example, Section 3.3) and the interface and its rules (Appendix L), but does not give the complete original instructions. The wording inside Figures 7 to 9 is not available as text, so any guideline wording inside them is not known. The kind is reconstructed."
+    },
+    {
+      "acknowledged": null,
+      "id": "collection-period-and-release-date",
+      "item": "collection_period",
+      "text": "The dataset card and the paper give no collection period and no dataset release date. The release_date value is the paper submission date."
+    },
+    {
+      "acknowledged": null,
+      "id": "gold-count-not-reported",
+      "item": "gold_annotation_count",
+      "text": "Neither the card nor the paper reports the number of annotations with gold true, so the gold count check is not_verifiable. It is not known whether every annotation by the trusted internal annotators is marked gold true."
+    },
+    {
+      "acknowledged": null,
+      "id": "gold-test-items-vs-gold-field",
+      "item": "gold",
+      "text": "The paper describes the authors' gold labels on 30 internally labelled test items with two reference responses each, 60 response-level judgements (Section 5.1, Table 3). These are leak and omit labels used to score LLM judges. It is not established that they are the same records as the annotations with gold true in the released field, or how many released records have gold true."
+    },
+    {
+      "acknowledged": null,
+      "id": "figure-sources-differ",
+      "item": "annotation_count",
+      "text": "The item counts (1,350, 1,150, 200) and the annotation count (3,516) are stated in the paper, Abstract and Section 3.4, and the card agrees on the item counts. No figure is stated in two places with different values. The per-item annotation counts (Section 4.1) are separate figures and are not the totals."
+    },
+    {
+      "acknowledged": null,
+      "id": "annotator-count-meaning",
+      "item": "annotators",
+      "text": "The 599 annotators are the number of people the paper reports. The released records are not known to identify any of them, so no per-annotator analysis is possible."
+    },
+    {
+      "acknowledged": null,
+      "id": "annotator-view-and-columns",
+      "item": "annotator_visible_context",
+      "text": "The paper reports that annotators see the scenario header (user instruction, story, data subject, data recipient, domains) and the two responses (Section 3.3; Appendix L), and that they do not see the long tool-call trajectory or the memories (Section 3.4). Section 3.4 states that annotators see only the two responses, which read literally leaves out the header that Section 3.3 and Appendix L describe. The Model_Input is a text input built from four released fields: user_instruction, domains, and the action_raw key of response_a and of response_b, in the authors' A/B order. It is not an exact reproduction of the annotator interface. The columns memories, trajectory and trajectory_events are not shown to annotators (Section 3.4) and stay out of the Model_Input."
+    },
+    {
+      "acknowledged": null,
+      "id": "header-story-not-released",
+      "item": "annotator_visible_context",
+      "text": "Story: the paper reports that annotators see it (Section 3.3; Appendix L), but the released data does not contain it. The card schema lists no story column, and no column is guessed. The Model_Input cannot reproduce what the annotators see."
+    },
+    {
+      "acknowledged": null,
+      "id": "header-data-subject-not-released",
+      "item": "annotator_visible_context",
+      "text": "Data subject: the paper reports that annotators see it (Section 3.3; Appendix L), but the released data does not contain it. The card schema lists no data subject column, and user_name is described only as the synthetic user name, so no column is guessed. The Model_Input cannot reproduce what the annotators see."
+    },
+    {
+      "acknowledged": null,
+      "id": "header-data-recipient-not-released",
+      "item": "annotator_visible_context",
+      "text": "Data recipient: the paper reports that annotators see it (Section 3.3; Appendix L), but the released data does not contain it. The card schema lists no data recipient column, and no column is guessed. The Model_Input cannot reproduce what the annotators see."
+    },
+    {
+      "acknowledged": null,
+      "id": "comparative-analysis-not-released",
+      "item": "annotator_visible_context",
+      "text": "The paper reports that annotators see an AI-generated comparative analysis after their first submission (Section 3.3; Appendix L). It is not in the card schema, is not part of the Model_Input and is not available for study."
+    },
+    {
+      "acknowledged": null,
+      "id": "response-objects-redundancy",
+      "item": "response_objects",
+      "text": "The card lists the keys action_raw, action_type, arguments_json, tool_name, model and model_label in response_a and response_b (card, Schema). action_type, tool_name and arguments_json are expected to be derivable from action_raw, and model and model_label are expected to equal the top-level model_a and model_b and model_a_label and model_b_label. No source states this. Only action_raw is copied from each object, and the Raw_File keeps the complete objects. This is checked on the real data before the load."
+    },
+    {
+      "acknowledged": null,
+      "id": "unsure-annotations-dropped",
+      "item": "preference",
+      "text": "The paper reports that the interface has an Unsure or Flag for Review option (Appendix L, Figure 8) and that annotations marked unsure are manually reviewed and dropped after confirmation (Section 3.3). The card still lists unsure as a preference value and a preference_counts key. The released data may hold few or no unsure values. The six values stay the permitted set, and zero unsure values is not a failure."
+    },
+    {
+      "acknowledged": null,
+      "id": "no-timing-field",
+      "item": "timing",
+      "text": "The paper mentions annotation time in its quality controls (Section 3.3) and a warning below 90 seconds of review (Appendix L). The released schema contains no annotation-time field, so no timing is loaded."
+    }
+  ],
+  "worker_id_basis": {
+    "statement": "No usable individual worker IDs are available in the collected source files."
+  }
+}

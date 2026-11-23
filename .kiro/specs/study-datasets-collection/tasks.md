@@ -997,7 +997,7 @@ Tasks in one wave are independent. The same lists are in the Task Dependency Gra
   - Depends on: 10
   - Gates: G5, G6, G11, G13 (PrivacyAlign only); G10 blocks nothing here
   - Approval: APPROVAL REQUIRED: see 13.1, 13.2, 13.4, 13.8, 13.10 and the network steps
-  - [ ] 13.1 PrivacyAlign S1: documents, fixture, catalogue
+  - [x] 13.1 PrivacyAlign S1: documents, fixture, catalogue
     - Depends on: 10, 9.7, 9.8
     - Gates: G11 (blocks completion, PrivacyAlign only)
     - Approval: APPROVAL REQUIRED: network yes for reading the dataset card; documented missing codes (G11); commit of the documents; where: before `field_mapping.md` is final
@@ -1030,6 +1030,8 @@ Tasks in one wave are independent. The same lists are in the Task Dependency Gra
     - Approval: none (a mapping change found by the inspection below returns to the owner under A6)
     - Create `tests/study/test_real_privacyalign.py` (`real_data`, `study_dataset("privacyalign")`): raw hashes unchanged, six preference values present (any value outside them is reported), gold counted separately, no `model_a` or `model_b` as a worker.
     - Inspect the real data and report, before the mapping is used: the real name and shape of the `annotations` list; whether annotations carry their own ID (if so, the source ID is used; if not, the Derived_Annotation_ID, and the basis is recorded in the Dataset_Record); the number of items, annotations, items with an empty list, and items with an absent, null or non-list field (each case fails the load unless the mapping explicitly allows it, with a source); whether the real `response_a` and `response_b` objects hold `action_raw`; and every real JSON null by column, with no guess: a null that no Author_Source documents as a missing code is reported to the owner, not converted. Check that the Model_Input table has one row per item, that task IDs are unique, and that `explanation` text appears in no Model_Input and no Evidence_Summary.
+    - Response objects (P1): on every released item, check that response_a/response_b action_type, tool_name and arguments_json match the type, name and arguments inside action_raw (compare parsed JSON, not text), and that model and model_label equal model_a/model_b and model_a_label/model_b_label. If any check fails, stop and revise the mapping before loading; do not drop information the processed tables are expected to hold.
+    - Test-split annotation coverage: Inspect every raw parent item with split == "test" and confirm that annotations is a non-empty list. The current sampler derives tasks from the Shared_Table, so a test item with an empty annotations list has no Shared_Table row and would be omitted from the Final_Comparison_Sample, contrary to R25.16. If any test item has no annotation, stop before 13.9. Resolve the issue by ensuring the sampler enumerates the complete test-item population from a Task_Grain source before proceeding. Do not silently omit the item.
     - Review item (not testable): S6 R17.6 check, mapping and loader code written from the paper, dataset card or README, none copied from a repository without an open-source licence.
     - _Requirements: 4.12, 6.13, 6.14, 9.13, 9.14, 17.6, 25.7, 25.9, 25.11, 25.27, 25.28_
   - [ ] 13.7 PrivacyAlign S7: validate and Evidence_Summary
