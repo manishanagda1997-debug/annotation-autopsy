@@ -3,8 +3,7 @@
 No real data, no network and no model call. The committed Dataset_Record and Field_Mapping are read as
 they are. The Synthetic_Fixture (``tests/fixtures/study_privacyalign.py``) has the layout of the dataset
 card and is loaded through the Judgement_List path of the loader with the committed Field_Mapping, so the
-catalogue and the sampler read the tables that the loader writes. The licence entry is ``unconfirmed``
-(task 13.2).
+catalogue and the sampler read the tables that the loader writes. The licence entry is ``confirmed``.
 """
 
 from __future__ import annotations
@@ -64,11 +63,30 @@ def test_record_is_in_canonical_form(record: DatasetRecord) -> None:
     assert b"\r" not in RECORD_PATH.read_bytes() and not RECORD_PATH.read_bytes().startswith(b"\xef\xbb\xbf")
 
 
-def test_licence_entry_is_unconfirmed_and_records_the_card_licence(record: DatasetRecord) -> None:
+def test_licence_entry_is_confirmed_with_the_approved_fields(record: DatasetRecord) -> None:
     (entry,) = record.licence_entries
-    assert entry.status == "unconfirmed" and "Apache 2.0" in entry.licence_id
+    assert entry.entry_id == "privacyalign-data"
+    assert entry.status == "confirmed" and entry.licence_id == "Apache-2.0"
     assert entry.source_url == "https://huggingface.co/datasets/ServiceNow/PrivacyAlign"
-    assert entry.permits_redistribution is None and entry.attribution is None and entry.recorded_by is None
+    assert entry.checked_on == "2026-11-23" and entry.recorded_on == "2026-11-23"
+    assert entry.recorded_by == "Manisha Nagda" and entry.permits_redistribution is True
+    assert entry.covers == ["PrivacyAlign data files of ServiceNow/PrivacyAlign selected by the Scope_Decision"]
+    assert entry.attribution == (
+        "PrivacyAlign dataset, published by ServiceNow at https://huggingface.co/datasets/ServiceNow/PrivacyAlign, "
+        "licensed under the Apache License 2.0. Paper: Tamber, Puri, Brunet, Taslakian, Lin and Gella, "
+        "\"PrivacyAlign: Contextual Privacy Alignment for LLM Agents\", arXiv:2606.21710."
+    )
+
+
+def test_licence_uncertainty_is_the_pinned_version_item(record: DatasetRecord) -> None:
+    items = [u for u in record.uncertainties if u.item == "licence_entries"]
+    assert [u.id for u in items] == ["licence-pinned-version"]
+    assert "licence-unconfirmed" not in {u.id for u in record.uncertainties}
+    assert items[0].text.startswith(
+        "The licence is checked on the dataset card (section License and metadata tag apache-2.0) on 2026-11-23, "
+        "before the dataset is pinned. The licence metadata, any NOTICE or attribution notices, and any collected "
+        "file that states a licence of its own are checked again in the dataset repository at the pinned Revision."
+    )
 
 
 def test_group_level_statement_replaces_the_worker_id_basis(record: DatasetRecord) -> None:

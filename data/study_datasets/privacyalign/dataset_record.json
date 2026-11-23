@@ -138,18 +138,18 @@
   },
   "licence_entries": [
     {
-      "attribution": null,
-      "checked_on": null,
+      "attribution": "PrivacyAlign dataset, published by ServiceNow at https://huggingface.co/datasets/ServiceNow/PrivacyAlign, licensed under the Apache License 2.0. Paper: Tamber, Puri, Brunet, Taslakian, Lin and Gella, \"PrivacyAlign: Contextual Privacy Alignment for LLM Agents\", arXiv:2606.21710.",
+      "checked_on": "2026-11-23",
       "covers": [
         "PrivacyAlign data files of ServiceNow/PrivacyAlign selected by the Scope_Decision"
       ],
       "entry_id": "privacyalign-data",
-      "licence_id": "Apache 2.0 (stated on the dataset card, section License, and in the paper, Section 3; unconfirmed)",
-      "permits_redistribution": null,
-      "recorded_by": null,
-      "recorded_on": null,
+      "licence_id": "Apache-2.0",
+      "permits_redistribution": true,
+      "recorded_by": "Manisha Nagda",
+      "recorded_on": "2026-11-23",
       "source_url": "https://huggingface.co/datasets/ServiceNow/PrivacyAlign",
-      "status": "unconfirmed"
+      "status": "confirmed"
     }
   ],
   "missing_reasons": [
@@ -212,9 +212,9 @@
   "uncertainties": [
     {
       "acknowledged": null,
-      "id": "licence-unconfirmed",
+      "id": "licence-pinned-version",
       "item": "licence_entries",
-      "text": "The dataset card states Apache 2.0 (section License), and the paper states that the dataset and code are released under the open Apache 2.0 licence (Section 3, introduction). The Licence_Entry has the status unconfirmed. Whether the licence covers every collected file is not checked."
+      "text": "The licence is checked on the dataset card (section License and metadata tag apache-2.0) on 2026-11-23, before the dataset is pinned. The licence metadata, any NOTICE or attribution notices, and any collected file that states a licence of its own are checked again in the dataset repository at the pinned Revision."
     },
     {
       "acknowledged": null,
