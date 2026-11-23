@@ -178,7 +178,7 @@ def test_scope_excludes_each_file_individually_with_a_reason(scope: ScopeDecisio
     assert sum(p.startswith(("followup/", "supplemental/")) for p in paths) == 8
     assert not paths & {"README.md", "croissant.json", ".gitattributes", ".DS_Store"}
     assert not any(p.endswith("/") for p in paths)
-    assert scope.allowed_redirect_hosts == []
+    assert scope.allowed_redirect_hosts == ["us.aws.cdn.hf.co"]
 
 
 # ---------------------------------------------------------------- draft Field_Mapping
