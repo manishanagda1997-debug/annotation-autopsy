@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "dataset_id": "privacyalign",
+  "plan_version": "sampling-v1",
+  "plan_sha256": "959cd99d4b4edf07e4ba02eb3d5535d12a019c7a062ae365f7f0d72d90708d32",
+  "generation_base_revision": "5e05654ccddf2b7470e88ab37b3cf7c39a894635",
+  "generated_at_utc": "2026-11-23T12:01:45Z",
+  "entries": [
+    {
+      "file": "task_sample.json",
+      "sha256": "0bda30a9fc52afc9c55c5393bcef74929d0f1569689b6a8846f3d141526c333c",
+      "seed": 20261123
+    },
+    {
+      "file": "final_comparison_sample.json",
+      "sha256": "e8a5cc12bc0e74355ddf257cf6643ee816ac6b9206999e458841505fa5367e09",
+      "seed": 20261123
+    }
+  ]
+}

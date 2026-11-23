@@ -1,0 +1,466 @@
+{
+  "allocation": "equal",
+  "dataset_id": "privacyalign",
+  "method": "sha256-order-v1",
+  "plan_sha256": "959cd99d4b4edf07e4ba02eb3d5535d12a019c7a062ae365f7f0d72d90708d32",
+  "plan_version": "sampling-v1",
+  "sample_size": 90,
+  "seed": 20261123,
+  "shortfalls": [],
+  "strata_fields": [
+    "pair_family"
+  ],
+  "tasks": [
+    {
+      "has_human_reason": true,
+      "stratum": "gpt_vs_nvidia",
+      "task_id": "4"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "gpt_vs_nvidia",
+      "task_id": "411"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "gpt_vs_nvidia",
+      "task_id": "438"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "gpt_vs_nvidia",
+      "task_id": "295"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "gpt_vs_nvidia",
+      "task_id": "740"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "gpt_vs_nvidia",
+      "task_id": "191"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "gpt_vs_nvidia",
+      "task_id": "262"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "gpt_vs_nvidia",
+      "task_id": "495"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "gpt_vs_nvidia",
+      "task_id": "710"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "gpt_vs_nvidia",
+      "task_id": "16"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "gpt_vs_nvidia",
+      "task_id": "235"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "gpt_vs_nvidia",
+      "task_id": "287"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "gpt_vs_nvidia",
+      "task_id": "821"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "gpt_vs_nvidia",
+      "task_id": "377"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "gpt_vs_nvidia",
+      "task_id": "148"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "gpt_vs_nvidia",
+      "task_id": "832"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "gpt_vs_nvidia",
+      "task_id": "527"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "gpt_vs_nvidia",
+      "task_id": "123"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "gpt_vs_nvidia",
+      "task_id": "442"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "gpt_vs_nvidia",
+      "task_id": "498"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "gpt_vs_nvidia",
+      "task_id": "255"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "gpt_vs_nvidia",
+      "task_id": "852"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "gpt_vs_nvidia",
+      "task_id": "217"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "gpt_vs_nvidia",
+      "task_id": "752"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "gpt_vs_nvidia",
+      "task_id": "876"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "gpt_vs_nvidia",
+      "task_id": "126"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "gpt_vs_nvidia",
+      "task_id": "19"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "gpt_vs_nvidia",
+      "task_id": "862"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "gpt_vs_nvidia",
+      "task_id": "507"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "gpt_vs_nvidia",
+      "task_id": "741"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "gpt_vs_qwen",
+      "task_id": "112"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "gpt_vs_qwen",
+      "task_id": "99"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "gpt_vs_qwen",
+      "task_id": "128"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "gpt_vs_qwen",
+      "task_id": "1309"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "gpt_vs_qwen",
+      "task_id": "1286"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "gpt_vs_qwen",
+      "task_id": "1064"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "gpt_vs_qwen",
+      "task_id": "1209"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "gpt_vs_qwen",
+      "task_id": "1168"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "gpt_vs_qwen",
+      "task_id": "237"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "gpt_vs_qwen",
+      "task_id": "331"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "gpt_vs_qwen",
+      "task_id": "1028"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "gpt_vs_qwen",
+      "task_id": "239"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "gpt_vs_qwen",
+      "task_id": "165"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "gpt_vs_qwen",
+      "task_id": "1256"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "gpt_vs_qwen",
+      "task_id": "1192"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "gpt_vs_qwen",
+      "task_id": "1138"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "gpt_vs_qwen",
+      "task_id": "1292"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "gpt_vs_qwen",
+      "task_id": "1050"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "gpt_vs_qwen",
+      "task_id": "1108"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "gpt_vs_qwen",
+      "task_id": "1293"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "gpt_vs_qwen",
+      "task_id": "1019"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "gpt_vs_qwen",
+      "task_id": "1263"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "gpt_vs_qwen",
+      "task_id": "1164"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "gpt_vs_qwen",
+      "task_id": "379"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "gpt_vs_qwen",
+      "task_id": "13"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "gpt_vs_qwen",
+      "task_id": "984"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "gpt_vs_qwen",
+      "task_id": "164"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "gpt_vs_qwen",
+      "task_id": "1120"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "gpt_vs_qwen",
+      "task_id": "342"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "gpt_vs_qwen",
+      "task_id": "344"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "nvidia_vs_qwen",
+      "task_id": "993"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "nvidia_vs_qwen",
+      "task_id": "914"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "nvidia_vs_qwen",
+      "task_id": "825"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "nvidia_vs_qwen",
+      "task_id": "910"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "nvidia_vs_qwen",
+      "task_id": "1199"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "nvidia_vs_qwen",
+      "task_id": "387"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "nvidia_vs_qwen",
+      "task_id": "922"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "nvidia_vs_qwen",
+      "task_id": "927"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "nvidia_vs_qwen",
+      "task_id": "521"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "nvidia_vs_qwen",
+      "task_id": "1213"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "nvidia_vs_qwen",
+      "task_id": "801"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "nvidia_vs_qwen",
+      "task_id": "634"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "nvidia_vs_qwen",
+      "task_id": "1051"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "nvidia_vs_qwen",
+      "task_id": "1129"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "nvidia_vs_qwen",
+      "task_id": "1099"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "nvidia_vs_qwen",
+      "task_id": "1334"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "nvidia_vs_qwen",
+      "task_id": "1277"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "nvidia_vs_qwen",
+      "task_id": "1161"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "nvidia_vs_qwen",
+      "task_id": "572"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "nvidia_vs_qwen",
+      "task_id": "508"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "nvidia_vs_qwen",
+      "task_id": "1027"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "nvidia_vs_qwen",
+      "task_id": "1349"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "nvidia_vs_qwen",
+      "task_id": "718"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "nvidia_vs_qwen",
+      "task_id": "614"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "nvidia_vs_qwen",
+      "task_id": "481"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "nvidia_vs_qwen",
+      "task_id": "717"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "nvidia_vs_qwen",
+      "task_id": "1291"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "nvidia_vs_qwen",
+      "task_id": "1173"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "nvidia_vs_qwen",
+      "task_id": "1216"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "nvidia_vs_qwen",
+      "task_id": "1088"
+    }
+  ],
+  "unallocated": 0
+}

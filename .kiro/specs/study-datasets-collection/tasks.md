@@ -1045,7 +1045,7 @@ Tasks in one wave are independent. The same lists are in the Task Dependency Gra
     - Gates: G13 (this task clears it)
     - Approval: APPROVAL REQUIRED: development sampling plan (training split only, strata, size, seed) and the separate Final_Comparison_Sample plan entry; where: before plan files are committed
     - _Requirements: 25.5, 25.16_
-  - [ ] 13.9 PrivacyAlign S9: sampling plan, Task_Sample and Final_Comparison_Sample
+  - [x] 13.9 PrivacyAlign S9: sampling plan, Task_Sample and Final_Comparison_Sample
     - Depends on: 13.7, 13.8, 8.14
     - Gates: G13 (blocks start)
     - Approval: APPROVAL REQUIRED: commit of `plans/sampling-v1/` and the generated files; where: plan committed before the run
