@@ -561,6 +561,10 @@ def load_dataset(
     never reads it. Raises ``LoadError`` and writes nothing when the plan, a raw file, a header
     or a record is wrong; a failed write removes the tables written so far in this run.
     """
+    # Temporary guard (task 9.7, step 2): loading a Judgement_List comes in step 3. Runs before any output is created.
+    declared = sorted(g.group_id for g in mapping.groups.values() if g.judgement_list is not None)
+    if declared:
+        raise _fail("Judgement_List loading is not implemented yet; declared in group(s): " + ", ".join(declared))
     plan = _build_plan(mapping, scope, record, dataset_id)
     base = raw_root(paths, dataset_id, pin)
     digests = _verify_raw(base, plan, pin)

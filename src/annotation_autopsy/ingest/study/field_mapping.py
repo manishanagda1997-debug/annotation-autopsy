@@ -49,8 +49,20 @@ TITLE_PREFIX = "# Field_Mapping: "
 GROUP_PREFIX = "## Group: "
 TABLES_HEADING = "## Tables"
 PIPE_ESCAPE = "\\u007c"
+JUDGEMENT_HEADING = "### Judgement list"
+JUDGEMENT_COLUMNS: tuple[str, ...] = ("key", "value", "author_source", "location")
+JUDGEMENT_VALUE_KEYS: tuple[str, ...] = ("list_field", "task_id_field", "element_id_field")
+JUDGEMENT_ALLOW_KEYS: tuple[str, ...] = ("allow_missing", "allow_null", "allow_non_list")
+JUDGEMENT_KEYS: tuple[str, ...] = (*JUDGEMENT_VALUE_KEYS, *JUDGEMENT_ALLOW_KEYS)
+ORIGINAL_RECORD_ID_TARGET = "shared.original_record_id"
+TASK_ID_TARGET = "shared.task_id"
+WORKER_ID_TARGET = "shared.worker_id"
+# Same value as ``loader.MODEL_GROUP_ID``; the loader imports this module, so it cannot be imported here.
+MODEL_EVALUATION_GROUP_ID = "model_evaluation"
+MODEL_TARGET_KINDS: tuple[str, ...] = ("model_eval", "model_expl")
 
 _SEPARATOR_CELL = re.compile(r"^:?-+:?$")
+_ELEMENT_COLUMN = re.compile(r"^(?P<list>.+?)\[\]\.(?P<field>.+)$")
 
 
 class StudyMappingError(Exception):
@@ -85,9 +97,30 @@ class MappedColumn:
 
 
 @dataclass(frozen=True)
+class AllowedCase:
+    """An explicitly allowed source shape, with the Author_Source and location that justify it."""
+
+    author_source: str
+    location: str
+
+
+@dataclass(frozen=True)
+class JudgementList:
+    """Optional declaration of one list-valued source field whose elements are judgements (R5.17, D26)."""
+
+    list_field: str  # top-level source field that holds the list, for example "annotations"
+    task_id_field: str  # top-level source field of the parent task ID
+    element_id_field: str | None  # element field with the source's own annotation ID, or None (Derived_Annotation_ID)
+    allow_missing: AllowedCase | None = None  # absent list field counts as zero judgements
+    allow_null: AllowedCase | None = None  # same for a JSON null
+    allow_non_list: AllowedCase | None = None  # same for a value that is not a list
+
+
+@dataclass(frozen=True)
 class GroupMapping:
     group_id: str
     columns: tuple[MappedColumn, ...]
+    judgement_list: JudgementList | None = None
 
 
 @dataclass(frozen=True)
@@ -178,6 +211,14 @@ def _read_table(lines: list[str], start: int, expected: Sequence[str], where: st
     return data, index
 
 
+def _table_header(line: str) -> tuple[str, ...]:
+    """The cells of a table's first row, or an empty tuple when the row is malformed."""
+    try:
+        return tuple(_split_row(line))
+    except ValueError:
+        return ()
+
+
 def _check_column(column: MappedColumn, where: str, tables: Mapping[str, LinkedTableSpec]) -> list[str]:
     name = f"{where}: column {column.source_column!r}"
     problems: list[str] = []
@@ -216,6 +257,110 @@ def _check_column(column: MappedColumn, where: str, tables: Mapping[str, LinkedT
     return problems
 
 
+def element_parts(source_column: str) -> tuple[str, str] | None:
+    """``(list_field, element_field)`` of an element column ``<list_field>[].<element_field>``, else None."""
+    match = _ELEMENT_COLUMN.match(source_column)
+    return (match["list"], match["field"]) if match else None
+
+
+def _allowed_case(where: str, key: str, source: str, location: str, problems: list[str]) -> AllowedCase | None:
+    if not source and not location:
+        return None
+    if not source or not location:
+        problems.append(f"{where}: {key} is filled but incomplete (an author_source and a location are both needed)")
+        return None
+    return AllowedCase(source, location)
+
+
+def _judgement_from_rows(where: str, rows: Sequence[Sequence[str]], problems: list[str]) -> JudgementList | None:
+    """Build a JudgementList from the sub-section rows; None (with problems added) when a row is wrong."""
+    start = len(problems)
+    by_key: dict[str, Sequence[str]] = {}
+    for row in rows:
+        if row[0] not in JUDGEMENT_KEYS:
+            problems.append(f"{where}: Judgement list has an unknown key {row[0]!r}")
+        elif row[0] in by_key:
+            problems.append(f"{where}: Judgement list key {row[0]!r} appears twice")
+        else:
+            by_key[row[0]] = row
+    for key in JUDGEMENT_KEYS:
+        if key not in by_key:
+            problems.append(f"{where}: Judgement list has no row for key {key!r}")
+    if len(problems) > start:
+        return None
+    for key in JUDGEMENT_VALUE_KEYS:
+        if by_key[key][2] or by_key[key][3]:
+            problems.append(f"{where}: Judgement list key {key!r} takes a value only; author_source and location must be empty")
+    for key in JUDGEMENT_ALLOW_KEYS:
+        if by_key[key][1]:
+            problems.append(f"{where}: Judgement list key {key!r} takes an author_source and a location only; value must be empty")
+    allowed = {k: _allowed_case(where, k, by_key[k][2], by_key[k][3], problems) for k in JUDGEMENT_ALLOW_KEYS}
+    if len(problems) > start:
+        return None
+    return JudgementList(
+        list_field=by_key["list_field"][1],
+        task_id_field=by_key["task_id_field"][1],
+        element_id_field=by_key["element_id_field"][1] or None,
+        allow_missing=allowed["allow_missing"],
+        allow_null=allowed["allow_null"],
+        allow_non_list=allowed["allow_non_list"],
+    )
+
+
+def _find_column(columns: Sequence[MappedColumn], source_column: str) -> MappedColumn | None:
+    return next((c for c in columns if c.source_column == source_column), None)
+
+
+def _declaration_problems(group_id: str, columns: Sequence[MappedColumn], judgement: JudgementList) -> list[str]:
+    """Rules of design C4 for a group that declares a Judgement_List. Names the group and fields only."""
+    where = f"Group {group_id}"
+    problems: list[str] = []
+    list_field = judgement.list_field
+    if not list_field:
+        problems.append(f"{where}: Judgement list has an empty list_field")
+    elif _find_column(columns, list_field) is not None:
+        problems.append(f"{where}: list field {list_field!r} is also mapped as an ordinary column")
+    task_column = _find_column(columns, judgement.task_id_field) if judgement.task_id_field else None
+    if task_column is None or element_parts(task_column.source_column) is not None or task_column.target != TASK_ID_TARGET:
+        problems.append(f"{where}: task_id_field {judgement.task_id_field!r} is not a mapped parent column with target {TASK_ID_TARGET}")
+    id_column: MappedColumn | None = None
+    if judgement.element_id_field is not None:
+        id_column = _find_column(columns, f"{list_field}[].{judgement.element_id_field}")
+        if id_column is None or id_column.target != ORIGINAL_RECORD_ID_TARGET:
+            problems.append(
+                f"{where}: element_id_field {judgement.element_id_field!r} is not a mapped element column "
+                f"with target {ORIGINAL_RECORD_ID_TARGET}"
+            )
+    for column in columns:
+        if column.target == ORIGINAL_RECORD_ID_TARGET and column is not id_column:
+            problems.append(
+                f"{where}: column {column.source_column!r} cannot target {ORIGINAL_RECORD_ID_TARGET}; "
+                "only the element_id_field column may"
+            )
+    elements = [c for c in columns if (parts := element_parts(c.source_column)) is not None and parts[0] == list_field]
+    has_worker = any(c.target == WORKER_ID_TARGET for c in elements)
+    if not has_worker:
+        for column in elements:
+            if column.field_class == "research_only":
+                problems.append(f"{where}: element column {column.source_column!r} is research_only but no element column has target {WORKER_ID_TARGET}")
+    is_model = group_id == MODEL_EVALUATION_GROUP_ID or any(
+        target_kind(c.target) in MODEL_TARGET_KINDS for c in columns
+    )
+    if is_model:
+        problems.append(f"{where}: a model-evaluation group cannot declare a Judgement list")
+    return problems
+
+
+def _element_problems(group_id: str, columns: Sequence[MappedColumn], judgement: JudgementList | None) -> list[str]:
+    """In a group that declares a Judgement_List, an element column needs that list field (R5.17)."""
+    problems: list[str] = []
+    for column in columns:
+        parts = element_parts(column.source_column)
+        if parts is not None and (judgement is None or parts[0] != judgement.list_field):
+            problems.append(f"Group {group_id}: element column {column.source_column!r} names a list field that is not declared")
+    return problems
+
+
 def parse_study_mapping(text: str) -> StudyMapping:
     """Parse and validate mapping text. Raises StudyMappingError with every problem found."""
     problems: list[str] = []
@@ -224,17 +369,32 @@ def parse_study_mapping(text: str) -> StudyMapping:
     lines = text.split("\n")
     dataset_id = ""
     group_rows: dict[str, list[list[str]]] = {}
+    judgement_rows: dict[str, list[list[str]]] = {}
+    judgement_read: set[str] = set()
     table_rows: list[list[str]] | None = None
     section: str | None = None
     seen_table = False
+    in_judgement = False
     index = 0
     while index < len(lines):
         line = lines[index]
         if line.startswith(TITLE_PREFIX) and not dataset_id:
             dataset_id = line[len(TITLE_PREFIX):].strip()
             index += 1
+        elif line.startswith("### "):
+            in_judgement = False
+            if line.strip() == JUDGEMENT_HEADING:
+                if section is None or section == TABLES_HEADING:
+                    problems.append(f"line {index + 1}: '{JUDGEMENT_HEADING}' outside a group section")
+                elif section in judgement_rows:
+                    problems.append(f"Group {section}: '{JUDGEMENT_HEADING}' appears twice")
+                else:
+                    in_judgement = True
+                    judgement_rows[section] = []
+            index += 1
         elif line.startswith("## "):
             seen_table = False
+            in_judgement = False
             if line.startswith(GROUP_PREFIX):
                 section = line[len(GROUP_PREFIX):].strip()
                 if not section:
@@ -254,6 +414,17 @@ def parse_study_mapping(text: str) -> StudyMapping:
                 problems.append(f"line {index + 1}: table outside a group or {TABLES_HEADING} section")
                 while index < len(lines) and lines[index].lstrip().startswith("|"):
                     index += 1
+            elif in_judgement and _table_header(lines[index]) != MAPPING_COLUMNS:
+                # The column table may follow the sub-section, so a table with the column-table header
+                # is the column table; any other table under the heading is the Judgement list table.
+                if section in judgement_read:
+                    problems.append(f"{section}: more than one table in the Judgement list sub-section")
+                    while index < len(lines) and lines[index].lstrip().startswith("|"):
+                        index += 1
+                else:
+                    judgement_read.add(section)
+                    data, index = _read_table(lines, index, JUDGEMENT_COLUMNS, f"{section} Judgement list", problems)
+                    judgement_rows[section] = data
             elif seen_table:
                 problems.append(f"{section}: more than one table in a section")
                 while index < len(lines) and lines[index].lstrip().startswith("|"):
@@ -296,7 +467,17 @@ def parse_study_mapping(text: str) -> StudyMapping:
                 problems.append(f"Group {group_id}: source column {column.source_column!r} listed twice")
             seen.add(column.source_column)
             problems.extend(_check_column(column, f"Group {group_id}", tables))
-        groups[group_id] = GroupMapping(group_id, tuple(columns))
+        # The Judgement list rules run after the column table and the sub-section are both read,
+        # so the result does not depend on the order of the two in the file.
+        judgement: JudgementList | None = None
+        declared = group_id in judgement_rows
+        if declared:
+            judgement = _judgement_from_rows(f"Group {group_id}", judgement_rows[group_id], problems)
+            if judgement is not None:
+                problems.extend(_declaration_problems(group_id, columns, judgement))
+        if judgement is not None:  # a group without a declaration is read as before (R5.17)
+            problems.extend(_element_problems(group_id, columns, judgement))
+        groups[group_id] = GroupMapping(group_id, tuple(columns), judgement)
     if problems:
         raise StudyMappingError(problems)
     return StudyMapping(dataset_id, groups, tables)

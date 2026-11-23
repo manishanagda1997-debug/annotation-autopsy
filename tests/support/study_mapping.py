@@ -11,11 +11,15 @@ from collections.abc import Iterable
 from annotation_autopsy.ingest.study.classes import NONE_DOCUMENTED, derived_text
 from annotation_autopsy.ingest.study.field_mapping import (
     GROUP_PREFIX,
+    JUDGEMENT_COLUMNS,
+    JUDGEMENT_HEADING,
     MAPPING_COLUMNS,
     TABLES_COLUMNS,
     TABLES_HEADING,
     TITLE_PREFIX,
+    AllowedCase,
     GroupMapping,
+    JudgementList,
     LinkedTableSpec,
     MappedColumn,
     StudyMapping,
@@ -64,10 +68,11 @@ def make_mapping(
     dataset_id: str = "synthetic",
     group_id: str = "main",
     tables: Iterable[LinkedTableSpec] = (),
+    judgement_list: JudgementList | None = None,
 ) -> StudyMapping:
     return StudyMapping(
         dataset_id,
-        {group_id: GroupMapping(group_id, tuple(columns))},
+        {group_id: GroupMapping(group_id, tuple(columns), judgement_list)},
         {t.name: t for t in tables},
     )
 
@@ -95,12 +100,46 @@ def _column_cells(column: MappedColumn) -> list[str]:
     return cells
 
 
+def make_judgement_list(
+    list_field: str = "annotations",
+    task_id_field: str = "item",
+    element_id_field: str | None = None,
+    *,
+    allow_missing: AllowedCase | None = None,
+    allow_null: AllowedCase | None = None,
+    allow_non_list: AllowedCase | None = None,
+) -> JudgementList:
+    return JudgementList(list_field, task_id_field, element_id_field, allow_missing, allow_null, allow_non_list)
+
+
+def judgement_lines(judgement: JudgementList) -> list[str]:
+    """The ``### Judgement list`` sub-section: heading, blank line, the key table."""
+    def allowed(case: AllowedCase | None) -> list[str]:
+        return ["", case.author_source, case.location] if case is not None else ["", "", ""]
+
+    rows = [
+        ["list_field", judgement.list_field, "", ""],
+        ["task_id_field", judgement.task_id_field, "", ""],
+        ["element_id_field", judgement.element_id_field or "", "", ""],
+        ["allow_missing", *allowed(judgement.allow_missing)],
+        ["allow_null", *allowed(judgement.allow_null)],
+        ["allow_non_list", *allowed(judgement.allow_non_list)],
+    ]
+    for row in rows:
+        for cell in row:
+            if any(ch in cell for ch in "|\r\n") or cell != cell.strip():
+                raise ValueError(f"cell {cell!r} cannot be written to a mapping table")
+    return [JUDGEMENT_HEADING, "", _row(JUDGEMENT_COLUMNS), _row("---" for _ in JUDGEMENT_COLUMNS), *[_row(r) for r in rows], ""]
+
+
 def render_mapping(mapping: StudyMapping) -> str:
     lines = [f"{TITLE_PREFIX}{mapping.dataset_id}", ""]
     for group in mapping.groups.values():
         lines += [f"{GROUP_PREFIX}{group.group_id}", "", _row(MAPPING_COLUMNS), _row("---" for _ in MAPPING_COLUMNS)]
         lines += [_row(_column_cells(c)) for c in group.columns]
         lines.append("")
+        if group.judgement_list is not None:
+            lines += judgement_lines(group.judgement_list)
     lines += [TABLES_HEADING, "", _row(TABLES_COLUMNS), _row("---" for _ in TABLES_COLUMNS)]
     lines += [_row([t.name, t.grain]) for t in mapping.linked_tables.values()]
     return "\n".join(lines) + "\n"
