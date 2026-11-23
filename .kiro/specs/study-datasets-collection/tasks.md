@@ -1009,12 +1009,12 @@ Tasks in one wave are independent. The same lists are in the Task Dependency Gra
     - Gates: G5 (this task clears it)
     - Approval: APPROVAL REQUIRED: licence identifier, source URL, checked date, attribution text; where: explicit approval message before `confirmed`; a requested change means a REVISED draft is shown and any earlier approval is void (R18.6)
     - _Requirements: 1.9, 18.1, 25.1_
-  - [ ] 13.3 PrivacyAlign S3: pin
+  - [x] 13.3 PrivacyAlign S3: pin
     - Depends on: 13.2, 5.6
     - Gates: G5 (blocks start)
     - Approval: APPROVAL REQUIRED: network yes; where: before `pin_study.py` runs
     - _Requirements: 3.4 to 3.14_
-  - [ ] 13.4 PrivacyAlign S4: pin approval
+  - [x] 13.4 PrivacyAlign S4: pin approval
     - Depends on: 13.3
     - Gates: G6 (this task clears it)
     - Approval: APPROVAL REQUIRED: approval of the committed Pin_File; where: owner commits `status: approved`

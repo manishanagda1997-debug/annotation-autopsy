@@ -1,0 +1,55 @@
+{
+  "allowed_redirect_hosts": [],
+  "approval": {
+    "approved_pin_sha256": "647d70ed351e463f248d696a9fccf2e52698606a3b6bee01886bbd08130a8098",
+    "approved_revision": "edaf507a2d1019b03b592b92a60d113b7eb46425",
+    "by": "Manisha Nagda",
+    "confirmed_query_urls": [],
+    "date": "2026-11-23"
+  },
+  "capture": {
+    "captured_at_utc": "2026-11-23T09:24:57Z",
+    "captured_by": "Manisha Nagda",
+    "tool_revision": "scripts/pin_study.py"
+  },
+  "entries": [
+    {
+      "identifiers": [
+        {
+          "type": "lfs_sha256",
+          "value": "f18f7298c45d1d4eb34b5fb363200e93da67d322d50203340a870ab40d1135ea"
+        },
+        {
+          "type": "xet_hash",
+          "value": "4090591088f01133340c05d8485d73d66f4e2ea8797bb7b0d2927ab37ed6a42a"
+        }
+      ],
+      "path": "data/train.jsonl",
+      "revision": "edaf507a2d1019b03b592b92a60d113b7eb46425",
+      "sha256": "f18f7298c45d1d4eb34b5fb363200e93da67d322d50203340a870ab40d1135ea",
+      "sha256_label": "lfs_sha256",
+      "size": 25039023,
+      "unclassified": [],
+      "url": "https://huggingface.co/datasets/ServiceNow/PrivacyAlign/resolve/edaf507a2d1019b03b592b92a60d113b7eb46425/data/train.jsonl",
+      "url_check": "no_query"
+    },
+    {
+      "identifiers": [],
+      "path": "data/test.jsonl",
+      "revision": "edaf507a2d1019b03b592b92a60d113b7eb46425",
+      "sha256": "dcb6793c1ada91be158060a06036acda279b4f91d897968cdd2406c0e56087c5",
+      "sha256_label": "computed_by_download",
+      "size": 4523398,
+      "unclassified": [],
+      "url": "https://huggingface.co/datasets/ServiceNow/PrivacyAlign/resolve/edaf507a2d1019b03b592b92a60d113b7eb46425/data/test.jsonl",
+      "url_check": "no_query"
+    }
+  ],
+  "manifest_format": null,
+  "pin_version": "privacyalign-v1",
+  "revision": "edaf507a2d1019b03b592b92a60d113b7eb46425",
+  "revision_kind": "commit",
+  "revision_note": null,
+  "scope_version": "scope-v1",
+  "status": "approved"
+}
