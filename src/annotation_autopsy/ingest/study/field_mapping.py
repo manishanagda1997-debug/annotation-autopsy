@@ -242,6 +242,8 @@ def _check_column(column: MappedColumn, where: str, tables: Mapping[str, LinkedT
         problems.append(f"{name} is dropped and needs a reason in note")
     if column.target == REASON_TARGET and not column.note.strip():
         problems.append(f"{name} targets {REASON_TARGET} and needs a note citing the source that says it is human-written")
+    if kind == "model_input":
+        problems.extend(_model_input_problems(column, name))
     problem = marker_problem(column.marker)
     if problem:
         problems.append(f"{name}: {problem}")
@@ -254,6 +256,63 @@ def _check_column(column: MappedColumn, where: str, tables: Mapping[str, LinkedT
         problems.append(f"{name} has no missing_code_source (an Author_Source and location, or '{NONE_DOCUMENTED}')")
     elif column.missing_code_source == NONE_DOCUMENTED and column.missing_codes:
         problems.append(f"{name} says '{NONE_DOCUMENTED}' but lists missing codes")
+    return problems
+
+
+def model_input_key(source_column: str, field: str) -> str | None:
+    """The object key of a nested ``model_input.<source_column>.<key>`` field, or None for an ordinary field.
+
+    ``field`` is the target text after ``model_input.``. An ordinary field has no dot, and its name
+    may differ from the source column. A field with a dot is the nested form: it SHALL start with the
+    mapping's own ``source_column`` and a dot, and the rest SHALL be exactly one object key, so a deeper
+    path is refused. Raises ``ValueError`` with a message that holds no source value.
+    """
+    if "." not in field:
+        return None
+    prefix = source_column + "."
+    if not field.startswith(prefix):
+        raise ValueError(
+            f"nested Model_Input field {field!r} must be written <source_column>.<key> with this column's own source column"
+        )
+    key = field[len(prefix):]
+    if key == "" or "." in key:
+        raise ValueError(f"nested Model_Input field {field!r} must name exactly one object key; deeper paths are refused")
+    return key
+
+
+def _model_input_problems(column: MappedColumn, name: str) -> list[str]:
+    """Rules for a ``model_input.*`` target of one column (design C4, D29)."""
+    problems: list[str] = []
+    if column.field_class != "linked":
+        problems.append(f"{name} targets {column.target!r} and needs class linked, not {column.field_class}")
+    if column.marker:
+        problems.append(f"{name} targets {column.target!r} and cannot have a marker")
+    try:
+        model_input_key(column.source_column, column.target.partition(".")[2])
+    except ValueError as error:
+        problems.append(f"{name}: {error}")
+    return problems
+
+
+def _duplicate_model_input_fields(groups: Mapping[str, GroupMapping]) -> list[str]:
+    """A Model_Input field name fed by two columns of one group (design C4). Names group, field and columns only.
+
+    The same field name in different groups is allowed: each group writes its own rows into the one table.
+    """
+    problems: list[str] = []
+    for group in groups.values():
+        seen: dict[str, str] = {}
+        for column in group.columns:
+            if target_kind(column.target) != "model_input" or column.derived:
+                continue
+            field = column.target.partition(".")[2]
+            if field in seen:
+                problems.append(
+                    f"Group {group.group_id}: Model_Input field {field!r} is declared twice, "
+                    f"by columns {seen[field]!r} and {column.source_column!r}"
+                )
+            else:
+                seen[field] = column.source_column
     return problems
 
 
@@ -478,6 +537,7 @@ def parse_study_mapping(text: str) -> StudyMapping:
         if judgement is not None:  # a group without a declaration is read as before (R5.17)
             problems.extend(_element_problems(group_id, columns, judgement))
         groups[group_id] = GroupMapping(group_id, tuple(columns), judgement)
+    problems.extend(_duplicate_model_input_fields(groups))
     if problems:
         raise StudyMappingError(problems)
     return StudyMapping(dataset_id, groups, tables)

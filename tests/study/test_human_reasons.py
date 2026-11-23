@@ -60,10 +60,11 @@ def test_human_reasons_and_model_explanations_stay_apart(reasons: list[str], com
 
 def test_model_input_builder_cannot_receive_a_reason_or_explanation() -> None:
     row = {"task_info": "t", "response_a": "a", "response_b": "b", "reason": "HREASON", "explanation_text": "MEXPL"}
-    built = build_model_input("privacyalign", [row])
+    fields = ("task_info", "response_a", "response_b")
+    built = build_model_input(fields, [row])
     assert dict(built[0]) == {"task_info": "t", "response_a": "a", "response_b": "b"}
     try:
-        build_model_input("privacyalign", [{"task_info": "t"}])
+        build_model_input(fields, [{"task_info": "t"}])
     except ModelInputError:
         pass
     else:  # pragma: no cover

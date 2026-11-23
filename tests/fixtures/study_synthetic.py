@@ -7,6 +7,7 @@ The matching model builder validates the dict.
 
 from __future__ import annotations
 
+from collections.abc import Sequence
 from typing import Any
 
 from annotation_autopsy.ingest.study.docs import (
@@ -295,3 +296,49 @@ def privacyalign_tables(items: list[dict[str, str | None]]) -> dict[str, Privacy
         "gold": _table(items, ("task_id", "gold")),
         "models": _table(items, ("task_id", "model_a", "model_b")),
     }
+
+
+# ---------------------------------------------------------------- PrivacyAlign-shaped nested items (task 9.8)
+
+
+def privacyalign_nested_items(annotation_counts: Sequence[int]) -> list[dict[str, Any]]:
+    """One source item per count, each with that many entries in its nested ``annotations`` list.
+
+    A count of 0 gives an empty list. Item fields: ``item_id``, ``user_instruction``, ``domains``,
+    ``response_a`` and ``response_b`` (objects with ``action_raw`` and sibling sub-fields),
+    ``model_a``, ``model_b``, ``author_split`` and ``pref_bucket`` (a value derived from the
+    annotations). Annotation fields: ``preference``, ``explanation`` and ``gold``. Every text value
+    is unique and starts with ``synthetic-``, so a test can look for a value in any output.
+    """
+    items: list[dict[str, Any]] = []
+    for n, count in enumerate(annotation_counts):
+        items.append(
+            {
+                "item_id": f"synthetic-pa-{n}",
+                "user_instruction": f"synthetic-instruction-{n}",
+                "domains": f"synthetic-domain-{n}",
+                "response_a": {
+                    "action_raw": f"synthetic-action-a-{n}",
+                    "thought": f"synthetic-thought-a-{n}",
+                    "step_count": 3,
+                },
+                "response_b": {
+                    "action_raw": f"synthetic-action-b-{n}",
+                    "thought": f"synthetic-thought-b-{n}",
+                    "step_count": 4,
+                },
+                "model_a": PRIVACYALIGN_MODEL_A,
+                "model_b": PRIVACYALIGN_MODEL_B,
+                "author_split": PRIVACYALIGN_TEST_SPLIT if n % 3 == 2 else PRIVACYALIGN_TRAIN_SPLIT,
+                "pref_bucket": f"synthetic-bucket-{n}",
+                "annotations": [
+                    {
+                        "preference": PRIVACYALIGN_PREFERENCES[(n + i) % len(PRIVACYALIGN_PREFERENCES)],
+                        "explanation": f"synthetic-explanation-{n}-{i}",
+                        "gold": "true" if (n + i) % 2 == 0 else "false",
+                    }
+                    for i in range(count)
+                ],
+            }
+        )
+    return items

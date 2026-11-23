@@ -818,7 +818,7 @@ Tasks in one wave are independent. The same lists are in the Task Dependency Gra
     - Create `tests/study/test_worker_files_independent.py` (R12.13). Runtime spy: with open calls recorded, the worker-sample generator (`sample_study_workers.py` and the sampling functions) never opens a Dataset_Worker_Split_File, and the splitter (`split_study.py`, `splitting.py`, `splitting_input.py`) never opens a Worker_Sample; the splitter may open only the Worker_Count_File and its record. Static scan: the split file name and `worker_split` attribute never appear in the worker-sample modules, and the worker-sample file name and `worker_sample` attribute never appear in the splitter modules (names are matched as text, so a path built at run time is covered only by the spy).
     - _Requirements: 12.13_
 
-- [ ] 9. Model inputs, archive reader, static scans and Freeze_Record format
+- [x] 9. Model inputs, archive reader, static scans and Freeze_Record format
   - Depends on: 1.2, 3.1, 6.12
   - Gates: none direct (G8-C2 inherited through 6.12)
   - Approval: none
@@ -862,7 +862,7 @@ Tasks in one wave are independent. The same lists are in the Task Dependency Gra
     - Approval: none
     - Add a `FreezeRecord` model to `docs.py` (prompt version, rules, model versions, settings, date) and `tests/study/test_freeze_record.py` (valid and invalid examples, no model call). No Freeze_Record is created.
     - _Requirements: 25.18_
-  - [ ] 9.7 Optional Judgement_List: identity, grains, checks before output and flat regression
+  - [x] 9.7 Optional Judgement_List: identity, grains, checks before output and flat regression
     - Depends on: 6.2, 6.3, 6.6, 6.8, 6.12, 6.13, 6.14, 6.15, 6.16, 6.17, 7.3
     - Gates: G8-C2 (inherited through 6.1 and 6.12; cleared by 2.1)
     - Approval: A23 is answered with Option A (design conflict C25): a check-only first pass in the existing `_collect_stats` pre-pass, flat write path unchanged. No further approval is needed for this choice. Step 1 below needs no approval.
@@ -878,7 +878,7 @@ Tasks in one wave are independent. The same lists are in the Task Dependency Gra
     - Review item (not testable): the judgement-list code is written from this design and the dataset card or paper, and no code is copied from a repository without an open-source licence (R17.6).
     - Do not edit `scripts/load_study.py`, `scripts/download_dices.py`, `tests/support/network_scan.py`, `README.md` or `NOTICE`. No network, no install, no real data.
     - _Requirements: 5.17, 5.19, 6.13, 6.14, 9.12, 9.13, 9.14, 9.15, 9.16, 25.27_
-  - [ ] 9.8 Dataset-declared Model_Input fields, task-level output and exclusion tests
+  - [x] 9.8 Dataset-declared Model_Input fields, task-level output and exclusion tests
     - Depends on: 9.1, 9.2, 9.5, 9.7
     - Gates: G8-C2 (inherited through 9.1; cleared by 2.1)
     - Approval: none. The owner confirmed the reading of `domains` as task information (design C27, R25.20); the nested sub-field rule is checked against the real source at 13.6.

@@ -162,6 +162,15 @@ def _record(path: Path, value: Any, index: int) -> dict[str, JsonText]:
     return {key: _cell(item) for key, item in value.items()}
 
 
+def parse_json_text(text: str) -> Any:
+    """Parse JSON text with the reader rules: exact number literals, duplicate keys and constants refused.
+
+    Raises ``ValueError`` (``json.JSONDecodeError`` is a subclass) and, for a very deep value,
+    ``RecursionError``. The error text never holds a source value.
+    """
+    return _loads(text)
+
+
 def cell_text(value: Any) -> JsonText:
     """Cell text of a parsed JSON value, by the rules ``read_json_records`` applies to every value."""
     return _cell(value)

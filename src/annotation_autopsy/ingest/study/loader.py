@@ -18,7 +18,9 @@ Routing rules written for this loader (the design leaves them open):
 * A group with ``model_eval.*`` or ``model_expl.*`` targets has no ``shared.*`` target at all.
 * ``model_expl.task_comment`` is tied to the task; ``model_expl.response_<ref>`` is tied to the
   response ``<ref>``. Any other explanation target is refused.
-* ``model_input.<field>`` columns go to the record-grain linked table ``model_input``.
+* ``model_input.<field>`` columns go to the linked table ``model_input``: record grain for a group
+  without a Judgement_List, task grain (one row per parent record) for a group with one. A target
+  ``model_input.<source_column>.<key>`` takes only that one key of the column's JSON object (design D29).
 * The research-only file is written to the path the caller gives and is never read here.
 * JSON records are read from the top-level list (the Scope_Decision has no record path).
 
@@ -50,6 +52,7 @@ from annotation_autopsy.ingest.study.field_mapping import (
     apply_missing_code,
     check_columns,
     element_parts,
+    model_input_key,
 )
 from annotation_autopsy.ingest.study.paths import StudyPaths
 from annotation_autopsy.ingest.study.pinning import raw_root
@@ -64,6 +67,7 @@ from annotation_autopsy.ingest.study.tables import (
 from annotation_autopsy.ingest.study.tabular import (
     cell_text,
     json_id_text,
+    parse_json_text,
     read_header_line,
     read_json_objects,
     read_json_records,
@@ -241,6 +245,52 @@ def _unique_field(seen: dict[str, MappedColumn], name: str, column: MappedColumn
     seen[name] = column
 
 
+def _input_key(group_id: str, name: str, column: MappedColumn) -> str | None:
+    """Object key of a nested ``model_input`` target, None for an ordinary field (design D29)."""
+    try:
+        return model_input_key(column.source_column, name)
+    except ValueError as error:
+        raise _fail(f"group {group_id}: column {column.source_column!r}: {error}") from None
+
+
+def _pick_key(where: str, group_id: str, column: MappedColumn, key: str, source: Any) -> str:
+    """Cell text of one key of a parsed JSON object; errors name group, column, key and place, never a value."""
+    prefix = f"{where}: group {group_id}: model_input column {column.source_column!r} key {key!r}"
+    if not isinstance(source, dict):
+        raise _fail(f"{prefix}: the column value is not a JSON object")
+    if key not in source:
+        raise _fail(f"{prefix}: the JSON object has no such key")
+    return cell_text(source[key])
+
+
+def _input_values(
+    group: _Group, values: Mapping[str, Cell], source: Mapping[str, Any], where: str, *, parse: bool
+) -> dict[str, Cell]:
+    """Model_Input cells of one record by field name.
+
+    An ordinary field is the column's cell as routed. A nested field takes only its one key from the
+    column's JSON object: ``source`` holds the raw cell text when ``parse`` is true (flat group, parsed
+    with the reader's exact-number rules) and the already parsed value otherwise (Judgement_List group).
+    """
+    cells: dict[str, Cell] = {}
+    for name, column in group.inputs.items():
+        key = _input_key(group.group_id, name, column)
+        if key is None:
+            cells[name] = values[column.source_column]
+            continue
+        raw = source[column.source_column]
+        if parse:
+            try:
+                raw = parse_json_text(raw)
+            except (ValueError, RecursionError):
+                raise _fail(
+                    f"{where}: group {group.group_id}: model_input column {column.source_column!r} key {key!r}: "
+                    "the column value is not valid JSON"
+                ) from None
+        cells[name] = _pick_key(where, group.group_id, column, key, raw)
+    return cells
+
+
 def _tie(group_id: str, name: str) -> tuple[str, str | None]:
     if name == TASK_COMMENT:
         return "task", None
@@ -305,6 +355,7 @@ def _build_group(
             tied_to, ref = _tie(group_id, name)
             expls.append((name, column, tied_to, ref))
         elif kind == "model_input":
+            _input_key(group_id, name, column)  # refuses a deeper path or a foreign source column
             _unique_field(inputs, name, column, group_id)
         elif kind == "research":
             research.append(column)
@@ -335,11 +386,15 @@ def _check_judgement_group(group_id: str, mapped: GroupMapping, scope: ScopeDeci
             f"group {group_id}: a group with a Judgement_List needs json or jsonl files only; refused: "
             + ", ".join(wrong)
         )
-    inputs = [c.source_column for c in mapped.columns if target_kind(c.target) == "model_input"]
-    if inputs:
+    on_elements = [
+        c.source_column
+        for c in mapped.columns
+        if target_kind(c.target) == "model_input" and element_parts(c.source_column) is not None
+    ]
+    if on_elements:
         raise _fail(
-            f"group {group_id}: model_input.* columns are not supported with a Judgement_List until task 9.8 "
-            "implements task-grain Model_Input output: " + ", ".join(inputs)
+            f"group {group_id}: table {MODEL_INPUT_TABLE!r} is task grain and cannot take element columns "
+            f"of a Judgement_List: {', '.join(on_elements)}"
         )
 
 
@@ -400,7 +455,18 @@ def _linked_schema(mapping: StudyMapping, groups: Sequence[_Group]) -> dict[str,
     if inputs:
         if MODEL_INPUT_TABLE in mapping.linked_tables:
             raise _fail(f"linked table name {MODEL_INPUT_TABLE!r} is reserved for model_input.* columns")
-        schema[MODEL_INPUT_TABLE] = ("record", tuple(inputs))
+        # A group with a Judgement_List writes one row per parent record (task grain, R5.18); any other
+        # group keeps one row per source record. One table has one grain, so a mix is refused.
+        by_grain: dict[str, list[str]] = {"record": [], "task": []}
+        for group in groups:
+            if group.inputs:
+                by_grain["task" if group.judgement is not None else "record"].append(group.group_id)
+        if by_grain["record"] and by_grain["task"]:
+            raise _fail(
+                f"table {MODEL_INPUT_TABLE!r} would mix grains: task grain from groups with a Judgement_List "
+                f"({', '.join(by_grain['task'])}) and record grain from {', '.join(by_grain['record'])}"
+            )
+        schema[MODEL_INPUT_TABLE] = ("task" if by_grain["task"] else "record", tuple(inputs))
     return schema
 
 
@@ -533,13 +599,15 @@ def _shared_row(plan: _Plan, group: _Group, rec_id: str, values: Mapping[str, Ce
     return tuple(cells[c] for c in SHARED_COLUMNS)
 
 
-def _linked_rows(plan: _Plan, group: _Group, rec_id: str, values: Mapping[str, Cell]) -> dict[str, Row]:
+def _linked_rows(
+    plan: _Plan, group: _Group, rec_id: str, values: Mapping[str, Cell], cells: Mapping[str, str], where: str
+) -> dict[str, Row]:
     rows: dict[str, Row] = {}
     for table, (grain, names) in plan.linked.items():
         if table == MODEL_INPUT_TABLE:
             if not group.inputs:
                 continue
-            by_name = {n: values[c.source_column] for n, c in group.inputs.items()}
+            by_name = _input_values(group, values, cells, where, parse=True)
         else:
             mapped = group.linked.get(table)
             if mapped is None:
@@ -582,7 +650,7 @@ def _route(plan: _Plan, group: _Group, file: ScopeFile, number: int, cells: Mapp
                 routed.elements[f"{group.group_id}.{column.source_column}"] = count
     if group.makes_shared:
         routed.shared = _shared_row(plan, group, rec_id, values)
-    routed.linked = _linked_rows(plan, group, rec_id, values)
+    routed.linked = _linked_rows(plan, group, rec_id, values, cells, f"{file.path}: record {number}")
     routed.evaluation, routed.explanations = _model_rows(plan, group, file, rec_id, values)
     if group.research:
         worker = values[group.shared["worker_id"].source_column]
@@ -692,7 +760,7 @@ def _expand_parent(
     if case in ("list", "empty_list"):
         entry.elements[f"{group.group_id}.{list_field}"] = len(items)
     if task_id is not None and not blank:
-        entry.linked = _task_rows(plan, group, task_id, parent_values)
+        entry.linked = _task_rows(plan, group, task_id, parent_values, parent, f"{file.path}: record {number}")
     yield entry
     if task_id is None or blank:
         raise _blank_task_error(file.path, number, task_column.source_column)
@@ -770,12 +838,23 @@ def _record_rows(plan: _Plan, group: _Group, annotation_id: str, values: Mapping
     return rows
 
 
-def _task_rows(plan: _Plan, group: _Group, task_id: str, parent_values: Mapping[str, Cell]) -> dict[str, Row]:
-    """Task-grain linked rows of one parent record: one per table, whatever the number of judgements."""
+def _task_rows(
+    plan: _Plan, group: _Group, task_id: str, parent_values: Mapping[str, Cell], parent: Mapping[str, Any], where: str
+) -> dict[str, Row]:
+    """Task-grain linked rows of one parent record: one per table, whatever the number of judgements.
+
+    The ``model_input`` table is one of them: one row per parent record keyed by ``task_id``, written
+    once, with no dependence on the list (R5.18, design C5).
+    """
     rows: dict[str, Row] = {}
     for table, (grain, names) in plan.linked.items():
+        if table == MODEL_INPUT_TABLE:
+            if grain == "task" and group.inputs:
+                by_input = _input_values(group, parent_values, parent, where, parse=False)
+                rows[table] = (plan.dataset_id, task_id, *(by_input.get(n) for n in names))
+            continue
         mapped = group.linked.get(table)
-        if grain != "task" or table == MODEL_INPUT_TABLE or mapped is None:
+        if grain != "task" or mapped is None:
             continue
         by_name = {c.internal_name: parent_values[c.source_column] for c in mapped}
         rows[table] = (plan.dataset_id, task_id, *(by_name.get(n) for n in names))

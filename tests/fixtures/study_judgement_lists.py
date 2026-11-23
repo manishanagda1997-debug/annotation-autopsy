@@ -11,6 +11,7 @@ from __future__ import annotations
 import json
 from collections.abc import Sequence
 from pathlib import Path
+from typing import Any
 
 from annotation_autopsy.ingest.study.field_mapping import (
     AllowedCase,
@@ -149,3 +150,93 @@ def standard_records() -> list[str]:
         parent_json(q("doc2"), "[]", topic='"kites"'),
         parent_json(q("7"), list_json([source_element("A-9", "w1", label=q("keep"))]), topic='"boats"'),
     ]
+
+
+# ---------------------------------------------------------------- PrivacyAlign-shaped fixture (task 9.8)
+
+PA_DATASET_ID = "pajl"
+PA_PATH = "data/pa_items.jsonl"
+PA_NESTED_FIELDS: tuple[str, ...] = ("response_a.action_raw", "response_b.action_raw")
+
+# RAW JSON text of every item field except ``annotations`` (a test overrides any of them).
+PA_DEFAULT_PARENT: dict[str, str] = {
+    "user_instruction": '"synthetic-instruction"',
+    "domains": '"synthetic-domain"',
+    "response_a": '{"action_raw":"synthetic-action-a","thought":"synthetic-thought-a","step_count":3}',
+    "response_b": '{"action_raw":"synthetic-action-b","thought":"synthetic-thought-b","step_count":4}',
+    "model_a": '"synthetic-model-alpha"',
+    "model_b": '"synthetic-model-beta"',
+    "author_split": '"train"',
+    "pref_bucket": '"synthetic-bucket"',
+}
+
+
+def pa_columns() -> list[MappedColumn]:
+    """Item-level columns, then the three annotation columns. The two responses declare one sub-field each."""
+    return [
+        make_column("item_id", target="shared.task_id"),
+        make_column("user_instruction", field_class="linked", target="model_input.user_instruction"),
+        make_column("domains", field_class="linked", target="model_input.domains"),
+        make_column("response_a", field_class="linked", target="model_input.response_a.action_raw", internal_name="response_a"),
+        make_column("response_b", field_class="linked", target="model_input.response_b.action_raw", internal_name="response_b"),
+        make_column("model_a", field_class="linked", target="linked.models"),
+        make_column("model_b", field_class="linked", target="linked.models"),
+        make_column("author_split", field_class="linked", target="linked.split"),
+        make_column("pref_bucket", field_class="linked", target="linked.derived_info", derived=True),
+        make_column("annotations[].preference", target="shared.label_value", internal_name="preference"),
+        make_column(
+            "annotations[].explanation", target="shared.reason", internal_name="explanation",
+            note="human-written per the invented dataset card",
+        ),
+        make_column("annotations[].gold", field_class="linked", target="linked.gold", internal_name="gold"),
+    ]
+
+
+def pa_tables() -> dict[str, LinkedTableSpec]:
+    return {
+        "models": LinkedTableSpec("models", "task"),
+        "split": LinkedTableSpec("split", "task"),
+        "derived_info": LinkedTableSpec("derived_info", "task"),
+        "gold": LinkedTableSpec("gold", "record"),
+    }
+
+
+def pa_mapping(*, columns: Sequence[MappedColumn] | None = None, dataset_id: str = PA_DATASET_ID) -> StudyMapping:
+    declaration = make_judgement_list(list_field="annotations", task_id_field="item_id", element_id_field=None)
+    chosen = tuple(columns) if columns is not None else tuple(pa_columns())
+    return StudyMapping(dataset_id, {"main": GroupMapping("main", chosen, declaration)}, pa_tables())
+
+
+def pa_parent_json(task_id: str, annotations: str | None = "[]", **raw: str) -> str:
+    """One item as RAW JSON text; each keyword is the raw JSON text of that field, ``annotations=None`` omits it."""
+    fields = {"item_id": q(task_id), **PA_DEFAULT_PARENT, **raw}
+    body = [f'"{k}":{v}' for k, v in fields.items()]
+    if annotations is not None:
+        body.append(f'"annotations":{annotations}')
+    return "{" + ",".join(body) + "}"
+
+
+def pa_annotation_json(index: int = 0, **raw: str) -> str:
+    fields = {
+        "preference": q("agent_a"),
+        "explanation": q(f"synthetic-explanation-{index}"),
+        "gold": q("false"),
+        **raw,
+    }
+    return "{" + ",".join(f'"{k}":{v}' for k, v in fields.items()) + "}"
+
+
+def pa_records(items: Sequence[dict[str, Any]]) -> list[str]:
+    """JSON text of each item built by ``study_synthetic.privacyalign_nested_items``."""
+    return [json.dumps(item, ensure_ascii=False) for item in items]
+
+
+def build_pa_env(
+    root: Path,
+    records: Sequence[str],
+    *,
+    mapping: StudyMapping | None = None,
+) -> Env:
+    """Write the raw file under ``root`` and return the loader environment (no output yet)."""
+    files = [jsonl_file(jsonl(records), "main", PA_PATH)]
+    return build_env(root, dataset_id=PA_DATASET_ID, mapping=mapping or pa_mapping(), files=files, timing=[])

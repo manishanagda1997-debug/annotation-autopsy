@@ -28,6 +28,8 @@ MARKER_CONTENT_TIME = "content_time"
 MARKER_EVENT_PREFIX = "event:"
 NONE_DOCUMENTED = "none documented"
 
+MODEL_INPUT_KIND = "model_input"
+
 _NAME = re.compile(r"^[A-Za-z0-9_]+$")
 
 
@@ -49,7 +51,13 @@ def target_kind(target: str) -> str | None:
     if target in PLAIN_TARGETS:
         return target
     kind, dot, field = target.partition(".")
-    if dot and kind in DOTTED_TARGET_KINDS and _NAME.match(field):
+    if not dot or kind not in DOTTED_TARGET_KINDS:
+        return None
+    if _NAME.match(field):
+        return kind
+    # ``model_input.<source_column>.<key>`` (design D29): the source column and the key are free text, so only
+    # the shape is checked here. ``field_mapping.model_input_key`` checks the source column and the single key.
+    if kind == MODEL_INPUT_KIND and "." in field and field == field.strip() and field.isprintable():
         return kind
     return None
 

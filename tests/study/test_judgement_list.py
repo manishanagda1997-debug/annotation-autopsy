@@ -468,13 +468,27 @@ def test_one_non_json_file_among_json_files_refuses_the_group(tmp_path: Path, mo
     assert_refused(env, tmp_path, monkeypatch, re.escape("data/more.csv (csv)"))
 
 
-def test_a_judgement_group_refuses_model_input_columns_until_task_9_8(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+def test_a_judgement_group_takes_a_parent_model_input_column_as_one_task_grain_row(tmp_path: Path) -> None:
     columns = [*jl_columns(), make_column("prompt", field_class="linked", target="model_input.prompt")]
     mapping = jl_mapping(GroupMapping("main", tuple(columns), jl_declaration()))
-    records = [parent_json(q("t1"), "[]", prompt='"hello"')]
+    records = [
+        parent_json(q("t1"), list_json([source_element("A-1"), source_element("A-2")]), prompt='"hello"'),
+        parent_json(q("t2"), "[]", prompt='"again"'),
+    ]
     env = build_jl_env(tmp_path / "raw", records, mapping=mapping)
-    error = assert_refused(env, tmp_path, monkeypatch, re.escape("task 9.8"))
-    assert "prompt" in str(error)
+    _, out, _ = run(env, tmp_path)
+    assert rows_of(out / "linked_model_input.csv") == [
+        {"dataset_id": DATASET_ID, "task_id": "t1", "prompt": "hello"},
+        {"dataset_id": DATASET_ID, "task_id": "t2", "prompt": "again"},
+    ]
+
+
+def test_a_judgement_group_refuses_a_model_input_element_column(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    columns = [*jl_columns(), make_column("annotations[].note", field_class="linked", target="model_input.note")]
+    mapping = jl_mapping(GroupMapping("main", tuple(columns), jl_declaration()))
+    env = build_jl_env(tmp_path / "raw", [parent_json(q("t1"), "[]")], mapping=mapping)
+    error = assert_refused(env, tmp_path, monkeypatch, re.escape("'model_input'"))
+    assert "main" in str(error) and "annotations[].note" in str(error)
 
 
 # ------------------------------------------------------------------ two groups
