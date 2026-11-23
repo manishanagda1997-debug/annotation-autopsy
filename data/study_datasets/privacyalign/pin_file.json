@@ -1,14 +1,16 @@
 {
-  "allowed_redirect_hosts": [],
+  "allowed_redirect_hosts": [
+    "us.aws.cdn.hf.co"
+  ],
   "approval": {
-    "approved_pin_sha256": "647d70ed351e463f248d696a9fccf2e52698606a3b6bee01886bbd08130a8098",
+    "approved_pin_sha256": "f2d53bf70b15be5801e8c5bbf3f30f415a4c768ca928690753e82a0686d2c570",
     "approved_revision": "edaf507a2d1019b03b592b92a60d113b7eb46425",
     "by": "Manisha Nagda",
     "confirmed_query_urls": [],
     "date": "2026-11-23"
   },
   "capture": {
-    "captured_at_utc": "2026-11-23T09:24:57Z",
+    "captured_at_utc": "2026-11-23T10:20:19Z",
     "captured_by": "Manisha Nagda",
     "tool_revision": "scripts/pin_study.py"
   },
@@ -46,10 +48,10 @@
     }
   ],
   "manifest_format": null,
-  "pin_version": "privacyalign-v1",
+  "pin_version": "privacyalign-v2",
   "revision": "edaf507a2d1019b03b592b92a60d113b7eb46425",
   "revision_kind": "commit",
   "revision_note": null,
-  "scope_version": "scope-v1",
+  "scope_version": "scope-v2",
   "status": "approved"
 }
