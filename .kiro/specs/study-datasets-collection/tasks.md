@@ -1236,7 +1236,7 @@ Tasks in one wave are independent. The same lists are in the Task Dependency Gra
     - Gates: G5, G6 (block start)
     - Approval: APPROVAL REQUIRED: network yes; where: before `download_study.py` runs
     - _Requirements: 4.1 to 4.9_
-  - [ ] 16.6 JudgmentBench S6: load and real-data test
+  - [x] 16.6 JudgmentBench S6: load and real-data test
     - Depends on: 16.5, 6.18
     - Gates: none direct
     - Approval: none

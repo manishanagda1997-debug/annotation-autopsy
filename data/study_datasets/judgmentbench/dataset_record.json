@@ -219,13 +219,13 @@
       "acknowledged": null,
       "id": "corresponding-annotator-ref",
       "item": "corresponding_annotator_id",
-      "text": "The README describes corresponding_annotator_id as the human annotator ID whose completed assignment the autograder row mirrors. It is kept as corresponding_annotator_ref in the Model_Evaluation_Table only. The README links an autograder row to the mirrored human assignment through corresponding_annotator_id, annotation_order, task_slot_order and method_step_order, and does not document annotation_id as that link. The README does not state in so many words that the values use the same text as annotator_id in the human files."
+      "text": "The README describes corresponding_annotator_id as the human annotator ID whose completed assignment the autograder row mirrors. It is kept as corresponding_annotator_ref in the Model_Evaluation_Table only. The README links an autograder row to the mirrored human assignment through corresponding_annotator_id, annotation_order, task_slot_order and method_step_order, and does not document annotation_id as that link. The README does not state in so many words that the values use the same text as annotator_id in the human files. In the released files at the pinned commit, every corresponding_annotator_id value of the gpt_5_4 and gpt_5_4_mini rating files appears among the annotator_id values of the two human rating files (51 annotator IDs)."
     },
     {
       "acknowledged": null,
       "id": "item-score-join",
       "item": "rubric_item_scores",
-      "text": "The README describes annotation_id of each item-score file as the rubric annotation ID of its annotation file, and gives no explicit join rule. The join of item-score rows to their rubric annotation is not established by the documentation beyond that description. The autograder item-score files have no task_id column, so their task_id stays empty."
+      "text": "The README describes annotation_id of each item-score file as the rubric annotation ID of its annotation file, and gives no explicit join rule. The join of item-score rows to their rubric annotation is not established by the documentation beyond that description. In the released files at the pinned commit, in each of the human, gpt_5_4 and gpt_5_4_mini folders, every annotation_id of rubric_item_scores.csv matches an annotation_id of annotations_rubric.csv of the same folder, and each folder has 1,539 distinct item-score annotation IDs. The gpt_5_4 and gpt_5_4_mini folders use the same annotation_id text, so a join of item scores to rubric annotations, or of any two autograder rows, uses the model_id or the source file together with annotation_id. The check runs within each folder and never across folders. The autograder item-score files have no task_id column, so their task_id stays empty."
     },
     {
       "acknowledged": null,
@@ -261,7 +261,7 @@
       "acknowledged": null,
       "id": "line-endings",
       "item": "files",
-      "text": "Line endings and embedded line breaks of the collected files are not verified. The loader reads quoted cells with embedded line breaks unchanged."
+      "text": "In the released files at the pinned commit, all twelve collected files use CRLF row endings and none starts with a byte-order mark. The output_text cells of outputs/outputs.csv contain embedded line breaks. The loader reads quoted cells with embedded line breaks unchanged."
     }
   ],
   "worker_id_basis": {
