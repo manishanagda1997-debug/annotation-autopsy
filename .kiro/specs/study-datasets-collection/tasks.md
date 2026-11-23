@@ -993,7 +993,7 @@ Tasks in one wave are independent. The same lists are in the Task Dependency Gra
     - After the edit, run `tests/study/test_notice_entries.py` (created in 13.10, not created here) and `tests/study/test_notice_and_docs_unchanged.py`. The second test enforces that the original NOTICE bytes stay unchanged and that new entries are only appended after them.
     - _Requirements: 18.2, 18.3, 18.4, 18.6, 18.8_
 
-- [ ] 13. PrivacyAlign (group-level, author split, Final_Comparison_Sample)
+- [x] 13. PrivacyAlign (group-level, author split, Final_Comparison_Sample)
   - Depends on: 10
   - Gates: G5, G6, G11, G13 (PrivacyAlign only); G10 blocks nothing here
   - Approval: APPROVAL REQUIRED: see 13.1, 13.2, 13.4, 13.8, 13.10 and the network steps
@@ -1058,7 +1058,7 @@ Tasks in one wave are independent. The same lists are in the Task Dependency Gra
     - Create `tests/study/test_notice_entries.py` (R18.4) before the first NOTICE edit: for every committed Dataset_Record whose covering Licence_Entry is not `confirmed`, `NOTICE` holds no entry naming that dataset (by Dataset_ID or name); the committed `agentrewardbench` record (`blocked`) never has one. The test passes before any entry exists and is run again after every later NOTICE edit (16.12, 12.12, 14.12, 15.12, 17.12, 18.14, 19.12, 24.11). It checks entries by dataset name text only.
     - Apache License 2.0, Section 4 (PrivacyAlign). Project policy: any file the project commits or shares that contains PrivacyAlign data or content taken from it is handled as a redistribution, whether or not it is a Derivative Work in the licence's sense. Before any commit or release, the staged and tracked files are checked for PrivacyAlign content; .gitignore (data/raw/, data/processed/) is not relied on alone. For each such file: (a) a copy of the Apache License 2.0 is included; (b) each modified file carries a prominent notice that it is changed from the source, by a method chosen and tested for its file format; (c) the applicable copyright, patent, trademark and attribution notices of the source are kept; (d) relevant attribution notices from a source NOTICE file, if one exists, are carried forward in a form permitted by Section 4(d). Separately, the project NOTICE holds the attribution and the summary of changes required by R18.2. A project NOTICE file alone does not satisfy Section 4(b).
     - _Requirements: 18.2, 18.3, 18.4, 18.6, 18.8_
-  - [ ] 13.11 PrivacyAlign: Final_Comparison_Sample separation tests
+  - [x] 13.11 PrivacyAlign: Final_Comparison_Sample separation tests
     - Depends on: 13.1, 8.14
     - Gates: none
     - Approval: none
