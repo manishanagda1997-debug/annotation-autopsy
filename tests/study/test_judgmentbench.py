@@ -265,6 +265,72 @@ def test_every_model_row_carries_the_model_id_of_its_file(loaded: Loaded) -> Non
     assert len(evaluations) == 2 + 1 + 2 + 2 + 1 + 1
 
 
+# ---------------------------------------------------------------- blank comments
+
+# The optional comment columns each group declares (README, Table Schema), with the explanation name the
+# autograder groups give them. A group declares only the columns listed for it.
+HUMAN_COMMENTS = {
+    "human_rubric": (jb.HUMAN_RUBRIC, jb.HUMAN_RUBRIC_HEADER, jb.HUMAN_RUBRIC_ROWS, "linked_human_rubric.csv", ("comment",)),
+    "human_comparative": (jb.HUMAN_COMPARATIVE, jb.HUMAN_COMPARATIVE_HEADER, jb.HUMAN_COMPARATIVE_ROWS,
+                          "linked_human_comparative.csv", ("comment_a", "comment_b")),
+}
+AUTOGRADER_COMMENTS = {
+    "autograder_rubric": (
+        ((jb.GPT_RUBRIC, jb.GPT_RUBRIC_ROWS), (jb.MINI_RUBRIC, jb.MINI_RUBRIC_ROWS)),
+        jb.AUTOGRADER_RUBRIC_HEADER, {"comment": "response_output"},
+    ),
+    "autograder_comparative": (
+        ((jb.GPT_COMPARATIVE, jb.GPT_COMPARATIVE_ROWS), (jb.MINI_COMPARATIVE, jb.MINI_COMPARATIVE_ROWS)),
+        jb.AUTOGRADER_COMPARATIVE_HEADER, {"comment_a": "response_a", "comment_b": "response_b"},
+    ),
+}
+
+
+def test_declared_comment_columns_have_the_blank_missing_code(mapping: StudyMapping) -> None:
+    declared = {g: ("comment",) if g.endswith("rubric") else ("comment_a", "comment_b")
+                for g in (*HUMAN_COMMENTS, *AUTOGRADER_COMMENTS)}
+    for group_id, columns in mapping.groups.items():
+        comments = tuple(c for c in columns.columns if c.source_column.startswith("comment"))
+        assert tuple(c.source_column for c in comments) == declared.get(group_id, ()), group_id  # none added
+        for column in comments:
+            assert column.missing_codes == ("",), (group_id, column.source_column)
+            assert "is optional, so a blank cell is an absent comment" in column.missing_code_source
+
+
+def test_blank_autograder_comment_adds_no_model_explanation_row(loaded: Loaded) -> None:
+    rows = {r["explanation_id"]: r for r in loaded.rows("model_explanation.csv")}
+    expected: dict[str, str] = {}
+    blanks = 0
+    for files, header, names in AUTOGRADER_COMMENTS.values():
+        for path, source_rows in files:
+            for number, row in enumerate(source_rows, start=1):
+                for column, name in names.items():
+                    text = row[header.index(column)]
+                    if text == "":
+                        blanks += 1
+                        assert f"{path}#{number}:{name}" not in rows
+                    else:
+                        expected[f"{path}#{number}:{name}"] = text
+    assert blanks == 3  # one blank each in comment, comment_a and comment_b of the autograder fixture files
+    assert {k: r["explanation_text"] for k, r in rows.items()} == expected
+    assert all(r["explanation_text"] != "" for r in rows.values())
+    for column, name in {"comment": "response_output", "comment_a": "response_a", "comment_b": "response_b"}.items():
+        assert any(k.endswith(f":{name}") for k in expected), column  # the other rows of the column still load
+
+
+def test_blank_human_comment_is_stored_as_the_missing_value(loaded: Loaded) -> None:
+    for path, header, source_rows, table, columns in HUMAN_COMMENTS.values():
+        stored = {r["original_record_id"]: r for r in loaded.rows(table)}
+        assert len(stored) == len(source_rows)
+        for column in columns:
+            values = [row[header.index(column)] for row in source_rows]
+            assert "" in values and any(values), (path, column)  # a blank and a non-blank cell to compare
+            for number, value in enumerate(values, start=1):
+                got = stored[f"{path}#{number}"][column]
+                assert got == (value if value != "" else None), (path, column, number)
+                assert got != ""
+
+
 def test_no_model_identifier_is_a_worker_key_or_research_value(loaded: Loaded) -> None:
     research_values = {cell for name, _, cell in output_cells(loaded) if name == ATTRIBUTES_NAME}
     for model_id in set(MODEL_IDS.values()):

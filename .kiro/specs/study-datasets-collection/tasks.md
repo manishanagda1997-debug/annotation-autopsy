@@ -1231,7 +1231,7 @@ Tasks in one wave are independent. The same lists are in the Task Dependency Gra
     - Gates: G6 (this task clears it)
     - Approval: APPROVAL REQUIRED: approval of the committed Pin_File; where: owner commits `status: approved`
     - _Requirements: 3.7_
-  - [ ] 16.5 JudgmentBench S5: download
+  - [x] 16.5 JudgmentBench S5: download
     - Depends on: 16.4, 5.7
     - Gates: G5, G6 (block start)
     - Approval: APPROVAL REQUIRED: network yes; where: before `download_study.py` runs
@@ -1240,7 +1240,7 @@ Tasks in one wave are independent. The same lists are in the Task Dependency Gra
     - Depends on: 16.5, 6.18
     - Gates: none direct
     - Approval: none
-    - OPEN CONFLICT C28 (design.md), must be decided before this task starts: JudgmentBench is flat with several annotators per task, so on the flat path its Task_Grain tables currently repeat the task ID (one row per source record), while the Task_Grain glossary entry says one row per task ID only for a dataset with a Judgement_List. Loader behaviour is not changed by this spec edit.
+    - OPEN CONFLICT C28 (design.md), no longer blocks this task (owner decision below): On the flat path a Task_Grain table currently repeats the task ID (one row per source record), while the Task_Grain glossary entry says one row per task ID only for a dataset with a Judgement_List. Loader behaviour is not changed by this spec edit. Owner decision: the JudgmentBench Field_Mapping declares only record-grain linked tables and no task-grain table, so C28 does not arise for this dataset and no longer blocks 16.6. The conflict stays open for any later flat dataset that declares a task-grain table.
     - Create `tests/study/test_real_judgmentbench.py` (`real_data`, `study_dataset("judgmentbench")`): raw hashes unchanged, shared row count excludes model rows, no model identifier or annotator reference as a worker key, timing meaning is the elapsed-time text.
     - Review item (not testable): S6 R17.6 check, mapping and loader code written from the paper, dataset card or README, none copied from a repository without an open-source licence.
     - _Requirements: 4.12, 8.2, 8.3, 7.5, 17.6_

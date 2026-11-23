@@ -2,7 +2,7 @@
 
 The twelve files have the paths of the collected JudgmentBench files and the column lists of the
 README Table Schema. Every file uses CRLF line endings. Two quoted cells hold an embedded CRLF: a
-human rubric comment and a GPT-5.4 autograder comment on option A. No value is copied from the real
+human rubric comment and a GPT-5.4 autograder comment on option A. Every optional comment column has at\nleast one blank cell in the files that declare it (a blank comment is an absent comment). No value is copied from the real
 data. Every text value starts with ``synthetic`` or ``synjb``, and the four annotator IDs and the one
 reference-only ID are unique: none is a substring of another value, so a test can look for each one
 anywhere in an output.
@@ -103,7 +103,7 @@ HUMAN_RUBRIC_ROWS: tuple[Row, ...] = (
 )
 HUMAN_COMPARATIVE_ROWS: tuple[Row, ...] = (
     ("synjb-hc-1", ALPHA, "2", "synjb-task-1", "1", "2", "synjb-out-1", "good", "2", "synjb-out-2", "excellent", "3",
-     "synjb-out-2", "B", "75", "synthetic note a1", "synthetic note b1"),
+     "synjb-out-2", "B", "75", "synthetic note a1", ""),
     ("synjb-hc-2", CHARLIE, "2", "synjb-task-2", "1", "2", "synjb-out-3", "intermediate", "1", "synjb-out-1", "good", "2",
      "synjb-out-1", "B", "90", "", "synthetic note b2"),
 )
@@ -119,7 +119,7 @@ OUTPUT_ROWS: tuple[Row, ...] = (
 )
 GPT_RUBRIC_ROWS: tuple[Row, ...] = (
     ("synjb-gr-1", ALPHA, "1", "synjb-task-1", "1", "1", "synjb-out-1", "good", "2", "8", "10", "synthetic gpt rubric note 1"),
-    ("synjb-gr-2", BRAVO, "1", "synjb-task-1", "1", "1", "synjb-out-2", "excellent", "3", "9", "10", "synthetic gpt rubric note 2"),
+    ("synjb-gr-2", BRAVO, "1", "synjb-task-1", "1", "1", "synjb-out-2", "excellent", "3", "9", "10", ""),
 )
 MINI_RUBRIC_ROWS: tuple[Row, ...] = (
     ("synjb-mr-1", CHARLIE, "1", "synjb-task-2", "1", "1", "synjb-out-3", "intermediate", "1", "5", "8", "synthetic mini rubric note 1"),
@@ -127,11 +127,11 @@ MINI_RUBRIC_ROWS: tuple[Row, ...] = (
 )
 GPT_COMPARATIVE_ROWS: tuple[Row, ...] = (
     ("synjb-gc-1", ALPHA, "2", "synjb-task-1", "1", "2", "synjb-out-1", "good", "2", "synjb-out-2", "excellent", "3",
-     "synjb-out-2", "B", EMBEDDED_MODEL_COMMENT, "synthetic gpt note B1"),
+     "synjb-out-2", "B", EMBEDDED_MODEL_COMMENT, ""),
 )
 MINI_COMPARATIVE_ROWS: tuple[Row, ...] = (
     ("synjb-mc-1", CHARLIE, "2", "synjb-task-2", "1", "2", "synjb-out-3", "intermediate", "1", "synjb-out-1", "good", "2",
-     "synjb-out-3", "A", "synthetic mini note A1", "synthetic mini note B1"),
+     "synjb-out-3", "A", "", "synthetic mini note B1"),
 )
 GPT_ITEM_ROWS: tuple[Row, ...] = (
     ("synjb-gr-1", "synjb-item-1", "1", "1", "4"),
