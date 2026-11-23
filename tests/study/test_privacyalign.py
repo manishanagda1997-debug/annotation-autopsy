@@ -82,10 +82,10 @@ def test_licence_uncertainty_is_the_pinned_version_item(record: DatasetRecord) -
     items = [u for u in record.uncertainties if u.item == "licence_entries"]
     assert [u.id for u in items] == ["licence-pinned-version"]
     assert "licence-unconfirmed" not in {u.id for u in record.uncertainties}
-    assert items[0].text.startswith(
-        "The licence is checked on the dataset card (section License and metadata tag apache-2.0) on 2026-11-23, "
-        "before the dataset is pinned. The licence metadata, any NOTICE or attribution notices, and any collected "
-        "file that states a licence of its own are checked again in the dataset repository at the pinned Revision."
+    assert items[0].text == (
+        "The licence metadata of the dataset repository at the pinned commit edaf507a2d1019b03b592b92a60d113b7eb46425 "
+        "is apache-2.0. At that commit the repository holds data/, .gitattributes and README.md, and it has no NOTICE "
+        "file. The collected data files state no licence of their own."
     )
 
 
@@ -114,7 +114,18 @@ def test_author_figures_have_sources_and_the_names_the_sampler_reads(record: Dat
 def test_split_and_gold_statements_and_labels(record: DatasetRecord) -> None:
     assert record.author_split is not None and record.gold_definition is not None
     assert "not the project's held-out benchmark" in record.author_split.text and "200 items" in record.author_split.text
-    assert "gold true" in record.gold_definition.text and "ground truth" in record.gold_definition.text
+    gold_text = record.gold_definition.text
+    assert gold_text.startswith(
+        "The card defines gold as a per-annotation boolean that says whether the annotation is a gold-standard reference. "
+    )
+    assert "a smaller gold subset is annotated by trusted internal annotators" in gold_text
+    assert "labels are guidance rather than ground truth" in gold_text
+    assert "not proof that other annotations are wrong" in gold_text
+    assert gold_text.endswith(
+        "There are 30 annotations where its value is true. "
+        "This observation does not, by itself, establish that these are the same items as the paper's internally labelled test subset."
+    )
+    assert "not taken to be the same" not in gold_text and "are not the same" not in gold_text
     assert record.author_split.author_source.strip() and record.gold_definition.author_source.strip()
     assert GOLD_WORDING in record.required_output_labels
     assert record.strata_forbidden == ["gold"]
@@ -141,8 +152,9 @@ def test_annotator_visible_context_is_listed_and_the_model_input_is_not_the_inte
 
 def test_response_object_expectations_are_an_uncertainty(record: DatasetRecord) -> None:
     (entry,) = [u for u in record.uncertainties if u.item == "response_objects"]
-    for part in ("action_type", "tool_name", "arguments_json", "model_label", "model_a", "This is checked on the real data before the load."):
+    for part in ("action_type", "tool_name", "arguments_json", "model_label", "model_a", "In all 2,700 response objects", "No object differs."):
         assert part in entry.text
+    assert "before the load" not in entry.text
 
 
 def test_instructions_are_reconstructed_from_listed_sources(record: DatasetRecord) -> None:
@@ -244,7 +256,14 @@ def test_response_objects_are_one_column_each_with_only_action_raw_as_a_target(m
         for key in ("action_type", "arguments_json", "tool_name", "model", "model_label"):
             assert key in column.note
         assert "Raw_File keeps the complete object" in column.note
-        assert "This is checked on the real data before the load." in column.note
+        side = column.source_column.removeprefix("response_")
+        assert column.note.endswith(
+            "Each released action_raw value is JSON text holding type, name and arguments. Across all 2,700 response objects, "
+            "action_type matches type, tool_name matches name, and parsed arguments_json matches arguments, and model and "
+            f"model_label match model_{side} and model_{side}_label. Six action_raw values also contain additional keys: "
+            "attachments, cc, bcc or visibility. The complete action_raw value is kept in the Model_Input."
+        )
+        assert "before the load" not in column.note and "expected to repeat" not in column.note
         assert "no information is lost" not in column.note.lower()
 
 

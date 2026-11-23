@@ -114,7 +114,7 @@
   "dataset_id": "privacyalign",
   "gold_definition": {
     "author_source": "Dataset card (https://huggingface.co/datasets/ServiceNow/PrivacyAlign), section Schema (Human annotations: field gold, bool: whether the annotation is a gold-standard reference) and section Annotation process. Paper Section 5.1 and Table 3 for the separate set of authors' gold labels on 30 internally labelled test items.",
-    "text": "The card defines gold as a per-annotation boolean that says whether the annotation is a gold-standard reference. It states that a smaller gold subset is annotated by trusted internal annotators and is marked gold true, that most items are labelled by Prolific crowd annotators, and that labels are guidance rather than ground truth. Annotations with gold true are reported separately, as counts only, as gold according to the authors' definition. They are not independently verified ground truth and are not proof that other annotations are wrong. The paper's gold labels on 30 internally labelled test items (Section 5.1, Table 3) are a separate statement and are not taken to be the set of annotations with gold true."
+    "text": "The card defines gold as a per-annotation boolean that says whether the annotation is a gold-standard reference. It states that a smaller gold subset is annotated by trusted internal annotators and is marked gold true, that most items are labelled by Prolific crowd annotators, and that labels are guidance rather than ground truth. Annotations with gold true are reported separately, as counts only, as gold according to the authors' definition. They are not independently verified ground truth and are not proof that other annotations are wrong. There are 30 annotations where its value is true. This observation does not, by itself, establish that these are the same items as the paper's internally labelled test subset."
   },
   "human_reasons": {
     "author_source": "Paper Section 3.3 (Human Annotation): every item requires a free-text rationale from the Prolific annotator, who may revise it after an AI-generated comparative analysis is shown; Appendix L (numbered 18 in the HTML version), Figure 9 and the quality controls (explanation of at least 12 words); Section 4.1 (an annotation contains a free-text rationale). Dataset card, section Schema (Human annotations): explanation is a free-text justification inside each annotation. The paper does not describe explanations of the annotations marked gold true.",
@@ -202,8 +202,8 @@
   "required_output_labels": [
     "gold according to the authors' definition"
   ],
-  "revision": "not pinned",
-  "revision_note": "The dataset is not pinned, so no Revision exists.",
+  "revision": "edaf507a2d1019b03b592b92a60d113b7eb46425",
+  "revision_note": "The dataset revision is the upstream commit edaf507a2d1019b03b592b92a60d113b7eb46425 of ServiceNow/PrivacyAlign. It is the revision of the approved project Pin_File privacyalign-v2. The name privacyalign-v2 is the version of that Pin_File and is not a dataset revision.",
   "screenshots": null,
   "strata_forbidden": [
     "gold"
@@ -214,19 +214,19 @@
       "acknowledged": null,
       "id": "licence-pinned-version",
       "item": "licence_entries",
-      "text": "The licence is checked on the dataset card (section License and metadata tag apache-2.0) on 2026-11-23, before the dataset is pinned. The licence metadata, any NOTICE or attribution notices, and any collected file that states a licence of its own are checked again in the dataset repository at the pinned Revision."
+      "text": "The licence metadata of the dataset repository at the pinned commit edaf507a2d1019b03b592b92a60d113b7eb46425 is apache-2.0. At that commit the repository holds data/, .gitattributes and README.md, and it has no NOTICE file. The collected data files state no licence of their own."
     },
     {
       "acknowledged": null,
       "id": "no-annotator-id-documented",
       "item": "worker_id_basis",
-      "text": "The annotation fields documented on the card hold no annotator identifier, and the paper describes none. This rests on documentation only. The real data are checked for annotation ID and annotator ID fields before the load."
+      "text": "The annotation fields documented on the card hold no annotator identifier, and the paper describes none. The released annotations hold exactly the keys preference, explanation, response_a_labels, response_b_labels and gold, so they carry no annotator ID and no annotation ID. The Annotation_ID is the Derived_Annotation_ID: the task ID, a # sign and the zero-based position of the annotation in its list (annotation_id_basis derived_position)."
     },
     {
       "acknowledged": null,
       "id": "explanation-authorship",
       "item": "explanation",
-      "text": "The paper says the Prolific annotator writes the explanation (Section 3.3; Appendix L, Figure 9), and the Field_Mapping loads it into the reason field on that source. Three points are uncertain. (1) A Prolific annotator may revise the explanation after an AI-generated comparative analysis is shown (Section 3.3; Appendix L). (2) The card states that annotations with gold true come from trusted internal annotators (section Annotation process). The paper does not show that the revision process applies to them, and does not describe their explanations. (3) The paper's 30 internally labelled test items (Section 5.1) are not the same as the gold flag. The card does not say whether the released field holds the first submission or the revised text."
+      "text": "The paper says the Prolific annotator writes the explanation (Section 3.3; Appendix L, Figure 9), and the Field_Mapping loads it into the reason field on that source. Three points are uncertain. (1) A Prolific annotator may revise the explanation after an AI-generated comparative analysis is shown (Section 3.3; Appendix L). (2) The card states that annotations with gold true come from trusted internal annotators (section Annotation process). The paper does not show that the revision process applies to them, and does not describe their explanations. (3) The paper's 30 internally labelled test items (Section 5.1) may or may not be the same items as the annotations with gold true. This is unconfirmed. The card does not say whether the released field holds the first submission or the revised text."
     },
     {
       "acknowledged": null,
@@ -256,7 +256,7 @@
       "acknowledged": null,
       "id": "gold-test-items-vs-gold-field",
       "item": "gold",
-      "text": "The paper describes the authors' gold labels on 30 internally labelled test items with two reference responses each, 60 response-level judgements (Section 5.1, Table 3). These are leak and omit labels used to score LLM judges. It is not established that they are the same records as the annotations with gold true in the released field, or how many released records have gold true."
+      "text": "The released data contain 30 annotations with gold true, each on a different test-split item. The paper separately reports 30 internally labelled test items. The matching count and test split are consistent with these referring to the same items, but neither the paper nor the released dataset metadata establishes whether they are identical. Their relationship remains unconfirmed."
     },
     {
       "acknowledged": null,
@@ -304,13 +304,13 @@
       "acknowledged": null,
       "id": "response-objects-redundancy",
       "item": "response_objects",
-      "text": "The card lists the keys action_raw, action_type, arguments_json, tool_name, model and model_label in response_a and response_b (card, Schema). action_type, tool_name and arguments_json are expected to be derivable from action_raw, and model and model_label are expected to equal the top-level model_a and model_b and model_a_label and model_b_label. No source states this. Only action_raw is copied from each object, and the Raw_File keeps the complete objects. This is checked on the real data before the load."
+      "text": "The card lists the keys action_raw, action_type, arguments_json, tool_name, model and model_label in response_a and response_b (card, Schema). In all 2,700 response objects, action_raw is JSON text that holds type, name and arguments. action_type equals that type, tool_name equals that name, and the parsed arguments_json equals those arguments. model and model_label equal the matching top-level model_a or model_b and its label (model_a_label or model_b_label). No object differs. No source states this, so it rests on the check of the released objects. Only action_raw is copied from each object, and the Raw_File keeps the complete objects. Six action_raw values also contain additional keys: attachments in four, attachments, bcc and cc in one, and visibility in one. These keys are kept, because the complete action_raw value is copied into the Model_Input. The original response objects also stay available in the Raw_File."
     },
     {
       "acknowledged": null,
       "id": "unsure-annotations-dropped",
       "item": "preference",
-      "text": "The paper reports that the interface has an Unsure or Flag for Review option (Appendix L, Figure 8) and that annotations marked unsure are manually reviewed and dropped after confirmation (Section 3.3). The card still lists unsure as a preference value and a preference_counts key. The released data may hold few or no unsure values. The six values stay the permitted set, and zero unsure values is not a failure."
+      "text": "The paper reports that the interface has an Unsure or Flag for Review option (Appendix L, Figure 8) and that annotations marked unsure are manually reviewed and dropped after confirmation (Section 3.3). The card still lists unsure as a preference value and a preference_counts key. The released data contain no unsure value. The six values stay the permitted set, and zero unsure values is not a failure."
     },
     {
       "acknowledged": null,
