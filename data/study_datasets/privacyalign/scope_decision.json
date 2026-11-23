@@ -1,0 +1,56 @@
+{
+  "allowed_redirect_hosts": [],
+  "audio_policy": null,
+  "files": [
+    {
+      "approval": null,
+      "approval_required_for_download": false,
+      "delimiter": null,
+      "format": "jsonl",
+      "group": "main",
+      "licence_entries": [
+        "privacyalign-data"
+      ],
+      "path": "data/train.jsonl",
+      "reason": null,
+      "role": "collect"
+    },
+    {
+      "approval": null,
+      "approval_required_for_download": false,
+      "delimiter": null,
+      "format": "jsonl",
+      "group": "main",
+      "licence_entries": [
+        "privacyalign-data"
+      ],
+      "path": "data/test.jsonl",
+      "reason": null,
+      "role": "collect"
+    },
+    {
+      "approval": null,
+      "approval_required_for_download": false,
+      "delimiter": null,
+      "format": "md",
+      "group": "documentation",
+      "licence_entries": [],
+      "path": "README.md",
+      "reason": "The dataset card. Its facts are recorded in the Dataset_Record and the Field_Mapping.",
+      "role": "exclude"
+    },
+    {
+      "approval": null,
+      "approval_required_for_download": false,
+      "delimiter": null,
+      "format": "text",
+      "group": "repository_settings",
+      "licence_entries": [],
+      "path": ".gitattributes",
+      "reason": "Git storage settings. It holds no data.",
+      "role": "exclude"
+    }
+  ],
+  "scope_version": "scope-v1",
+  "source_type": "huggingface_dataset_repository"
+}
