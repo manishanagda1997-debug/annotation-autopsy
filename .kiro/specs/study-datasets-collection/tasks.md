@@ -1019,7 +1019,7 @@ Tasks in one wave are independent. The same lists are in the Task Dependency Gra
     - Gates: G6 (this task clears it)
     - Approval: APPROVAL REQUIRED: approval of the committed Pin_File; where: owner commits `status: approved`
     - _Requirements: 3.7_
-  - [ ] 13.5 PrivacyAlign S5: download
+  - [x] 13.5 PrivacyAlign S5: download
     - Depends on: 13.4, 5.7
     - Gates: G5, G6 (block start)
     - Approval: APPROVAL REQUIRED: network yes; where: before `download_study.py` runs
