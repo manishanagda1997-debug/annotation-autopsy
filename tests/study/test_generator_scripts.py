@@ -241,6 +241,7 @@ def test_group_level_dataset_still_gets_a_task_sample_and_final_comparison(tmp_p
     assert {t["task_id"] for t in sample["tasks"]} <= {f"tr{i}" for i in range(6)}
     assert [i["task_id"] for i in final["items"]] == [f"te{i}" for i in range(4)] and final["item_count"] == 4
     assert not {t["task_id"] for t in sample["tasks"]} & {i["task_id"] for i in final["items"]}
+    assert all(set(i) == {"task_id", "author_split", "has_human_reason"} and i["author_split"] == "test" for i in final["items"])
     for name in ("task_sample.json", "final_comparison_sample.json"):
         assert_no_time_or_revision(base / name)
     record = json.loads((folder(tmp_path, GROUP_DS) / "plans" / SAMPLING / "sample_generation_record.json").read_text(encoding="utf-8"))

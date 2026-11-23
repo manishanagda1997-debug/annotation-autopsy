@@ -24,6 +24,7 @@ from annotation_autopsy.ingest.study.docs import (
     GROUP_LEVEL_STATEMENT,
     DatasetRecord,
     GroupLevelDataset,
+    SamplingPlan,
     dumps_document,
     read_document,
 )
@@ -33,7 +34,7 @@ from annotation_autopsy.ingest.study.sampling import Table, build_task_records, 
 from annotation_autopsy.ingest.study.tables import SHARED_COLUMNS, read_table, write_table
 from tests.fixtures import study_privacyalign as pa
 from tests.fixtures import study_synthetic as fx
-from tests.study.test_generator_scripts import SAMPLING, build_root, run_split, run_workers, snapshot
+from tests.study.test_generator_scripts import SAMPLING, build_root, run_sample, run_split, run_workers, snapshot
 from tests.support.study_loader_env import FileSpec, build_env
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -609,6 +610,25 @@ def test_has_human_reason_flag_follows_the_loaded_explanation_and_is_bookkeeping
     first = draw_task_sample(eligible_tasks(shared, linked, plan), plan)
     second = draw_task_sample(eligible_tasks(shared2, linked2, plan), plan)
     assert [t.task_id for t in first.selected] == [t.task_id for t in second.selected]
+
+
+def test_final_comparison_file_items_carry_the_author_split_of_their_task_record(tmp_path: Path) -> None:
+    """R25.16: each item is {task_id, author_split, has_human_reason}; the split comes from the item's own TaskRecord."""
+    ds = "privacyalign"
+    build_root(tmp_path, ds=ds, group_level=True)
+    assert run_sample(tmp_path, ds=ds) == 0
+    final = json.loads((tmp_path / "data" / "samples" / ds / SAMPLING / "final_comparison_sample.json").read_text(encoding="utf-8"))
+    plan = read_document(tmp_path / "data" / "study_datasets" / ds / "plans" / SAMPLING / "sampling_plan.json", SamplingPlan)
+    shared, linked = _tables(tmp_path / "data" / "processed" / ds)
+    records = {t.task_id: t for t in build_task_records(shared, linked, plan)}
+    final_splits = set(plan.final_comparison_sample.final_splits)
+    assert final["items"] and final["final_splits"] == ["test"]
+    for item in final["items"]:
+        assert set(item) == {"task_id", "author_split", "has_human_reason"}
+        assert item["author_split"] == records[item["task_id"]].author_split
+        assert item["author_split"] in final_splits
+        assert item["author_split"] == "test"
+        assert item["has_human_reason"] == records[item["task_id"]].has_human_reason
 
 
 @pytest.mark.parametrize("script", ["workers", "split"])

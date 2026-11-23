@@ -531,7 +531,10 @@ def generate_task_sample(
                     "author_count_available": bool(comparisons),
                     "author_count_comparisons": [c.to_json() for c in comparisons],
                     "item_count": len(final.items),
-                    "items": [{"task_id": t.task_id, "has_human_reason": t.has_human_reason} for t in final.items],
+                    "items": [
+                        {"task_id": t.task_id, "author_split": t.author_split, "has_human_reason": t.has_human_reason}
+                        for t in final.items
+                    ],
                 }
             )
             notes.append(f"final comparison items {len(final.items)}")
