@@ -191,7 +191,7 @@
     "constructed quality level, not an annotator or attorney rating"
   ],
   "revision": "e4ae23e37c50065d4740b35bf7643616b709e436",
-  "revision_note": "The dataset revision is the upstream commit e4ae23e37c50065d4740b35bf7643616b709e436 of judgmentbench/JudgmentBench. The twelve collected files have the same Git blob IDs at this commit and at the earlier commit 945ff52f4c63c17006dc30ec35fefbddf3ccf58d. No Pin_File exists yet.",
+  "revision_note": "The dataset revision is the upstream commit e4ae23e37c50065d4740b35bf7643616b709e436 of judgmentbench/JudgmentBench. The twelve collected files have the same Git blob IDs at this commit and at the earlier commit 945ff52f4c63c17006dc30ec35fefbddf3ccf58d. It is the revision of the approved project Pin_File judgmentbench-v1. The name judgmentbench-v1 is the version of that Pin_File and is not a dataset revision.",
   "screenshots": null,
   "strata_forbidden": [],
   "timing": [

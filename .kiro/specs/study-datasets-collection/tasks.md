@@ -1221,12 +1221,12 @@ Tasks in one wave are independent. The same lists are in the Task Dependency Gra
     - Gates: G5 (this task clears it)
     - Approval: APPROVAL REQUIRED: each Licence_Entry (card states MIT, checked per file group at the pinned commit); where: explicit approval message per entry before `confirmed`; a requested change means a REVISED draft is shown and any earlier approval is void (R18.6)
     - _Requirements: 1.9, 18.1_
-  - [ ] 16.3 JudgmentBench S3: pin
+  - [x] 16.3 JudgmentBench S3: pin
     - Depends on: 16.2, 5.6
     - Gates: G5 (blocks start)
     - Approval: APPROVAL REQUIRED: network yes; where: before `pin_study.py` runs
     - _Requirements: 3.4 to 3.14_
-  - [ ] 16.4 JudgmentBench S4: pin approval
+  - [x] 16.4 JudgmentBench S4: pin approval
     - Depends on: 16.3
     - Gates: G6 (this task clears it)
     - Approval: APPROVAL REQUIRED: approval of the committed Pin_File; where: owner commits `status: approved`

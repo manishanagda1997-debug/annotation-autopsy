@@ -1,0 +1,226 @@
+{
+  "allowed_redirect_hosts": [
+    "us.aws.cdn.hf.co"
+  ],
+  "approval": {
+    "approved_pin_sha256": "2fde3fc69b29b5426c124b4a90fc332fd0e22aaff8d9b6b928228197b20cfc92",
+    "approved_revision": "e4ae23e37c50065d4740b35bf7643616b709e436",
+    "by": "Manisha Nagda",
+    "confirmed_query_urls": [],
+    "date": "2026-11-24"
+  },
+  "capture": {
+    "captured_at_utc": "2026-11-23T19:05:19Z",
+    "captured_by": "Manisha Nagda",
+    "tool_revision": "scripts/pin_study.py"
+  },
+  "entries": [
+    {
+      "identifiers": [
+        {
+          "type": "git_blob_id",
+          "value": "5796343d45f4419a2b428d1f804cdeac3e95f64f"
+        }
+      ],
+      "path": "human/annotators.csv",
+      "revision": "e4ae23e37c50065d4740b35bf7643616b709e436",
+      "sha256": "fbcf80d9fbbb2cdcdee5714594c49c9f0137df89dfd9d71d1bfe7779c263c763",
+      "sha256_label": "computed_by_download",
+      "size": 4775,
+      "unclassified": [],
+      "url": "https://huggingface.co/datasets/judgmentbench/JudgmentBench/resolve/e4ae23e37c50065d4740b35bf7643616b709e436/human/annotators.csv",
+      "url_check": "no_query"
+    },
+    {
+      "identifiers": [
+        {
+          "type": "git_blob_id",
+          "value": "4921a7340b8848f6b0fe57928c1314da1666ff6c"
+        }
+      ],
+      "path": "human/assignment_records.csv",
+      "revision": "e4ae23e37c50065d4740b35bf7643616b709e436",
+      "sha256": "3f0b0867b3d0c3c4692dccea5070d6aea67c271079a22f9f976c23d4a1851444",
+      "sha256_label": "computed_by_download",
+      "size": 409720,
+      "unclassified": [],
+      "url": "https://huggingface.co/datasets/judgmentbench/JudgmentBench/resolve/e4ae23e37c50065d4740b35bf7643616b709e436/human/assignment_records.csv",
+      "url_check": "no_query"
+    },
+    {
+      "identifiers": [
+        {
+          "type": "git_blob_id",
+          "value": "d6a88c5c0a15f72be186d6116706479afda97321"
+        }
+      ],
+      "path": "human/annotations_rubric.csv",
+      "revision": "e4ae23e37c50065d4740b35bf7643616b709e436",
+      "sha256": "b87224e83df69e75ea3e00952a4ed2d740dfec68cd61f02d26bcb60a30225e3c",
+      "sha256_label": "computed_by_download",
+      "size": 165792,
+      "unclassified": [],
+      "url": "https://huggingface.co/datasets/judgmentbench/JudgmentBench/resolve/e4ae23e37c50065d4740b35bf7643616b709e436/human/annotations_rubric.csv",
+      "url_check": "no_query"
+    },
+    {
+      "identifiers": [
+        {
+          "type": "git_blob_id",
+          "value": "d99b81478cf5627bfd304d6bbad9a0bc150b9c60"
+        }
+      ],
+      "path": "human/annotations_comparative_judgment.csv",
+      "revision": "e4ae23e37c50065d4740b35bf7643616b709e436",
+      "sha256": "9dd45a24911e233299cb8de6984d565ff6f71ee6e08fa44fd370d4fb2b57e392",
+      "sha256_label": "computed_by_download",
+      "size": 217276,
+      "unclassified": [],
+      "url": "https://huggingface.co/datasets/judgmentbench/JudgmentBench/resolve/e4ae23e37c50065d4740b35bf7643616b709e436/human/annotations_comparative_judgment.csv",
+      "url_check": "no_query"
+    },
+    {
+      "identifiers": [
+        {
+          "type": "git_blob_id",
+          "value": "1ff77d0274e48dd20d8307340a0fc264f01f241a"
+        }
+      ],
+      "path": "human/rubric_item_scores.csv",
+      "revision": "e4ae23e37c50065d4740b35bf7643616b709e436",
+      "sha256": "d6e68feecf13f10517d33adf08e176f3df5f083e8c0a507dfac007fa20cd1871",
+      "sha256_label": "computed_by_download",
+      "size": 1045437,
+      "unclassified": [],
+      "url": "https://huggingface.co/datasets/judgmentbench/JudgmentBench/resolve/e4ae23e37c50065d4740b35bf7643616b709e436/human/rubric_item_scores.csv",
+      "url_check": "no_query"
+    },
+    {
+      "identifiers": [
+        {
+          "type": "git_blob_id",
+          "value": "f861788d56fbd00d1a10f214546bcca547702ad7"
+        }
+      ],
+      "path": "autograders/gpt_5_4/annotations_rubric.csv",
+      "revision": "e4ae23e37c50065d4740b35bf7643616b709e436",
+      "sha256": "cfa0408c141ce0dae579967e238da2f1deb1dc8c7879e82e35dbbca86c7487cf",
+      "sha256_label": "computed_by_download",
+      "size": 1127626,
+      "unclassified": [],
+      "url": "https://huggingface.co/datasets/judgmentbench/JudgmentBench/resolve/e4ae23e37c50065d4740b35bf7643616b709e436/autograders/gpt_5_4/annotations_rubric.csv",
+      "url_check": "no_query"
+    },
+    {
+      "identifiers": [
+        {
+          "type": "git_blob_id",
+          "value": "9441700d71b12f17ed1ad22696799915c75b43f7"
+        }
+      ],
+      "path": "autograders/gpt_5_4/annotations_comparative_judgment.csv",
+      "revision": "e4ae23e37c50065d4740b35bf7643616b709e436",
+      "sha256": "d16c022f58ea5670af889cfb9b78ff51ba3025c2a55f76617432f22da18d4049",
+      "sha256_label": "computed_by_download",
+      "size": 1930912,
+      "unclassified": [],
+      "url": "https://huggingface.co/datasets/judgmentbench/JudgmentBench/resolve/e4ae23e37c50065d4740b35bf7643616b709e436/autograders/gpt_5_4/annotations_comparative_judgment.csv",
+      "url_check": "no_query"
+    },
+    {
+      "identifiers": [
+        {
+          "type": "git_blob_id",
+          "value": "b921df526a44557a12d89794ace1052270a0125c"
+        }
+      ],
+      "path": "autograders/gpt_5_4/rubric_item_scores.csv",
+      "revision": "e4ae23e37c50065d4740b35bf7643616b709e436",
+      "sha256": "bfc193a59cf50292be9988dc75535c9fbbe2719b4598cb7326a73e234d82a36a",
+      "sha256_label": "computed_by_download",
+      "size": 1341759,
+      "unclassified": [],
+      "url": "https://huggingface.co/datasets/judgmentbench/JudgmentBench/resolve/e4ae23e37c50065d4740b35bf7643616b709e436/autograders/gpt_5_4/rubric_item_scores.csv",
+      "url_check": "no_query"
+    },
+    {
+      "identifiers": [
+        {
+          "type": "git_blob_id",
+          "value": "c4a52c0d8d5dc283efada2fece2ec185c0debe63"
+        }
+      ],
+      "path": "autograders/gpt_5_4_mini/annotations_rubric.csv",
+      "revision": "e4ae23e37c50065d4740b35bf7643616b709e436",
+      "sha256": "7125c39104e6a24397d00be3bc0bff9dd1b2138ef9a8a457d6fb616e8a910954",
+      "sha256_label": "computed_by_download",
+      "size": 239059,
+      "unclassified": [],
+      "url": "https://huggingface.co/datasets/judgmentbench/JudgmentBench/resolve/e4ae23e37c50065d4740b35bf7643616b709e436/autograders/gpt_5_4_mini/annotations_rubric.csv",
+      "url_check": "no_query"
+    },
+    {
+      "identifiers": [
+        {
+          "type": "git_blob_id",
+          "value": "eac2d4a803853f25f6f94a63b19dd7822455fdbf"
+        }
+      ],
+      "path": "autograders/gpt_5_4_mini/annotations_comparative_judgment.csv",
+      "revision": "e4ae23e37c50065d4740b35bf7643616b709e436",
+      "sha256": "cbb11150b34f097f7087b9059ff3076fe32219e2493f613845fc69eaa1720153",
+      "sha256_label": "computed_by_download",
+      "size": 1241699,
+      "unclassified": [],
+      "url": "https://huggingface.co/datasets/judgmentbench/JudgmentBench/resolve/e4ae23e37c50065d4740b35bf7643616b709e436/autograders/gpt_5_4_mini/annotations_comparative_judgment.csv",
+      "url_check": "no_query"
+    },
+    {
+      "identifiers": [
+        {
+          "type": "git_blob_id",
+          "value": "3add07e4d7b7eb52db92cacd2b99db8fdbb1c2e0"
+        }
+      ],
+      "path": "autograders/gpt_5_4_mini/rubric_item_scores.csv",
+      "revision": "e4ae23e37c50065d4740b35bf7643616b709e436",
+      "sha256": "e0ec56a1eb6530062fc523023c3144c8db25ca06f9d9493beda7d4f6ce5550d6",
+      "sha256_label": "computed_by_download",
+      "size": 1347014,
+      "unclassified": [],
+      "url": "https://huggingface.co/datasets/judgmentbench/JudgmentBench/resolve/e4ae23e37c50065d4740b35bf7643616b709e436/autograders/gpt_5_4_mini/rubric_item_scores.csv",
+      "url_check": "no_query"
+    },
+    {
+      "identifiers": [
+        {
+          "type": "lfs_sha256",
+          "value": "05c6b5219e12790c453b77d95fa86ed01c713323721bab2ff147febc943d49e5"
+        },
+        {
+          "type": "xet_hash",
+          "value": "76b6868a947bab643699e7220ada5ec5828ad7e09d98bccb07867aff39b212e7"
+        },
+        {
+          "type": "git_blob_id",
+          "value": "d9be3633426c3b899cadf617f87ad52caa345442"
+        }
+      ],
+      "path": "outputs/outputs.csv",
+      "revision": "e4ae23e37c50065d4740b35bf7643616b709e436",
+      "sha256": "05c6b5219e12790c453b77d95fa86ed01c713323721bab2ff147febc943d49e5",
+      "sha256_label": "lfs_sha256",
+      "size": 23357096,
+      "unclassified": [],
+      "url": "https://huggingface.co/datasets/judgmentbench/JudgmentBench/resolve/e4ae23e37c50065d4740b35bf7643616b709e436/outputs/outputs.csv",
+      "url_check": "no_query"
+    }
+  ],
+  "manifest_format": null,
+  "pin_version": "judgmentbench-v1",
+  "revision": "e4ae23e37c50065d4740b35bf7643616b709e436",
+  "revision_kind": "commit",
+  "revision_note": null,
+  "scope_version": "scope-v2",
+  "status": "approved"
+}
