@@ -1051,7 +1051,7 @@ Tasks in one wave are independent. The same lists are in the Task Dependency Gra
     - Approval: APPROVAL REQUIRED: commit of `plans/sampling-v1/` and the generated files; where: plan committed before the run
     - One generator run writes both samples and the Sample_Generation_Record. No worker tasks: the worker scripts report the Group_Level_Dataset statement. Test items never enter the development sample, both counts are reported if the test count differs from the author figure. No comparison is run (Freeze_Record is a later stage, G10).
     - _Requirements: 11.13, 12.8, 20.10, 25.5, 25.13, 25.16, 25.17, 25.22, 25.26_
-  - [ ] 13.10 PrivacyAlign S12: NOTICE draft approval (first NOTICE task of the dataset groups)
+  - [x] 13.10 PrivacyAlign S12: NOTICE draft approval (first NOTICE task of the dataset groups)
     - Depends on: 13.7
     - Gates: G5 (licence must be confirmed)
     - Approval: APPROVAL REQUIRED: NOTICE draft; where: before `NOTICE` is edited. A requested change means a REVISED draft is shown and any earlier approval is void (R18.6). No entry for a dataset whose Licence_Status is `unconfirmed` or `blocked` (R18.4); run `test_notice_entries.py` and `test_notice_and_docs_unchanged.py` after the edit. The second test enforces that the original NOTICE bytes stay unchanged and that new entries are only appended after them.

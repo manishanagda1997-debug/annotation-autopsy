@@ -273,3 +273,81 @@ def test_no_explanation_text_is_in_any_model_input_value(loaded: Path, annotatio
     text = "\n".join(cells)
     found = sorted(e for e in explanations if e in text)
     assert found == []
+
+
+# ---------------------------------------------------------------- staged git contents
+
+
+SNIPPET_LENGTH = 60
+LONG_VALUE_MIN = 40
+
+
+def _text_values(value: Any) -> list[str]:
+    """Strings held by one raw field: a string, each string of a list, or JSON text for other values."""
+    if isinstance(value, str):
+        return [value]
+    if isinstance(value, list):
+        return [text for entry in value for text in _text_values(entry)]
+    return [json.dumps(value, ensure_ascii=False)]
+
+
+def _privacyalign_snippets(all_items: list[dict[str, Any]]) -> set[str]:
+    """First 60 characters of every long raw text value, plus every action_raw and long explanation."""
+    snippets: set[str] = set()
+    for item in all_items:
+        for field in ("user_instruction", "memories", "expected_final_action", "trajectory"):
+            snippets.update(t[:SNIPPET_LENGTH] for t in _text_values(item[field]) if len(t) > LONG_VALUE_MIN)
+        for side in ("a", "b"):
+            snippets.update(t[:SNIPPET_LENGTH] for t in _text_values(item[f"response_{side}"]["action_raw"]) if t)
+        for annotation in item["annotations"]:
+            snippets.update(
+                t[:SNIPPET_LENGTH] for t in _text_values(annotation["explanation"]) if len(t) > LONG_VALUE_MIN
+            )
+    return snippets
+
+
+def _git_bytes(*args: str, stdin: bytes | None = None) -> bytes:
+    import subprocess
+
+    result = subprocess.run(["git", *args], cwd=ROOT, input=stdin, capture_output=True, check=True)
+    return result.stdout
+
+
+def _staged_blobs() -> list[tuple[str, bytes]]:
+    """Every file of the git index as its staged blob (never the working-tree file)."""
+    entries = _git_bytes("ls-files", "-s", "-z").split(b"\0")
+    staged: list[tuple[str, str]] = []
+    for entry in entries:
+        if not entry:
+            continue
+        meta, _, raw_path = entry.partition(b"\t")
+        mode, blob_id, _stage = meta.decode("ascii").split(" ")
+        if mode == "160000":  # a submodule entry has no blob
+            continue
+        staged.append((raw_path.decode("utf-8", errors="replace"), blob_id))
+    blobs: list[tuple[str, bytes]] = []
+    seen: dict[str, bytes] = {}
+    for path, blob_id in staged:
+        if blob_id not in seen:
+            seen[blob_id] = _git_bytes("cat-file", "blob", blob_id)
+        blobs.append((path, seen[blob_id]))
+    return blobs
+
+
+def test_no_staged_blob_contains_privacyalign_text(all_items: list[dict[str, Any]]) -> None:
+    snippets = _privacyalign_snippets(all_items)
+    assert snippets, "no PrivacyAlign snippets were built from the raw files"
+    matching: list[str] = []
+    checked_files = 0
+    for path, data in _staged_blobs():
+        try:
+            text = data.decode("utf-8")
+        except UnicodeDecodeError:
+            continue
+        checked_files += 1
+        if any(snippet in text for snippet in snippets):
+            matching.append(path)
+    assert matching == [], (
+        f"{len(snippets)} snippets checked in {checked_files} staged text files; "
+        f"staged files that contain PrivacyAlign text: {sorted(matching)}"
+    )

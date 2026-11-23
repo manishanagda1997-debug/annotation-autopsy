@@ -58,3 +58,47 @@ Demonstration guideline
 data/demo_guideline/demo_safety_guideline_v1.md is fictional. It is written
 for this project. It is not Google's guidance and not the instruction set
 used to collect the DICES dataset.
+
+------------------------------------------------------------------------
+Dataset: PrivacyAlign
+------------------------------------------------------------------------
+
+PrivacyAlign dataset, published by ServiceNow at
+https://huggingface.co/datasets/ServiceNow/PrivacyAlign, licensed under the
+Apache License 2.0. Paper: Tamber, Puri, Brunet, Taslakian, Lin and Gella,
+"PrivacyAlign: Contextual Privacy Alignment for LLM Agents",
+arXiv:2606.21710.
+
+  Source:  https://huggingface.co/datasets/ServiceNow/PrivacyAlign
+  Files:   data/train.jsonl, data/test.jsonl
+  Version: commit edaf507a2d1019b03b592b92a60d113b7eb46425
+  Licence: Apache License, Version 2.0
+           https://www.apache.org/licenses/LICENSE-2.0
+           A copy of the licence is in LICENSE.
+
+The Apache License 2.0 provides that the Work is distributed on an "AS IS"
+basis, without warranties or conditions of any kind. The dataset
+repository has no NOTICE file at this version.
+
+Changes made by this project:
+  - The raw files are downloaded by a script and kept locally under
+    data/raw/privacyalign/. They are git-ignored and are not committed to
+    this repository. No file in this repository is a copy or a modified
+    copy of a PrivacyAlign data file.
+  - The loader stores one row per annotation and keeps item fields in
+    separate tables. Values are kept as text and are not changed, except
+    that an empty majority_bucket value is stored as a missing value, as
+    the dataset card documents it as no plurality.
+  - Only the action_raw part of response_a and response_b is copied into
+    the model input. The other response fields stay in the raw files. The
+    top-level model and model label fields are kept in a separate table.
+  - The committed files that relate to PrivacyAlign hold item IDs,
+    development strata, test-split labels, has_human_reason flags, summary
+    counts, file hashes and field descriptions written for this project.
+  - data/samples/privacyalign/sampling-v1/ holds the task IDs of a 90-item
+    development sample with their strata, and of all 200 test items with
+    their author split label, each with a has_human_reason flag. It holds
+    no scenario text, response text, preference, annotation label or
+    explanation.
+  - results/study_datasets_validation/ holds summary counts computed from
+    the dataset.
