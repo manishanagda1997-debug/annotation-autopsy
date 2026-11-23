@@ -115,11 +115,11 @@
       ],
       "entry_id": "judgmentbench-human",
       "licence_id": "MIT",
-      "permits_redistribution": null,
-      "recorded_by": null,
-      "recorded_on": null,
+      "permits_redistribution": true,
+      "recorded_by": "Manisha Nagda",
+      "recorded_on": "2026-11-23",
       "source_url": "https://huggingface.co/datasets/judgmentbench/JudgmentBench",
-      "status": "unconfirmed"
+      "status": "confirmed"
     },
     {
       "attribution": "JudgmentBench dataset, published at https://huggingface.co/datasets/judgmentbench/JudgmentBench, distributed under the MIT License according to its dataset card. Paper: \"JudgmentBench: Comparing Rubric and Preference Evaluation for Quality Assessment\", arXiv:2605.25240.",
@@ -134,11 +134,11 @@
       ],
       "entry_id": "judgmentbench-autograders",
       "licence_id": "MIT",
-      "permits_redistribution": null,
-      "recorded_by": null,
-      "recorded_on": null,
+      "permits_redistribution": true,
+      "recorded_by": "Manisha Nagda",
+      "recorded_on": "2026-11-23",
       "source_url": "https://huggingface.co/datasets/judgmentbench/JudgmentBench",
-      "status": "unconfirmed"
+      "status": "confirmed"
     },
     {
       "attribution": "JudgmentBench dataset, published at https://huggingface.co/datasets/judgmentbench/JudgmentBench, distributed under the MIT License according to its dataset card. Paper: \"JudgmentBench: Comparing Rubric and Preference Evaluation for Quality Assessment\", arXiv:2605.25240.",
@@ -148,11 +148,11 @@
       ],
       "entry_id": "judgmentbench-outputs",
       "licence_id": "MIT",
-      "permits_redistribution": null,
-      "recorded_by": null,
-      "recorded_on": null,
+      "permits_redistribution": true,
+      "recorded_by": "Manisha Nagda",
+      "recorded_on": "2026-11-23",
       "source_url": "https://huggingface.co/datasets/judgmentbench/JudgmentBench",
-      "status": "unconfirmed"
+      "status": "confirmed"
     }
   ],
   "missing_reasons": [
@@ -205,9 +205,9 @@
   "uncertainties": [
     {
       "acknowledged": null,
-      "id": "licence-unconfirmed",
+      "id": "licence-sources",
       "item": "licence_entries",
-      "text": "The README front matter states license mit, its License section states that the released dataset is distributed under the MIT License, and croissant.json gives https://opensource.org/licenses/MIT. The same terms apply to the human files, the two collected autograder folders and outputs/outputs.csv. The repository at the pinned commit has no separate LICENSE file. Each Licence_Entry stays unconfirmed until it is approved."
+      "text": "The README front matter states license mit, its License section states that the released dataset is distributed under the MIT License, and croissant.json gives https://opensource.org/licenses/MIT. The same terms apply to the human files, the two collected autograder folders and outputs/outputs.csv. The repository at the pinned commit has no separate LICENSE file."
     },
     {
       "acknowledged": null,

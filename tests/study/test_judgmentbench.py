@@ -222,7 +222,9 @@ def test_record_is_in_canonical_form(record: DatasetRecord) -> None:
 
 def test_record_statements(record: DatasetRecord) -> None:
     assert record.revision == PINNED
-    assert record.licence_entries and {e.status for e in record.licence_entries} == {"unconfirmed"}
+    assert record.licence_entries and {e.status for e in record.licence_entries} == {"confirmed"}
+    assert all(e.permits_redistribution is True and e.recorded_by == "Manisha Nagda" and e.recorded_on == "2026-11-23"
+               for e in record.licence_entries)
     assert {e.licence_id for e in record.licence_entries} == {"MIT"}
     assert record.worker_id_basis.route == "hash_only"  # type: ignore[union-attr]
     assert record.human_reasons.state == "unconfirmed"
