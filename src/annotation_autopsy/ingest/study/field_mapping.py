@@ -57,7 +57,7 @@ JUDGEMENT_KEYS: tuple[str, ...] = (*JUDGEMENT_VALUE_KEYS, *JUDGEMENT_ALLOW_KEYS)
 ORIGINAL_RECORD_ID_TARGET = "shared.original_record_id"
 TASK_ID_TARGET = "shared.task_id"
 WORKER_ID_TARGET = "shared.worker_id"
-# Same value as ``loader.MODEL_GROUP_ID``; the loader imports this module, so it cannot be imported here.
+# The group id of model evaluation files; ``loader.py`` imports it from here.
 MODEL_EVALUATION_GROUP_ID = "model_evaluation"
 MODEL_TARGET_KINDS: tuple[str, ...] = ("model_eval", "model_expl")
 

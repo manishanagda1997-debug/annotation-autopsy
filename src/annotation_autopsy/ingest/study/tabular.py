@@ -162,6 +162,17 @@ def _record(path: Path, value: Any, index: int) -> dict[str, JsonText]:
     return {key: _cell(item) for key, item in value.items()}
 
 
+def cell_text(value: Any) -> JsonText:
+    """Cell text of a parsed JSON value, by the rules ``read_json_records`` applies to every value."""
+    return _cell(value)
+
+
+def json_id_text(value: Any) -> str | None:
+    """Exact text of a JSON string or a JSON number literal; None for any other kind of value."""
+    # A number literal is a ``_Number``, which is a ``str`` subclass, so one check covers both kinds.
+    return str(value) if isinstance(value, str) else None
+
+
 def _select(path: Path, document: Any, record_path: str | None) -> list[Any]:
     node = document
     if record_path:
@@ -202,6 +213,56 @@ def read_json_records(
                     raise _fail(path, f"line {line_no} is not valid JSON ({error})") from None
                 seen += 1
                 yield _record(path, value, seen)
+            if seen == 0:
+                raise _fail(path, "the file has no records")
+    except OSError as error:
+        raise _fail(path, f"the file cannot be read ({type(error).__name__})") from None
+    except UnicodeDecodeError:
+        raise _fail(path, "the file is not valid UTF-8") from None
+    except RecursionError:
+        raise _fail(path, "the JSON is nested too deeply") from None
+    except ValueError as error:
+        if isinstance(error, LoadError):
+            raise
+        raise _fail(path, f"the file is not valid JSON ({error})") from None
+
+
+def _object(path: Path, value: Any, index: int) -> dict[str, Any]:
+    if not isinstance(value, dict):
+        raise _fail(path, f"record {index} is not a JSON object")
+    return value
+
+
+def read_json_objects(
+    path: Path, kind: Literal["jsonl", "json"], record_path: str | None = None
+) -> Iterator[dict[str, Any]]:
+    """Yield each JSON record of ``path`` as a dict of parsed values, in file order.
+
+    This reads the records exactly as ``read_json_records`` does (same ``_loads`` with exact number
+    literals, duplicate-key refusal and NaN or Infinity refusal, same record selection, record
+    numbering and errors) but keeps the parsed values instead of converting them to text. A number is
+    a ``_Number`` text, a string is a ``str``, and a nested list or object is returned parsed. The
+    caller converts a value to cell text with ``cell_text``.
+    """
+    if kind not in ("jsonl", "json"):
+        raise ValueError(f"unknown JSON kind {kind!r}")
+    try:
+        with path.open("r", encoding=_ENCODING, newline="") as handle:
+            if kind == "json":
+                items = _select(path, _loads(handle.read()), record_path)
+                for index, item in enumerate(items, start=1):
+                    yield _object(path, item, index)
+                return
+            seen = 0
+            for line_no, line in enumerate(handle, start=1):
+                if line.strip() == "":
+                    continue
+                try:
+                    value = _loads(line)
+                except ValueError as error:
+                    raise _fail(path, f"line {line_no} is not valid JSON ({error})") from None
+                seen += 1
+                yield _object(path, value, seen)
             if seen == 0:
                 raise _fail(path, "the file has no records")
     except OSError as error:

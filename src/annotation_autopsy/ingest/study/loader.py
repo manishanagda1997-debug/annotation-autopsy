@@ -21,25 +21,35 @@ Routing rules written for this loader (the design leaves them open):
 * ``model_input.<field>`` columns go to the record-grain linked table ``model_input``.
 * The research-only file is written to the path the caller gives and is never read here.
 * JSON records are read from the top-level list (the Scope_Decision has no record path).
+
+A group whose mapping declares a Judgement_List (R5.17, R6.13, R6.14, R9.12 to R9.16, design C5) takes
+a separate branch: each parent record is expanded into one routed judgement per list element, and
+the dataset-wide identity checks run in ``_collect_stats`` before ``out.mkdir`` and before any
+writer is called. Every other group takes the code path described above unchanged.
 """
 
 from __future__ import annotations
 
 import json
+import os
 from collections.abc import Callable, Collection, Iterable, Iterator, Mapping, Sequence
 from dataclasses import dataclass, field
 from pathlib import Path
+from typing import Any
 
 from annotation_autopsy.ingest.fileio import sha256_file, write_bytes_atomic
 from annotation_autopsy.ingest.loader import LoadError
 from annotation_autopsy.ingest.study.classes import derived_target_forbidden, target_kind, target_table
 from annotation_autopsy.ingest.study.docs import DatasetRecord, PinFile, ScopeDecision, ScopeFile
 from annotation_autopsy.ingest.study.field_mapping import (
+    MODEL_EVALUATION_GROUP_ID,
     GroupMapping,
+    JudgementList,
     MappedColumn,
     StudyMapping,
     apply_missing_code,
     check_columns,
+    element_parts,
 )
 from annotation_autopsy.ingest.study.paths import StudyPaths
 from annotation_autopsy.ingest.study.pinning import raw_root
@@ -51,7 +61,14 @@ from annotation_autopsy.ingest.study.tables import (
     model_evaluation_columns,
     write_table,
 )
-from annotation_autopsy.ingest.study.tabular import read_header_line, read_json_records, read_records
+from annotation_autopsy.ingest.study.tabular import (
+    cell_text,
+    json_id_text,
+    read_header_line,
+    read_json_objects,
+    read_json_records,
+    read_records,
+)
 from annotation_autopsy.ingest.study.worker_ids import is_usable_worker_id
 
 SCHEMA_VERSION = 1
@@ -74,9 +91,76 @@ MODEL_INPUT_TABLE = "model_input"
 TASK_COMMENT = "task_comment"
 RESPONSE_PREFIX = "response_"
 ORIGINAL_NAME_FIELDS: tuple[str, ...] = ("human_response", "label_value", "reason", "timing_value")
-MODEL_GROUP_ID = "model_evaluation"
+JUDGEMENT_FORMATS: tuple[str, ...] = ("json", "jsonl")
+ORIGINAL_RECORD_ID_FIELD = "original_record_id"
+BASIS_SOURCE = "source"
+BASIS_DERIVED = "derived_position"
+ALLOWED_CASE_KEYS: Mapping[str, str] = {
+    "missing": "allow_missing",
+    "null": "allow_null",
+    "non_list": "allow_non_list",
+}
+CASE_DESCRIPTIONS: Mapping[str, str] = {
+    "missing": "absent (case: missing)",
+    "null": "a JSON null (case: null)",
+    "non_list": "not a list (case: non_list)",
+}
+JUDGEMENT_COUNT_NAMES: tuple[str, ...] = (
+    "tasks",
+    "judgements",
+    "tasks_empty_list",
+    "tasks_allowed_missing",
+    "tasks_allowed_null",
+    "tasks_allowed_non_list",
+)
+CASE_COUNTERS: Mapping[str, str] = {
+    "empty_list": "tasks_empty_list",
+    "missing": "tasks_allowed_missing",
+    "null": "tasks_allowed_null",
+    "non_list": "tasks_allowed_non_list",
+}
 
 Row = tuple[Cell, ...]
+
+
+# ------------------------------------------------------------------ identity of judgements
+
+
+def derived_annotation_id(task_id: str, position: int) -> str:
+    """Derived_Annotation_ID: the task ID, ``#`` and the zero-based position in plain decimal digits."""
+    return f"{task_id}#{position}"
+
+
+def split_annotation_id(text: str) -> tuple[str, int]:
+    """Inverse of ``derived_annotation_id``: split at the LAST ``#``; the right part is plain digits.
+
+    A task ID may itself hold ``#``, so only the last one separates the position.
+    """
+    task_id, separator, tail = text.rpartition("#")
+    if separator == "" or not tail.isascii() or not tail.isdigit() or tail != str(int(tail)):
+        raise ValueError("not a Derived_Annotation_ID")
+    return task_id, int(tail)
+
+
+def effective_key(row: Sequence[Cell] | Mapping[str, Cell]) -> tuple[str, str, str]:
+    """``(dataset_id, dataset_version, original_record_id)`` of a Shared_Table row (R6.14).
+
+    ``row`` is a Shared_Table row in ``SHARED_COLUMNS`` order or a mapping by column name. The
+    Annotation_ID alone is not a key across Revisions; this triple is.
+    """
+    if isinstance(row, Mapping):
+        cells: Mapping[str, Cell] = row
+    else:
+        try:
+            cells = dict(zip(SHARED_COLUMNS, row, strict=True))
+        except ValueError:
+            raise _fail("effective_key: the row does not have the Shared_Table columns") from None
+    dataset_id = cells.get("dataset_id")
+    version = cells.get("dataset_version")
+    record_id = cells.get(ORIGINAL_RECORD_ID_FIELD)
+    if not dataset_id or not version or not record_id:
+        raise _fail("effective_key: dataset_id, dataset_version and original_record_id must all have a value")
+    return dataset_id, version, record_id
 
 
 # ------------------------------------------------------------------ results
@@ -122,6 +206,10 @@ class _Group:
     research: tuple[MappedColumn, ...]
     makes_shared: bool
     timing_units: Mapping[str, str]
+    judgement: JudgementList | None = None
+    parent_columns: tuple[MappedColumn, ...] = ()
+    element_columns: tuple[MappedColumn, ...] = ()
+    id_column: MappedColumn | None = None
 
 
 @dataclass(frozen=True)
@@ -171,7 +259,21 @@ def _timing_units(group_id: str, column: MappedColumn, record: DatasetRecord) ->
     raise _fail(f"group {group_id}: timing column {column.source_column!r} has no Dataset_Record timing entry")
 
 
-def _build_group(group_id: str, columns: Sequence[MappedColumn], files: Sequence[ScopeFile], record: DatasetRecord) -> _Group:
+def _element_id_column(columns: Sequence[MappedColumn], judgement: JudgementList | None) -> MappedColumn | None:
+    if judgement is None or judgement.element_id_field is None:
+        return None
+    wanted = f"{judgement.list_field}[].{judgement.element_id_field}"
+    return next((c for c in columns if c.source_column == wanted), None)
+
+
+def _build_group(
+    group_id: str,
+    columns: Sequence[MappedColumn],
+    files: Sequence[ScopeFile],
+    record: DatasetRecord,
+    judgement: JudgementList | None = None,
+) -> _Group:
+    id_column = _element_id_column(columns, judgement)
     shared: dict[str, MappedColumn] = {}
     evals: dict[str, MappedColumn] = {}
     inputs: dict[str, MappedColumn] = {}
@@ -185,6 +287,8 @@ def _build_group(group_id: str, columns: Sequence[MappedColumn], files: Sequence
         if column.derived and (column.field_class == "shared" or derived_target_forbidden(column.target)):
             raise _fail(f"group {group_id}: derived column {column.source_column!r} cannot feed {column.target!r}")
         if kind == "shared":
+            if name == ORIGINAL_RECORD_ID_FIELD and column is id_column and id_column is not None:
+                continue  # supplies original_record_id (the Annotation_ID) of a Judgement_List group only
             if name not in SHARED_TARGET_FIELDS:
                 raise _fail(f"group {group_id}: {column.target!r} is not a loadable Shared_Table field")
             _unique_field(shared, name, column, group_id)
@@ -204,17 +308,39 @@ def _build_group(group_id: str, columns: Sequence[MappedColumn], files: Sequence
             _unique_field(inputs, name, column, group_id)
         elif kind == "research":
             research.append(column)
-    is_model = bool(evals or expls) or group_id == MODEL_GROUP_ID
+    is_model = bool(evals or expls) or group_id == MODEL_EVALUATION_GROUP_ID
     if is_model and shared:
         raise _fail(f"group {group_id}: a model evaluation group cannot have shared.* targets")
     if research and "worker_id" not in shared:
         raise _fail(f"group {group_id}: research-only columns need a shared.worker_id column to key them")
     makes_shared = any(name not in KEY_ONLY_FIELDS for name in shared)
+    parents = tuple(c for c in columns if judgement is not None and element_parts(c.source_column) is None)
+    elements = tuple(c for c in columns if judgement is not None and element_parts(c.source_column) is not None)
     return _Group(
         group_id, tuple(files), tuple(columns), shared,
         {t: tuple(c) for t, c in linked.items()}, evals, tuple(expls), inputs, tuple(research),
-        makes_shared, units,
+        makes_shared, units, judgement, parents, elements, id_column,
     )
+
+
+def _check_judgement_group(group_id: str, mapped: GroupMapping, scope: ScopeDecision) -> None:
+    """Refusals that apply to a Judgement_List group before anything is read or written."""
+    wrong = sorted(
+        f"{f.path} ({f.format})"
+        for f in scope.files
+        if f.role == "collect" and f.group == group_id and f.format not in JUDGEMENT_FORMATS
+    )
+    if wrong:
+        raise _fail(
+            f"group {group_id}: a group with a Judgement_List needs json or jsonl files only; refused: "
+            + ", ".join(wrong)
+        )
+    inputs = [c.source_column for c in mapped.columns if target_kind(c.target) == "model_input"]
+    if inputs:
+        raise _fail(
+            f"group {group_id}: model_input.* columns are not supported with a Judgement_List until task 9.8 "
+            "implements task-grain Model_Input output: " + ", ".join(inputs)
+        )
 
 
 def _build_plan(mapping: StudyMapping, scope: ScopeDecision, record: DatasetRecord, dataset_id: str) -> _Plan:
@@ -226,11 +352,21 @@ def _build_plan(mapping: StudyMapping, scope: ScopeDecision, record: DatasetReco
         raise _fail("collected files in a group without a mapping: " + ", ".join(unmapped))
     groups: list[_Group] = []
     for group_id, mapped in mapping.groups.items():
+        if mapped.judgement_list is not None:
+            _check_judgement_group(group_id, mapped, scope)
         files = [f for f in collected if f.group == group_id]
         if not files:
             raise _fail(f"mapping group {group_id!r} has no collected tabular file in the Scope_Decision")
-        groups.append(_build_group(group_id, mapped.columns, files, record))
+        groups.append(_build_group(group_id, mapped.columns, files, record, mapped.judgement_list))
     linked = _linked_schema(mapping, groups)
+    for group in groups:
+        for table, mapped_columns in group.linked.items():
+            on_elements = [c.source_column for c in mapped_columns if c in group.element_columns]
+            if on_elements and linked[table][0] == "task":
+                raise _fail(
+                    f"group {group.group_id}: task-grain table {table!r} cannot take element columns "
+                    f"of a Judgement_List: {', '.join(on_elements)}"
+                )
     evals = [g for g in groups if g.evals or g.expls]
     eval_names: list[str] = []
     for group in evals:
@@ -310,6 +446,7 @@ class _Routed:
     unusable_research_key: bool = False
     elements: dict[str, int] = field(default_factory=dict)
     source_file: str = ""
+    judgement: _JudgementRef | None = None
 
 
 def _check_header(path: Path, file: ScopeFile, group: _Group) -> list[str]:
@@ -460,8 +597,260 @@ def _iter_routed(plan: _Plan, base: Path) -> Iterator[_Routed]:
     for group in plan.groups:
         for file in group.files:
             path = _raw_path(base, file.path)
+            if group.judgement is not None:
+                yield from _iter_judgements(plan, group, file, path)
+                continue
             for number, cells in enumerate(_source_records(path, file, group), start=1):
                 yield _route(plan, group, file, number, cells)
+
+
+# ------------------------------------------------------------------ judgement lists
+
+
+@dataclass(frozen=True)
+class _JudgementRef:
+    """What the pre-pass checks need from one routed entry of a Judgement_List group.
+
+    ``position`` is None for the entry of a parent record (it carries the Task_Grain rows and the
+    list case) and the zero-based element position for a judgement.
+    """
+
+    group_id: str
+    file: str
+    number: int  # record number of the parent in its file
+    task_id: str | None
+    task_field: str
+    position: int | None = None
+    annotation_id: str | None = None
+    case: str = "list"  # parent entry only: list, empty_list, missing, null, non_list
+
+
+def _blank_task_error(file: str, number: int, task_field: str) -> LoadError:
+    return _fail(f"{file}: record {number}: task ID field {task_field!r} is missing, empty or whitespace-only")
+
+
+def _column_values(columns: Sequence[MappedColumn], cells: Mapping[str, str]) -> dict[str, Cell]:
+    """Mapped, non-dropped columns after missing-code handling, by source column."""
+    return {
+        c.source_column: apply_missing_code(cells[c.source_column], c)
+        for c in columns
+        if target_kind(c.target) != "dropped"
+    }
+
+
+def _list_case(parent: Mapping[str, Any], list_field: str) -> str:
+    if list_field not in parent:
+        return "missing"
+    value = parent[list_field]
+    if value is None:
+        return "null"
+    if not isinstance(value, list):
+        return "non_list"
+    return "list" if value else "empty_list"
+
+
+def _iter_judgements(plan: _Plan, group: _Group, file: ScopeFile, path: Path) -> Iterator[_Routed]:
+    kind = "json" if file.format == "json" else "jsonl"
+    for number, parent in enumerate(read_json_objects(path, kind, None), start=1):
+        yield from _expand_parent(plan, group, file, number, parent)
+
+
+def _expand_parent(
+    plan: _Plan, group: _Group, file: ScopeFile, number: int, parent: Mapping[str, Any]
+) -> Iterator[_Routed]:
+    """One parent entry, then one routed judgement per list element in list order (design C5)."""
+    judgement = group.judgement
+    if judgement is None:
+        raise _fail(f"group {group.group_id}: no Judgement_List is declared")
+    list_field = judgement.list_field
+    expected = {c.source_column for c in group.parent_columns}
+    missing = sorted(expected - set(parent))
+    unexpected = sorted(set(parent) - expected - {list_field})
+    if missing or unexpected:
+        raise _fail(
+            f"{file.path}: record {number} keys differ from the mapping: missing {missing}, unexpected {unexpected}"
+        )
+    parent_cells = {name: cell_text(parent[name]) for name in expected}
+    parent_values = _column_values(group.parent_columns, parent_cells)
+    task_column = group.shared["task_id"]
+    task_id = parent_values[task_column.source_column]
+    blank = task_id is None or task_id.strip() == ""
+    case = _list_case(parent, list_field)
+    allowed_key = ALLOWED_CASE_KEYS.get(case)
+    if allowed_key is not None and getattr(judgement, allowed_key) is None:
+        raise _fail(
+            f"{file.path}: record {number}: list field {list_field!r} is {CASE_DESCRIPTIONS[case]}; "
+            "the mapping does not allow this case"
+        )
+    items: list[Any] = parent[list_field] if case in ("list", "empty_list") else []
+    entry = _Routed(source_file=file.path)
+    entry.judgement = _JudgementRef(group.group_id, file.path, number, task_id, task_column.source_column, case=case)
+    for name, text in parent_cells.items():
+        count = _element_count(text)
+        if count is not None:
+            entry.elements[f"{group.group_id}.{name}"] = count
+    if case in ("list", "empty_list"):
+        entry.elements[f"{group.group_id}.{list_field}"] = len(items)
+    if task_id is not None and not blank:
+        entry.linked = _task_rows(plan, group, task_id, parent_values)
+    yield entry
+    if task_id is None or blank:
+        raise _blank_task_error(file.path, number, task_column.source_column)
+    by_field = {parts[1]: c for c in group.element_columns if (parts := element_parts(c.source_column)) is not None}
+    for position, element in enumerate(items):
+        yield _judgement(plan, group, file, number, task_id, position, element, parent_values, by_field)
+
+
+def _annotation_id(group: _Group, element: Mapping[str, Any], task_id: str, position: int, where: str) -> str:
+    judgement = group.judgement
+    if judgement is None or group.id_column is None or judgement.element_id_field is None:
+        return derived_annotation_id(task_id, position)
+    field_name = judgement.element_id_field
+    text = json_id_text(element[field_name])
+    if text is None:
+        raise _fail(f"{where}: element ID field {field_name!r} is not a JSON string or number")
+    if text.strip() == "":
+        raise _fail(f"{where}: element ID field {field_name!r} is empty or whitespace-only")
+    if apply_missing_code(text, group.id_column) is None:
+        raise _fail(f"{where}: element ID field {field_name!r} is a documented missing code")
+    return text
+
+
+def _judgement(
+    plan: _Plan,
+    group: _Group,
+    file: ScopeFile,
+    number: int,
+    task_id: str,
+    position: int,
+    element: Any,
+    parent_values: Mapping[str, Cell],
+    by_field: Mapping[str, MappedColumn],
+) -> _Routed:
+    where = f"{file.path}: record {number} (task ID {task_id!r}) element {position}"
+    if not isinstance(element, dict):
+        raise _fail(f"{where} is not a JSON object")
+    missing = sorted(set(by_field) - set(element))
+    unexpected = sorted(set(element) - set(by_field))
+    if missing or unexpected:
+        raise _fail(f"{where}: keys differ from the mapping: missing {missing}, unexpected {unexpected}")
+    cells = {column.source_column: cell_text(element[name]) for name, column in by_field.items()}
+    values = {**parent_values, **_column_values(group.element_columns, cells)}
+    annotation_id = _annotation_id(group, element, task_id, position, where)
+    routed = _Routed()
+    routed.judgement = _JudgementRef(
+        group.group_id, file.path, number, task_id, group.shared["task_id"].source_column,
+        position=position, annotation_id=annotation_id,
+    )
+    for name, text in cells.items():
+        count = _element_count(text)
+        if count is not None:
+            routed.elements[f"{group.group_id}.{name}"] = count
+    if group.makes_shared:
+        routed.shared = _shared_row(plan, group, annotation_id, values)
+    routed.linked = _record_rows(plan, group, annotation_id, values)
+    if group.research:
+        worker = values[group.shared["worker_id"].source_column]
+        if worker is not None and is_usable_worker_id(worker):
+            routed.research = (worker, {c.internal_name: values[c.source_column] for c in group.research})
+        else:
+            routed.unusable_research_key = True
+    return routed
+
+
+def _record_rows(plan: _Plan, group: _Group, annotation_id: str, values: Mapping[str, Cell]) -> dict[str, Row]:
+    """Record-grain linked rows of one judgement, keyed by its Annotation_ID."""
+    rows: dict[str, Row] = {}
+    for table, (grain, names) in plan.linked.items():
+        mapped = group.linked.get(table)
+        if grain != "record" or table == MODEL_INPUT_TABLE or mapped is None:
+            continue
+        by_name = {c.internal_name: values[c.source_column] for c in mapped}
+        rows[table] = (plan.dataset_id, annotation_id, *(by_name.get(n) for n in names))
+    return rows
+
+
+def _task_rows(plan: _Plan, group: _Group, task_id: str, parent_values: Mapping[str, Cell]) -> dict[str, Row]:
+    """Task-grain linked rows of one parent record: one per table, whatever the number of judgements."""
+    rows: dict[str, Row] = {}
+    for table, (grain, names) in plan.linked.items():
+        mapped = group.linked.get(table)
+        if grain != "task" or table == MODEL_INPUT_TABLE or mapped is None:
+            continue
+        by_name = {c.internal_name: parent_values[c.source_column] for c in mapped}
+        rows[table] = (plan.dataset_id, task_id, *(by_name.get(n) for n in names))
+    return rows
+
+
+@dataclass
+class _JudgementState:
+    """Dataset-wide identity checks across all Judgement_List groups (R9.13, design D28)."""
+
+    bases: dict[str, str]
+    tasks: dict[str, tuple[str, int]] = field(default_factory=dict)
+    annotation_ids: dict[str, tuple[str, int, int]] = field(default_factory=dict)
+    judged: set[str] = field(default_factory=set)
+    counts: dict[str, int] = field(default_factory=lambda: dict.fromkeys(JUDGEMENT_COUNT_NAMES, 0))
+
+    @classmethod
+    def for_plan(cls, plan: _Plan) -> _JudgementState | None:
+        bases = {
+            g.group_id: BASIS_SOURCE if g.judgement is not None and g.judgement.element_id_field is not None else BASIS_DERIVED
+            for g in plan.groups
+            if g.judgement is not None
+        }
+        if not bases:
+            return None
+        if len(set(bases.values())) > 1:
+            raise _fail(
+                "groups with a Judgement_List use different Annotation_ID bases: "
+                + ", ".join(f"{group} ({basis})" for group, basis in sorted(bases.items()))
+            )
+        return cls(bases)
+
+    @property
+    def basis(self) -> str:
+        return next(iter(self.bases.values()))
+
+    def observe(self, ref: _JudgementRef) -> None:
+        if ref.position is None:
+            self._observe_parent(ref)
+        else:
+            self._observe_judgement(ref)
+
+    def _observe_parent(self, ref: _JudgementRef) -> None:
+        task = ref.task_id
+        if task is None or task.strip() == "":
+            raise _blank_task_error(ref.file, ref.number, ref.task_field)
+        first = self.tasks.get(task)
+        if first is not None:
+            raise _fail(
+                f"{ref.file}: record {ref.number}: duplicate task ID {task!r}; first seen in {first[0]} record {first[1]}"
+            )
+        self.tasks[task] = (ref.file, ref.number)
+        self.counts["tasks"] += 1
+        counter = CASE_COUNTERS.get(ref.case)
+        if counter is not None:
+            self.counts[counter] += 1
+
+    def _observe_judgement(self, ref: _JudgementRef) -> None:
+        if ref.task_id is None or ref.annotation_id is None or ref.position is None:
+            raise _fail(f"{ref.file}: record {ref.number}: a judgement has no task ID or Annotation_ID")
+        first = self.annotation_ids.get(ref.annotation_id)
+        if first is not None:
+            raise _fail(
+                f"{ref.file}: record {ref.number} (task ID {ref.task_id!r}) element {ref.position}: duplicate "
+                f"Annotation_ID; first seen in {first[0]} record {first[1]} element {first[2]}"
+            )
+        self.annotation_ids[ref.annotation_id] = (ref.file, ref.number, ref.position)
+        self.judged.add(ref.task_id)
+        self.counts["judgements"] += 1
+
+    def finish(self) -> None:
+        """Every judgement must belong to exactly one collected parent (runs after the whole pass)."""
+        orphans = sorted(self.judged - self.tasks.keys())
+        if orphans:
+            raise _fail(f"judgement rows whose task ID matches no parent record: {orphans[:5]!r}")
 
 
 # ------------------------------------------------------------------ statistics
@@ -472,15 +861,26 @@ class _Stats:
     counts: dict[str, int] = field(default_factory=dict)
     elements: dict[str, int] = field(default_factory=dict)
     observed: dict[str, dict[str, dict[str | None, None]]] = field(default_factory=dict)
+    judgement: _JudgementState | None = None
 
     def add(self, name: str, amount: int = 1) -> None:
         self.counts[name] = self.counts.get(name, 0) + amount
 
 
 def _collect_stats(plan: _Plan, base: Path) -> _Stats:
+    """Read every record once, route it and count; nothing is written.
+
+    For the groups that declare a Judgement_List the same pass also runs the dataset-wide identity
+    checks (blank and repeated task ID, repeated Annotation_ID, judgement without a parent, mixed
+    Annotation_ID bases) and raises ``LoadError`` before any output exists (R9.13, design D28).
+    """
     stats = _Stats()
+    stats.judgement = _JudgementState.for_plan(plan)
     for routed in _iter_routed(plan, base):
-        stats.add(f"source_rows.{routed.source_file}")
+        if routed.judgement is not None and stats.judgement is not None:
+            stats.judgement.observe(routed.judgement)
+        if routed.source_file:
+            stats.add(f"source_rows.{routed.source_file}")
         if routed.shared is not None:
             stats.add("shared_rows")
         for table in routed.linked:
@@ -497,6 +897,8 @@ def _collect_stats(plan: _Plan, base: Path) -> _Stats:
             seen = stats.observed.setdefault(worker, {})
             for name, value in fields.items():
                 seen.setdefault(name, {})[value] = None
+    if stats.judgement is not None:
+        stats.judgement.finish()
     return stats
 
 
@@ -526,7 +928,7 @@ def _checks_document(
     }
     counts = dict(sorted(stats.counts.items()))
     counts["inconsistent_workers"] = len(bad)
-    return {
+    document: dict[str, object] = {
         "schema_version": SCHEMA_VERSION,
         "dataset_id": plan.dataset_id,
         "revision": {"kind": pin.revision_kind, "value": pin.revision},
@@ -542,6 +944,111 @@ def _checks_document(
         "element_counts": dict(sorted(stats.elements.items())),
         "counts": counts,
     }
+    if stats.judgement is not None:  # the two keys exist only for a dataset with a Judgement_List (R9.12, R9.15)
+        document["annotation_id_basis"] = stats.judgement.basis
+        document["judgement_counts"] = dict(stats.judgement.counts)
+    return document
+
+
+_Job = tuple[Path, Sequence[str], Callable[[], Iterable[Row]]]
+
+
+def _table_jobs(plan: _Plan, base: Path, out: Path) -> list[_Job]:
+    """The table files of one load: path, columns and a function that streams the rows."""
+    jobs: list[_Job] = []
+    if any(g.makes_shared for g in plan.groups):
+        jobs.append((out / "shared_table.csv", SHARED_COLUMNS, lambda: _flat(plan, base, lambda r: [r.shared] if r.shared else [])))
+    for table, (grain, names) in plan.linked.items():
+        jobs.append((out / f"linked_{table}.csv", linked_columns(grain, names),
+                     lambda t=table: _flat(plan, base, lambda r: [r.linked[t]] if t in r.linked else [])))
+    if plan.eval_columns is not None:
+        jobs.append((out / "model_evaluation.csv", plan.eval_columns, lambda: _flat(plan, base, lambda r: [r.evaluation] if r.evaluation else [])))
+    if any(g.expls for g in plan.groups):
+        jobs.append((out / "model_explanation.csv", MODEL_EXPLANATION_COLUMNS, lambda: _flat(plan, base, lambda r: r.explanations)))
+    return jobs
+
+
+class _Outputs:
+    """The files one load run writes, for a dataset with a Judgement_List.
+
+    ``undo`` removes every file this run created and puts back every file it replaced, so a
+    stopped load leaves the output folder as it found it. A file that was not written by this run
+    is never removed. ``commit`` drops the saved copies.
+    """
+
+    def __init__(self) -> None:
+        self._created: list[Path] = []
+        self._replaced: list[tuple[Path, Path]] = []
+
+    def write(self, dest: Path, action: Callable[[], None]) -> None:
+        if dest.exists() or dest.is_symlink():
+            saved = self._free_name(dest)
+            os.replace(dest, saved)
+            self._replaced.append((dest, saved))
+        else:
+            self._created.append(dest)
+        action()
+
+    @staticmethod
+    def _free_name(dest: Path) -> Path:
+        candidate = dest.with_name(f".{dest.name}.saved")
+        number = 0
+        while candidate.exists() or candidate.is_symlink():
+            number += 1
+            candidate = dest.with_name(f".{dest.name}.saved{number}")
+        return candidate
+
+    def undo(self) -> list[str]:
+        """Remove what this run created and restore what it replaced; return names that could not be restored."""
+        failed: list[str] = []
+        for path in self._created:
+            try:
+                path.unlink(missing_ok=True)
+            except OSError:
+                failed.append(path.name)
+        for dest, saved in self._replaced:
+            try:
+                dest.unlink(missing_ok=True)
+                os.replace(saved, dest)
+            except OSError:
+                failed.append(f"{dest.name} (recovery copy: {saved.name})")
+        return failed
+
+    def commit(self) -> None:
+        for _, saved in self._replaced:
+            saved.unlink(missing_ok=True)
+
+
+def _write_journaled(
+    plan: _Plan, base: Path, out: Path, attributes_path: Path | None, pin: PinFile,
+    digests: Mapping[str, str], stats: _Stats, bad: Mapping[str, tuple[str, ...]],
+) -> tuple[str, ...]:
+    """Write every output of a dataset with a Judgement_List; a stop removes this run's files (R9.7, R9.13)."""
+    outputs = _Outputs()
+    written: list[Path] = []
+    try:
+        for path, columns, rows in _table_jobs(plan, base, out):
+            outputs.write(path, lambda p=path, c=columns, r=rows: write_table(p, c, r()))
+            written.append(path)
+        if attributes_path is not None and plan.research_columns:
+            attributes_path.parent.mkdir(parents=True, exist_ok=True)
+            attribute_columns = ("dataset_id", "worker_id", *plan.research_columns)
+            outputs.write(
+                attributes_path,
+                lambda: write_table(attributes_path, attribute_columns, _research_rows(plan, stats, bad)),
+            )
+        document = _checks_document(plan, pin, digests, stats, bad, [p.name for p in written])
+        checks_path = out / "load_checks.json"
+        data = (json.dumps(document, sort_keys=True, indent=2, ensure_ascii=False) + "\n").encode("utf-8")
+        outputs.write(checks_path, lambda: write_bytes_atomic(checks_path, data))
+        written.append(checks_path)
+    except BaseException as error:
+        failed = outputs.undo()
+        if failed:
+            error.add_note("could not restore or remove: " + ", ".join(failed))
+        raise
+    outputs.commit()
+    return tuple(p.name for p in written)
 
 
 def load_dataset(
@@ -561,10 +1068,6 @@ def load_dataset(
     never reads it. Raises ``LoadError`` and writes nothing when the plan, a raw file, a header
     or a record is wrong; a failed write removes the tables written so far in this run.
     """
-    # Temporary guard (task 9.7, step 2): loading a Judgement_List comes in step 3. Runs before any output is created.
-    declared = sorted(g.group_id for g in mapping.groups.values() if g.judgement_list is not None)
-    if declared:
-        raise _fail("Judgement_List loading is not implemented yet; declared in group(s): " + ", ".join(declared))
     plan = _build_plan(mapping, scope, record, dataset_id)
     base = raw_root(paths, dataset_id, pin)
     digests = _verify_raw(base, plan, pin)
@@ -574,20 +1077,13 @@ def load_dataset(
         stats.counts["research_rows"] = len(stats.observed) - len(bad)  # same with or without the file
     out = output_dir if output_dir is not None else paths.data / "processed" / dataset_id
     out.mkdir(parents=True, exist_ok=True)
+    if stats.judgement is not None:
+        names = _write_journaled(plan, base, out, attributes_path, pin, digests, stats, bad)
+        return LoadSummary(dataset_id, out, names, dict(stats.counts), bad)
     written: list[Path] = []
     extra: list[Path] = []
     try:
-        jobs: list[tuple[Path, Sequence[str], Callable[[], Iterable[Row]]]] = []
-        if any(g.makes_shared for g in plan.groups):
-            jobs.append((out / "shared_table.csv", SHARED_COLUMNS, lambda: _flat(plan, base, lambda r: [r.shared] if r.shared else [])))
-        for table, (grain, names) in plan.linked.items():
-            jobs.append((out / f"linked_{table}.csv", linked_columns(grain, names),
-                         lambda t=table: _flat(plan, base, lambda r: [r.linked[t]] if t in r.linked else [])))
-        if plan.eval_columns is not None:
-            jobs.append((out / "model_evaluation.csv", plan.eval_columns, lambda: _flat(plan, base, lambda r: [r.evaluation] if r.evaluation else [])))
-        if any(g.expls for g in plan.groups):
-            jobs.append((out / "model_explanation.csv", MODEL_EXPLANATION_COLUMNS, lambda: _flat(plan, base, lambda r: r.explanations)))
-        for path, columns, rows in jobs:
+        for path, columns, rows in _table_jobs(plan, base, out):
             write_table(path, columns, rows())
             written.append(path)
         if attributes_path is not None and plan.research_columns:
