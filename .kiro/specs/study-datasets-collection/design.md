@@ -873,7 +873,7 @@ All committed JSON is UTF-8 without BOM, LF, 2-space indent, `sort_keys=True`, t
 | `scope_decision.json` | `scope_version`, `source_type`, `allowed_redirect_hosts[]` (host patterns, default empty, R3.43), `files[{path,role,group,format,delimiter,licence_entries[],approval_required_for_download,approval or null,reason}]`, `audio_policy` (CrowdSpeech) |
 | `pin_file.json` | `pin_version`, `scope_version`, `status`, `revision_kind`, `revision`, `manifest_format`, `revision_note`, `allowed_redirect_hosts[]` (R3.45), `capture{}`, `approval{}` (with `approved_pin_sha256`, R3.46), `entries[]` (full format under "Pin_File format") |
 | `field_mapping.md` | one `## Group: <group_id>` section per file group with one table, plus `## Tables` listing linked tables and their grain |
-| `plans/<pv>/<pv>.json` | sampling plan or split plan (below) |
+| `plans/<pv>/sampling_plan.json`, `plans/<pv>/split_plan.json` | sampling plan or split plan (below); the generators read these fixed names (`SAMPLING_PLAN_FILE`, `SPLIT_PLAN_FILE` in `generation.py`) |
 | `plans/<pv>/hash_record.json`, `split_generation_record.json`, `sample_generation_record.json` | generation records (below). Fixed names, nothing deeper |
 
 ### Pin_File format (R3.4, R3.15 to R3.26)
