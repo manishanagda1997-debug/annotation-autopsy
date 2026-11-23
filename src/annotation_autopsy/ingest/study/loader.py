@@ -225,6 +225,8 @@ class _Plan:
     eval_columns: tuple[str, ...] | None
     research_columns: tuple[str, ...]
     task_grain_groups: frozenset[tuple[str, str]]
+    file_model_ids: Mapping[str, str] = field(default_factory=dict)
+    """File path -> model identifier declared in the Scope_Decision (files without a mapped column only)."""
 
 
 class RawFileError(LoadError):
@@ -398,9 +400,29 @@ def _check_judgement_group(group_id: str, mapped: GroupMapping, scope: ScopeDeci
         )
 
 
+def _check_declared_model_ids(mapping: StudyMapping, scope: ScopeDecision) -> None:
+    """A Scope_Decision ``model_id`` is never ignored: its file must be routed to a model output.
+
+    Structural check only: the file must be a tabular format the loader reads, its group must be in
+    the Field_Mapping, and that group must map at least one ``model_eval.*`` or ``model_expl.*`` target.
+    """
+    for file in scope.files:
+        if file.role != "collect" or file.model_id is None:
+            continue
+        where = f"{file.path}: group {file.group}"
+        if file.format not in TABULAR_FORMATS:
+            raise _fail(f"{where}: model_id is declared but the file format {file.format!r} is not read by the loader")
+        mapped = mapping.groups.get(file.group)
+        if mapped is None:
+            raise _fail(f"{where}: model_id is declared but the group is not in the Field_Mapping")
+        if not any(target_kind(c.target) in ("model_eval", "model_expl") for c in mapped.columns):
+            raise _fail(f"{where}: model_id is declared but the group has no model_eval or model_expl target")
+
+
 def _build_plan(mapping: StudyMapping, scope: ScopeDecision, record: DatasetRecord, dataset_id: str) -> _Plan:
     if mapping.dataset_id != dataset_id or record.dataset_id != dataset_id:
         raise _fail("mapping, Dataset_Record and requested dataset do not name the same dataset")
+    _check_declared_model_ids(mapping, scope)
     collected = [f for f in scope.files if f.role == "collect" and f.format in TABULAR_FORMATS]
     unmapped = sorted({f.path for f in collected if f.group not in mapping.groups})
     if unmapped:
@@ -433,11 +455,37 @@ def _build_plan(mapping: StudyMapping, scope: ScopeDecision, record: DatasetReco
     for group_id, table in task_grain:
         if "task_id" not in next(g for g in groups if g.group_id == group_id).shared:
             raise _fail(f"group {group_id}: task-grain table {table!r} needs a shared.task_id column")
+    file_model_ids = _file_model_ids(evals)
     return _Plan(
         dataset_id, record.revision, tuple(groups), linked,
         model_evaluation_columns(eval_names) if any(g.evals for g in groups) else None,
-        tuple(research), task_grain,
+        tuple(research), task_grain, file_model_ids,
     )
+
+
+def _file_model_ids(model_groups: Sequence[_Group]) -> dict[str, str]:
+    """Decide the model identifier of every file of the model groups: exactly one declared source per file.
+
+    The source is the group's mapped ``model_eval.model_id`` column or the file's Scope_Decision
+    ``model_id``. It is never taken from a file name, folder name or path.
+    """
+    declared: dict[str, str] = {}
+    for group in model_groups:
+        mapped = "model_id" in group.evals
+        for file in group.files:
+            if mapped and file.model_id is not None:
+                raise _fail(
+                    f"{file.path}: group {group.group_id}: the model identifier is given twice, by the mapped "
+                    "model_id column and by the Scope_Decision model_id"
+                )
+            if not mapped and file.model_id is None:
+                raise _fail(
+                    f"{file.path}: group {group.group_id}: no model identifier: map a model_eval.model_id column "
+                    "or declare model_id for the file in the Scope_Decision"
+                )
+            if file.model_id is not None:
+                declared[file.path] = file.model_id
+    return declared
 
 
 def _linked_schema(mapping: StudyMapping, groups: Sequence[_Group]) -> dict[str, tuple[str, tuple[str, ...]]]:
@@ -623,7 +671,9 @@ def _model_rows(plan: _Plan, group: _Group, file: ScopeFile, rec_id: str, values
         column = group.evals.get(name)
         return values[column.source_column] if column is not None else None
 
-    model_id, task_id = fixed("model_id"), fixed("task_id")
+    # One model identifier per file: used for the evaluation row and for every explanation row.
+    model_id = plan.file_model_ids[file.path] if file.path in plan.file_model_ids else fixed("model_id")
+    task_id = fixed("task_id")
     evaluation: Row | None = None
     if group.evals and plan.eval_columns is not None:
         extras = {n: values[c.source_column] for n, c in group.evals.items() if n not in EVAL_FIXED_TARGETS}
