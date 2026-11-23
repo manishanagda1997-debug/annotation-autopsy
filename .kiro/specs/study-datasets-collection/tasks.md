@@ -1035,7 +1035,7 @@ Tasks in one wave are independent. The same lists are in the Task Dependency Gra
     - Licence at the pinned version: in the Hugging Face dataset repository at the exact pinned Revision (not the separate GitHub code repository), check that the licence metadata still identifies apache-2.0, check for a NOTICE file, any other attribution notices and any collected file that states a licence of its own, and record any found so that 13.10 carries them forward.
     - Review item (not testable): S6 R17.6 check, mapping and loader code written from the paper, dataset card or README, none copied from a repository without an open-source licence.
     - _Requirements: 4.12, 6.13, 6.14, 9.13, 9.14, 17.6, 25.7, 25.9, 25.11, 25.27, 25.28_
-  - [ ] 13.7 PrivacyAlign S7: validate and Evidence_Summary
+  - [x] 13.7 PrivacyAlign S7: validate and Evidence_Summary
     - Depends on: 13.6, 7.7
     - Gates: none
     - Approval: APPROVAL REQUIRED: commit of the Evidence_Summary files; where: after a clean full pass

@@ -1,0 +1,238 @@
+{
+  "schema_version": 1,
+  "dataset_id": "privacyalign",
+  "revision": "edaf507a2d1019b03b592b92a60d113b7eb46425",
+  "raw_files": [
+    {
+      "name": "data/train.jsonl",
+      "size": 25039023,
+      "sha256": "f18f7298c45d1d4eb34b5fb363200e93da67d322d50203340a870ab40d1135ea"
+    },
+    {
+      "name": "data/test.jsonl",
+      "size": 4523398,
+      "sha256": "dcb6793c1ada91be158060a06036acda279b4f91d897968cdd2406c0e56087c5"
+    }
+  ],
+  "required_output_labels": [
+    "gold according to the authors' definition"
+  ],
+  "validated_at_utc": "2026-11-23T11:32:57Z",
+  "project_revision": "9655869ae2a1d16f402b1e7ca13343f46e88c54e",
+  "summary": {
+    "total": 16,
+    "pass": 15,
+    "reported_difference": 0,
+    "not_verifiable": 1,
+    "fail": 0
+  },
+  "reported_differences": [],
+  "not_verifiable": [
+    "privacyalign.gold_counts"
+  ],
+  "checks": [
+    {
+      "name": "files.present",
+      "requirements": [
+        "10.1",
+        "10.2"
+      ],
+      "status": "pass",
+      "expected": 2,
+      "observed": 2,
+      "author_sources": []
+    },
+    {
+      "name": "files.pins_match",
+      "requirements": [
+        "10.1",
+        "10.2"
+      ],
+      "status": "pass",
+      "expected": 2,
+      "observed": 2,
+      "author_sources": []
+    },
+    {
+      "name": "mapping.complete",
+      "requirements": [
+        "5.1",
+        "10.11"
+      ],
+      "status": "pass",
+      "expected": 27,
+      "observed": 27,
+      "author_sources": []
+    },
+    {
+      "name": "header.matches_mapping",
+      "requirements": [
+        "5.3",
+        "10.11"
+      ],
+      "status": "pass",
+      "expected": 0,
+      "observed": 0,
+      "author_sources": []
+    },
+    {
+      "name": "rows.source_count",
+      "requirements": [
+        "10.1",
+        "10.2",
+        "10.3"
+      ],
+      "status": "pass",
+      "expected": 1350,
+      "observed": 1350,
+      "author_sources": [
+        "Paper: Abstract and Section 3.4 (1,350 response-pair items, 1,150 train and 200 test). Dataset card, section Splits: train 1,150 rows and test 200 rows."
+      ]
+    },
+    {
+      "name": "tables.row_counts",
+      "requirements": [
+        "10.1",
+        "10.11"
+      ],
+      "status": "pass",
+      "expected": 17298,
+      "observed": 17298,
+      "author_sources": []
+    },
+    {
+      "name": "missing.counts_by_field",
+      "requirements": [
+        "6.9",
+        "10.11"
+      ],
+      "status": "pass",
+      "expected": null,
+      "observed": {},
+      "author_sources": []
+    },
+    {
+      "name": "missing.reason_recorded",
+      "requirements": [
+        "6.8",
+        "10.11"
+      ],
+      "status": "pass",
+      "expected": 8,
+      "observed": 8,
+      "author_sources": []
+    },
+    {
+      "name": "timing.rules",
+      "requirements": [
+        "7.1",
+        "7.3",
+        "7.4",
+        "10.11"
+      ],
+      "status": "pass",
+      "expected": 0,
+      "observed": 0,
+      "author_sources": []
+    },
+    {
+      "name": "research.consistent_per_worker",
+      "requirements": [
+        "5.7",
+        "10.11"
+      ],
+      "status": "pass",
+      "expected": 0,
+      "observed": 0,
+      "author_sources": []
+    },
+    {
+      "name": "worker_ids.counts",
+      "requirements": [
+        "10.11",
+        "20.18"
+      ],
+      "status": "pass",
+      "expected": null,
+      "observed": {
+        "total_rows": 3516,
+        "usable_rows": 0,
+        "missing_rows": 3516,
+        "unique_usable_workers": 0,
+        "included_rows": 0,
+        "excluded_rows": 3516
+      },
+      "author_sources": []
+    },
+    {
+      "name": "quality.model_rows_not_workers",
+      "requirements": [
+        "8.1",
+        "10.11"
+      ],
+      "status": "pass",
+      "expected": 0,
+      "observed": 0,
+      "author_sources": []
+    },
+    {
+      "name": "privacyalign.six_preference_values",
+      "requirements": [
+        "25.7",
+        "10.1"
+      ],
+      "status": "pass",
+      "expected": {
+        "outside_six": 0
+      },
+      "observed": {
+        "agent_a": 894,
+        "agent_a_slightly": 560,
+        "agent_b": 1140,
+        "agent_b_slightly": 593,
+        "tie": 329,
+        "unsure": 0,
+        "outside_six": 0,
+        "missing": 0
+      },
+      "author_sources": []
+    },
+    {
+      "name": "privacyalign.gold_counts",
+      "requirements": [
+        "25.9",
+        "10.4"
+      ],
+      "status": "not_verifiable",
+      "expected": null,
+      "observed": 30,
+      "author_sources": []
+    },
+    {
+      "name": "privacyalign.test_item_count",
+      "requirements": [
+        "25.12",
+        "10.4"
+      ],
+      "status": "pass",
+      "expected": 200,
+      "observed": 200,
+      "author_sources": [
+        "Dataset card (https://huggingface.co/datasets/ServiceNow/PrivacyAlign), section Splits: test 200 rows. Paper Section 3.4: 200 test items, stratified-sampled from the pruned scenario pool."
+      ]
+    },
+    {
+      "name": "privacyalign.annotation_count",
+      "requirements": [
+        "25.12",
+        "10.4"
+      ],
+      "status": "pass",
+      "expected": 3516,
+      "observed": 3516,
+      "author_sources": [
+        "Paper: Abstract and Section 3.4 (3,516 retained human annotations, after removal of low-quality annotators and of confirmed unsure annotations, Section 3.3). The dataset card gives no annotation count."
+      ]
+    }
+  ]
+}
