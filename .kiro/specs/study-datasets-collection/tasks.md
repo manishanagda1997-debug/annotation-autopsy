@@ -1082,13 +1082,13 @@ Tasks in one wave are independent. The same lists are in the Task Dependency Gra
     - Gates: G5 (this task clears it)
     - Approval: APPROVAL REQUIRED: licence identifier (card states CC BY 4.0 as a starting point), source URL, checked date, attribution text; where: explicit approval message before `confirmed`; a requested change means a REVISED draft is shown and any earlier approval is void (R18.6)
     - _Requirements: 1.9, 18.1_
-  - [ ] 14.3 GoEmotions S3: pin by content snapshot
+  - [x] 14.3 GoEmotions S3: pin by content snapshot
     - Depends on: 14.2, 5.6
     - Gates: G5 (blocks start)
     - Approval: APPROVAL REQUIRED: network yes; where: before `pin_study.py capture` runs. The URL token check runs first and its result is shown.
     - Capture all files into the pending snapshot folder, write the proposed Pin_File with the Content_Pinned_Revision.
     - _Requirements: 3.15 to 3.21, 3.25_
-  - [ ] 14.4 GoEmotions S4: pin approval
+  - [x] 14.4 GoEmotions S4: pin approval
     - Depends on: 14.3
     - Gates: G6 (this task clears it)
     - Approval: APPROVAL REQUIRED: committed Pin_File with `approved_revision`, `confirmed_query_urls` and the URL check result; where: owner commits `status: approved`

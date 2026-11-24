@@ -1,0 +1,57 @@
+{
+  "allowed_redirect_hosts": [],
+  "approval": {
+    "approved_pin_sha256": "4e6734934c4c239de0334bf573e4af8db7735d0315faf707a5c6204add99da8f",
+    "approved_revision": "content-sha256:21bfbb2fee7d2d4a5b7796805e64964802586d2bbd24d2b3e6e49a11e4950e56",
+    "by": "Manisha Nagda",
+    "confirmed_query_urls": [],
+    "date": "2026-11-24"
+  },
+  "capture": {
+    "captured_at_utc": "2026-11-24T11:07:05Z",
+    "captured_by": "Manisha Nagda",
+    "tool_revision": "scripts/pin_study.py"
+  },
+  "entries": [
+    {
+      "identifiers": [],
+      "path": "goemotions_1.csv",
+      "revision": "content-sha256:21bfbb2fee7d2d4a5b7796805e64964802586d2bbd24d2b3e6e49a11e4950e56",
+      "sha256": "cac049036bad5d68d1081f72b65f2cc51e4df82af05e3e22cfa747051cac1af3",
+      "sha256_label": "computed_by_download",
+      "size": 14174600,
+      "unclassified": [],
+      "url": "https://storage.googleapis.com/gresearch/goemotions/data/full_dataset/goemotions_1.csv",
+      "url_check": "no_query"
+    },
+    {
+      "identifiers": [],
+      "path": "goemotions_2.csv",
+      "revision": "content-sha256:21bfbb2fee7d2d4a5b7796805e64964802586d2bbd24d2b3e6e49a11e4950e56",
+      "sha256": "f699ecc5aa425c1720c1d02475f1e41815244b680bd75b282eb770d2c76cd84d",
+      "sha256_label": "computed_by_download",
+      "size": 14173154,
+      "unclassified": [],
+      "url": "https://storage.googleapis.com/gresearch/goemotions/data/full_dataset/goemotions_2.csv",
+      "url_check": "no_query"
+    },
+    {
+      "identifiers": [],
+      "path": "goemotions_3.csv",
+      "revision": "content-sha256:21bfbb2fee7d2d4a5b7796805e64964802586d2bbd24d2b3e6e49a11e4950e56",
+      "sha256": "467f1e7191af00f2e76cc7f425885c2dc304bea8aff284b10e8c460d22f2e1af",
+      "sha256_label": "computed_by_download",
+      "size": 14395164,
+      "unclassified": [],
+      "url": "https://storage.googleapis.com/gresearch/goemotions/data/full_dataset/goemotions_3.csv",
+      "url_check": "no_query"
+    }
+  ],
+  "manifest_format": "snapshot-manifest-v1",
+  "pin_version": "goemotions-v1",
+  "revision": "content-sha256:21bfbb2fee7d2d4a5b7796805e64964802586d2bbd24d2b3e6e49a11e4950e56",
+  "revision_kind": "content_pinned",
+  "revision_note": "Content snapshot of the three original CSV files, captured by this project. Not an official release.",
+  "scope_version": "scope-v1",
+  "status": "approved"
+}

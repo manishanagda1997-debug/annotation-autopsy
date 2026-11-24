@@ -59,6 +59,7 @@ from tests.support.study_loader_env import COMMIT, Env
 ROOT = Path(__file__).resolve().parents[2]
 FOLDER = ROOT / "data" / "study_datasets" / "goemotions"
 RECORD_PATH = FOLDER / "dataset_record.json"
+APPROVED_REVISION = "content-sha256:21bfbb2fee7d2d4a5b7796805e64964802586d2bbd24d2b3e6e49a11e4950e56"
 SCOPE_PATH = FOLDER / "scope_decision.json"
 MAPPING_PATH = FOLDER / "field_mapping.md"
 ATTRIBUTES_NAME = "goemotions_attributes_research_only.csv"
@@ -289,9 +290,10 @@ def test_record_is_in_canonical_form(record: DatasetRecord) -> None:
     assert raw == dumps_document(record).encode("utf-8") and b"\r" not in raw
 
 
-def test_record_revision_is_content_pinned_and_pending(record: DatasetRecord) -> None:
+def test_record_revision_is_the_approved_content_pinned_revision(record: DatasetRecord) -> None:
     assert record.dataset_id == "goemotions"
-    assert record.revision.startswith("content_pinned") and "content-sha256:" not in record.revision
+    assert record.revision == APPROVED_REVISION
+    assert "revision-pending" not in {u.id for u in record.uncertainties}
     note = record.revision_note or ""
     assert "Revision kind: content_pinned" in note
     assert "snapshot captured by this project, not an official release or a version published by the dataset authors" in note
@@ -309,7 +311,8 @@ def test_record_holds_the_object_identifiers_of_each_file_and_no_sha256(record: 
         assert "None of them is a SHA-256" in text and "computed at capture in task 14.3" in text
         assert "without downloading" in text
     documents = "".join(p.read_text(encoding="utf-8") for p in (RECORD_PATH, SCOPE_PATH, MAPPING_PATH))
-    assert not re.search(r"\b[0-9a-f]{64}\b", documents)  # no SHA-256 value exists before capture
+    documents = documents.replace(APPROVED_REVISION, "")  # the approved Revision is the only SHA-256 value the record holds
+    assert not re.search(r"\b[0-9a-f]{64}\b", documents)  # no per-file SHA-256 value is copied into the record
 
 
 def test_record_licence_entry_is_confirmed_without_rights_clearance(record: DatasetRecord) -> None:

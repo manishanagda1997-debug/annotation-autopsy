@@ -107,18 +107,12 @@
     "emotion labels as marked by individual raters, not verified ground truth",
     "example_very_unclear is a rater flag and is not the Neutral label"
   ],
-  "revision": "content_pinned: pending capture in task 14.3",
-  "revision_note": "Revision kind: content_pinned. In the sources read, the three original CSV files are available only as Google Cloud Storage objects (bucket gresearch). The GitHub folder holds a README that links to them and no copy, and the Hugging Face dataset declares Parquet conversions, so no commit hash or Zenodo DOI identifies these files. The Revision will be content-sha256: followed by the SHA-256 of the canonical Snapshot_Manifest of the three files. It identifies a snapshot captured by this project, not an official release or a version published by the dataset authors. The SHA-256 of each file is computed at capture in task 14.3. Generation, MD5 and CRC32C are recorded as additional object identifiers in the object-identifiers uncertainties and are not SHA-256 values.",
+  "revision": "content-sha256:21bfbb2fee7d2d4a5b7796805e64964802586d2bbd24d2b3e6e49a11e4950e56",
+  "revision_note": "Revision kind: content_pinned. In the sources read, the three original CSV files are available only as Google Cloud Storage objects (bucket gresearch). The GitHub folder holds a README that links to them and no copy, and the Hugging Face dataset declares Parquet conversions, so no commit hash or Zenodo DOI identifies these files. The Revision is content-sha256: followed by the SHA-256 of the canonical Snapshot_Manifest of the three files, as approved in the Pin_File goemotions-v1. It identifies a snapshot captured by this project, not an official release or a version published by the dataset authors. The SHA-256 of each file is computed at capture in task 14.3. Generation, MD5 and CRC32C are recorded as additional object identifiers in the object-identifiers uncertainties and are not SHA-256 values.",
   "screenshots": null,
   "strata_forbidden": [],
   "timing": [],
   "uncertainties": [
-    {
-      "acknowledged": null,
-      "id": "revision-pending",
-      "item": "revision",
-      "text": "The Revision of this dataset is a Content_Pinned_Revision, content-sha256: followed by the SHA-256 of the canonical Snapshot_Manifest of the three files. It cannot be computed before the files are captured, so the revision field holds a pending marker and not a hash. Task 14.3 computes the SHA-256 of each file at capture and writes the Revision to the proposed Pin_File. After the owner approves the Pin_File (task 14.4) this field must be changed to the approved Revision."
-    },
     {
       "acknowledged": null,
       "id": "object-identifiers-1",
