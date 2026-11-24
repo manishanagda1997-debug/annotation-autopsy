@@ -1105,7 +1105,7 @@ Tasks in one wave are independent. The same lists are in the Task Dependency Gra
     - Create `tests/study/test_real_goemotions.py` (`real_data`, `study_dataset("goemotions")`): raw hashes unchanged, three files loaded in order, row counts as recorded at pin time.
     - Review item (not testable): S6 R17.6 check, mapping and loader code written from the paper, dataset card or README, none copied from a repository without an open-source licence.
     - _Requirements: 4.12, 9.5, 17.6_
-  - [ ] 14.7 GoEmotions S7: validate and Evidence_Summary
+  - [x] 14.7 GoEmotions S7: validate and Evidence_Summary
     - Depends on: 14.6, 7.7
     - Gates: none
     - Approval: APPROVAL REQUIRED: commit of the Evidence_Summary files; where: after a clean full pass

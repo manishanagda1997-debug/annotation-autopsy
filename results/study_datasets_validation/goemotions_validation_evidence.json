@@ -1,0 +1,242 @@
+{
+  "schema_version": 1,
+  "dataset_id": "goemotions",
+  "revision": "content-sha256:21bfbb2fee7d2d4a5b7796805e64964802586d2bbd24d2b3e6e49a11e4950e56",
+  "raw_files": [
+    {
+      "name": "goemotions_1.csv",
+      "size": 14174600,
+      "sha256": "cac049036bad5d68d1081f72b65f2cc51e4df82af05e3e22cfa747051cac1af3"
+    },
+    {
+      "name": "goemotions_2.csv",
+      "size": 14173154,
+      "sha256": "f699ecc5aa425c1720c1d02475f1e41815244b680bd75b282eb770d2c76cd84d"
+    },
+    {
+      "name": "goemotions_3.csv",
+      "size": 14395164,
+      "sha256": "467f1e7191af00f2e76cc7f425885c2dc304bea8aff284b10e8c460d22f2e1af"
+    }
+  ],
+  "required_output_labels": [
+    "emotion labels as marked by individual raters, not verified ground truth",
+    "example_very_unclear is a rater flag and is not the Neutral label"
+  ],
+  "validated_at_utc": "2026-11-24T13:26:50Z",
+  "project_revision": "2bb15f0e38f7f8596bd75d7847a0452041f3d718",
+  "summary": {
+    "total": 17,
+    "pass": 16,
+    "reported_difference": 0,
+    "not_verifiable": 1,
+    "fail": 0
+  },
+  "reported_differences": [],
+  "not_verifiable": [
+    "rows.source_count"
+  ],
+  "checks": [
+    {
+      "name": "files.present",
+      "requirements": [
+        "10.1",
+        "10.2"
+      ],
+      "status": "pass",
+      "expected": 3,
+      "observed": 3,
+      "author_sources": []
+    },
+    {
+      "name": "files.pins_match",
+      "requirements": [
+        "10.1",
+        "10.2"
+      ],
+      "status": "pass",
+      "expected": 3,
+      "observed": 3,
+      "author_sources": []
+    },
+    {
+      "name": "mapping.complete",
+      "requirements": [
+        "5.1",
+        "10.11"
+      ],
+      "status": "pass",
+      "expected": 38,
+      "observed": 38,
+      "author_sources": []
+    },
+    {
+      "name": "header.matches_mapping",
+      "requirements": [
+        "5.3",
+        "10.11"
+      ],
+      "status": "pass",
+      "expected": 3,
+      "observed": 3,
+      "author_sources": []
+    },
+    {
+      "name": "rows.source_count",
+      "requirements": [
+        "10.1",
+        "10.2",
+        "10.3"
+      ],
+      "status": "not_verifiable",
+      "expected": null,
+      "observed": 211225,
+      "author_sources": [],
+      "reason": "No author-published total of all source rows is recorded in the Dataset_Record, so the observed count has no published total to compare against."
+    },
+    {
+      "name": "tables.row_counts",
+      "requirements": [
+        "10.1",
+        "10.11"
+      ],
+      "status": "pass",
+      "expected": 1056125,
+      "observed": 1056125,
+      "author_sources": []
+    },
+    {
+      "name": "missing.counts_by_field",
+      "requirements": [
+        "6.9",
+        "10.11"
+      ],
+      "status": "pass",
+      "expected": null,
+      "observed": {},
+      "author_sources": []
+    },
+    {
+      "name": "missing.reason_recorded",
+      "requirements": [
+        "6.8",
+        "10.11"
+      ],
+      "status": "pass",
+      "expected": 9,
+      "observed": 9,
+      "author_sources": []
+    },
+    {
+      "name": "timing.rules",
+      "requirements": [
+        "7.1",
+        "7.3",
+        "7.4",
+        "10.11"
+      ],
+      "status": "pass",
+      "expected": 0,
+      "observed": 0,
+      "author_sources": []
+    },
+    {
+      "name": "research.consistent_per_worker",
+      "requirements": [
+        "5.7",
+        "10.11"
+      ],
+      "status": "pass",
+      "expected": 0,
+      "observed": 0,
+      "author_sources": []
+    },
+    {
+      "name": "worker_ids.counts",
+      "requirements": [
+        "10.11",
+        "20.18"
+      ],
+      "status": "pass",
+      "expected": null,
+      "observed": {
+        "total_rows": 211225,
+        "usable_rows": 211225,
+        "missing_rows": 0,
+        "unique_usable_workers": 82,
+        "included_rows": 211225,
+        "excluded_rows": 0
+      },
+      "author_sources": []
+    },
+    {
+      "name": "quality.model_rows_not_workers",
+      "requirements": [
+        "8.1",
+        "10.11"
+      ],
+      "status": "pass",
+      "expected": 0,
+      "observed": 0,
+      "author_sources": []
+    },
+    {
+      "name": "goemotions.author_not_loaded",
+      "requirements": [
+        "5.1",
+        "5.2",
+        "10.1"
+      ],
+      "status": "pass",
+      "expected": 0,
+      "observed": 0,
+      "author_sources": []
+    },
+    {
+      "name": "goemotions.no_annotation_time",
+      "requirements": [
+        "7.3",
+        "7.7",
+        "10.1"
+      ],
+      "status": "pass",
+      "expected": 0,
+      "observed": 0,
+      "author_sources": []
+    },
+    {
+      "name": "goemotions.label_columns_separate",
+      "requirements": [
+        "5.1",
+        "10.1"
+      ],
+      "status": "pass",
+      "expected": 0,
+      "observed": 0,
+      "author_sources": []
+    },
+    {
+      "name": "goemotions.record_ids",
+      "requirements": [
+        "6.1",
+        "10.1"
+      ],
+      "status": "pass",
+      "expected": 0,
+      "observed": 0,
+      "author_sources": []
+    },
+    {
+      "name": "goemotions.rater_comment_pairs_unique",
+      "requirements": [
+        "6.1",
+        "10.1",
+        "14.14"
+      ],
+      "status": "pass",
+      "expected": 0,
+      "observed": 0,
+      "author_sources": []
+    }
+  ]
+}
