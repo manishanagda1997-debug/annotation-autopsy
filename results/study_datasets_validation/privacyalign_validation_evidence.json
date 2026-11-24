@@ -17,8 +17,8 @@
   "required_output_labels": [
     "gold according to the authors' definition"
   ],
-  "validated_at_utc": "2026-11-23T11:32:57Z",
-  "project_revision": "9655869ae2a1d16f402b1e7ca13343f46e88c54e",
+  "validated_at_utc": "2026-11-24T02:36:09Z",
+  "project_revision": "9358b6aeb8e95053152123da3883c763627de675",
   "summary": {
     "total": 16,
     "pass": 15,
@@ -206,7 +206,8 @@
       "status": "not_verifiable",
       "expected": null,
       "observed": 30,
-      "author_sources": []
+      "author_sources": [],
+      "reason": "Neither the dataset card nor the paper reports the number of annotations with gold true, so the observed count has no published figure to compare against. It is not known whether every annotation by the trusted internal annotators is marked gold true."
     },
     {
       "name": "privacyalign.test_item_count",

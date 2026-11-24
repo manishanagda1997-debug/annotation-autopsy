@@ -5,8 +5,8 @@ No check failed. Counts and summary values only.
 | Item | Value |
 |---|---|
 | Dataset revision | `edaf507a2d1019b03b592b92a60d113b7eb46425` |
-| Validated at (UTC) | 2026-11-23T11:32:57Z |
-| Project revision | `9655869ae2a1d16f402b1e7ca13343f46e88c54e` |
+| Validated at (UTC) | 2026-11-24T02:36:09Z |
+| Project revision | `9358b6aeb8e95053152123da3883c763627de675` |
 
 ## Raw files
 
@@ -23,7 +23,9 @@ No check failed. Counts and summary values only.
 
 Reported differences: []
 
-Not verifiable: ["privacyalign.gold_counts"]
+Not verifiable:
+
+- privacyalign.gold_counts: Neither the dataset card nor the paper reports the number of annotations with gold true, so the observed count has no published figure to compare against. It is not known whether every annotation by the trusted internal annotators is marked gold true.
 
 | Check | Status | Requirements | Expected | Observed | Author sources |
 |---|---|---|---|---|---|
