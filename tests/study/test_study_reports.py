@@ -29,7 +29,8 @@ TIMING = [{"field": "secs", "meaning": "elapsed seconds", "unit": "s", "author_s
 
 
 def _result(name: str, status: str, details: object = None) -> StudyCheckResult:
-    return StudyCheckResult(name, ("10.9",), status, 3, 4, details, ("src",))  # type: ignore[arg-type]
+    reason = "No published figure exists for this check." if status == "not_verifiable" else None
+    return StudyCheckResult(name, ("10.9",), status, 3, 4, details, ("src",), reason)  # type: ignore[arg-type]
 
 
 def _failing_run(tmp_path: Path) -> tuple[list[StudyCheckResult], StudyCheckContext]:
@@ -96,9 +97,9 @@ def test_exit_code_rule() -> None:
 
 
 def test_markdown_lists_details_of_checks_that_did_not_pass() -> None:
-    ok, other = _result("a.ok", "pass", {"hidden": "x"}), _result("a.nv", "not_verifiable", {"reason": "no figure"})
+    ok, other = _result("a.ok", "pass", {"hidden": "x"}), _result("a.nv", "not_verifiable", {"note": "x"})
     markdown = render_working_markdown([ok, other])
-    assert "### a.nv (not_verifiable)" in markdown and "no figure" in markdown
+    assert "### a.nv (not_verifiable)" in markdown and "- reason: \"No published figure exists for this check.\"" in markdown
     assert "### a.ok" not in markdown
 
 

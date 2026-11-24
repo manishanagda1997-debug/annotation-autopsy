@@ -124,10 +124,12 @@ def _cell(value: JsonValue) -> str:
 
 
 def _detail_lines(result: StudyCheckResult) -> list[str]:
-    details = result.details
-    if not isinstance(details, dict) or not details:
+    details = result.details if isinstance(result.details, dict) else {}
+    if not details and result.reason is None:
         return []
     lines = [f"### {result.name} ({result.status})", ""]
+    if result.reason is not None:
+        lines.append(f"- reason: {_cell(result.reason)}")
     for key, value in details.items():
         if isinstance(value, list):
             note = f" (first {MARKDOWN_LIMIT} shown)" if len(value) > MARKDOWN_LIMIT else ""

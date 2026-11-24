@@ -47,7 +47,8 @@ JSON_REL, MD_REL = evidence_files(DATASET)
 
 
 def _result(name: str = "synthetic.check", status: str = "pass", observed: object = 5) -> StudyCheckResult:
-    return StudyCheckResult(name, ("10.1",), status, 5, observed, {"row": "secret text"}, ("src",))  # type: ignore[arg-type]
+    reason = "The published total is unavailable, so the count cannot be compared." if status == "not_verifiable" else None
+    return StudyCheckResult(name, ("10.1",), status, 5, observed, {"row": "secret text"}, ("src",), reason)  # type: ignore[arg-type]
 
 
 def _identity(dataset_id: str = DATASET) -> StudyIdentity:
@@ -235,7 +236,8 @@ def test_property_15_evidence_summary_holds_summary_values_only(tokens: list[str
         evidence = json.loads(json_text)
         assert audit.non_summary_values(evidence, {}) == []
         assert md_text == render_study_markdown(evidence)
-        assert all(set(c) == {"name", "requirements", "status", "expected", "observed", "author_sources"} for c in evidence["checks"])
+        base_keys = {"name", "requirements", "status", "expected", "observed", "author_sources"}
+    assert all(set(c) == base_keys | ({"reason"} if c["status"] == "not_verifiable" else set()) for c in evidence["checks"])
 
 
 def test_audit_helper_detects_a_planted_sentinel() -> None:

@@ -21,7 +21,13 @@ from collections import Counter
 from collections.abc import Sequence
 
 from annotation_autopsy.ingest.checks.base import JsonValue
-from annotation_autopsy.ingest.study.checks.base import StudyCheckResult, StudyStatus, resolve_figures, status_for
+from annotation_autopsy.ingest.study.checks.base import (
+    UNCHECKED_DEFINITION_REASON,
+    StudyCheckResult,
+    StudyStatus,
+    resolve_figures,
+    status_for,
+)
 from annotation_autopsy.ingest.study.checks.context import StudyCheckContext, StudyCheckSpec
 from annotation_autopsy.ingest.study.checks.generic import shared_rows
 from annotation_autopsy.ingest.study.tables import SHARED_COLUMNS, read_table
@@ -36,6 +42,15 @@ GOLD_FIGURE = "gold_annotation_count"
 SPLIT_TABLE = "linked_split.csv"
 GOLD_TABLE = "linked_gold.csv"
 MAX_LISTED = 20
+NO_FIGURE_REASON = (
+    "No author-reported figure is recorded for this check, so the observed count has no published figure "
+    "to compare against."
+)
+GOLD_NO_FIGURE_REASON = (
+    "Neither the dataset card nor the paper reports the number of annotations with gold true, so the observed "
+    "count has no published figure to compare against. It is not known whether every annotation by the trusted "
+    "internal annotators is marked gold true."
+)
 
 
 def _linked_values(ctx: StudyCheckContext, table: str, column: str) -> list[str | None]:
@@ -54,15 +69,18 @@ def _figure_results(
     figure_id: str,
     observed: int,
     details: dict[str, JsonValue],
+    no_figure_reason: str = NO_FIGURE_REASON,
 ) -> list[StudyCheckResult]:
     """One result per author figure, or one ``not_verifiable`` result with the reason (R10.4, R10.6)."""
     figures = resolve_figures(ctx.record, figure_id)
     if not figures:
-        reason: JsonValue = f"no author-reported figure {figure_id}"
-        return [StudyCheckResult(name, requirements, "not_verifiable", None, observed, {**details, "reason": reason}, ())]
+        return [StudyCheckResult(name, requirements, "not_verifiable", None, observed, details, (), no_figure_reason)]
     statuses: Sequence[StudyStatus] = status_for(figures, observed, ctx.record, name)
     return [
-        StudyCheckResult(name, requirements, status, figure.value, observed, details, (figure.author_source,))
+        StudyCheckResult(
+            name, requirements, status, figure.value, observed, details, (figure.author_source,),
+            UNCHECKED_DEFINITION_REASON if status == "not_verifiable" else None,
+        )
         for figure, status in zip(figures, statuses, strict=True)
     ]
 
@@ -101,7 +119,7 @@ def check_gold_counts(ctx: StudyCheckContext) -> list[StudyCheckResult]:
     if other:
         details["problems"] = [f"{other} gold values are neither {GOLD_TRUE!r} nor {GOLD_FALSE!r}"]
         return [StudyCheckResult(name, requirements, "fail", None, gold_true, details, ())]
-    return _figure_results(ctx, name, requirements, GOLD_FIGURE, gold_true, details)
+    return _figure_results(ctx, name, requirements, GOLD_FIGURE, gold_true, details, GOLD_NO_FIGURE_REASON)
 
 
 def check_test_item_count(ctx: StudyCheckContext) -> list[StudyCheckResult]:

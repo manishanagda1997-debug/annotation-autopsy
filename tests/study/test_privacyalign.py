@@ -18,7 +18,12 @@ import pytest
 from annotation_autopsy.ingest.study.checks.base import StudyCheckResult, is_study_summary_value
 from annotation_autopsy.ingest.study.checks.catalogue import build_full_catalogue, duplicate_names, run_catalogue
 from annotation_autopsy.ingest.study.checks.context import StudyCheckContext
-from annotation_autopsy.ingest.study.checks.privacyalign import PREFERENCE_VALUES, build_catalogue
+from annotation_autopsy.ingest.study.checks.privacyalign import (
+    GOLD_NO_FIGURE_REASON,
+    NO_FIGURE_REASON,
+    PREFERENCE_VALUES,
+    build_catalogue,
+)
 from annotation_autopsy.ingest.study.classes import LABEL_VALUE_TARGET, REASON_TARGET, target_kind, target_table
 from annotation_autopsy.ingest.study.docs import (
     GROUP_LEVEL_STATEMENT,
@@ -506,7 +511,8 @@ def test_gold_count_is_separate_numeric_and_not_verifiable_without_a_figure(tmp_
     (result,) = _by_name(run_catalogue(build_catalogue(), ctx))["privacyalign.gold_counts"]
     assert result.status == "not_verifiable" and result.observed == 1 and result.expected is None
     assert GOLD_WORDING in json.dumps(result.details) and result.details["gold_false"] == 8  # type: ignore[index]
-    assert "reason" in result.details  # type: ignore[operator]
+    assert "reason" not in result.details  # type: ignore[operator]
+    assert result.reason == GOLD_NO_FIGURE_REASON
 
 
 @pytest.mark.parametrize(("value", "status"), [(1, "pass"), (5, "fail")])
@@ -541,7 +547,7 @@ def test_checks_without_an_author_figure_are_not_verifiable(tmp_path: Path, reco
     results = _by_name(run_catalogue(build_catalogue(), ctx))
     for name in ("privacyalign.test_item_count", "privacyalign.annotation_count"):
         (result,) = results[name]
-        assert result.status == "not_verifiable" and result.expected is None and "no author-reported figure" in json.dumps(result.details)
+        assert result.status == "not_verifiable" and result.expected is None and result.reason == NO_FIGURE_REASON
 
 
 def test_two_author_figures_are_each_compared(tmp_path: Path, record: DatasetRecord, mapping: StudyMapping) -> None:

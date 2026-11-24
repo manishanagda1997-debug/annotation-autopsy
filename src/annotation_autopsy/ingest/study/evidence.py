@@ -15,7 +15,7 @@ from collections.abc import Mapping, Sequence
 
 from annotation_autopsy.ingest.checks.base import JsonValue
 from annotation_autopsy.ingest.evidence import EvidenceError, dirty_paths
-from annotation_autopsy.ingest.study.checks.base import StudyCheckResult, is_study_summary_value
+from annotation_autopsy.ingest.study.checks.base import StudyCheckResult, check_reason, is_study_summary_value
 from annotation_autopsy.ingest.study.docs import DatasetRecord
 from annotation_autopsy.ingest.study.identity import StudyIdentity
 from annotation_autopsy.ingest.study.paths import check_dataset_id
@@ -89,7 +89,7 @@ def _check_entry(r: StudyCheckResult, allowed: Mapping[str, frozenset[str]]) -> 
     for label, value in (("expected", r.expected), ("observed", r.observed)):
         if not is_study_summary_value(value, r.name, allowed):
             raise EvidenceError(f"{r.name}: {label} is not a summary value")
-    return {
+    entry: dict[str, JsonValue] = {
         "name": r.name,
         "requirements": list(r.requirements),
         "status": r.status,
@@ -97,6 +97,12 @@ def _check_entry(r: StudyCheckResult, allowed: Mapping[str, frozenset[str]]) -> 
         "observed": r.observed,
         "author_sources": list(r.author_sources),
     }
+    if r.status == "not_verifiable":
+        try:
+            entry["reason"] = check_reason(r.name, r.reason)
+        except ValueError as exc:
+            raise EvidenceError(str(exc)) from exc
+    return entry
 
 
 def build_study_evidence(
@@ -143,6 +149,21 @@ def _md_rows(evidence: Mapping[str, JsonValue]) -> list[str]:
     return rows
 
 
+def _md_not_verifiable(evidence: Mapping[str, JsonValue]) -> list[str]:
+    """The list of names, then each not_verifiable check with its own reason. A missing reason is refused."""
+    names = evidence["not_verifiable"]
+    if not names:
+        return [f"Not verifiable: {_md(names)}"]
+    reasons = {c["name"]: c.get("reason") for c in evidence["checks"]}  # type: ignore[union-attr]
+    lines = ["Not verifiable:", ""]
+    for name in names:  # type: ignore[union-attr]
+        try:
+            lines.append(f"- {name}: {check_reason(name, reasons.get(name))}")
+        except ValueError as exc:
+            raise EvidenceError(str(exc)) from exc
+    return lines
+
+
 def render_study_markdown(evidence: Mapping[str, JsonValue]) -> str:
     s = evidence["summary"]
     assert isinstance(s, dict)
@@ -173,7 +194,7 @@ def render_study_markdown(evidence: Mapping[str, JsonValue]) -> str:
         "",
         f"Reported differences: {_md(evidence['reported_differences'])}",
         "",
-        f"Not verifiable: {_md(evidence['not_verifiable'])}",
+        *_md_not_verifiable(evidence),
         "",
     ]
     return "\n".join(lines + _md_rows(evidence)) + "\n"

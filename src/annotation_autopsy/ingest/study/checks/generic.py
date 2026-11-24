@@ -19,6 +19,7 @@ from annotation_autopsy.ingest.fileio import sha256_file
 from annotation_autopsy.ingest.loader import LoadError
 from annotation_autopsy.ingest.study.checks.base import (
     StudyCheckResult,
+    UNCHECKED_DEFINITION_REASON,
     StudyStatus,
     resolve_figures,
     status_for,
@@ -42,6 +43,10 @@ LOAD_CHECKS_NAME = "load_checks.json"
 SHARED_TABLE_NAME = "shared_table.csv"
 MODEL_EVALUATION_NAME = "model_evaluation.csv"
 SOURCE_ROWS_FIGURE = "source_rows"
+SOURCE_ROWS_NO_FIGURE_REASON = (
+    "No author-published total of all source rows is recorded in the Dataset_Record, so the observed count "
+    "has no published total to compare against."
+)
 SUSPICIOUS_WORDS: frozenset[str] = frozenset({"na", "nan", "none", "null", "n/a"})
 
 Row = tuple[str | None, ...]
@@ -55,8 +60,9 @@ def _result(
     observed: JsonValue,
     details: JsonValue,
     sources: tuple[str, ...] = (),
+    reason: str | None = None,
 ) -> StudyCheckResult:
-    return StudyCheckResult(name, requirements, status, expected, observed, details, sources)
+    return StudyCheckResult(name, requirements, status, expected, observed, details, sources, reason)
 
 
 def _pass_or_fail(problems: list[Any]) -> StudyStatus:
@@ -208,19 +214,19 @@ def _figure_results(
     figure_id: str,
     observed: int,
     details: dict[str, JsonValue],
+    no_figure_reason: str,
 ) -> list[StudyCheckResult]:
     """One result per author figure; ``not_verifiable`` with a reason when there is none (R10.4, R10.6)."""
     figures = resolve_figures(ctx.record, figure_id)
     if not figures:
-        return [_result(name, requirements, "not_verifiable", None, observed,
-                        {**details, "reason": "no author-reported figure for " + figure_id})]
+        return [_result(name, requirements, "not_verifiable", None, observed, details, reason=no_figure_reason)]
     published: JsonValue = [
         {"value": f.value, "unit": f.unit, "version": f.version, "author_source": f.author_source} for f in figures
     ]
     statuses = status_for(figures, observed, ctx.record, name)
     return [
         _result(name, requirements, status, figure.value, observed, {**details, "published": published},
-                (figure.author_source,))
+                (figure.author_source,), UNCHECKED_DEFINITION_REASON if status == "not_verifiable" else None)
         for figure, status in zip(figures, statuses, strict=True)
     ]
 
@@ -236,7 +242,9 @@ def check_source_row_count(ctx: StudyCheckContext) -> list[StudyCheckResult]:
     details: dict[str, JsonValue] = {"per_file": dict(sorted(counted.items())), "loader_differs": differing}  # type: ignore[dict-item]
     if differing:
         return [_result("rows.source_count", requirements, "fail", total, total, details)]
-    return _figure_results(ctx, "rows.source_count", requirements, SOURCE_ROWS_FIGURE, total, details)
+    return _figure_results(
+        ctx, "rows.source_count", requirements, SOURCE_ROWS_FIGURE, total, details, SOURCE_ROWS_NO_FIGURE_REASON
+    )
 
 
 def _count_key(table_file: str) -> str | None:
