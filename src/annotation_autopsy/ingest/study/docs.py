@@ -425,8 +425,16 @@ class SamplingPlan(_Doc):
 
 
 class SplitVolumeRule(_Doc):
+    """The complete Volume_Group rule of a Split_Plan: the four fields of ``SamplingVolumeRule``.
+
+    ``low_max`` and ``medium_max`` default to None, so a tercile Split_Plan written without them stays valid.
+    Whether bounds are complete and ordered is checked where the rule is applied (``check_volume_rule``).
+    """
+
     kind: Text
     tie_rule: Text
+    low_max: int | float | None = None
+    medium_max: int | float | None = None
 
 
 class SplitPlan(_Doc):

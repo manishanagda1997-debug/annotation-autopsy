@@ -1,0 +1,34 @@
+{
+  "dataset_id": "judgmentbench",
+  "final_comparison_sample": {
+    "enabled": false,
+    "final_splits": []
+  },
+  "method": "sha256-order-v1",
+  "plan_kind": "sampling",
+  "plan_version": "sampling-v1",
+  "task_sample": {
+    "allocation": "equal",
+    "development_splits": [],
+    "eligible_rule": {
+      "require_fields": []
+    },
+    "sample_size": 30,
+    "seed": 20261124,
+    "strata_fields": []
+  },
+  "volume_group_rule": {
+    "kind": "bounds",
+    "low_max": 12,
+    "medium_max": 29,
+    "tie_rule": "boundary_value_to_lower_group"
+  },
+  "worker_sample": {
+    "per_group": {
+      "high": 13,
+      "low": 13,
+      "medium": 13
+    },
+    "seed": 20261124
+  }
+}

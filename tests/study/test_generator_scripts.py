@@ -18,7 +18,8 @@ import pytest
 import sample_study
 import sample_study_workers
 import split_study
-from annotation_autopsy.ingest.study.docs import DatasetRecord, PinFile, SamplingPlan, SplitPlan, write_document
+from annotation_autopsy.ingest.study import generation
+from annotation_autopsy.ingest.study.docs import DatasetRecord, PinFile, SamplingPlan, SplitPlan, read_document, write_document
 from annotation_autopsy.ingest.study.field_mapping import LinkedTableSpec
 from annotation_autopsy.ingest.study.tables import SHARED_COLUMNS, linked_columns, write_table
 from tests.fixtures import study_synthetic as fx
@@ -563,6 +564,119 @@ def test_split_rejects_different_volume_group_rules(tmp_path: Path) -> None:
     before = snapshot(tmp_path)
     assert run_split(tmp_path) == 2
     assert snapshot(tmp_path) == before
+
+
+# ---------------------------------------------------------------- full volume rule in both plans (task 16.8)
+
+TIE = "boundary_value_to_lower_group"
+
+
+def bounds_rule(low: Any = 2, medium: Any = 4, *, kind: str = "bounds", tie: str = TIE) -> dict[str, Any]:
+    return {"kind": kind, "low_max": low, "medium_max": medium, "tie_rule": tie}
+
+
+def set_rules(root: Path, sampling_rule: dict[str, Any], split_rule: dict[str, Any]) -> None:
+    """Rewrite the volume rule of both plans of the fixture root through the models and the canonical writer."""
+    sampling_file = folder(root) / "plans" / SAMPLING / "sampling_plan.json"
+    sampling = read_document(sampling_file, SamplingPlan).model_dump(mode="json")
+    sampling["volume_group_rule"] = sampling_rule
+    write_document(sampling_file, SamplingPlan.model_validate(sampling))
+    split_file = folder(root) / "plans" / SPLIT / "split_plan.json"
+    split = read_document(split_file, SplitPlan).model_dump(mode="json")
+    split["volume_group_rule"] = split_rule
+    write_document(split_file, SplitPlan.model_validate(split))
+
+
+def test_split_with_matching_bounds_uses_the_split_plans_own_rule(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    build_root(tmp_path)
+    set_rules(tmp_path, bounds_rule(), bounds_rule())
+    assert run_workers(tmp_path) == 0
+    seen: list[object] = []
+    real = generation.split_workers
+
+    def spy(counts: Any, rule: Any, seed: Any, odd_rule: Any) -> Any:
+        seen.append(rule)
+        return real(counts, rule, seed, odd_rule)
+
+    monkeypatch.setattr(generation, "split_workers", spy)
+    assert run_split(tmp_path) == 0
+    assert [type(r).__name__ for r in seen] == ["SplitVolumeRule"]
+    split = json.loads(version_paths(tmp_path, "hash_only")["split"].read_text(encoding="utf-8"))
+    # counts 1,1,2,3,4,6 with bounds 2 and 4: low 3, medium 2, high 1 (terciles would give 2, 2, 2)
+    assert split["group_sizes"] == {
+        "low": {"development": 2, "evaluation": 1},
+        "medium": {"development": 1, "evaluation": 1},
+        "high": {"development": 0, "evaluation": 1},
+    }
+    assert split["volume_group_rule"] == {"kind": "bounds", "tie_rule": TIE, "low_max": 2, "medium_max": 4}
+
+
+def test_tercile_split_file_keeps_its_two_field_rule_record(tmp_path: Path) -> None:
+    build_root(tmp_path)
+    assert run_workers(tmp_path) == 0 and run_split(tmp_path) == 0
+    split = json.loads(version_paths(tmp_path, "hash_only")["split"].read_text(encoding="utf-8"))
+    assert split["volume_group_rule"] == {"kind": "terciles", "tie_rule": TIE}
+    assert split["group_sizes"] == {g: {"development": 1, "evaluation": 1} for g in ("low", "medium", "high")}
+
+
+@pytest.mark.parametrize(
+    ("field", "sampling_rule", "split_rule"),
+    [
+        ("kind", bounds_rule(kind="terciles"), bounds_rule(kind="bounds")),
+        ("tie_rule", bounds_rule(), bounds_rule(tie="other_tie_rule")),
+        ("low_max", bounds_rule(2, 4), bounds_rule(3, 4)),
+        ("medium_max", bounds_rule(2, 4), bounds_rule(2, 5)),
+        ("low_max", bounds_rule(2, 4), {"kind": "bounds", "tie_rule": TIE, "medium_max": 4}),
+        ("medium_max", bounds_rule(2, 4), {"kind": "bounds", "tie_rule": TIE, "low_max": 2}),
+    ],
+)
+def test_split_refuses_a_rule_mismatch_in_any_one_field_and_names_it(
+    tmp_path: Path, field: str, sampling_rule: dict[str, Any], split_rule: dict[str, Any], capsys: pytest.CaptureFixture[str]
+) -> None:
+    build_root(tmp_path)
+    set_rules(tmp_path, bounds_rule(), bounds_rule())
+    assert run_workers(tmp_path) == 0
+    set_rules(tmp_path, sampling_rule, split_rule)
+    capsys.readouterr()
+    before = snapshot(tmp_path)
+    assert run_split(tmp_path) == 2
+    err = capsys.readouterr().err
+    assert "different Volume_Group rules" in err and f"{field} is" in err
+    assert snapshot(tmp_path) == before
+
+
+@pytest.mark.parametrize(
+    "rule",
+    [
+        bounds_rule(2, None),
+        bounds_rule(None, 4),
+        bounds_rule(None, None),
+        bounds_rule(5, 2),
+        bounds_rule(2, 4, tie="other_tie_rule"),
+        bounds_rule(2, 4, kind="quartiles"),
+    ],
+)
+def test_split_refuses_partial_or_invalid_rules_even_when_both_plans_match(
+    tmp_path: Path, rule: dict[str, Any], capsys: pytest.CaptureFixture[str]
+) -> None:
+    build_root(tmp_path)
+    set_rules(tmp_path, bounds_rule(), bounds_rule())
+    assert run_workers(tmp_path) == 0
+    set_rules(tmp_path, rule, rule)
+    capsys.readouterr()
+    before = snapshot(tmp_path)
+    assert run_split(tmp_path) == 2
+    assert "Volume_Group rule cannot be applied" in capsys.readouterr().err
+    assert snapshot(tmp_path) == before
+
+
+def test_worker_sampler_refuses_the_same_invalid_rules(tmp_path: Path) -> None:
+    build_root(tmp_path)
+    for rule in (bounds_rule(2, None), bounds_rule(None, 4), bounds_rule(5, 2)):
+        set_rules(tmp_path, rule, rule)
+        before = snapshot(tmp_path)
+        assert run_workers(tmp_path) == 2
+        assert snapshot(tmp_path) == before
 
 
 # ---------------------------------------------------------------- identical outputs (R14.2, mechanism B)

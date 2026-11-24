@@ -36,6 +36,7 @@ from annotation_autopsy.ingest.study.docs import (
     GroupLevelDataset,
     SamplingPlan,
     SplitPlan,
+    SplitVolumeRule,
     WorkerIdBasis,
     read_document,
 )
@@ -80,6 +81,7 @@ from annotation_autopsy.ingest.study.tables import SimulatedRecordError, read_sh
 from annotation_autopsy.ingest.study.worker_ids import (
     VolumeRuleError,
     assign_volume_groups,
+    check_volume_rule,
     count_tasks,
     is_usable_worker_id,
 )
@@ -457,6 +459,18 @@ def _plan_meta(plan: SamplingPlan | SplitPlan, plan_sha256: str) -> dict[str, An
     return {"dataset_id": plan.dataset_id, "method": plan.method, "plan_version": plan.plan_version, "plan_sha256": plan_sha256}
 
 
+VOLUME_RULE_FIELDS: tuple[str, ...] = ("kind", "tie_rule", "low_max", "medium_max")
+
+
+def _rule_record(rule: SplitVolumeRule) -> dict[str, Any]:
+    """The Volume_Group rule as the split file records it. The bounds appear only for kind ``bounds``,
+    so the file of a tercile plan keeps the bytes it had before the Split_Plan carried bounds."""
+    record: dict[str, Any] = {"kind": rule.kind, "tie_rule": rule.tie_rule}
+    if rule.low_max is not None or rule.medium_max is not None:
+        record.update({"low_max": rule.low_max, "medium_max": rule.medium_max})
+    return record
+
+
 def _shortfall_rows(items: Sequence[Any]) -> list[dict[str, Any]]:
     return [{"name": s.name, "planned": s.planned, "available": s.available} for s in items]
 
@@ -651,9 +665,18 @@ def generate_worker_split(
     route = route_from_record(record)
     plan, plan_sha, plan_file = _load_plan(layout, dataset_id, plan_version, SPLIT_PLAN_FILE, SplitPlan)
     sampling, _, _ = _load_plan(layout, dataset_id, plan.sampling_plan_version, SAMPLING_PLAN_FILE, SamplingPlan)
-    rule, own = sampling.volume_group_rule, plan.volume_group_rule
-    if (rule.kind, rule.tie_rule) != (own.kind, own.tie_rule):
-        raise InputError("the Split_Plan and the Sampling_Plan carry different Volume_Group rules")
+    sampling_rule, own = sampling.volume_group_rule, plan.volume_group_rule
+    for field in VOLUME_RULE_FIELDS:
+        theirs, mine = getattr(sampling_rule, field), getattr(own, field)
+        if theirs != mine:
+            raise InputError(
+                f"the Split_Plan and the Sampling_Plan carry different Volume_Group rules: "
+                f"{field} is {mine!r} in the Split_Plan and {theirs!r} in the Sampling_Plan"
+            )
+    try:
+        check_volume_rule(own)
+    except VolumeRuleError as exc:
+        raise InputError(f"the Volume_Group rule cannot be applied: {exc}") from exc
     counts_owner = owned_files(layout, GenerationSpec("worker_file", dataset_id, sampling.plan_version, "", "0" * 64, 0, route))
     counts_path = counts_owner.data[WORKER_COUNTS_FILE]
     spec = GenerationSpec("splitter", dataset_id, plan_version, plan_file, plan_sha, plan.seed, route)
@@ -673,7 +696,7 @@ def generate_worker_split(
             usable_worker_rows=sum(1 for w in workers if is_usable_worker_id(w)),
         )
         try:
-            split = split_workers(counts, rule, plan.seed, plan.odd_count_rule)
+            split = split_workers(counts, own, plan.seed, plan.odd_count_rule)
         except VolumeRuleError as exc:
             raise InputError(f"the Volume_Group rule cannot be applied: {exc}") from exc
         sides = {
@@ -688,7 +711,7 @@ def generate_worker_split(
                     "sampling_plan_version": sampling.plan_version,
                     "worker_count_file_sha256": hashlib.sha256(counts_bytes).hexdigest(),
                     "odd_count_rule": plan.odd_count_rule,
-                    "volume_group_rule": {"kind": own.kind, "tie_rule": own.tie_rule},
+                    "volume_group_rule": _rule_record(own),
                     "group_sizes": split.group_sizes(),
                     "row_counts": asdict(row_counts(workers, split)),
                     "groups": sides,
