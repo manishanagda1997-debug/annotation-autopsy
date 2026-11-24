@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "dataset_id": "goemotions",
+  "plan_version": "sampling-v1",
+  "plan_sha256": "da672c3c2837607a23694fa0547ccaf9b87b55e93b7560a2b97bbfe5c85c05f5",
+  "generation_base_revision": "6b51b793f83d5c98968020486fe197763a7fbd61",
+  "generated_at_utc": "2026-11-24T19:02:38Z",
+  "entries": [
+    {
+      "file": "worker_sample.json",
+      "sha256": "93dbbb15dce31e5d026982524552123b2c0f3f29cde75bff927d0a361c8a1e18",
+      "seed": 20261124
+    },
+    {
+      "file": "worker_counts.json",
+      "sha256": "94a3a67bcb5c010a37f18146037c8d862ff8888ad35dec22f65a660d9648a273",
+      "seed": 20261124
+    }
+  ]
+}

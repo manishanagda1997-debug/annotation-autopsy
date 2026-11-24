@@ -1115,17 +1115,17 @@ Tasks in one wave are independent. The same lists are in the Task Dependency Gra
     - Gates: G13 (this task clears it)
     - Approval: APPROVAL REQUIRED: sampling and split plan parameters; where: before plan files are committed
     - _Requirements: 11.1, 12.1, 20.1_
-  - [ ] 14.9 GoEmotions S9: sampling plan and Task_Sample
+  - [x] 14.9 GoEmotions S9: sampling plan and Task_Sample
     - Depends on: 14.7, 14.8, 8.14
     - Gates: G13 (blocks start)
     - Approval: APPROVAL REQUIRED: commit of plan and generated files; where: plan committed before the run
     - _Requirements: 11.1 to 11.7, 11.13_
-  - [ ] 14.10 GoEmotions S10: Worker_Sample and Worker_Count_File
+  - [x] 14.10 GoEmotions S10: Worker_Sample and Worker_Count_File
     - Depends on: 14.6, 14.8, 8.14
     - Gates: G13 (blocks start); G4 (committed-route branch only)
     - Approval: optional: APPROVAL REQUIRED only for the Committed_ID_Route (G4, R18.9); where: before any worker ID file is committed. If the pinned data has no Usable_Worker_ID, record Group_Level_Dataset and write nothing.
     - _Requirements: 12.2 to 12.9, 12.15, 12.16, 14.13_
-  - [ ] 14.11 GoEmotions S11: split plan and split
+  - [x] 14.11 GoEmotions S11: split plan and split
     - Depends on: 14.10, 8.14
     - Gates: G13 (blocks start); G4 (committed-route branch only)
     - Approval: optional: same as 14.10

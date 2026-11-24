@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "dataset_id": "goemotions",
+  "plan_version": "split-v1",
+  "plan_sha256": "2f3933894c756f7f873b6c2756999f295d4492b509987fe161e3508d21530a2c",
+  "generation_base_revision": "6b51b793f83d5c98968020486fe197763a7fbd61",
+  "generated_at_utc": "2026-11-24T19:02:53Z",
+  "entries": [
+    {
+      "file": "worker_split.json",
+      "sha256": "d8980b2be753b7c16edc832cf714dd0b3cd93d2959a833cc34ef74f1ae8bd4a8",
+      "seed": 20261124
+    }
+  ]
+}

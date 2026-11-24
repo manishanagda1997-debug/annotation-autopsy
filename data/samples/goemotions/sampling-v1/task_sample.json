@@ -1,0 +1,1514 @@
+{
+  "allocation": "equal",
+  "dataset_id": "goemotions",
+  "method": "sha256-order-v1",
+  "plan_sha256": "da672c3c2837607a23694fa0547ccaf9b87b55e93b7560a2b97bbfe5c85c05f5",
+  "plan_version": "sampling-v1",
+  "sample_size": 300,
+  "seed": 20261124,
+  "shortfalls": [],
+  "strata_fields": [],
+  "tasks": [
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "ed4apbg"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "edeklt2"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "efekai7"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "efecp2c"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "eegoom7"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "edlho9e"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "eeb0kbl"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "efd86km"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "ee3bd7h"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "ed3jpfo"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "ee9zewu"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "eddxcxe"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "ee70lmf"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "edoavpf"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "edktouk"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "ee92ycz"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "ee5e796"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "ee1eifh"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "eevv9jq"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "eff7n4w"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "ed7ygtz"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "ee9ic2i"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "eezfkkd"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "edkfhe4"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "eew9ubu"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "effyunk"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "ef2dttg"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "edzsn5e"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "edw0xlg"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "eej2v2d"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "ee959op"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "edp6c59"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "efbntjz"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "eez6n8q"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "eewt1i5"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "ef0bsxt"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "eds8ucx"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "ee2gt9x"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "eejdk6q"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "efbs26k"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "edf5y6c"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "edaabl5"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "ed48tq9"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "ed6640c"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "eepuicw"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "edojitg"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "efed341"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "eem8sk7"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "eddaqx8"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "edwp8ma"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "ed2km2n"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "ee9zumb"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "eepitpo"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "ee7jfom"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "ed5r0i1"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "eebei0z"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "eeh8n09"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "eec6sio"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "eetqp1u"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "ed4rzp4"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "ef4jdgh"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "eey3x3l"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "ednvanc"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "eec175x"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "efd9kjd"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "ef01qwo"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "edcglwj"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "edakokb"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "eds0tgk"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "edci5bk"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "eec3may"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "ed2o260"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "edhus21"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "ef02d6a"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "eegixpk"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "ef7yk5k"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "ee57qq1"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "ef7v3zn"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "edzjikn"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "eehc9df"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "ed9n6lr"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "edhh6qa"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "eejyia8"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "edosq71"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "edrqftq"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "efgqn65"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "ee6ebsj"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "efbmo9t"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "ed1ju1e"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "eeu9cs1"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "edyg5xq"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "ee06duc"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "eefrq8h"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "ef17uf8"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "ee66s63"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "ed3e4fj"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "ef159i0"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "edmujf7"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "ee2ibz1"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "eenazu8"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "ef8u43o"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "ed9kwvh"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "ef9h8wx"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "edxr54h"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "eewtejb"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "ee0csyv"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "ee369xg"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "ef42vcs"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "eetflze"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "edn0l99"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "eetgacr"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "edd8iia"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "ee9nvxo"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "edoubd3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "edi97hu"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "eest2wm"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "eeftq0a"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "edcmiq3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "ef5q4hb"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "ed6fhit"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "ee5l6ug"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "eeuylp2"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "eezdzcp"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "eez329z"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "edqvg11"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "edxhnln"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "eekaydv"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "ee122e4"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "edf2ywg"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "ee0mmso"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "eebsjw1"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "edtsmxa"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "ed0o4rs"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "ed0gkjf"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "eezuxwn"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "ef2wgm4"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "ef1ih8v"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "edkila9"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "edul6oe"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "edf3icv"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "efeo1ki"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "eezvvuj"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "ee80qmh"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "edakaql"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "ee3psor"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "eetrslq"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "edkzlgx"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "eek11xq"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "efemepz"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "eenfrx1"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "ed9c88f"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "efhcm78"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "eep9g1i"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "eeto98i"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "eedk5r8"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "eeqqtjw"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "ed0ldk7"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "ef246fj"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "ef7aags"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "efgaw9f"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "eejq68m"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "edqzozq"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "edftgc8"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "eezi4ic"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "eevqdys"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "eekyyxp"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "eewcf54"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "eem603h"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "ef5j9ff"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "ef72ffo"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "eepzk7r"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "ee78nq2"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "ed9l6ax"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "ee9ptog"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "eetbwi6"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "ee9xe98"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "ee7r2wu"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "edchkwv"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "eff4pya"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "edhai1j"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "ee58n75"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "ednlx5b"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "ee8upyi"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "effyi6y"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "ee7fdof"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "edf2v09"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "eedoqgf"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "ed4wp95"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "eeo7tzu"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "ee2nk3z"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "edpgmsy"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "eez7kwv"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "edcsigb"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "edyws2s"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "eey3eho"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "edwr3cq"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "efg6egr"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "eedwx72"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "edyultb"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "ed1molt"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "edmhlr3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "ed70lwg"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "eeig4r8"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "ee7yrpb"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "ed2fxg9"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "edh5oro"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "eekedqi"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "eczhfhm"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "edk9cib"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "ed8fyzg"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "efdo4fg"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "eeakmf9"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "ee8l1p7"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "ed2zr6s"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "ee4p814"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "ef4jxwk"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "ed4sdvt"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "edwe3w0"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "edgedom"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "edve6xh"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "edaiwno"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "ef92sr4"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "eczsn7h"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "edjur8k"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "efb6noj"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "edbs9ek"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "ef9equ2"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "eevyzvq"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "edlyltd"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "edc9a8b"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "eedbakr"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "ee9y1zp"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "eenvgkg"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "edafy84"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "ecznotn"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "efgddqt"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "ef5fb12"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "eep2mz3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "eeau2b2"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "edxhuz1"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "eelekdj"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "edn316d"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "eei7fai"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "ed1o3ih"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "ef2fyw7"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "edb2h3r"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "efdb70j"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "ef2zhe7"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "ee111tx"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "efakfxk"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "edah67s"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "ef3kbs8"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "ed8lt22"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "eegqadp"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "ed3j3oh"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "eedq8t4"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "edqsrds"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "eeyqbtt"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "ef014pu"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "eevwgq3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "edhpr03"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "ef1xn5j"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "efaepef"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "ed357mz"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "ed77cu4"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "ed8h1eo"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "eey579w"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "ed79r8y"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "ef4ur5g"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "efgaevz"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "eebdvol"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "ee5hpge"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "edryb8k"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "edwilev"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "ed18xer"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "edu1tft"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "ed2x5y4"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "ee61knx"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "ed7t1y2"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "ed4ant8"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "efdeiv1"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "ef2o4ur"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "eeojx3m"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "eei3rqf"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "ed55blf"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "eey0dyp"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "ee8kh9s"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "edhcrx9"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "ef9slgu"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "eec7js0"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "edwsvwh"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "ed8fajf"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "edvxgcv"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "ed1xvsq"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "eeld2r9"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "eczkpo7"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "edjcd04"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "eeuoejg"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "ef5nwi0"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "ed4pb2x"
+    }
+  ],
+  "unallocated": 0
+}
