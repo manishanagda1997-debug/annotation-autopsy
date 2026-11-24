@@ -1093,12 +1093,12 @@ Tasks in one wave are independent. The same lists are in the Task Dependency Gra
     - Gates: G6 (this task clears it)
     - Approval: APPROVAL REQUIRED: committed Pin_File with `approved_revision`, `confirmed_query_urls` and the URL check result; where: owner commits `status: approved`
     - _Requirements: 3.21, 3.26_
-  - [ ] 14.5 GoEmotions S5: download into the snapshot folder
+  - [x] 14.5 GoEmotions S5: download into the snapshot folder
     - Depends on: 14.4, 5.7
     - Gates: G5, G6 (block start)
     - Approval: APPROVAL REQUIRED: network yes; where: before `download_study.py` runs (captured files are adopted without network where they match)
     - _Requirements: 3.22 to 3.24, 4.1 to 4.9_
-  - [ ] 14.6 GoEmotions S6: load and real-data test
+  - [x] 14.6 GoEmotions S6: load and real-data test
     - Depends on: 14.5, 6.18
     - Gates: none direct
     - Approval: none
