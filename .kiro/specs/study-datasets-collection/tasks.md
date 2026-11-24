@@ -1269,12 +1269,12 @@ Tasks in one wave are independent. The same lists are in the Task Dependency Gra
     - Gates: G13 (blocks start); G4 (committed-route branch only)
     - Approval: optional: same as 16.10
     - _Requirements: 20.1 to 20.8, 20.22, 20.28_
-  - [ ] 16.12 JudgmentBench S12: NOTICE draft approval (second NOTICE task of the dataset groups)
+  - [x] 16.12 JudgmentBench S12: NOTICE draft approval (second NOTICE task of the dataset groups)
     - Depends on: 13.10, 16.7
     - Gates: G5 (licence must be confirmed)
     - Approval: APPROVAL REQUIRED: NOTICE draft; where: before `NOTICE` is edited. A requested change means a REVISED draft is shown and any earlier approval is void (R18.6). No entry for a dataset whose Licence_Status is `unconfirmed` or `blocked` (R18.4); run `test_notice_entries.py` and `test_notice_and_docs_unchanged.py` after the edit. The second test enforces that the original NOTICE bytes stay unchanged and that new entries are only appended after them.
     - _Requirements: 18.2, 18.3, 18.4, 18.6, 18.8_
-  - [ ] 16.13 JudgmentBench: record the PDF exclusion
+  - [x] 16.13 JudgmentBench: record the PDF exclusion
     - Depends on: 16.3
     - Gates: G3 (the decision stays open; no task depends on it)
     - Approval: none

@@ -262,6 +262,12 @@
       "id": "line-endings",
       "item": "files",
       "text": "In the released files at the pinned commit, all twelve collected files use CRLF row endings and none starts with a byte-order mark. The output_text cells of outputs/outputs.csv contain embedded line breaks. The loader reads quoted cells with embedded line breaks unchanged."
+    },
+    {
+      "acknowledged": null,
+      "id": "pdf-documents",
+      "item": "excluded_files",
+      "text": "The 27 PDF files under documents/ are excluded with the reason \"use in Stage 4 not decided\", and adding them later needs a new scope_version and pin_version committed together."
     }
   ],
   "worker_id_basis": {

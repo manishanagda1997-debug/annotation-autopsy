@@ -102,3 +102,75 @@ Changes made by this project:
     explanation.
   - results/study_datasets_validation/ holds summary counts computed from
     the dataset.
+
+------------------------------------------------------------------------
+Dataset: JudgmentBench
+------------------------------------------------------------------------
+
+JudgmentBench dataset, published at
+https://huggingface.co/datasets/judgmentbench/JudgmentBench, licensed under
+the MIT License. Paper: Yang, Chen, Kelaita, Ranjan, Ma, Dickens, Guillod,
+Ma and Nyarko, "JudgmentBench: Comparing Rubric and Preference Evaluation
+for Quality Assessment", arXiv:2605.25240.
+  Source:  https://huggingface.co/datasets/judgmentbench/JudgmentBench
+  Files:   human/annotators.csv
+           human/assignment_records.csv
+           human/annotations_rubric.csv
+           human/annotations_comparative_judgment.csv
+           human/rubric_item_scores.csv
+           autograders/gpt_5_4/annotations_rubric.csv
+           autograders/gpt_5_4/annotations_comparative_judgment.csv
+           autograders/gpt_5_4/rubric_item_scores.csv
+           autograders/gpt_5_4_mini/annotations_rubric.csv
+           autograders/gpt_5_4_mini/annotations_comparative_judgment.csv
+           autograders/gpt_5_4_mini/rubric_item_scores.csv
+           outputs/outputs.csv
+  Version: commit e4ae23e37c50065d4740b35bf7643616b709e436
+  Licence: MIT License
+           https://opensource.org/licenses/MIT
+The dataset card and README state the MIT License and name no copyright
+holder. The dataset repository has no LICENSE file at this version, so no
+copyright line is available and none is given here. The terms of the MIT
+License follow. Their conditions refer to a copyright notice, which the
+dataset does not provide.
+
+Permission is hereby granted, free of charge, to any person obtaining a
+copy of this software and associated documentation files (the "Software"),
+to deal in the Software without restriction, including without limitation
+the rights to use, copy, modify, merge, publish, distribute, sublicense,
+and/or sell copies of the Software, and to permit persons to whom the
+Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS
+IN THE SOFTWARE.
+Changes made by this project:
+  - None to the files themselves. The twelve files are downloaded by a
+    script and stored unchanged under data/raw/judgmentbench/. They are
+    git-ignored and are not committed to this repository. No file in this
+    repository is a copy or a modified copy of a JudgmentBench data file.
+  - The loader reads the stored files and writes derived tables under
+    data/processed/judgmentbench/, which is git-ignored. Values are kept as
+    text, except that the documented missing codes are stored as missing
+    values: the text "Not reported" in three annotator fields, and the
+    blank cells of the optional comment fields and of the output ID fields
+    of the assignment records.
+  - Autograder rows go to separate model evaluation tables and are never
+    treated as annotators. Annotator IDs are not committed.
+  - Other files of the dataset repository, including its PDF documents,
+    are not downloaded.
+  - The committed files that relate to JudgmentBench hold file paths,
+    URLs, sizes, file hashes, field descriptions, sampling and split plans,
+    and an uncertainty list written for this project.
+  - data/samples/judgmentbench/sampling-v1/ holds the task IDs of a 30-task
+    development sample, each with a has_human_reason flag. It holds no
+    task text, output text, rating, preference or comment.
+  - results/study_datasets_validation/ holds summary counts computed from
+    the dataset.
