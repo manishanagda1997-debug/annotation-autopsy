@@ -901,7 +901,7 @@ Tasks in one wave are independent. The same lists are in the Task Dependency Gra
   - Depends on: 9.5
   - Gates: G2, G8-C3/C4
   - Approval: APPROVAL REQUIRED: library and exact version, edits to `requirements.txt` and `tech.md`, the C3/C4 test edits; where: 11.1
-  - [ ] 11.1 Approval gate G2: Parquet library
+  - [x] 11.1 Approval gate G2: Parquet library
     - Depends on: 9.5
     - Gates: G2 (this task is the approval), G8-C3/C4
     - Approval: APPROVAL REQUIRED: present the options of C15 with trade-offs, the exact version, the proposed `tech.md` line, the `requirements.txt` pin, and the amendments to `test_no_pyarrow_import`, `test_requirements_pins_are_exact_and_match_imports` and `tests/support/pins.py`; where: stop and wait for an explicit yes, no file is edited before it; a requested change means a REVISED draft is shown and any earlier approval is void (R18.6)
