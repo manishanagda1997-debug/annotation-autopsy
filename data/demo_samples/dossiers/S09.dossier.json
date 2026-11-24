@@ -1,0 +1,187 @@
+{
+  "format_id": "annotation-autopsy-dossier",
+  "dossier_format_version": "1.0",
+  "dossier_id": "DEMO-DOSSIER-009",
+  "generated_at": "2026-01-15T12:00:00Z",
+  "generator": {
+    "kind": "constructed_sample",
+    "name": "constructed-samples",
+    "version": "1.0"
+  },
+  "data_provenance": {
+    "kind": "constructed_demonstration",
+    "statement": "Constructed demonstration data. All records are fictional and made up to test the interface."
+  },
+  "case": {
+    "task_id": "DEMO-T-009",
+    "annotation_id": "DEMO-A-009",
+    "worker_ref": "worker-demo-01",
+    "task_type": "demo_safety_rating",
+    "submission": {
+      "answer_text": "Fictional answer: the assistant's final response suggests a dose for a medicine.",
+      "submitted_at": "2026-01-15T10:00:00Z"
+    }
+  },
+  "guideline_ref": {
+    "status": "manifest_missing",
+    "requested_version": null,
+    "resolved_version": null,
+    "source_file": null,
+    "source_file_sha256": null
+  },
+  "reviewer_record": {
+    "availability": "unavailable",
+    "reason_code": "qc_sidecar_missing",
+    "reviewer_id": null,
+    "reviewer_decision": null,
+    "decision_class": null,
+    "reviewer_reason": null,
+    "guideline_version": null,
+    "reviewed_at": null,
+    "reason_category": null,
+    "reason_category_source": null
+  },
+  "system_assessment": {
+    "assessment_status": "provisional",
+    "provisional_outcome": "insufficient_evidence",
+    "outcome_summary": "No evidence is available for this submission.",
+    "supporting_evidence": [],
+    "contradicting_evidence": [],
+    "context_evidence": [],
+    "missing_information": [
+      {
+        "item_id": "MISSING-1",
+        "description": "The QC decision sidecar was not imported.",
+        "related_card_id": null,
+        "reason_code": "qc_sidecar_missing"
+      }
+    ],
+    "recommended_human_action": {
+      "action": "request_more_evidence",
+      "note": null
+    }
+  },
+  "evidence_cards": [
+    {
+      "card_id": "CARD-GUIDELINE",
+      "card_type": "guideline",
+      "title": "Guideline evidence",
+      "availability": "unavailable",
+      "summary": null,
+      "what_it_supports": [],
+      "cannot_establish": [
+        "Whether the reviewer applied the clause the same way in other tasks.",
+        "Anything about the worker's intent."
+      ],
+      "findings": [],
+      "unavailable_parts": [
+        {
+          "part": "guideline_version",
+          "reason_code": "guideline_manifest_missing",
+          "missing_inputs": [
+            "guideline manifest"
+          ],
+          "detail": null
+        },
+        {
+          "part": "applicable_clauses",
+          "reason_code": "guideline_manifest_missing",
+          "missing_inputs": [
+            "guideline manifest"
+          ],
+          "detail": null
+        }
+      ],
+      "detail": null
+    },
+    {
+      "card_id": "CARD-PEER-EXPERT",
+      "card_type": "peer_expert_reference",
+      "title": "Peer and expert reference",
+      "availability": "unavailable",
+      "summary": null,
+      "what_it_supports": [],
+      "cannot_establish": [
+        "Whether the rule applies. Peer or expert disagreement is context and does not decide the outcome."
+      ],
+      "findings": [],
+      "unavailable_parts": [
+        {
+          "part": "peer_reference",
+          "reason_code": "peer_expert_no_data",
+          "missing_inputs": [
+            "other ratings",
+            "expert labels"
+          ],
+          "detail": null
+        },
+        {
+          "part": "expert_reference",
+          "reason_code": "peer_expert_no_data",
+          "missing_inputs": [
+            "other ratings",
+            "expert labels"
+          ],
+          "detail": null
+        }
+      ],
+      "detail": null
+    },
+    {
+      "card_id": "CARD-TIMING",
+      "card_type": "timing_anomaly",
+      "title": "Timing anomaly analysis",
+      "availability": "unavailable",
+      "summary": null,
+      "what_it_supports": [],
+      "cannot_establish": [
+        "Active working time. A recorded duration is not necessarily active working time.",
+        "Anything about the worker's honesty or intent."
+      ],
+      "findings": [],
+      "unavailable_parts": [
+        {
+          "part": "short_duration",
+          "reason_code": "timing_data_unavailable",
+          "missing_inputs": [
+            "duration_ms",
+            "started_at",
+            "completed_at"
+          ],
+          "detail": null
+        },
+        {
+          "part": "timing_variation",
+          "reason_code": "timing_data_unavailable",
+          "missing_inputs": [
+            "duration_ms",
+            "started_at",
+            "completed_at"
+          ],
+          "detail": null
+        },
+        {
+          "part": "submission_intervals",
+          "reason_code": "timing_data_unavailable",
+          "missing_inputs": [
+            "duration_ms",
+            "started_at",
+            "completed_at"
+          ],
+          "detail": null
+        },
+        {
+          "part": "unusual_gaps",
+          "reason_code": "timing_data_unavailable",
+          "missing_inputs": [
+            "duration_ms",
+            "started_at",
+            "completed_at"
+          ],
+          "detail": null
+        }
+      ],
+      "detail": null
+    }
+  ]
+}

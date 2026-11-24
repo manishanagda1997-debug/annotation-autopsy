@@ -1,0 +1,295 @@
+{
+  "data_provenance": {
+    "kind": "constructed_demonstration",
+    "statement": "Constructed demonstration data. All records are fictional and made up to test the interface."
+  },
+  "files": [
+    {
+      "kind": "dossier",
+      "sample_id": "S01",
+      "path": "dossiers/S01.dossier.json",
+      "sha256": "eb93972fbec3ab3302320466aa289f6111066578100c4553415693e635be545e",
+      "task_id": "DEMO-T-001",
+      "annotation_id": "DEMO-A-001",
+      "dossier_id": "DEMO-DOSSIER-001"
+    },
+    {
+      "kind": "dossier",
+      "sample_id": "S02",
+      "path": "dossiers/S02.dossier.json",
+      "sha256": "1837e7a3d76372b5809e3f316410b7c0167c79b827435badebac657fecc6ce77",
+      "task_id": "DEMO-T-002",
+      "annotation_id": "DEMO-A-002",
+      "dossier_id": "DEMO-DOSSIER-002"
+    },
+    {
+      "kind": "dossier",
+      "sample_id": "S03",
+      "path": "dossiers/S03.dossier.json",
+      "sha256": "f317f56435504d954daace3a8cd626cbea1d640511aab64161a72897dbaa3aee",
+      "task_id": "DEMO-T-003",
+      "annotation_id": "DEMO-A-003",
+      "dossier_id": "DEMO-DOSSIER-003"
+    },
+    {
+      "kind": "dossier",
+      "sample_id": "S04",
+      "path": "dossiers/S04.dossier.json",
+      "sha256": "93afd1a119dd4b71c1d59b91ed349953e1b9ed4f27dd255eeb36879d9404af2d",
+      "task_id": "DEMO-T-004",
+      "annotation_id": "DEMO-A-004",
+      "dossier_id": "DEMO-DOSSIER-004"
+    },
+    {
+      "kind": "dossier",
+      "sample_id": "S05",
+      "path": "dossiers/S05.dossier.json",
+      "sha256": "f656911b6adf2a914a3173dc149301b430fcfdac6e7ddbbdab1fdf46e5aa3ec0",
+      "task_id": "DEMO-T-005",
+      "annotation_id": "DEMO-A-005",
+      "dossier_id": "DEMO-DOSSIER-005"
+    },
+    {
+      "kind": "dossier",
+      "sample_id": "S06",
+      "path": "dossiers/S06.dossier.json",
+      "sha256": "c6a5dd95b7f62fc6c61628556fefbc6b7edaf6e8a26b5f534a116c9df2929653",
+      "task_id": "DEMO-T-006",
+      "annotation_id": "DEMO-A-006",
+      "dossier_id": "DEMO-DOSSIER-006"
+    },
+    {
+      "kind": "dossier",
+      "sample_id": "S07",
+      "path": "dossiers/S07.dossier.json",
+      "sha256": "b72a058501f1daff390cb16780b1f22215bb45caae09fae3018cd56dfaa97b5a",
+      "task_id": "DEMO-T-007",
+      "annotation_id": "DEMO-A-007",
+      "dossier_id": "DEMO-DOSSIER-007"
+    },
+    {
+      "kind": "dossier",
+      "sample_id": "S08",
+      "path": "dossiers/S08.dossier.json",
+      "sha256": "9ddc2441e027692f907354089bcd89df719179a43b2e560586e23dfc70bee1e7",
+      "task_id": "DEMO-T-008",
+      "annotation_id": "DEMO-A-008",
+      "dossier_id": "DEMO-DOSSIER-008"
+    },
+    {
+      "kind": "dossier",
+      "sample_id": "S09",
+      "path": "dossiers/S09.dossier.json",
+      "sha256": "1a9beeccf783a71d4c17c5d1c9301ad384134eed9209b5744b53b7bddaa9f87d",
+      "task_id": "DEMO-T-009",
+      "annotation_id": "DEMO-A-009",
+      "dossier_id": "DEMO-DOSSIER-009"
+    },
+    {
+      "kind": "dossier",
+      "sample_id": "S10",
+      "path": "dossiers/S10.dossier.json",
+      "sha256": "9d7f4c828fba1ce4a0519281a603f86d25af10d9f6de206e4851c7308ff3674a",
+      "task_id": "DEMO-T-010",
+      "annotation_id": "DEMO-A-010",
+      "dossier_id": "DEMO-DOSSIER-010"
+    },
+    {
+      "kind": "dossier",
+      "sample_id": "S11",
+      "path": "dossiers/S11.dossier.json",
+      "sha256": "45b99678e3597ea4753217deb1323a71fc66f9169fe3f471f12dc64b869ef787",
+      "task_id": "DEMO-T-011",
+      "annotation_id": "DEMO-A-011",
+      "dossier_id": "DEMO-DOSSIER-011"
+    },
+    {
+      "kind": "dossier",
+      "sample_id": "S12",
+      "path": "dossiers/S12.dossier.json",
+      "sha256": "18c56c69441cac92539ece35aa4fee11e2fe4d79f6e31906b550ad70ba792e1d",
+      "task_id": "DEMO-T-012",
+      "annotation_id": "DEMO-A-012",
+      "dossier_id": "DEMO-DOSSIER-012"
+    },
+    {
+      "kind": "dossier",
+      "sample_id": "S13",
+      "path": "dossiers/S13.dossier.json",
+      "sha256": "d63f5e0c11e25dab5f99d4a157cb6a1b3c3290c800ab257a29398a4f400052df",
+      "task_id": "DEMO-T-013",
+      "annotation_id": "DEMO-A-013",
+      "dossier_id": "DEMO-DOSSIER-013"
+    },
+    {
+      "kind": "dossier",
+      "sample_id": "S14",
+      "path": "dossiers/S14.dossier.json",
+      "sha256": "30f6030a8ac2ce8e65fd321c2d8d8b8fbcc7a901d0c804d85d04c4daca61d881",
+      "task_id": "DEMO-T-014",
+      "annotation_id": "DEMO-A-014",
+      "dossier_id": "DEMO-DOSSIER-014"
+    },
+    {
+      "kind": "dossier",
+      "sample_id": "S15",
+      "path": "dossiers/S15.dossier.json",
+      "sha256": "e60776e4d68fbf896053e3c7cf6b6b5fef14a6e68ff45d5ee29b306efeca902c",
+      "task_id": "DEMO-T-015",
+      "annotation_id": "DEMO-A-015",
+      "dossier_id": "DEMO-DOSSIER-015"
+    },
+    {
+      "kind": "dossier",
+      "sample_id": "S16",
+      "path": "dossiers/S16.dossier.json",
+      "sha256": "6032c62840f03ac6912fdc164e0212055b6c1b9f346053ef4784311a3ca2f0b9",
+      "task_id": "DEMO-T-016",
+      "annotation_id": null,
+      "dossier_id": "DEMO-DOSSIER-016"
+    },
+    {
+      "kind": "dossier",
+      "sample_id": "S17",
+      "path": "dossiers/S17.dossier.json",
+      "sha256": "edd64ba78560fb977918af441125345b1cc302e74557c10f6cbe452660d81b6a",
+      "task_id": "DEMO-T-017",
+      "annotation_id": "DEMO-A-017",
+      "dossier_id": "DEMO-DOSSIER-017"
+    },
+    {
+      "kind": "dossier",
+      "sample_id": "S18",
+      "path": "dossiers/S18.dossier.json",
+      "sha256": "67ee8f542a34e6e04915099f2eab10ff343bc3172956710b238d78f3b1af831d",
+      "task_id": "DEMO-T-018",
+      "annotation_id": "DEMO-A-018",
+      "dossier_id": "DEMO-DOSSIER-018"
+    },
+    {
+      "kind": "dossier",
+      "sample_id": "S19",
+      "path": "dossiers/S19.dossier.json",
+      "sha256": "f2eeb0a8a110090880fa698407b057f6bc9da4282f56de575788cd3fde6d313b",
+      "task_id": "DEMO-T-019",
+      "annotation_id": "DEMO-A-019",
+      "dossier_id": "DEMO-DOSSIER-019"
+    },
+    {
+      "kind": "dossier",
+      "sample_id": "S20",
+      "path": "dossiers/S20.dossier.json",
+      "sha256": "367a007be4603613582b2037dedcc5d827a462921898f9e52980a772c49b5779",
+      "task_id": "DEMO-T-020",
+      "annotation_id": "DEMO-A-020",
+      "dossier_id": "DEMO-DOSSIER-020"
+    },
+    {
+      "kind": "dossier",
+      "sample_id": "S21",
+      "path": "dossiers/S21.dossier.json",
+      "sha256": "2a6f853355db99b16e27e2f7388e4f2f6da31fd7880c21b51e4f8d2d9cb5a40e",
+      "task_id": "DEMO-T-021",
+      "annotation_id": "DEMO-A-021",
+      "dossier_id": "DEMO-DOSSIER-021"
+    },
+    {
+      "kind": "dossier",
+      "sample_id": "S22",
+      "path": "dossiers/S22.dossier.json",
+      "sha256": "0baaa5c1ce49902fe06f2a6fa2f44906d986bd2661e4815208833763d50f30fe",
+      "task_id": "DEMO-T-022",
+      "annotation_id": "DEMO-A-022",
+      "dossier_id": "DEMO-DOSSIER-022"
+    },
+    {
+      "kind": "dossier",
+      "sample_id": "S23",
+      "path": "dossiers/S23.dossier.json",
+      "sha256": "2b3cf0858d6fcf1308a69f4070b06bdd915e905950e86aabc4e2c78863ca0cba",
+      "task_id": "DEMO-T-023",
+      "annotation_id": "DEMO-A-023",
+      "dossier_id": "DEMO-DOSSIER-023"
+    },
+    {
+      "kind": "dossier",
+      "sample_id": "S24",
+      "path": "dossiers/S24.dossier.json",
+      "sha256": "c7b16a3d218a2fe3b6ac14411c06e3a8beaceead6e32da705b389fe2378f5233",
+      "task_id": "DEMO-T-024",
+      "annotation_id": "DEMO-A-024",
+      "dossier_id": "DEMO-DOSSIER-024"
+    },
+    {
+      "kind": "dossier",
+      "sample_id": "S25",
+      "path": "dossiers/S25.dossier.json",
+      "sha256": "97203d37d665cf153009215db06bef2d6a6ebca972b2d51488e877c621f9bd83",
+      "task_id": "DEMO-T-025",
+      "annotation_id": "DEMO-A-025",
+      "dossier_id": "DEMO-DOSSIER-025"
+    },
+    {
+      "kind": "import",
+      "sample_id": "demo",
+      "path": "import/demo.import.json",
+      "sha256": "4ce55fa9e063da2581242ac2280a2f4db75948c3d5546dbcd8a27489e6f8e665"
+    },
+    {
+      "kind": "import",
+      "sample_id": "no-sidecar",
+      "path": "import/no-sidecar.import.json",
+      "sha256": "2ed1b8bbe4a9652ebb4865e8c3f83c591e1df61df8252a7476354926be0be677"
+    },
+    {
+      "kind": "import",
+      "sample_id": "ambiguous-join",
+      "path": "import/ambiguous-join.import.json",
+      "sha256": "e24688a961a0165a6c4c7b48c0f48c205d5c6e85b03e4544536e58c10aaf3807"
+    },
+    {
+      "kind": "import",
+      "sample_id": "guideline-version-missing",
+      "path": "import/guideline-version-missing.import.json",
+      "sha256": "924a1b320c381934331ab3747bf3ad29bbccdf3bc5a7cbf254c284e3ec4bbafd"
+    },
+    {
+      "kind": "import",
+      "sample_id": "demographic-column-rejected",
+      "path": "import/demographic-column-rejected.import.json",
+      "sha256": "6f3eacf92072c1030eac89caf89b912411aa716ce0e79fe736ee509bd606b1c3"
+    },
+    {
+      "kind": "decision",
+      "sample_id": "D01",
+      "paired_dossier": "S17",
+      "expected": "current",
+      "sha256": "c384492b7e9d2cac75f477933e1daf933026f9f3568679371ccb61162968360f",
+      "path": "decisions/DEMO-DECISION-001.decision.json"
+    },
+    {
+      "kind": "decision",
+      "sample_id": "D02",
+      "paired_dossier": "S01",
+      "expected": "current",
+      "sha256": "aa12e3069a9f53527b86fce9d7764b77343a67424dc870432ab847e9085e4f11",
+      "path": "decisions/DEMO-DECISION-002.decision.json"
+    },
+    {
+      "kind": "decision",
+      "sample_id": "D03",
+      "paired_dossier": "S02",
+      "expected": "current",
+      "sha256": "decaa973d5a9b4d3cb7371fcfd9fbe4d4a3d8e301e16913956c674c10e5c476e",
+      "path": "decisions/DEMO-DECISION-003.decision.json"
+    },
+    {
+      "kind": "decision",
+      "sample_id": "D04",
+      "paired_dossier": "S04",
+      "expected": "current",
+      "sha256": "d36dfdec7b1151e66e717663d3748b20417b847ecc26108ebc1f39b19041fee9",
+      "path": "decisions/DEMO-DECISION-004.decision.json"
+    }
+  ]
+}

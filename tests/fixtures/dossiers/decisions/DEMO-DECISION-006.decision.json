@@ -1,0 +1,15 @@
+{
+  "format_id": "annotation-autopsy-decision",
+  "decision_format_version": "1.0",
+  "decision_id": "DEMO-DECISION-006",
+  "dossier_id": "DEMO-DOSSIER-006",
+  "dossier_sha256": "c6a5dd95b7f62fc6c61628556fefbc6b7edaf6e8a26b5f534a116c9df2929653",
+  "decision": "uphold_reviewer_decision",
+  "recorded_at": "2026-01-16T09:00:00Z",
+  "decided_by_role": "qa_lead",
+  "rationale": null,
+  "data_provenance": {
+    "kind": "constructed_demonstration",
+    "statement": "Constructed demonstration data. All records are fictional and made up to test the interface."
+  }
+}

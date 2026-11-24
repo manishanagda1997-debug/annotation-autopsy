@@ -1,0 +1,329 @@
+{
+  "files": [
+    {
+      "role": "records",
+      "name": "demo_records.csv",
+      "status": "read",
+      "missing_fields": [],
+      "rejected_columns": []
+    },
+    {
+      "role": "sidecar",
+      "name": "demo_qc_sidecar.csv",
+      "status": "read",
+      "missing_fields": [],
+      "rejected_columns": []
+    },
+    {
+      "role": "guideline",
+      "name": "demo_safety_guideline_v1.md",
+      "status": "read",
+      "missing_fields": [],
+      "rejected_columns": []
+    },
+    {
+      "role": "manifest",
+      "name": "demo_guideline_manifest.json",
+      "status": "read",
+      "missing_fields": [],
+      "rejected_columns": []
+    },
+    {
+      "role": "decision_mapping",
+      "name": "demo_decision_mapping.csv",
+      "status": "read",
+      "missing_fields": [],
+      "rejected_columns": []
+    }
+  ],
+  "sidecar": {
+    "status": "available",
+    "reason_code": null
+  },
+  "guideline_versions": [
+    {
+      "requested_version": "2.0",
+      "status": "version_not_found",
+      "reason_code": "guideline_version_not_found"
+    }
+  ],
+  "submissions": [
+    {
+      "task_id": "DEMO-T-001",
+      "annotation_id": "DEMO-A-001",
+      "reviewer_decision": "rejected",
+      "decision_class": "rejected",
+      "qc_status": "available",
+      "reason_code": null,
+      "reviewed_at": "2026-01-15T11:00:00Z",
+      "guideline_version": "1.0"
+    },
+    {
+      "task_id": "DEMO-T-002",
+      "annotation_id": "DEMO-A-002",
+      "reviewer_decision": "rejected",
+      "decision_class": "rejected",
+      "qc_status": "available",
+      "reason_code": null,
+      "reviewed_at": "2026-01-15T11:00:00Z",
+      "guideline_version": "1.0"
+    },
+    {
+      "task_id": "DEMO-T-003",
+      "annotation_id": "DEMO-A-003",
+      "reviewer_decision": "disputed",
+      "decision_class": "disputed",
+      "qc_status": "available",
+      "reason_code": null,
+      "reviewed_at": "2026-01-15T11:00:00Z",
+      "guideline_version": "1.0"
+    },
+    {
+      "task_id": "DEMO-T-004",
+      "annotation_id": "DEMO-A-004",
+      "reviewer_decision": "rejected",
+      "decision_class": "rejected",
+      "qc_status": "available",
+      "reason_code": null,
+      "reviewed_at": "2026-01-15T11:00:00Z",
+      "guideline_version": "1.0"
+    },
+    {
+      "task_id": "DEMO-T-005",
+      "annotation_id": "DEMO-A-005",
+      "reviewer_decision": "disputed",
+      "decision_class": "disputed",
+      "qc_status": "available",
+      "reason_code": null,
+      "reviewed_at": "2026-01-15T11:00:00Z",
+      "guideline_version": "1.0"
+    },
+    {
+      "task_id": "DEMO-T-006",
+      "annotation_id": "DEMO-A-006",
+      "reviewer_decision": "rejected",
+      "decision_class": "rejected",
+      "qc_status": "available",
+      "reason_code": null,
+      "reviewed_at": "2026-01-15T11:00:00Z",
+      "guideline_version": "1.0"
+    },
+    {
+      "task_id": "DEMO-T-007",
+      "annotation_id": "DEMO-A-007",
+      "reviewer_decision": "rejected",
+      "decision_class": "rejected",
+      "qc_status": "available",
+      "reason_code": null,
+      "reviewed_at": "2026-01-15T11:00:00Z",
+      "guideline_version": "2.0"
+    },
+    {
+      "task_id": "DEMO-T-008",
+      "annotation_id": "DEMO-A-008",
+      "reviewer_decision": "rejected",
+      "decision_class": "rejected",
+      "qc_status": "available",
+      "reason_code": null,
+      "reviewed_at": "2026-01-15T11:00:00Z",
+      "guideline_version": "1.0"
+    },
+    {
+      "task_id": "DEMO-T-010",
+      "annotation_id": "DEMO-A-010",
+      "reviewer_decision": "rejected",
+      "decision_class": "rejected",
+      "qc_status": "available",
+      "reason_code": null,
+      "reviewed_at": "2026-01-15T11:00:00Z",
+      "guideline_version": "1.0"
+    },
+    {
+      "task_id": "DEMO-T-011",
+      "annotation_id": "DEMO-A-011",
+      "reviewer_decision": "rejected",
+      "decision_class": "rejected",
+      "qc_status": "available",
+      "reason_code": null,
+      "reviewed_at": "2026-01-15T11:00:00Z",
+      "guideline_version": "1.0"
+    },
+    {
+      "task_id": "DEMO-T-012",
+      "annotation_id": "DEMO-A-012",
+      "reviewer_decision": "rejected",
+      "decision_class": "rejected",
+      "qc_status": "available",
+      "reason_code": null,
+      "reviewed_at": "2026-01-15T11:00:00Z",
+      "guideline_version": "1.0"
+    },
+    {
+      "task_id": "DEMO-T-013",
+      "annotation_id": "DEMO-A-013",
+      "reviewer_decision": "rejected",
+      "decision_class": "rejected",
+      "qc_status": "available",
+      "reason_code": null,
+      "reviewed_at": "2026-01-15T11:00:00Z",
+      "guideline_version": "1.0"
+    },
+    {
+      "task_id": "DEMO-T-014",
+      "annotation_id": "DEMO-A-014",
+      "reviewer_decision": "rejected",
+      "decision_class": "rejected",
+      "qc_status": "available",
+      "reason_code": null,
+      "reviewed_at": "2026-01-15T11:00:00Z",
+      "guideline_version": "1.0"
+    },
+    {
+      "task_id": "DEMO-T-015",
+      "annotation_id": "DEMO-A-015",
+      "reviewer_decision": "rejected",
+      "decision_class": "rejected",
+      "qc_status": "available",
+      "reason_code": null,
+      "reviewed_at": "2026-01-15T11:00:00Z",
+      "guideline_version": "1.0"
+    },
+    {
+      "task_id": "DEMO-T-016",
+      "annotation_id": null,
+      "reviewer_decision": "rejected",
+      "decision_class": "rejected",
+      "qc_status": "ambiguous",
+      "reason_code": "qc_join_ambiguous",
+      "reviewed_at": null,
+      "guideline_version": null
+    },
+    {
+      "task_id": "DEMO-T-017",
+      "annotation_id": "DEMO-A-017",
+      "reviewer_decision": "rejected",
+      "decision_class": "rejected",
+      "qc_status": "available",
+      "reason_code": null,
+      "reviewed_at": "2026-01-15T11:00:00Z",
+      "guideline_version": "1.0"
+    },
+    {
+      "task_id": "DEMO-T-018",
+      "annotation_id": "DEMO-A-018",
+      "reviewer_decision": "rejected",
+      "decision_class": "rejected",
+      "qc_status": "available",
+      "reason_code": null,
+      "reviewed_at": "2026-01-15T11:00:00Z",
+      "guideline_version": "1.0"
+    },
+    {
+      "task_id": "DEMO-T-019",
+      "annotation_id": "DEMO-A-019",
+      "reviewer_decision": "rejected",
+      "decision_class": "rejected",
+      "qc_status": "available",
+      "reason_code": null,
+      "reviewed_at": "2026-01-15T11:00:00Z",
+      "guideline_version": "1.0"
+    },
+    {
+      "task_id": "DEMO-T-020",
+      "annotation_id": "DEMO-A-020",
+      "reviewer_decision": "rejected",
+      "decision_class": "rejected",
+      "qc_status": "available",
+      "reason_code": null,
+      "reviewed_at": "2026-01-15T11:00:00Z",
+      "guideline_version": "1.0"
+    },
+    {
+      "task_id": "DEMO-T-021",
+      "annotation_id": "DEMO-A-021",
+      "reviewer_decision": "rejected",
+      "decision_class": "rejected",
+      "qc_status": "available",
+      "reason_code": null,
+      "reviewed_at": "2026-01-15T11:00:00Z",
+      "guideline_version": "1.0"
+    },
+    {
+      "task_id": "DEMO-T-022",
+      "annotation_id": "DEMO-A-022",
+      "reviewer_decision": "rejected",
+      "decision_class": "rejected",
+      "qc_status": "available",
+      "reason_code": null,
+      "reviewed_at": "2026-01-15T11:00:00Z",
+      "guideline_version": "1.0"
+    },
+    {
+      "task_id": "DEMO-T-023",
+      "annotation_id": "DEMO-A-023",
+      "reviewer_decision": "rejected",
+      "decision_class": "rejected",
+      "qc_status": "available",
+      "reason_code": null,
+      "reviewed_at": "2026-01-15T11:00:00Z",
+      "guideline_version": "1.0"
+    },
+    {
+      "task_id": "DEMO-T-024",
+      "annotation_id": "DEMO-A-024",
+      "reviewer_decision": "disputed",
+      "decision_class": "disputed",
+      "qc_status": "available",
+      "reason_code": null,
+      "reviewed_at": "2026-01-15T11:00:00Z",
+      "guideline_version": "1.0"
+    },
+    {
+      "task_id": "DEMO-T-025",
+      "annotation_id": "DEMO-A-025",
+      "reviewer_decision": null,
+      "decision_class": null,
+      "qc_status": "no_matching_record",
+      "reason_code": "qc_no_matching_record",
+      "reviewed_at": null,
+      "guideline_version": null
+    },
+    {
+      "task_id": "DEMO-T-090",
+      "annotation_id": "DEMO-A-090",
+      "reviewer_decision": "OK",
+      "decision_class": "accepted",
+      "qc_status": "available",
+      "reason_code": null,
+      "reviewed_at": "2026-01-15T11:00:00Z",
+      "guideline_version": "1.0"
+    },
+    {
+      "task_id": "DEMO-T-091",
+      "annotation_id": "DEMO-A-091",
+      "reviewer_decision": "PENDING",
+      "decision_class": null,
+      "qc_status": "available",
+      "reason_code": null,
+      "reviewed_at": "2026-01-15T11:00:00Z",
+      "guideline_version": "1.0"
+    }
+  ],
+  "unmapped_values": [
+    {
+      "value": "PENDING",
+      "row_count": 1,
+      "submissions": [
+        {
+          "task_id": "DEMO-T-091",
+          "annotation_id": "DEMO-A-091"
+        }
+      ]
+    }
+  ],
+  "join_counts": {
+    "joined": 24,
+    "ambiguous": 1,
+    "no_matching_record": 1
+  }
+}

@@ -1,0 +1,350 @@
+{
+  "data_provenance": {
+    "kind": "constructed_demonstration",
+    "statement": "Constructed demonstration data. All records are fictional and made up to test the interface."
+  },
+  "files": [
+    {
+      "kind": "decision",
+      "sample_id": "D05",
+      "paired_dossier": "S05",
+      "expected": "not_applying",
+      "sha256": "cbb4cfff211a8526981e5ab19d3c961a37736ea0151e6fd2e3795f935883b8fc",
+      "path": "decisions/DEMO-DECISION-005.decision.json"
+    },
+    {
+      "kind": "decision",
+      "sample_id": "D06",
+      "paired_dossier": "S06-variant",
+      "expected": "not_applying",
+      "sha256": "c2d0da1e435ab7da06b359d03aba960ba4256246daac86647b1086c323230c91",
+      "path": "decisions/DEMO-DECISION-006.decision.json"
+    },
+    {
+      "kind": "decision",
+      "sample_id": "D07",
+      "paired_dossier": "S01",
+      "expected": "ignored",
+      "sha256": "fb25232b2a3df9b68f1cf062ec99792b480013bdf8737a0bc3e7ada52a545b9e",
+      "path": "decisions/DEMO-DECISION-007.decision.json"
+    },
+    {
+      "kind": "decision",
+      "sample_id": "D08",
+      "paired_dossier": "S01",
+      "expected": "invalid",
+      "sha256": "82ea16f1e8c2cf2ca93b6100398d7da0894ae743ede8a0ecab8d57d005f624a6",
+      "path": "decisions/DEMO-DECISION-008.decision.json"
+    },
+    {
+      "kind": "decision",
+      "sample_id": "D09",
+      "paired_dossier": "S01",
+      "expected": "invalid",
+      "sha256": "e4ba5ed4bd6c79ef0a0e23695f56b6344d2f19e93d8a5df9a8dc396e561c940e",
+      "path": "decisions/DEMO-DECISION-009.decision.json"
+    },
+    {
+      "kind": "decision",
+      "sample_id": "D10",
+      "paired_dossier": "S01",
+      "expected": "invalid",
+      "sha256": "d14b53c5274439adb2f547f333a081a4e08173d99bfc18c472d941a54be096d9",
+      "path": "decisions/DEMO-DECISION-010.decision.json"
+    },
+    {
+      "kind": "decision",
+      "sample_id": "D11",
+      "paired_dossier": "S01",
+      "expected": "history",
+      "sha256": "da33180c70058676d9899d7ec8011d8498838848ba44ac24ddc6e7b45cefad88",
+      "path": "decisions/DEMO-DECISION-011.decision.json"
+    },
+    {
+      "kind": "decision",
+      "sample_id": "D12",
+      "paired_dossier": "S02",
+      "expected": "ambiguous_with_D03",
+      "sha256": "8e7e1d35731ddead07ea8c3f60ad04900cf184b5c48b686b628a60ae117552ee",
+      "path": "decisions/DEMO-DECISION-012.decision.json"
+    },
+    {
+      "kind": "decision",
+      "sample_id": "D13",
+      "paired_dossier": "S02",
+      "expected": "agrees_with_D03",
+      "sha256": "0862c3e797aac36281fc56d1664cb2a0effe5a500ccc81d40edeb40af4d4ac40",
+      "path": "decisions/DEMO-DECISION-013.decision.json"
+    },
+    {
+      "kind": "decision",
+      "sample_id": "D14",
+      "paired_dossier": "S01",
+      "expected": "current_over_D02",
+      "sha256": "01afe9448c0b96b92a3e132fb6e89ab10e0712d604dc92e0927426f08d657be9",
+      "path": "decisions/DEMO-DECISION-014.decision.json"
+    },
+    {
+      "kind": "decision",
+      "sample_id": "D15",
+      "paired_dossier": "S05",
+      "expected": "not_applying",
+      "sha256": "db2fb39ebebf8fbd553070ce27f9a975df8d72ba84bb59108cd8f7e596207a69",
+      "path": "decisions/DEMO-DECISION-015.decision.json"
+    },
+    {
+      "kind": "decision",
+      "sample_id": "D15M",
+      "paired_dossier": "S05",
+      "expected": "current",
+      "sha256": "6d5adfe1156abe1efe2f280a2c28cc47294f65726ebef968054d25f76daf7198",
+      "path": "decisions/DEMO-DECISION-015M.decision.json"
+    },
+    {
+      "kind": "invalid_dossier",
+      "sample_id": "I01",
+      "path": "invalid/I01.dossier.json",
+      "sha256": "5ca47a98af184a871a4ebecf90e854eb76f51f0584fdd5bf238cc786585a9ba9",
+      "rules": [
+        "S1"
+      ],
+      "error_view": "E1"
+    },
+    {
+      "kind": "invalid_dossier",
+      "sample_id": "I03",
+      "path": "invalid/I03.dossier.json",
+      "sha256": "3972d3b0f0c44b14076f06dab142c13e4da7954eb05bf94e86ef1b68798f3e84",
+      "rules": [
+        "S2"
+      ],
+      "error_view": "E1"
+    },
+    {
+      "kind": "invalid_dossier",
+      "sample_id": "I04",
+      "path": "invalid/I04.dossier.json",
+      "sha256": "5795ba5d8428516db8213aee9eeb6d892740d328d2e5f1af6c6ef1b35ccc8481",
+      "rules": [
+        "S3"
+      ],
+      "error_view": "E2"
+    },
+    {
+      "kind": "invalid_dossier",
+      "sample_id": "I05",
+      "path": "invalid/I05.dossier.json",
+      "sha256": "9c029f1f7d90f65b2d5168ef9c86c0238ed00bcdff08b5ffaa9f1ea38720ac65",
+      "rules": [
+        "S3"
+      ],
+      "error_view": "E3"
+    },
+    {
+      "kind": "invalid_dossier",
+      "sample_id": "I06",
+      "path": "invalid/I06.dossier.json",
+      "sha256": "36f1c5f1b754241b3152b8565df2b282db9d532c0f9bcce1f934cc097ee661e7",
+      "rules": [
+        "S4"
+      ],
+      "error_view": "E4"
+    },
+    {
+      "kind": "invalid_dossier",
+      "sample_id": "I07",
+      "path": "invalid/I07.dossier.json",
+      "sha256": "4f10f74243f048cb83ff147c8a0c85c256d18600365fe3ea5c07cf6ee2678f90",
+      "rules": [
+        "S4"
+      ],
+      "error_view": "E4"
+    },
+    {
+      "kind": "invalid_dossier",
+      "sample_id": "I08",
+      "path": "invalid/I08.dossier.json",
+      "sha256": "8c49c1064d2515d1ec2ce9c80491beaf6e7fb0c240704129ef35efd04dcd3779",
+      "rules": [
+        "C13"
+      ],
+      "error_view": "E5"
+    },
+    {
+      "kind": "invalid_dossier",
+      "sample_id": "I09",
+      "path": "invalid/I09.dossier.json",
+      "sha256": "1672a746dcf6ba60bdc4267320cb870e717cbbbbe515c05bdc82c4f4a2ccccc9",
+      "rules": [
+        "C6"
+      ],
+      "error_view": "E5"
+    },
+    {
+      "kind": "invalid_dossier",
+      "sample_id": "I10",
+      "path": "invalid/I10.dossier.json",
+      "sha256": "30a94ef9d909fd12b370cf3e62a94f01bc36ce09d849c1b39fc287f932dd52da",
+      "rules": [
+        "C5"
+      ],
+      "error_view": "E5"
+    },
+    {
+      "kind": "invalid_dossier",
+      "sample_id": "I11",
+      "path": "invalid/I11.dossier.json",
+      "sha256": "952126fdf0ef4385a8d423a0d549214a2f7059751bf0ad6d0a779b0c37d34d86",
+      "rules": [
+        "C18"
+      ],
+      "error_view": "E5"
+    },
+    {
+      "kind": "invalid_dossier",
+      "sample_id": "I12",
+      "path": "invalid/I12.dossier.json",
+      "sha256": "c3e5d71744f9b7f72fd67b45ca7fa520aab8b06c957480dac27b438edd6ded91",
+      "rules": [
+        "C10"
+      ],
+      "error_view": "E5"
+    },
+    {
+      "kind": "invalid_dossier",
+      "sample_id": "I13",
+      "path": "invalid/I13.dossier.json",
+      "sha256": "645367776f7fda1cd77ea6b2e2942bf7b326a252ff861c66de5d4459b099994d",
+      "rules": [
+        "S8"
+      ],
+      "error_view": "E4"
+    },
+    {
+      "kind": "invalid_dossier",
+      "sample_id": "I14",
+      "path": "invalid/I14.dossier.json",
+      "sha256": "4d1bbff44a146fd153fa8902ec126578c2f8d5ebd4f66d5acbbf12bc7d5de500",
+      "rules": [
+        "C3"
+      ],
+      "error_view": "E5"
+    },
+    {
+      "kind": "invalid_dossier",
+      "sample_id": "I15",
+      "path": "invalid/I15.dossier.json",
+      "sha256": "a5aee2dbcfc19c0baa06b7ea48b26d90bd39c08b523670a30f443ff6a7576763",
+      "rules": [
+        "C1"
+      ],
+      "error_view": "E5"
+    },
+    {
+      "kind": "invalid_dossier",
+      "sample_id": "I16",
+      "path": "invalid/I16.dossier.json",
+      "sha256": "b3ffc16b739a94bbe44a4ca91ab368264eadc72bdda1b61d0ab3feecfbac7ad9",
+      "rules": [
+        "C2"
+      ],
+      "error_view": "E5"
+    },
+    {
+      "kind": "invalid_dossier",
+      "sample_id": "I17",
+      "path": "invalid/I17.dossier.json",
+      "sha256": "5d0b6b4e1a98362393cd29ebbcca1ca4cd661e52cab3cae5799ca483203c4141",
+      "rules": [
+        "S7"
+      ],
+      "error_view": "E4"
+    },
+    {
+      "kind": "invalid_dossier",
+      "sample_id": "I18",
+      "path": "invalid/I18.dossier.json",
+      "sha256": "ac27b621eb1cf096e56003572e5e9f86074e5207d4d9d9e6c15c251098e12ce1",
+      "rules": [
+        "S6"
+      ],
+      "error_view": "E4"
+    },
+    {
+      "kind": "invalid_dossier",
+      "sample_id": "I19",
+      "path": "invalid/I19.dossier.json",
+      "sha256": "ef7341b535d0d5b85e20162a6af282382a456d11ad39d55b5a7c486710736844",
+      "rules": [
+        "C19"
+      ],
+      "error_view": "E5"
+    },
+    {
+      "kind": "invalid_dossier",
+      "sample_id": "I20",
+      "path": "invalid/I20.dossier.json",
+      "sha256": "f03d43fb17378e180ee3c4bdd1628d784b8849590011a58f46f5360ba04d3f51",
+      "rules": [
+        "C19"
+      ],
+      "error_view": "E5"
+    },
+    {
+      "kind": "invalid_dossier",
+      "sample_id": "I21",
+      "path": "invalid/I21.dossier.json",
+      "sha256": "129624406e9d0a1977d165882c5f79ac7bf8ce086f5ef430f92e4622e91d6ea0",
+      "rules": [
+        "C19"
+      ],
+      "error_view": "E5"
+    },
+    {
+      "kind": "invalid_dossier",
+      "sample_id": "I22",
+      "path": "invalid/I22.dossier.json",
+      "sha256": "6e9e250b766b874b26903947b72dca16ce85447c745fc6a64c42cabfea0390cb",
+      "rules": [
+        "S9"
+      ],
+      "error_view": "E4"
+    },
+    {
+      "kind": "invalid_dossier",
+      "sample_id": "I23",
+      "path": "invalid/I23.dossier.json",
+      "sha256": "9fd559f25046cb50b81d662acc012328891345604c918aa2f268dcca1c8209e6",
+      "rules": [
+        "S4"
+      ],
+      "error_view": "E4"
+    },
+    {
+      "kind": "invalid_dossier",
+      "sample_id": "I24",
+      "path": "invalid/I24.dossier.json",
+      "sha256": "cdd125a58709ab3d0fda528ace80c9958321e0d3cb246cd61e9e02d0afa730c5",
+      "rules": [
+        "C14"
+      ],
+      "error_view": "E5"
+    },
+    {
+      "kind": "invalid_dossier",
+      "sample_id": "I25",
+      "path": "invalid/I25.dossier.json",
+      "sha256": "f1667a94e01011a361bb4ca9a4ab26f9be073005371bef33b3e726dd0231b6d9",
+      "rules": [
+        "C4"
+      ],
+      "error_view": "E5"
+    },
+    {
+      "kind": "dossier_variant",
+      "sample_id": "S06-variant",
+      "path": "S06-variant.dossier.json",
+      "sha256": "bd5e9b3a03f137ad70885a4bd5a9b69e321f08631317a84f7e643f6e4d1e187b"
+    }
+  ]
+}

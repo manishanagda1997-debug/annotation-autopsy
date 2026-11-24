@@ -1,0 +1,64 @@
+{
+  "files": [
+    {
+      "role": "records",
+      "name": "demo_records.csv",
+      "status": "rejected",
+      "missing_fields": [],
+      "rejected_columns": [
+        "worker_age_band"
+      ]
+    },
+    {
+      "role": "sidecar",
+      "name": "demo_qc_sidecar.csv",
+      "status": "read",
+      "missing_fields": [],
+      "rejected_columns": []
+    },
+    {
+      "role": "guideline",
+      "name": "demo_safety_guideline_v1.md",
+      "status": "read",
+      "missing_fields": [],
+      "rejected_columns": []
+    },
+    {
+      "role": "manifest",
+      "name": "demo_guideline_manifest.json",
+      "status": "read",
+      "missing_fields": [],
+      "rejected_columns": []
+    },
+    {
+      "role": "decision_mapping",
+      "name": "demo_decision_mapping.csv",
+      "status": "read",
+      "missing_fields": [],
+      "rejected_columns": []
+    }
+  ],
+  "sidecar": {
+    "status": "available",
+    "reason_code": null
+  },
+  "guideline_versions": [
+    {
+      "requested_version": "1.0",
+      "status": "found",
+      "reason_code": null
+    },
+    {
+      "requested_version": "2.0",
+      "status": "version_not_found",
+      "reason_code": "guideline_version_not_found"
+    }
+  ],
+  "submissions": [],
+  "unmapped_values": [],
+  "join_counts": {
+    "joined": 0,
+    "ambiguous": 0,
+    "no_matching_record": 0
+  }
+}

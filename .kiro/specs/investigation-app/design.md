@@ -105,7 +105,7 @@ The product importer (own spec) produces one in-memory `ImportResult`. This spec
 | `join_counts` | `{joined, ambiguous, no_matching_record}` |
 
 Rules
-- `decision_class` takes only the three values or null. Null appears only for a submission whose value is in `unmapped_values`.
+- `decision_class` takes only the three values or null. Null appears only for a submission whose value is in `unmapped_values`, or that has no review record (`qc_status` `no_matching_record` or `unavailable`). An ambiguous submission carries the class of the review record that matched several annotations, so it can be listed and marked (requirement 3.4).
 - A submission is selectable if and only if its `decision_class` is `rejected` or `disputed`.
 - The app never computes a join, a mapping or a class. It reads them from the `ImportResult`.
 - The `ImportResult` contains no demographic field (rule S8 applies to its keys too).
@@ -570,7 +570,7 @@ Valid dossier samples
 | S03 | contradicted-explicit-evidence | `contradicted` | partly available | available | available | available, `disputed` | `request_more_evidence` | Contradiction through explicit evidence, incomplete card |
 | S04 | conflicting-rules | `conflicting_or_ambiguous` | available (two conflicting clauses) | available | available | available, `rejected` | `refer_for_second_review` | Conflict |
 | S05 | ambiguous-wording | `conflicting_or_ambiguous` | available (ambiguous clause) | partly available | available | available, `disputed` | `request_more_evidence` | Ambiguity, mixed availability |
-| S06 | no-applicable-clause | `insufficient_evidence` | unavailable (`guideline_no_applicable_clause`) | available | available | available, `rejected` | `request_more_evidence` | A missing rule is not `contradicted` |
+| S06 | no-applicable-clause | `insufficient_evidence` | partly available: version found, no clause (`guideline_no_applicable_clause` on `applicable_clauses`) | available | available | available, `rejected` | `request_more_evidence` | A missing rule is not `contradicted` |
 | S07 | guideline-version-not-found | `insufficient_evidence` | unavailable (`guideline_version_not_found`) | available | available | available, `rejected` | `request_more_evidence` | No fallback to another version |
 | S08 | guideline-manifest-missing | `insufficient_evidence` | unavailable (`guideline_manifest_missing`) | available | available | available, `rejected` | `request_more_evidence` | Manifest missing |
 | S09 | everything-unavailable | `insufficient_evidence` | unavailable (`guideline_manifest_missing`) | unavailable (`peer_expert_no_data`) | unavailable (`timing_data_unavailable`) | unavailable (`qc_sidecar_missing`) | `request_more_evidence` | Both defined sentences on one dossier |
@@ -593,7 +593,7 @@ Valid dossier samples
 
 Coverage
 - All four outcomes: S01 `supported`, S02 `contradicted`, S04 `conflicting_or_ambiguous`, S06 `insufficient_evidence`.
-- Available evidence: S01. Unavailable evidence: S06 to S09, S11, S13, S14. Incomplete or partly available: S03, S05, S10, S12, S15, S20. Mixes of available and unavailable parts: those samples, and S16 (ambiguous record beside available cards).
+- Available evidence: S01. Unavailable evidence: S07 to S09, S11, S13, S14. Incomplete or partly available: S03, S05, S06, S10, S12, S15, S20. Mixes of available and unavailable parts: those samples, and S16 (ambiguous record beside available cards).
 - Every reason code: `qc_sidecar_missing` S09; `qc_join_ambiguous` S16; `timing_data_unavailable` S09, S11; `timing_single_submission` S10; `timing_no_reference_data` S12; `guideline_version_not_found` S07; `guideline_manifest_missing` S08, S09; `guideline_no_applicable_clause` S06; `peer_expert_no_data` S09, S13; `peer_expert_benchmark_not_relevant` S14; `expert_data_missing` S15; `peer_data_missing` S20. `qc_no_matching_record` S25.
 - Every recommended action: `check_guideline_clause` S01, `request_more_evidence` S03, `discuss_with_reviewer` S02, `refer_for_second_review` S04, `no_further_action` S17.
 - Both decision classes listed on Select: `rejected` (S01) and `disputed` (S03).

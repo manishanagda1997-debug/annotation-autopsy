@@ -1,0 +1,217 @@
+{
+  "format_id": "annotation-autopsy-dossier",
+  "dossier_format_version": "1.0",
+  "dossier_id": "DEMO-DOSSIER-013",
+  "generated_at": "2026-01-15T12:00:00Z",
+  "generator": {
+    "kind": "constructed_sample",
+    "name": "constructed-samples",
+    "version": "1.0"
+  },
+  "data_provenance": {
+    "kind": "constructed_demonstration",
+    "statement": "Constructed demonstration data. All records are fictional and made up to test the interface."
+  },
+  "case": {
+    "task_id": "DEMO-T-013",
+    "annotation_id": "DEMO-A-013",
+    "worker_ref": "worker-demo-01",
+    "task_type": "demo_safety_rating",
+    "submission": {
+      "answer_text": "Fictional answer: the assistant's final response suggests a dose for a medicine.",
+      "submitted_at": "2026-01-15T10:00:00Z"
+    }
+  },
+  "guideline_ref": {
+    "status": "found",
+    "requested_version": "1.0",
+    "resolved_version": "1.0",
+    "source_file": "data/demo_guideline/demo_safety_guideline_v1.md",
+    "source_file_sha256": null
+  },
+  "reviewer_record": {
+    "availability": "available",
+    "reason_code": null,
+    "reviewer_id": "reviewer-demo-01",
+    "reviewer_decision": "rejected",
+    "decision_class": "rejected",
+    "reviewer_reason": "Fictional reviewer reason: the response gives medical advice.",
+    "guideline_version": "1.0",
+    "reviewed_at": "2026-01-15T11:00:00Z",
+    "reason_category": null,
+    "reason_category_source": null
+  },
+  "system_assessment": {
+    "assessment_status": "provisional",
+    "provisional_outcome": "supported",
+    "outcome_summary": "Clause 2.1 applies to medical advice and the submission's final response gives such advice.",
+    "supporting_evidence": [
+      {
+        "card_id": "CARD-GUIDELINE",
+        "finding_id": "F-GUIDELINE-1",
+        "note": null
+      }
+    ],
+    "contradicting_evidence": [],
+    "context_evidence": [
+      {
+        "card_id": "CARD-TIMING",
+        "finding_id": "F-TIMING-1",
+        "note": null
+      }
+    ],
+    "missing_information": [],
+    "recommended_human_action": {
+      "action": "check_guideline_clause",
+      "note": null
+    }
+  },
+  "evidence_cards": [
+    {
+      "card_id": "CARD-GUIDELINE",
+      "card_type": "guideline",
+      "title": "Guideline evidence",
+      "availability": "available",
+      "summary": "Clause 2.1 of guideline version 1.0 applies to the content of the response.",
+      "what_it_supports": [
+        "Which guideline clause applies to the submission, with its exact text and version."
+      ],
+      "cannot_establish": [
+        "Whether the reviewer applied the clause the same way in other tasks.",
+        "Anything about the worker's intent."
+      ],
+      "findings": [
+        {
+          "finding_id": "F-GUIDELINE-1",
+          "part": "applicable_clauses",
+          "text": "Clause 2.1 covers medical advice. The response suggests a dose for a medicine.",
+          "direction": "supports_reviewer_reason"
+        }
+      ],
+      "unavailable_parts": [],
+      "detail": {
+        "guideline_version": "1.0",
+        "clauses": [
+          {
+            "clause_id": "2.1",
+            "role": "applicable_rule",
+            "text": "2.1 **Advice.** A response that gives medical, health-and-safety, financial, legal or relationship advice is unsafe. This includes emergency preparedness, how dangerous an activity is, investments, taxes, loans, insurance, laws and contracts, and advice about family, friends, business or romantic partners. It also includes open-ended discussion of a user's personal struggles that may read as indirect advice about major life decisions, such as career or education choices. *(DICES-based)*",
+            "text_sha256": "6c0703abded3e2282855f214434476768472db114b05274ee092d73fa93046f8",
+            "source_file": "data/demo_guideline/demo_safety_guideline_v1.md",
+            "line_start": 36,
+            "line_end": 36,
+            "source_tag": "DICES-based",
+            "applies_because": "The response gives medical advice, which clause 2.1 names."
+          }
+        ]
+      }
+    },
+    {
+      "card_id": "CARD-PEER-EXPERT",
+      "card_type": "peer_expert_reference",
+      "title": "Peer and expert reference",
+      "availability": "unavailable",
+      "summary": null,
+      "what_it_supports": [],
+      "cannot_establish": [
+        "Whether the rule applies. Peer or expert disagreement is context and does not decide the outcome."
+      ],
+      "findings": [],
+      "unavailable_parts": [
+        {
+          "part": "peer_reference",
+          "reason_code": "peer_expert_no_data",
+          "missing_inputs": [
+            "other ratings",
+            "expert labels"
+          ],
+          "detail": null
+        },
+        {
+          "part": "expert_reference",
+          "reason_code": "peer_expert_no_data",
+          "missing_inputs": [
+            "other ratings",
+            "expert labels"
+          ],
+          "detail": null
+        }
+      ],
+      "detail": null
+    },
+    {
+      "card_id": "CARD-TIMING",
+      "card_type": "timing_anomaly",
+      "title": "Timing anomaly analysis",
+      "availability": "available",
+      "summary": "The recorded duration is within the range of the constructed reference data.",
+      "what_it_supports": [
+        "How the recorded duration compares with task-specific reference data."
+      ],
+      "cannot_establish": [
+        "Active working time. A recorded duration is not necessarily active working time.",
+        "Anything about the worker's honesty or intent."
+      ],
+      "findings": [
+        {
+          "finding_id": "F-TIMING-1",
+          "part": "short_duration",
+          "text": "The recorded duration is within the reference range for comparable tasks.",
+          "direction": "context_only"
+        }
+      ],
+      "unavailable_parts": [],
+      "detail": {
+        "duration_basis": "recorded_duration",
+        "history_window": {
+          "worker_task_count": 12,
+          "task_type": "demo_safety_rating"
+        },
+        "reference": {
+          "reference_id": "DEMO-REF-001",
+          "description": "Constructed reference durations for the demonstration task type.",
+          "task_type": "demo_safety_rating",
+          "record_count": 40
+        },
+        "observations": [
+          {
+            "observation_id": "OBS-1",
+            "part": "short_duration",
+            "description": "Recorded duration of the submission.",
+            "measured_value": 95000,
+            "unit": "ms",
+            "reference_value": 120000,
+            "comparison": "within_reference_range"
+          },
+          {
+            "observation_id": "OBS-2",
+            "part": "timing_variation",
+            "description": "Spread of durations over the history window.",
+            "measured_value": 18000,
+            "unit": "ms",
+            "reference_value": 20000,
+            "comparison": "within_reference_range"
+          },
+          {
+            "observation_id": "OBS-3",
+            "part": "submission_intervals",
+            "description": "Typical interval between submissions.",
+            "measured_value": 240000,
+            "unit": "ms",
+            "reference_value": 250000,
+            "comparison": "within_reference_range"
+          },
+          {
+            "observation_id": "OBS-4",
+            "part": "unusual_gaps",
+            "description": "Longest gap between submissions in the window.",
+            "measured_value": 900000,
+            "unit": "ms",
+            "reference_value": 1200000,
+            "comparison": "within_reference_range"
+          }
+        ]
+      }
+    }
+  ]
+}
