@@ -1070,7 +1070,7 @@ Tasks in one wave are independent. The same lists are in the Task Dependency Gra
   - Depends on: 10
   - Gates: G5, G6, G11, G13 (GoEmotions only); G4 (committed-route branch only)
   - Approval: APPROVAL REQUIRED: see 14.1, 14.2, 14.4, 14.8, 14.12 and the network steps
-  - [ ] 14.1 GoEmotions S1: documents, fixture, catalogue
+  - [x] 14.1 GoEmotions S1: documents, fixture, catalogue
     - Depends on: 10
     - Gates: G11 (blocks completion, GoEmotions only)
     - Approval: APPROVAL REQUIRED: network yes for reading source pages; documented missing codes (G11); commit of the documents; where: before `field_mapping.md` is final

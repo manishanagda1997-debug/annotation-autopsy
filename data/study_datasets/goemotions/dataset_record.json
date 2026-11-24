@@ -1,0 +1,240 @@
+{
+  "annotators": {
+    "author_source": "goemotions/README.md, Disclaimer; paper arXiv:2005.00547 v2, Section 3.3 and the Data Disclaimer after Section 7; Hugging Face card go_emotions, sections Who are the annotators and Discussion of Biases.",
+    "description": "The paper says three raters were assigned to each example and, where no raters agreed on at least one emotion label, two additional raters (Section 3.3). It says all raters are native English speakers from India. The README Disclaimer and the paper's Data Disclaimer list among the potential biases that the annotators were all native English speakers from India, and say the dataset is not representative of global diversity and contains potentially problematic content. The Hugging Face card says the annotations were produced by 3 English-speaking crowdworkers in India, which describes the per-example design and is not a count of people. No source read gives the number of distinct raters, a platform, pay or any other rater characteristic, and the files release no demographic column.",
+    "reported_count": null
+  },
+  "author_figures": [],
+  "author_split": null,
+  "collection_period": {
+    "author_source": null,
+    "value": null
+  },
+  "counts": null,
+  "dataset_id": "goemotions",
+  "gold_definition": null,
+  "human_reasons": {
+    "author_source": "goemotions/README.md, Data Format: the complete column list of the raw files holds no free-text reason column. Paper Section 3.3 describes the rater task as selecting emotions or Neutral and an optional difficulty checkbox, with no rationale field. The header of the three files holds no reason column.",
+    "state": "do_not_exist"
+  },
+  "instructions": {
+    "author_source": null,
+    "kind": "reconstructed",
+    "location": null,
+    "sources": [
+      {
+        "parts_taken": "Section 3.3 (Instructions, and The rater interface), and the reference to the emotion definitions in Appendix A. The summary above follows the paper's wording.",
+        "source": "Paper arXiv:2005.00547 v2, https://arxiv.org/abs/2005.00547"
+      },
+      {
+        "parts_taken": "Data Format (the raw columns, including example_very_unclear) and Disclaimer.",
+        "source": "goemotions/README.md of google-research/google-research at commit ee4298226f21649f45c0d0427f7c0f3f682d2a20"
+      }
+    ],
+    "summary": "The original rater instructions and interface text are not published in the sources read, so this summary is reconstructed from the paper (Section 3.3). Raters were asked to identify the emotions expressed by the writer of the text, given pre-defined emotion definitions (Appendix A) and a few example texts for each emotion. They were free to select several emotions but were asked to select only those for which they were reasonably confident that the emotion is expressed. If they were not certain about any emotion being expressed, they were asked to select Neutral. A checkbox let them indicate that an example was particularly difficult to label, in which case they could select no emotions. Comments were shown without metadata such as the author or subreddit, and a table grouped the emotions by sentiment and by whether the emotion is generally expressed towards something. The exact instruction wording and the example texts are not known."
+  },
+  "licence_entries": [
+    {
+      "attribution": null,
+      "checked_on": "2026-11-24",
+      "covers": [
+        "goemotions_1.csv",
+        "goemotions_2.csv",
+        "goemotions_3.csv"
+      ],
+      "entry_id": "goemotions-raw-csv",
+      "licence_id": "unresolved: CC BY 4.0 (root README) or Apache-2.0 (Hugging Face card)",
+      "permits_redistribution": null,
+      "recorded_by": null,
+      "recorded_on": null,
+      "source_url": "https://github.com/google-research/google-research/blob/ee4298226f21649f45c0d0427f7c0f3f682d2a20/README.md",
+      "status": "unconfirmed"
+    }
+  ],
+  "missing_reasons": [
+    {
+      "author_source": "goemotions/README.md, Data Format",
+      "field": "task_type",
+      "reason": "The README lists no task-type column. Every row is one rater's emotion annotation of one comment."
+    },
+    {
+      "author_source": "Paper Section 3.3 and goemotions/README.md: neither publishes the instruction text.",
+      "field": "instructions_ref",
+      "reason": "No location of the original rater instructions is known, so there is nothing to reference."
+    },
+    {
+      "author_source": "goemotions/README.md, Data Format",
+      "field": "human_response",
+      "reason": "The human answer is the set of emotion columns, kept in the linked table emotion_labels. The README lists no other human answer field."
+    },
+    {
+      "author_source": "goemotions/README.md, Data Format",
+      "field": "label_type",
+      "reason": "The README lists no label-type column. The label columns are binary indicators, one per emotion."
+    },
+    {
+      "author_source": "goemotions/README.md, Data Format",
+      "field": "label_value",
+      "reason": "The rating is multi-label across 28 binary emotion columns. There is no single answer column, and all emotion labels are retained in the linked table."
+    },
+    {
+      "author_source": "goemotions/README.md, Data Format; paper Section 3.3 (see human_reasons).",
+      "field": "reason",
+      "reason": "The README lists no reason column and the paper describes no rationale field, so the released files hold no human reasons."
+    },
+    {
+      "author_source": "goemotions/README.md, Data Format (complete column list); see the uncertainty no-annotation-time.",
+      "field": "timing_value",
+      "reason": "No source documents an annotation-time or duration field. created_utc is the time of the comment and is kept as content_time in a linked table."
+    },
+    {
+      "author_source": "goemotions/README.md, Data Format; see timing_value.",
+      "field": "timing_unit",
+      "reason": "There is no timing value, so there is no unit."
+    },
+    {
+      "author_source": "goemotions/README.md, Data Format; see timing_value.",
+      "field": "timing_meaning",
+      "reason": "There is no timing value, so there is no meaning to record."
+    }
+  ],
+  "release_date": {
+    "source": "GitHub commit 2adf640a14f11025ae5a9d0ec493b78530d276d3 of google-research/google-research, message: Release of GoEmotions dataset, analysis, and modeling code. Committed 2020-05-01. See the uncertainty collection-period-and-release-date for the later creation date of the storage objects.",
+    "value": "2020-05-01"
+  },
+  "released_subset": null,
+  "required_output_labels": [
+    "emotion labels as marked by individual raters, not verified ground truth",
+    "example_very_unclear is a rater flag and is not the Neutral label"
+  ],
+  "revision": "content_pinned: pending capture in task 14.3",
+  "revision_note": "Revision kind: content_pinned. In the sources read, the three original CSV files are available only as Google Cloud Storage objects (bucket gresearch). The GitHub folder holds a README that links to them and no copy, and the Hugging Face dataset declares Parquet conversions, so no commit hash or Zenodo DOI identifies these files. The Revision will be content-sha256: followed by the SHA-256 of the canonical Snapshot_Manifest of the three files. It identifies a snapshot captured by this project, not an official release or a version published by the dataset authors. The SHA-256 of each file is computed at capture in task 14.3. Generation, MD5 and CRC32C are recorded as additional object identifiers in the object-identifiers uncertainties and are not SHA-256 values.",
+  "screenshots": null,
+  "strata_forbidden": [],
+  "timing": [],
+  "uncertainties": [
+    {
+      "acknowledged": null,
+      "id": "revision-pending",
+      "item": "revision",
+      "text": "The Revision of this dataset is a Content_Pinned_Revision, content-sha256: followed by the SHA-256 of the canonical Snapshot_Manifest of the three files. It cannot be computed before the files are captured, so the revision field holds a pending marker and not a hash. Task 14.3 computes the SHA-256 of each file at capture and writes the Revision to the proposed Pin_File. After the owner approves the Pin_File (task 14.4) this field must be changed to the approved Revision."
+    },
+    {
+      "acknowledged": null,
+      "id": "object-identifiers-1",
+      "item": "revision",
+      "text": "goemotions_1.csv, read from the Google Cloud Storage object metadata on 2026-11-24 with metadata requests only, without downloading the file. Size 14174600 bytes. Generation 1593104334878780. Metageneration 1. MD5 (base64) iANWj5ErJXYwqmI6/WM80A==. CRC32C (base64) nAdq1w==. HTTP ETag 8803568f912b257630aa623afd633cd0, which equals the MD5 in hex. JSON etag CLzw4Y+4neoCEAE=. Created and last updated 2020-06-25T16:58:54Z. MD5 and CRC32C are content checksums published by the host. Generation, metageneration and the JSON etag are version identifiers. None of them is a SHA-256. The SHA-256 is computed at capture in task 14.3."
+    },
+    {
+      "acknowledged": null,
+      "id": "object-identifiers-2",
+      "item": "revision",
+      "text": "goemotions_2.csv, read from the Google Cloud Storage object metadata on 2026-11-24 with metadata requests only, without downloading the file. Size 14173154 bytes. Generation 1593104334401872. Metageneration 1. MD5 (base64) shblr+wi3xOYCfc38NGLZA==. CRC32C (base64) x1Ub/A==. HTTP ETag b216e5afec22df139809f737f0d18b64, which equals the MD5 in hex. JSON etag CNDixI+4neoCEAE=. Created and last updated 2020-06-25T16:58:54Z. MD5 and CRC32C are content checksums published by the host. Generation, metageneration and the JSON etag are version identifiers. None of them is a SHA-256. The SHA-256 is computed at capture in task 14.3."
+    },
+    {
+      "acknowledged": null,
+      "id": "object-identifiers-3",
+      "item": "revision",
+      "text": "goemotions_3.csv, read from the Google Cloud Storage object metadata on 2026-11-24 with metadata requests only, without downloading the file. Size 14395164 bytes. Generation 1593104334999779. Metageneration 1. MD5 (base64) t9lQh/eKVKeGCjXgJyBJ5Q==. CRC32C (base64) 6lQ6Jg==. HTTP ETag b7d95087f78a54a7860a35e0272049e5, which equals the MD5 in hex. JSON etag COOh6Y+4neoCEAE=. Created and last updated 2020-06-25T16:58:54Z. MD5 and CRC32C are content checksums published by the host. Generation, metageneration and the JSON etag are version identifiers. None of them is a SHA-256. The SHA-256 is computed at capture in task 14.3."
+    },
+    {
+      "acknowledged": null,
+      "id": "licence-conflict",
+      "item": "licence_entries",
+      "text": "Three statements differ. (1) The root README of google-research/google-research says: All datasets in this repository are released under the CC BY 4.0 International license ... All source files in this repository are released under the Apache 2.0 license, the text of which can be found in the LICENSE file. Commit 665545a340b14a447969b433a19a72c672c3ad83 added this wording on 2020-07-02. (2) The root LICENSE is the unmodified Apache License 2.0 text and does not mention datasets. (3) The Hugging Face card (revision add492243ff905527e67aeb8b80c082af02207c3) declares license apache-2.0 in its metadata and says: The GitHub repository which houses this dataset has an Apache License 2.0. The card does not say whether apache-2.0 was meant for the data and does not mention the CC BY 4.0 sentence. The GoEmotions README, the full_dataset README and the paper (arXiv v2) state no licence."
+    },
+    {
+      "acknowledged": null,
+      "id": "licence-coverage",
+      "item": "licence_entries",
+      "text": "The CC BY 4.0 sentence covers datasets in this repository. The three CSV files are not files of the repository: the folder goemotions/data/full_dataset holds only a README with wget and gcloud commands, and the files are objects in the gresearch storage bucket. The GoEmotions README presents them as the raw dataset of the release, which supports reading the sentence as covering them, but no source says so. The objects were created on 2020-06-25, a week before the sentence was added (2020-07-02). The object metadata carries no licence or rights field. Open question for the licence approval (task 14.2): which licence, CC BY 4.0 or Apache-2.0, applies to the three files hosted in the storage bucket, and who is the licensor."
+    },
+    {
+      "acknowledged": null,
+      "id": "reddit-comment-rights",
+      "item": "licence_entries",
+      "text": "The comments, subreddit names and comment identifiers originate from Reddit users, and the Hugging Face card says the dataset includes the original usernames of those users. None of the licence statements above addresses the rights of the original comment authors or Reddit's terms. This is a separate open question. The fact that no comment text is committed to the repository does not resolve the licence entry. The author column is dropped for privacy, which is not a licensing decision."
+    },
+    {
+      "acknowledged": null,
+      "id": "no-annotation-id",
+      "item": "original_record_id",
+      "text": "The README documents no annotation-level ID. It describes id as 'The unique id of the comment' and each row as one rater's annotation of one example, so a comment appears once per rating. original_record_id therefore uses the loader's flat-file convention, the Canonical_Path of the file, a hash sign and the 1-based data-record number with the header not counted. That ID is valid only within one Revision. The pair of id and rater_id is not used as the row ID. Whether the pair is unique is not documented and is not assumed. goemotions.rater_comment_pairs_unique counts repeated pairs in the Shared_Table when the real files are loaded (tasks 14.6 and 14.7)."
+    },
+    {
+      "acknowledged": null,
+      "id": "key-only-shared-rows",
+      "item": "shared_table",
+      "text": "A rating has no single answer column, so by default the loader would write no Shared_Table row. The mapping uses the generic Key_Only_Shared_Rows opt-in for the group main, based on the README (Data Format): Each row represents a single rater's annotation for a single example. Each rating gives one Shared_Table row with rater_id as the worker ID, the comment id as the task ID and the flat-file record ID. No emotion is used as the label value. The 28 emotion columns, neutral included, are in the linked table emotion_labels and example_very_unclear in unclear_flag, both joined by the record ID. goemotions.rater_comment_pairs_unique counts repeated pairs of comment ID and worker ID through the Shared_Table. Its result on the real files is not known before tasks 14.6 and 14.7."
+    },
+    {
+      "acknowledged": null,
+      "id": "rater-id-meaning",
+      "item": "worker_id_basis",
+      "text": "The README describes rater_id as 'The unique id of the annotator' and the Hugging Face card repeats it. No source says whether it is a platform worker ID or a pseudonym assigned by the authors, whether it is the same person across the three files, or how many distinct values exist. The paper reports no count of raters. The ID is classified unknown, so the hash-only route applies. The number of distinct raters is read from the files at tasks 14.6 and 14.7."
+    },
+    {
+      "acknowledged": null,
+      "id": "created-utc-meaning",
+      "item": "content_time",
+      "text": "The README and the Hugging Face card describe created_utc as 'The timestamp of the comment'. The column name suggests the creation time of the Reddit comment, but no source states the epoch, the unit or the timezone, and none says explicitly that it is not an annotation time. The project treats it as content time of the comment: it is kept as content_time in a linked table and never as a duration, an annotation timestamp or a stratum. The Hugging Face raw schema stores it as float32, which is a conversion and not evidence for the CSV cell text. The cell text is kept unchanged."
+    },
+    {
+      "acknowledged": null,
+      "id": "unclear-wording-difference",
+      "item": "example_very_unclear",
+      "text": "The README says example_very_unclear records whether the annotator marked the example as very unclear or difficult to label, and adds 'in this case they did not choose any emotion labels'. The paper (Section 3.3) says a checkbox let raters indicate that an example was particularly difficult to label, 'in which case they could select no emotions'. The README states that no emotion was chosen, and the paper states that none could be chosen. The two wordings are not reconciled here. Whether any row has the flag together with an emotion is read from the data at tasks 14.6 and 14.7. The cell encoding of the flag is not documented."
+    },
+    {
+      "acknowledged": null,
+      "id": "neutral-and-empty-rows",
+      "item": "neutral",
+      "text": "The paper (Section 3.3) says raters who were not certain about any emotion being expressed were asked to select Neutral, so Neutral is a label chosen by the rater. It is not the unclear checkbox, and an all-zero emotion row is not read as Neutral. The README says the raw files include all annotations, while the paper says: We removed all examples for which no emotion was selected. Whether rows with no emotion and no neutral exist is read from the data at tasks 14.6 and 14.7."
+    },
+    {
+      "acknowledged": null,
+      "id": "emotion-value-meaning",
+      "item": "emotion_labels",
+      "text": "The README says the emotion columns hold binary labels (0 or 1) and does not state which value means that the rater selected the emotion. The paper describes raters selecting emotions. The project reads 1 as selected and 0 as not selected and does not recode. The values present are read from the data at tasks 14.6 and 14.7."
+    },
+    {
+      "acknowledged": null,
+      "id": "no-annotation-time",
+      "item": "timing",
+      "text": "No source documents an annotation-time, duration or submission-time field for the raw files, and the header of each file holds no column that a source describes as one. Nothing is loaded as a timing value. created_utc is the time of the comment (see created-utc-meaning)."
+    },
+    {
+      "acknowledged": null,
+      "id": "text-masking",
+      "item": "text",
+      "text": "The README says the text column holds comments with masked tokens. The paper says person names are masked with a [NAME] token and religion terms with a [RELIGION] token, and that raters viewed unmasked comments (Section 3.1). The Model_Input therefore differs from what the raters saw."
+    },
+    {
+      "acknowledged": null,
+      "id": "header-schema",
+      "item": "column_list",
+      "text": "The header record of goemotions_1.csv, goemotions_2.csv and goemotions_3.csv was read on 2026-11-24 without reading any data row. All three hold the same 37 names in the same order: text, id, author, subreddit, link_id, parent_id, created_utc, rater_id, example_very_unclear, the 27 emotion names in the README order (admiration to surprise) and neutral. The order equals the Hugging Face raw schema. The README lists the nine non-emotion columns and says each emotion category has a separate binary column. It does not name neutral as a category, and the header has it. The Hugging Face raw config is a Parquet conversion with different value types, so it is not evidence for the CSV cells."
+    },
+    {
+      "acknowledged": null,
+      "id": "collection-period-and-release-date",
+      "item": "collection_period",
+      "text": "No source read gives the period in which the ratings were collected. The release date is the date of GitHub commit 2adf640a14f11025ae5a9d0ec493b78530d276d3, whose message is: Release of GoEmotions dataset, analysis, and modeling code. The three CSV files were created as Google Cloud Storage objects at 2020-06-25T16:58:54Z. Commit 9de4ceb385e3d6d2eb30cf06f23bf4df374f2b7d (Move large folders to Google Cloud Storage and update READMEs) was made on the same day at 22:03:46Z."
+    },
+    {
+      "acknowledged": null,
+      "id": "sources-not-read",
+      "item": "instructions",
+      "text": "Not read for this record: the GoEmotions Model Card PDF that the README names for considerations and limitations, the full text of the emotion definitions in Appendix A of the paper, and the example texts that the paper says raters saw for each emotion."
+    }
+  ],
+  "worker_id_basis": {
+    "author_source": "goemotions/README.md, Data Format, column rater_id: The unique id of the annotator. The Hugging Face card, section Data Fields, repeats the wording.",
+    "committed_route_justification": null,
+    "id_classification": "unknown",
+    "licence_entry": "goemotions-raw-csv",
+    "location": "goemotions/README.md, section Data Format; Hugging Face card go_emotions, section Data Fields",
+    "owner_approval": null,
+    "route": "hash_only"
+  }
+}

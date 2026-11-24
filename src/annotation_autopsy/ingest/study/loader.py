@@ -12,9 +12,14 @@ and count, with nothing written; (4) tables written, one atomic file each. A fai
 
 Routing rules written for this loader (the design leaves them open):
 
-* A mapping group is one Scope_Decision group. A group yields Shared_Table rows only when it has
-  a ``shared.*`` target other than ``shared.worker_id`` and ``shared.task_id``; those two alone
-  serve as the key of research-only rows (annotator table) or of a task-grain linked table.
+* A mapping group is one Scope_Decision group. By default a group yields Shared_Table rows only when
+  it has a ``shared.*`` target other than ``shared.worker_id`` and ``shared.task_id``; those two alone
+  serve as the key of research-only rows (annotator table) or of a task-grain linked table. The one
+  exception is the explicit ``### Shared rows`` opt-in of the group (``GroupMapping.shared_rows``): a
+  group that maps both keys and nothing else then yields exactly one Shared_Table row per source
+  record, with the keys, the record ID and no other value. The opt-in is refused, never ignored, for
+  a model group, a group with a Judgement_List, a group without both keys and a group that already
+  maps another shared field. A group without the opt-in is loaded exactly as before.
 * A group with ``model_eval.*`` or ``model_expl.*`` targets has no ``shared.*`` target at all.
 * ``model_expl.task_comment`` is tied to the task; ``model_expl.response_<ref>`` is tied to the
   response ``<ref>``. Any other explanation target is refused.
@@ -53,6 +58,7 @@ from annotation_autopsy.ingest.study.field_mapping import (
     check_columns,
     element_parts,
     model_input_key,
+    shared_rows_problems,
 )
 from annotation_autopsy.ingest.study.paths import StudyPaths
 from annotation_autopsy.ingest.study.pinning import raw_root
@@ -214,6 +220,8 @@ class _Group:
     parent_columns: tuple[MappedColumn, ...] = ()
     element_columns: tuple[MappedColumn, ...] = ()
     id_column: MappedColumn | None = None
+    key_only_rows: bool = False
+    """The group opted in to one key-only Shared_Table row per source record (``### Shared rows``)."""
 
 
 @dataclass(frozen=True)
@@ -324,6 +332,7 @@ def _build_group(
     files: Sequence[ScopeFile],
     record: DatasetRecord,
     judgement: JudgementList | None = None,
+    key_only_rows: bool = False,
 ) -> _Group:
     id_column = _element_id_column(columns, judgement)
     shared: dict[str, MappedColumn] = {}
@@ -366,13 +375,13 @@ def _build_group(
         raise _fail(f"group {group_id}: a model evaluation group cannot have shared.* targets")
     if research and "worker_id" not in shared:
         raise _fail(f"group {group_id}: research-only columns need a shared.worker_id column to key them")
-    makes_shared = any(name not in KEY_ONLY_FIELDS for name in shared)
+    makes_shared = key_only_rows or any(name not in KEY_ONLY_FIELDS for name in shared)
     parents = tuple(c for c in columns if judgement is not None and element_parts(c.source_column) is None)
     elements = tuple(c for c in columns if judgement is not None and element_parts(c.source_column) is not None)
     return _Group(
         group_id, tuple(files), tuple(columns), shared,
         {t: tuple(c) for t, c in linked.items()}, evals, tuple(expls), inputs, tuple(research),
-        makes_shared, units, judgement, parents, elements, id_column,
+        makes_shared, units, judgement, parents, elements, id_column, key_only_rows,
     )
 
 
@@ -434,7 +443,14 @@ def _build_plan(mapping: StudyMapping, scope: ScopeDecision, record: DatasetReco
         files = [f for f in collected if f.group == group_id]
         if not files:
             raise _fail(f"mapping group {group_id!r} has no collected tabular file in the Scope_Decision")
-        groups.append(_build_group(group_id, mapped.columns, files, record, mapped.judgement_list))
+        if mapped.shared_rows is not None:
+            # The opt-in is refused, never ignored, before anything is read or written (a mapping built in code
+            # reaches the same rules as a parsed file).
+            refused = shared_rows_problems(group_id, mapped.columns, mapped.judgement_list, mapped.shared_rows)
+            if refused:
+                raise _fail("; ".join(refused))
+        groups.append(_build_group(group_id, mapped.columns, files, record, mapped.judgement_list,
+                                   mapped.shared_rows is not None))
     linked = _linked_schema(mapping, groups)
     for group in groups:
         for table, mapped_columns in group.linked.items():
@@ -1076,6 +1092,9 @@ def _checks_document(
     if stats.judgement is not None:  # the two keys exist only for a dataset with a Judgement_List (R9.12, R9.15)
         document["annotation_id_basis"] = stats.judgement.basis
         document["judgement_counts"] = dict(stats.judgement.counts)
+    enabled = sorted(g.group_id for g in plan.groups if g.key_only_rows)
+    if enabled:  # written only when a group opted in, so every other dataset keeps its bytes (R9.15)
+        document["key_only_shared_rows"] = enabled
     return document
 
 

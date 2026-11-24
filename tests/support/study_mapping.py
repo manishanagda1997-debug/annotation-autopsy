@@ -14,6 +14,10 @@ from annotation_autopsy.ingest.study.field_mapping import (
     JUDGEMENT_COLUMNS,
     JUDGEMENT_HEADING,
     MAPPING_COLUMNS,
+    SHARED_ROWS_COLUMNS,
+    SHARED_ROWS_HEADING,
+    SHARED_ROWS_KEY,
+    SHARED_ROWS_VALUE,
     TABLES_COLUMNS,
     TABLES_HEADING,
     TITLE_PREFIX,
@@ -22,6 +26,7 @@ from annotation_autopsy.ingest.study.field_mapping import (
     JudgementList,
     LinkedTableSpec,
     MappedColumn,
+    SharedRows,
     StudyMapping,
     codes_cell,
     parse_study_mapping,
@@ -69,10 +74,11 @@ def make_mapping(
     group_id: str = "main",
     tables: Iterable[LinkedTableSpec] = (),
     judgement_list: JudgementList | None = None,
+    shared_rows: SharedRows | None = None,
 ) -> StudyMapping:
     return StudyMapping(
         dataset_id,
-        {group_id: GroupMapping(group_id, tuple(columns), judgement_list)},
+        {group_id: GroupMapping(group_id, tuple(columns), judgement_list, shared_rows)},
         {t.name: t for t in tables},
     )
 
@@ -132,6 +138,21 @@ def judgement_lines(judgement: JudgementList) -> list[str]:
     return [JUDGEMENT_HEADING, "", _row(JUDGEMENT_COLUMNS), _row("---" for _ in JUDGEMENT_COLUMNS), *[_row(r) for r in rows], ""]
 
 
+def shared_rows_table(rows: Iterable[Iterable[str]]) -> list[str]:
+    """A ``### Shared rows`` sub-section holding exactly the given rows, unvalidated (for refusal tests)."""
+    return [SHARED_ROWS_HEADING, "", _row(SHARED_ROWS_COLUMNS), _row("---" for _ in SHARED_ROWS_COLUMNS),
+            *[_row(r) for r in rows], ""]
+
+
+def shared_rows_lines(shared_rows: SharedRows) -> list[str]:
+    """The ``### Shared rows`` sub-section of an enabled opt-in: heading, blank line, the one-row key table."""
+    row = [SHARED_ROWS_KEY, SHARED_ROWS_VALUE, shared_rows.author_source, shared_rows.location]
+    for cell in row:
+        if any(ch in cell for ch in "|\r\n") or cell != cell.strip():
+            raise ValueError(f"cell {cell!r} cannot be written to a mapping table")
+    return shared_rows_table([row])
+
+
 def render_mapping(mapping: StudyMapping) -> str:
     lines = [f"{TITLE_PREFIX}{mapping.dataset_id}", ""]
     for group in mapping.groups.values():
@@ -140,6 +161,8 @@ def render_mapping(mapping: StudyMapping) -> str:
         lines.append("")
         if group.judgement_list is not None:
             lines += judgement_lines(group.judgement_list)
+        if group.shared_rows is not None:  # written only when the opt-in is set, so other mappings render as before
+            lines += shared_rows_lines(group.shared_rows)
     lines += [TABLES_HEADING, "", _row(TABLES_COLUMNS), _row("---" for _ in TABLES_COLUMNS)]
     lines += [_row([t.name, t.grain]) for t in mapping.linked_tables.values()]
     return "\n".join(lines) + "\n"

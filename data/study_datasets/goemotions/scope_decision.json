@@ -1,0 +1,50 @@
+{
+  "allowed_redirect_hosts": [],
+  "audio_policy": null,
+  "files": [
+    {
+      "approval": null,
+      "approval_required_for_download": false,
+      "delimiter": ",",
+      "format": "csv",
+      "group": "main",
+      "licence_entries": [
+        "goemotions-raw-csv"
+      ],
+      "model_id": null,
+      "path": "goemotions_1.csv",
+      "reason": null,
+      "role": "collect"
+    },
+    {
+      "approval": null,
+      "approval_required_for_download": false,
+      "delimiter": ",",
+      "format": "csv",
+      "group": "main",
+      "licence_entries": [
+        "goemotions-raw-csv"
+      ],
+      "model_id": null,
+      "path": "goemotions_2.csv",
+      "reason": null,
+      "role": "collect"
+    },
+    {
+      "approval": null,
+      "approval_required_for_download": false,
+      "delimiter": ",",
+      "format": "csv",
+      "group": "main",
+      "licence_entries": [
+        "goemotions-raw-csv"
+      ],
+      "model_id": null,
+      "path": "goemotions_3.csv",
+      "reason": null,
+      "role": "collect"
+    }
+  ],
+  "scope_version": "scope-v1",
+  "source_type": "google_cloud_storage"
+}

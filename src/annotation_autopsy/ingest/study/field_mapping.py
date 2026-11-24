@@ -54,6 +54,12 @@ JUDGEMENT_COLUMNS: tuple[str, ...] = ("key", "value", "author_source", "location
 JUDGEMENT_VALUE_KEYS: tuple[str, ...] = ("list_field", "task_id_field", "element_id_field")
 JUDGEMENT_ALLOW_KEYS: tuple[str, ...] = ("allow_missing", "allow_null", "allow_non_list")
 JUDGEMENT_KEYS: tuple[str, ...] = (*JUDGEMENT_VALUE_KEYS, *JUDGEMENT_ALLOW_KEYS)
+# Optional opt-in of a group: one Shared_Table row per source record although the group maps no shared field
+# besides the worker ID and the task ID (design C4, C5). Off unless the sub-section is present.
+SHARED_ROWS_HEADING = "### Shared rows"
+SHARED_ROWS_COLUMNS: tuple[str, ...] = JUDGEMENT_COLUMNS
+SHARED_ROWS_KEY = "key_only_shared_rows"
+SHARED_ROWS_VALUE = "true"
 ORIGINAL_RECORD_ID_TARGET = "shared.original_record_id"
 TASK_ID_TARGET = "shared.task_id"
 WORKER_ID_TARGET = "shared.worker_id"
@@ -117,10 +123,23 @@ class JudgementList:
 
 
 @dataclass(frozen=True)
+class SharedRows:
+    """Opt-in of a group (``### Shared rows``): write one Shared_Table row per source record with only the keys.
+
+    Without it, a group whose only shared targets are ``shared.worker_id`` and ``shared.task_id`` writes no
+    Shared_Table row. The opt-in names the source that says each source record is one individual judgement.
+    """
+
+    author_source: str
+    location: str
+
+
+@dataclass(frozen=True)
 class GroupMapping:
     group_id: str
     columns: tuple[MappedColumn, ...]
     judgement_list: JudgementList | None = None
+    shared_rows: SharedRows | None = None
 
 
 @dataclass(frozen=True)
@@ -420,6 +439,67 @@ def _element_problems(group_id: str, columns: Sequence[MappedColumn], judgement:
     return problems
 
 
+def _shared_rows_from_rows(where: str, rows: Sequence[Sequence[str]], problems: list[str]) -> SharedRows | None:
+    """Build a SharedRows from the ``### Shared rows`` table rows; None (with problems added) when a row is wrong."""
+    start = len(problems)
+    if len(rows) != 1:
+        problems.append(f"{where}: Shared rows has {len(rows)} rows; it needs exactly one row with the key {SHARED_ROWS_KEY!r}")
+        return None
+    key, value, author_source, location = rows[0]
+    if key != SHARED_ROWS_KEY:
+        problems.append(f"{where}: Shared rows has an unknown key {key!r}; the only key is {SHARED_ROWS_KEY!r}")
+    if value != SHARED_ROWS_VALUE:
+        problems.append(
+            f"{where}: Shared rows value must be exactly {SHARED_ROWS_VALUE!r}; leave the sub-section out to keep the default"
+        )
+    if not author_source.strip() or not location.strip():
+        problems.append(f"{where}: Shared rows needs both an author_source and a location")
+    if len(problems) > start:
+        return None
+    return SharedRows(author_source, location)
+
+
+def shared_rows_problems(
+    group_id: str,
+    columns: Sequence[MappedColumn],
+    judgement: JudgementList | None,
+    shared_rows: SharedRows,
+) -> list[str]:
+    """Rules of the ``### Shared rows`` opt-in for one group. Names the group and the fields only.
+
+    The parser and the loader both call this, so a mapping built in code is refused in the same way. An empty
+    list means the opt-in is supported for this group.
+    """
+    where = f"Group {group_id}"
+    problems: list[str] = []
+    if not shared_rows.author_source.strip() or not shared_rows.location.strip():
+        problems.append(f"{where}: Shared rows needs both an author_source and a location")
+    for name, target in (("worker ID", WORKER_ID_TARGET), ("task ID", TASK_ID_TARGET)):
+        mapped = [c for c in columns if c.target == target]
+        if not mapped:
+            problems.append(f"{where}: Shared rows needs a column with target {target} (the {name}); the group has none")
+        elif len(mapped) > 1:
+            problems.append(f"{where}: Shared rows needs exactly one column with target {target}; the group has {len(mapped)}")
+        else:
+            (column,) = mapped
+            if column.field_class != "shared" or column.derived:
+                problems.append(f"{where}: column {column.source_column!r} with target {target} must be class shared and not derived")
+    if group_id == MODEL_EVALUATION_GROUP_ID or any(target_kind(c.target) in MODEL_TARGET_KINDS for c in columns):
+        problems.append(f"{where}: Shared rows is refused for a model-evaluation group")
+    if judgement is not None:
+        problems.append(f"{where}: Shared rows cannot be combined with a Judgement list")
+    others = [
+        c for c in columns
+        if target_kind(c.target) == "shared" and c.target not in (WORKER_ID_TARGET, TASK_ID_TARGET)
+    ]
+    if others:
+        problems.append(
+            f"{where}: Shared rows has no effect because the group already maps {', '.join(sorted(c.target for c in others))}; "
+            "remove the Shared rows sub-section"
+        )
+    return problems
+
+
 def parse_study_mapping(text: str) -> StudyMapping:
     """Parse and validate mapping text. Raises StudyMappingError with every problem found."""
     problems: list[str] = []
@@ -430,10 +510,13 @@ def parse_study_mapping(text: str) -> StudyMapping:
     group_rows: dict[str, list[list[str]]] = {}
     judgement_rows: dict[str, list[list[str]]] = {}
     judgement_read: set[str] = set()
+    shared_rows_rows: dict[str, list[list[str]]] = {}
+    shared_rows_read: set[str] = set()
     table_rows: list[list[str]] | None = None
     section: str | None = None
     seen_table = False
     in_judgement = False
+    in_shared = False
     index = 0
     while index < len(lines):
         line = lines[index]
@@ -442,6 +525,7 @@ def parse_study_mapping(text: str) -> StudyMapping:
             index += 1
         elif line.startswith("### "):
             in_judgement = False
+            in_shared = False
             if line.strip() == JUDGEMENT_HEADING:
                 if section is None or section == TABLES_HEADING:
                     problems.append(f"line {index + 1}: '{JUDGEMENT_HEADING}' outside a group section")
@@ -450,10 +534,19 @@ def parse_study_mapping(text: str) -> StudyMapping:
                 else:
                     in_judgement = True
                     judgement_rows[section] = []
+            elif line.strip() == SHARED_ROWS_HEADING:
+                if section is None or section == TABLES_HEADING:
+                    problems.append(f"line {index + 1}: '{SHARED_ROWS_HEADING}' outside a group section")
+                elif section in shared_rows_rows:
+                    problems.append(f"Group {section}: '{SHARED_ROWS_HEADING}' appears twice")
+                else:
+                    in_shared = True
+                    shared_rows_rows[section] = []
             index += 1
         elif line.startswith("## "):
             seen_table = False
             in_judgement = False
+            in_shared = False
             if line.startswith(GROUP_PREFIX):
                 section = line[len(GROUP_PREFIX):].strip()
                 if not section:
@@ -484,6 +577,16 @@ def parse_study_mapping(text: str) -> StudyMapping:
                     judgement_read.add(section)
                     data, index = _read_table(lines, index, JUDGEMENT_COLUMNS, f"{section} Judgement list", problems)
                     judgement_rows[section] = data
+            elif in_shared and _table_header(lines[index]) != MAPPING_COLUMNS:
+                # Same reading as the Judgement list: a table under the heading that is not the column table.
+                if section in shared_rows_read:
+                    problems.append(f"{section}: more than one table in the Shared rows sub-section")
+                    while index < len(lines) and lines[index].lstrip().startswith("|"):
+                        index += 1
+                else:
+                    shared_rows_read.add(section)
+                    data, index = _read_table(lines, index, SHARED_ROWS_COLUMNS, f"{section} Shared rows", problems)
+                    shared_rows_rows[section] = data
             elif seen_table:
                 problems.append(f"{section}: more than one table in a section")
                 while index < len(lines) and lines[index].lstrip().startswith("|"):
@@ -536,7 +639,13 @@ def parse_study_mapping(text: str) -> StudyMapping:
                 problems.extend(_declaration_problems(group_id, columns, judgement))
         if judgement is not None:  # a group without a declaration is read as before (R5.17)
             problems.extend(_element_problems(group_id, columns, judgement))
-        groups[group_id] = GroupMapping(group_id, tuple(columns), judgement)
+        # The Shared rows opt-in is read the same way: absent means off, and any wrong row is refused, never ignored.
+        shared_rows: SharedRows | None = None
+        if group_id in shared_rows_rows:
+            shared_rows = _shared_rows_from_rows(f"Group {group_id}", shared_rows_rows[group_id], problems)
+            if shared_rows is not None:
+                problems.extend(shared_rows_problems(group_id, columns, judgement, shared_rows))
+        groups[group_id] = GroupMapping(group_id, tuple(columns), judgement, shared_rows)
     problems.extend(_duplicate_model_input_fields(groups))
     if problems:
         raise StudyMappingError(problems)
