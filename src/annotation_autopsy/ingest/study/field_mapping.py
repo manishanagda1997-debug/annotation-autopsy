@@ -60,6 +60,16 @@ SHARED_ROWS_HEADING = "### Shared rows"
 SHARED_ROWS_COLUMNS: tuple[str, ...] = JUDGEMENT_COLUMNS
 SHARED_ROWS_KEY = "key_only_shared_rows"
 SHARED_ROWS_VALUE = "true"
+# Optional record rules of a group (``### Records``): a headerless file layout with declared column positions, and the
+# shared keys every record must carry (R8.4). Off unless the sub-section is present; no header is ever detected.
+RECORDS_HEADING = "### Records"
+RECORDS_COLUMNS: tuple[str, ...] = JUDGEMENT_COLUMNS
+RECORDS_HEADER_KEY = "header_row"
+RECORDS_HEADER_ABSENT = "absent"
+RECORDS_LINKS_KEY = "required_links"
+RECORDS_POSITION_PREFIX = "position."
+REQUIRED_LINK_NAMES: tuple[str, ...] = ("task_id", "worker_id")
+_POSITION_KEY = re.compile(r"^position\.([1-9][0-9]*)$")
 ORIGINAL_RECORD_ID_TARGET = "shared.original_record_id"
 TASK_ID_TARGET = "shared.task_id"
 WORKER_ID_TARGET = "shared.worker_id"
@@ -135,11 +145,32 @@ class SharedRows:
 
 
 @dataclass(frozen=True)
+class RecordRules:
+    """Record rules of a group (``### Records``).
+
+    ``positions`` names the source column at each position of a file without a header, in file order; it is empty
+    when the files have a header. ``required_links`` holds the names of REQUIRED_LINK_NAMES that every record must
+    carry, in that order. ``header_source`` and ``links_source`` hold the Author_Source and location of the two
+    declarations, or None when the declaration is absent.
+    """
+
+    positions: tuple[str, ...] = ()
+    required_links: tuple[str, ...] = ()
+    header_source: AllowedCase | None = None
+    links_source: AllowedCase | None = None
+
+    @property
+    def header_absent(self) -> bool:
+        return bool(self.positions)
+
+
+@dataclass(frozen=True)
 class GroupMapping:
     group_id: str
     columns: tuple[MappedColumn, ...]
     judgement_list: JudgementList | None = None
     shared_rows: SharedRows | None = None
+    records: RecordRules | None = None
 
 
 @dataclass(frozen=True)
@@ -500,6 +531,133 @@ def shared_rows_problems(
     return problems
 
 
+def _records_by_key(where: str, rows: Sequence[Sequence[str]], problems: list[str]) -> dict[str, Sequence[str]]:
+    """The ``### Records`` rows by key; unknown and repeated keys are problems."""
+    by_key: dict[str, Sequence[str]] = {}
+    if not rows:
+        problems.append(f"{where}: Records has no row")
+    for row in rows:
+        key = row[0]
+        if key not in (RECORDS_HEADER_KEY, RECORDS_LINKS_KEY) and _POSITION_KEY.match(key) is None:
+            problems.append(f"{where}: Records has an unknown key {key!r}")
+        elif key in by_key:
+            problems.append(f"{where}: Records key {key!r} appears twice")
+        else:
+            by_key[key] = row
+    return by_key
+
+
+def _records_source(where: str, row: Sequence[str] | None, problems: list[str]) -> AllowedCase | None:
+    """The Author_Source and location of a declaration row; both are required."""
+    if row is None:
+        return None
+    if not row[2].strip() or not row[3].strip():
+        problems.append(f"{where}: Records key {row[0]!r} needs both an author_source and a location")
+        return None
+    return AllowedCase(row[2], row[3])
+
+
+def _records_positions(where: str, by_key: Mapping[str, Sequence[str]], problems: list[str]) -> tuple[str, ...]:
+    """Source columns in position order. Positions run 1 to N without a gap and take a value only."""
+    numbered: dict[int, Sequence[str]] = {}
+    for key, row in by_key.items():
+        match = _POSITION_KEY.match(key)
+        if match is not None:
+            numbered[int(match.group(1))] = row
+    if sorted(numbered) != list(range(1, len(numbered) + 1)):
+        problems.append(f"{where}: Records positions must run from 1 to {len(numbered)} without a gap")
+    for number, row in sorted(numbered.items()):
+        if not row[1].strip():
+            problems.append(f"{where}: Records key 'position.{number}' needs a source column as its value")
+        if row[2] or row[3]:
+            problems.append(f"{where}: Records key 'position.{number}' takes a value only; author_source and location must be empty")
+    return tuple(numbered[n][1] for n in sorted(numbered))
+
+
+def _records_links(where: str, row: Sequence[str] | None, problems: list[str]) -> tuple[str, ...]:
+    """The required links of the ``required_links`` row: a space-separated set of REQUIRED_LINK_NAMES."""
+    if row is None:
+        return ()
+    tokens = row[1].split(" ")
+    unknown = [t for t in tokens if t not in REQUIRED_LINK_NAMES]
+    if unknown or len(set(tokens)) != len(tokens):
+        problems.append(
+            f"{where}: Records required_links must be a space-separated set of {', '.join(REQUIRED_LINK_NAMES)}, got {row[1]!r}"
+        )
+    return tuple(n for n in REQUIRED_LINK_NAMES if n in tokens)
+
+
+def _records_from_rows(where: str, rows: Sequence[Sequence[str]], problems: list[str]) -> RecordRules | None:
+    """Build RecordRules from the ``### Records`` table rows; None (with problems added) when a row is wrong."""
+    start = len(problems)
+    by_key = _records_by_key(where, rows, problems)
+    header = by_key.get(RECORDS_HEADER_KEY)
+    if header is not None and header[1] != RECORDS_HEADER_ABSENT:
+        problems.append(f"{where}: Records header_row must be exactly {RECORDS_HEADER_ABSENT!r}; a header row is the default")
+    rules = RecordRules(
+        positions=_records_positions(where, by_key, problems),
+        required_links=_records_links(where, by_key.get(RECORDS_LINKS_KEY), problems),
+        header_source=_records_source(where, header, problems),
+        links_source=_records_source(where, by_key.get(RECORDS_LINKS_KEY), problems),
+    )
+    if header is not None and not rules.positions:
+        problems.append(f"{where}: Records header_row absent needs one position row per column")
+    return None if len(problems) > start else rules
+
+
+def _position_problems(where: str, columns: Sequence[MappedColumn], positions: Sequence[str]) -> list[str]:
+    names = [c.source_column for c in columns]
+    problems = [f"{where}: Records position names {p!r}, which is not a column of the group" for p in positions if p not in names]
+    problems += [f"{where}: column {n!r} has no Records position" for n in names if n not in positions]
+    if len(set(positions)) != len(positions):
+        problems.append(f"{where}: Records gives one column more than one position")
+    problems += [f"{where}: element column {n!r} cannot be read from a headerless file" for n in names if element_parts(n)]
+    return problems
+
+
+def _link_problems(where: str, columns: Sequence[MappedColumn], links: Sequence[str]) -> list[str]:
+    problems: list[str] = []
+    for link in links:
+        target = f"shared.{link}"
+        mapped = [c for c in columns if c.target == target]
+        if len(mapped) != 1:
+            problems.append(f"{where}: required link {link} needs exactly one column with target {target}; the group has {len(mapped)}")
+        elif mapped[0].field_class != "shared" or mapped[0].derived:
+            problems.append(f"{where}: column {mapped[0].source_column!r} with target {target} must be class shared and not derived")
+    return problems
+
+
+def records_problems(
+    group_id: str,
+    columns: Sequence[MappedColumn],
+    judgement: JudgementList | None,
+    rules: RecordRules,
+) -> list[str]:
+    """Rules of the ``### Records`` sub-section for one group. Names the group and the fields only.
+
+    The parser and the loader both call this, so a mapping built in code is refused in the same way. An empty
+    list means the rules are supported for this group.
+    """
+    where = f"Group {group_id}"
+    problems: list[str] = []
+    if not rules.positions and not rules.required_links:
+        problems.append(f"{where}: Records declares neither a headerless layout nor a required link")
+    if bool(rules.positions) != (rules.header_source is not None):
+        problems.append(f"{where}: Records positions need header_row absent with an author_source and a location")
+    if bool(rules.required_links) != (rules.links_source is not None):
+        problems.append(f"{where}: Records required_links needs an author_source and a location")
+    if [n for n in REQUIRED_LINK_NAMES if n in rules.required_links] != list(rules.required_links):
+        problems.append(f"{where}: Records required_links must be a set of {', '.join(REQUIRED_LINK_NAMES)} in that order")
+    if rules.positions:
+        problems += _position_problems(where, columns, rules.positions)
+    problems += _link_problems(where, columns, rules.required_links)
+    if group_id == MODEL_EVALUATION_GROUP_ID or any(target_kind(c.target) in MODEL_TARGET_KINDS for c in columns):
+        problems.append(f"{where}: Records is refused for a model-evaluation group")
+    if judgement is not None:
+        problems.append(f"{where}: Records cannot be combined with a Judgement list")
+    return problems
+
+
 def parse_study_mapping(text: str) -> StudyMapping:
     """Parse and validate mapping text. Raises StudyMappingError with every problem found."""
     problems: list[str] = []
@@ -512,11 +670,14 @@ def parse_study_mapping(text: str) -> StudyMapping:
     judgement_read: set[str] = set()
     shared_rows_rows: dict[str, list[list[str]]] = {}
     shared_rows_read: set[str] = set()
+    records_rows: dict[str, list[list[str]]] = {}
+    records_read: set[str] = set()
     table_rows: list[list[str]] | None = None
     section: str | None = None
     seen_table = False
     in_judgement = False
     in_shared = False
+    in_records = False
     index = 0
     while index < len(lines):
         line = lines[index]
@@ -526,6 +687,7 @@ def parse_study_mapping(text: str) -> StudyMapping:
         elif line.startswith("### "):
             in_judgement = False
             in_shared = False
+            in_records = False
             if line.strip() == JUDGEMENT_HEADING:
                 if section is None or section == TABLES_HEADING:
                     problems.append(f"line {index + 1}: '{JUDGEMENT_HEADING}' outside a group section")
@@ -542,11 +704,20 @@ def parse_study_mapping(text: str) -> StudyMapping:
                 else:
                     in_shared = True
                     shared_rows_rows[section] = []
+            elif line.strip() == RECORDS_HEADING:
+                if section is None or section == TABLES_HEADING:
+                    problems.append(f"line {index + 1}: '{RECORDS_HEADING}' outside a group section")
+                elif section in records_rows:
+                    problems.append(f"Group {section}: '{RECORDS_HEADING}' appears twice")
+                else:
+                    in_records = True
+                    records_rows[section] = []
             index += 1
         elif line.startswith("## "):
             seen_table = False
             in_judgement = False
             in_shared = False
+            in_records = False
             if line.startswith(GROUP_PREFIX):
                 section = line[len(GROUP_PREFIX):].strip()
                 if not section:
@@ -587,6 +758,16 @@ def parse_study_mapping(text: str) -> StudyMapping:
                     shared_rows_read.add(section)
                     data, index = _read_table(lines, index, SHARED_ROWS_COLUMNS, f"{section} Shared rows", problems)
                     shared_rows_rows[section] = data
+            elif in_records and _table_header(lines[index]) != MAPPING_COLUMNS:
+                # Same reading as the Shared rows: a table under the heading that is not the column table.
+                if section in records_read:
+                    problems.append(f"{section}: more than one table in the Records sub-section")
+                    while index < len(lines) and lines[index].lstrip().startswith("|"):
+                        index += 1
+                else:
+                    records_read.add(section)
+                    data, index = _read_table(lines, index, RECORDS_COLUMNS, f"{section} Records", problems)
+                    records_rows[section] = data
             elif seen_table:
                 problems.append(f"{section}: more than one table in a section")
                 while index < len(lines) and lines[index].lstrip().startswith("|"):
@@ -645,7 +826,13 @@ def parse_study_mapping(text: str) -> StudyMapping:
             shared_rows = _shared_rows_from_rows(f"Group {group_id}", shared_rows_rows[group_id], problems)
             if shared_rows is not None:
                 problems.extend(shared_rows_problems(group_id, columns, judgement, shared_rows))
-        groups[group_id] = GroupMapping(group_id, tuple(columns), judgement, shared_rows)
+        # The Records sub-section is read the same way: absent means the file has a header and no link is required.
+        records: RecordRules | None = None
+        if group_id in records_rows:
+            records = _records_from_rows(f"Group {group_id}", records_rows[group_id], problems)
+            if records is not None:
+                problems.extend(records_problems(group_id, columns, judgement, records))
+        groups[group_id] = GroupMapping(group_id, tuple(columns), judgement, shared_rows, records)
     problems.extend(_duplicate_model_input_fields(groups))
     if problems:
         raise StudyMappingError(problems)

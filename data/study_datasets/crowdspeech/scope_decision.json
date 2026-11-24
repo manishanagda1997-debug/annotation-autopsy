@@ -1,0 +1,520 @@
+{
+  "allowed_redirect_hosts": [],
+  "audio_policy": "Audio files are not collected (R3.3 default). The repository tree at the proposed commit holds no audio file. The crowd TSV files (column INPUT:audio) and the ground-truth files (first column) hold a reference to each recording, which is kept as task ID text only and is never fetched, opened, decoded or sent anywhere. Collecting audio needs an owner-approved reason (approval A17).",
+  "files": [
+    {
+      "approval": null,
+      "approval_required_for_download": false,
+      "delimiter": null,
+      "format": "tsv",
+      "group": "crowd",
+      "licence_entries": [
+        "crowdspeech-crowd-tsv"
+      ],
+      "model_id": null,
+      "path": "data/crowdspeech-dev-clean-crowd.tsv",
+      "reason": null,
+      "role": "collect"
+    },
+    {
+      "approval": null,
+      "approval_required_for_download": false,
+      "delimiter": null,
+      "format": "tsv",
+      "group": "crowd",
+      "licence_entries": [
+        "crowdspeech-crowd-tsv"
+      ],
+      "model_id": null,
+      "path": "data/crowdspeech-dev-other-crowd.tsv",
+      "reason": null,
+      "role": "collect"
+    },
+    {
+      "approval": null,
+      "approval_required_for_download": false,
+      "delimiter": null,
+      "format": "tsv",
+      "group": "crowd",
+      "licence_entries": [
+        "crowdspeech-crowd-tsv"
+      ],
+      "model_id": null,
+      "path": "data/crowdspeech-test-clean-crowd.tsv",
+      "reason": null,
+      "role": "collect"
+    },
+    {
+      "approval": null,
+      "approval_required_for_download": false,
+      "delimiter": null,
+      "format": "tsv",
+      "group": "crowd",
+      "licence_entries": [
+        "crowdspeech-crowd-tsv"
+      ],
+      "model_id": null,
+      "path": "data/crowdspeech-test-other-crowd.tsv",
+      "reason": null,
+      "role": "collect"
+    },
+    {
+      "approval": null,
+      "approval_required_for_download": false,
+      "delimiter": null,
+      "format": "tsv",
+      "group": "crowd",
+      "licence_entries": [
+        "crowdspeech-crowd-tsv"
+      ],
+      "model_id": null,
+      "path": "data/crowdspeech-train-clean-crowd.tsv",
+      "reason": null,
+      "role": "collect"
+    },
+    {
+      "approval": null,
+      "approval_required_for_download": false,
+      "delimiter": null,
+      "format": "tsv",
+      "group": "excluded_voxdiy",
+      "licence_entries": [],
+      "model_id": null,
+      "path": "data/vox-diy-ru-crowd.tsv",
+      "reason": "VoxDIY transcriptions. The paper (Section 4.3) defines VoxDIY as a separate dataset of synthetic Russian speech, collected in its own pool with a separate entrance exam. Excluded by the owner's decision on task 12.1.",
+      "role": "exclude"
+    },
+    {
+      "approval": null,
+      "approval_required_for_download": false,
+      "delimiter": null,
+      "format": "tsv",
+      "group": "ground_truth",
+      "licence_entries": [
+        "crowdspeech-ground-truth"
+      ],
+      "model_id": null,
+      "path": "data/crowdspeech-dev-clean-gt.txt",
+      "reason": null,
+      "role": "collect"
+    },
+    {
+      "approval": null,
+      "approval_required_for_download": false,
+      "delimiter": null,
+      "format": "tsv",
+      "group": "ground_truth",
+      "licence_entries": [
+        "crowdspeech-ground-truth"
+      ],
+      "model_id": null,
+      "path": "data/crowdspeech-dev-other-gt.txt",
+      "reason": null,
+      "role": "collect"
+    },
+    {
+      "approval": null,
+      "approval_required_for_download": false,
+      "delimiter": null,
+      "format": "tsv",
+      "group": "ground_truth",
+      "licence_entries": [
+        "crowdspeech-ground-truth"
+      ],
+      "model_id": null,
+      "path": "data/crowdspeech-test-clean-gt.txt",
+      "reason": null,
+      "role": "collect"
+    },
+    {
+      "approval": null,
+      "approval_required_for_download": false,
+      "delimiter": null,
+      "format": "tsv",
+      "group": "ground_truth",
+      "licence_entries": [
+        "crowdspeech-ground-truth"
+      ],
+      "model_id": null,
+      "path": "data/crowdspeech-test-other-gt.txt",
+      "reason": null,
+      "role": "collect"
+    },
+    {
+      "approval": null,
+      "approval_required_for_download": false,
+      "delimiter": null,
+      "format": "tsv",
+      "group": "ground_truth",
+      "licence_entries": [
+        "crowdspeech-ground-truth"
+      ],
+      "model_id": null,
+      "path": "data/crowdspeech-train-clean-gt.txt",
+      "reason": null,
+      "role": "collect"
+    },
+    {
+      "approval": null,
+      "approval_required_for_download": false,
+      "delimiter": null,
+      "format": "tsv",
+      "group": "excluded_voxdiy",
+      "licence_entries": [],
+      "model_id": null,
+      "path": "data/vox-diy-ru-gt.txt",
+      "reason": "VoxDIY ground-truth texts. Excluded with the VoxDIY transcriptions.",
+      "role": "exclude"
+    },
+    {
+      "approval": null,
+      "approval_required_for_download": false,
+      "delimiter": null,
+      "format": "tsv",
+      "group": "excluded_baselines",
+      "licence_entries": [],
+      "model_id": null,
+      "path": "data/crowdspeech-dev-clean-baselines.tsv",
+      "reason": "Outputs of the authors' aggregation baselines (README, section Evaluation; paper Section 6). They are produced by algorithms, not by crowd workers.",
+      "role": "exclude"
+    },
+    {
+      "approval": null,
+      "approval_required_for_download": false,
+      "delimiter": null,
+      "format": "tsv",
+      "group": "excluded_baselines",
+      "licence_entries": [],
+      "model_id": null,
+      "path": "data/crowdspeech-dev-other-baselines.tsv",
+      "reason": "Outputs of the authors' aggregation baselines (README, section Evaluation; paper Section 6). They are produced by algorithms, not by crowd workers.",
+      "role": "exclude"
+    },
+    {
+      "approval": null,
+      "approval_required_for_download": false,
+      "delimiter": null,
+      "format": "tsv",
+      "group": "excluded_baselines",
+      "licence_entries": [],
+      "model_id": null,
+      "path": "data/crowdspeech-test-clean-baselines.tsv",
+      "reason": "Outputs of the authors' aggregation baselines (README, section Evaluation; paper Section 6). They are produced by algorithms, not by crowd workers.",
+      "role": "exclude"
+    },
+    {
+      "approval": null,
+      "approval_required_for_download": false,
+      "delimiter": null,
+      "format": "tsv",
+      "group": "excluded_baselines",
+      "licence_entries": [],
+      "model_id": null,
+      "path": "data/crowdspeech-test-other-baselines.tsv",
+      "reason": "Outputs of the authors' aggregation baselines (README, section Evaluation; paper Section 6). They are produced by algorithms, not by crowd workers.",
+      "role": "exclude"
+    },
+    {
+      "approval": null,
+      "approval_required_for_download": false,
+      "delimiter": null,
+      "format": "json",
+      "group": "excluded_huggingface_copies",
+      "licence_entries": [],
+      "model_id": null,
+      "path": "data/huggingface/dev-clean.json",
+      "reason": "Restructured copy for the Hugging Face dataset, with the transcriptions and worker IDs of one recording joined into one text. The authors' TSV files are the source (task 12.1).",
+      "role": "exclude"
+    },
+    {
+      "approval": null,
+      "approval_required_for_download": false,
+      "delimiter": null,
+      "format": "json",
+      "group": "excluded_huggingface_copies",
+      "licence_entries": [],
+      "model_id": null,
+      "path": "data/huggingface/dev-other.json",
+      "reason": "Restructured copy for the Hugging Face dataset, with the transcriptions and worker IDs of one recording joined into one text. The authors' TSV files are the source (task 12.1).",
+      "role": "exclude"
+    },
+    {
+      "approval": null,
+      "approval_required_for_download": false,
+      "delimiter": null,
+      "format": "json",
+      "group": "excluded_huggingface_copies",
+      "licence_entries": [],
+      "model_id": null,
+      "path": "data/huggingface/test-clean.json",
+      "reason": "Restructured copy for the Hugging Face dataset, with the transcriptions and worker IDs of one recording joined into one text. The authors' TSV files are the source (task 12.1).",
+      "role": "exclude"
+    },
+    {
+      "approval": null,
+      "approval_required_for_download": false,
+      "delimiter": null,
+      "format": "json",
+      "group": "excluded_huggingface_copies",
+      "licence_entries": [],
+      "model_id": null,
+      "path": "data/huggingface/test-other.json",
+      "reason": "Restructured copy for the Hugging Face dataset, with the transcriptions and worker IDs of one recording joined into one text. The authors' TSV files are the source (task 12.1).",
+      "role": "exclude"
+    },
+    {
+      "approval": null,
+      "approval_required_for_download": false,
+      "delimiter": null,
+      "format": "json",
+      "group": "excluded_huggingface_copies",
+      "licence_entries": [],
+      "model_id": null,
+      "path": "data/huggingface/train-clean.json",
+      "reason": "Restructured copy for the Hugging Face dataset, with the transcriptions and worker IDs of one recording joined into one text. The authors' TSV files are the source (task 12.1).",
+      "role": "exclude"
+    },
+    {
+      "approval": null,
+      "approval_required_for_download": false,
+      "delimiter": null,
+      "format": "json",
+      "group": "excluded_huggingface_copies",
+      "licence_entries": [],
+      "model_id": null,
+      "path": "data/huggingface/vox-diy-rusnews.json",
+      "reason": "Restructured copy of the VoxDIY data for the Hugging Face dataset. Excluded with the VoxDIY transcriptions.",
+      "role": "exclude"
+    },
+    {
+      "approval": null,
+      "approval_required_for_download": false,
+      "delimiter": null,
+      "format": "text",
+      "group": "documentation",
+      "licence_entries": [],
+      "model_id": null,
+      "path": "data/LICENSE",
+      "reason": "Licence text of the data. It is read for the licence approval of task 12.2 and holds no data.",
+      "role": "exclude"
+    },
+    {
+      "approval": null,
+      "approval_required_for_download": false,
+      "delimiter": null,
+      "format": "text",
+      "group": "documentation",
+      "licence_entries": [],
+      "model_id": null,
+      "path": "LICENSE",
+      "reason": "Licence text of the code. It holds no data.",
+      "role": "exclude"
+    },
+    {
+      "approval": null,
+      "approval_required_for_download": false,
+      "delimiter": null,
+      "format": "md",
+      "group": "documentation",
+      "licence_entries": [],
+      "model_id": null,
+      "path": "README.md",
+      "reason": "Repository README. Its facts are recorded in the Dataset_Record and the Field_Mapping.",
+      "role": "exclude"
+    },
+    {
+      "approval": null,
+      "approval_required_for_download": false,
+      "delimiter": null,
+      "format": "text",
+      "group": "documentation",
+      "licence_entries": [],
+      "model_id": null,
+      "path": "CITATION.cff",
+      "reason": "Citation metadata. Its facts are recorded in the Dataset_Record.",
+      "role": "exclude"
+    },
+    {
+      "approval": null,
+      "approval_required_for_download": false,
+      "delimiter": null,
+      "format": "html",
+      "group": "documentation",
+      "licence_entries": [],
+      "model_id": null,
+      "path": "annotation/instructions.html",
+      "reason": "The worker instructions. Their content and location are recorded in the Dataset_Record (instructions, kind original).",
+      "role": "exclude"
+    },
+    {
+      "approval": null,
+      "approval_required_for_download": false,
+      "delimiter": null,
+      "format": "json",
+      "group": "documentation",
+      "licence_entries": [],
+      "model_id": null,
+      "path": "annotation/interface.json",
+      "reason": "The task interface definition. Its output fields are recorded in the Dataset_Record and it holds no data.",
+      "role": "exclude"
+    },
+    {
+      "approval": null,
+      "approval_required_for_download": false,
+      "delimiter": null,
+      "format": "ipynb",
+      "group": "code",
+      "licence_entries": [],
+      "model_id": null,
+      "path": "annotation/annotation.ipynb",
+      "reason": "Code of the annotation process. It holds no data and was not read.",
+      "role": "exclude"
+    },
+    {
+      "approval": null,
+      "approval_required_for_download": false,
+      "delimiter": null,
+      "format": "py",
+      "group": "code",
+      "licence_entries": [],
+      "model_id": null,
+      "path": "annotation/task_processor.py",
+      "reason": "Quality-control code of the annotation process (README, section VoxDIY). It holds no data and was not read.",
+      "role": "exclude"
+    },
+    {
+      "approval": null,
+      "approval_required_for_download": false,
+      "delimiter": null,
+      "format": "ipynb",
+      "group": "code",
+      "licence_entries": [],
+      "model_id": null,
+      "path": "speeech_sythesis/speech_sythesys.ipynb",
+      "reason": "Code of the speech synthesis for VoxDIY. It holds no data and was not read.",
+      "role": "exclude"
+    },
+    {
+      "approval": null,
+      "approval_required_for_download": false,
+      "delimiter": null,
+      "format": "py",
+      "group": "code",
+      "licence_entries": [],
+      "model_id": null,
+      "path": "agreement.py",
+      "reason": "Evaluation code (README, section Evaluation). It holds no data and was not read.",
+      "role": "exclude"
+    },
+    {
+      "approval": null,
+      "approval_required_for_download": false,
+      "delimiter": null,
+      "format": "py",
+      "group": "code",
+      "licence_entries": [],
+      "model_id": null,
+      "path": "baselines.py",
+      "reason": "Evaluation code (README, section Evaluation). It holds no data and was not read.",
+      "role": "exclude"
+    },
+    {
+      "approval": null,
+      "approval_required_for_download": false,
+      "delimiter": null,
+      "format": "py",
+      "group": "code",
+      "licence_entries": [],
+      "model_id": null,
+      "path": "description.py",
+      "reason": "Analysis code. It holds no data and was not read.",
+      "role": "exclude"
+    },
+    {
+      "approval": null,
+      "approval_required_for_download": false,
+      "delimiter": null,
+      "format": "py",
+      "group": "code",
+      "licence_entries": [],
+      "model_id": null,
+      "path": "errors.py",
+      "reason": "Analysis code. It holds no data and was not read.",
+      "role": "exclude"
+    },
+    {
+      "approval": null,
+      "approval_required_for_download": false,
+      "delimiter": null,
+      "format": "py",
+      "group": "code",
+      "licence_entries": [],
+      "model_id": null,
+      "path": "oracle.py",
+      "reason": "Evaluation code (README, section Evaluation). It holds no data and was not read.",
+      "role": "exclude"
+    },
+    {
+      "approval": null,
+      "approval_required_for_download": false,
+      "delimiter": null,
+      "format": "py",
+      "group": "code",
+      "licence_entries": [],
+      "model_id": null,
+      "path": "rover.py",
+      "reason": "Aggregation code. It holds no data and was not read.",
+      "role": "exclude"
+    },
+    {
+      "approval": null,
+      "approval_required_for_download": false,
+      "delimiter": null,
+      "format": "py",
+      "group": "code",
+      "licence_entries": [],
+      "model_id": null,
+      "path": "sample_errors.py",
+      "reason": "Analysis code. It holds no data and was not read.",
+      "role": "exclude"
+    },
+    {
+      "approval": null,
+      "approval_required_for_download": false,
+      "delimiter": null,
+      "format": "text",
+      "group": "repository_settings",
+      "licence_entries": [],
+      "model_id": null,
+      "path": "Pipfile",
+      "reason": "Python environment settings of the authors' code. It holds no data.",
+      "role": "exclude"
+    },
+    {
+      "approval": null,
+      "approval_required_for_download": false,
+      "delimiter": null,
+      "format": "json",
+      "group": "repository_settings",
+      "licence_entries": [],
+      "model_id": null,
+      "path": "Pipfile.lock",
+      "reason": "Python environment lock of the authors' code. It holds no data.",
+      "role": "exclude"
+    },
+    {
+      "approval": null,
+      "approval_required_for_download": false,
+      "delimiter": null,
+      "format": "text",
+      "group": "repository_settings",
+      "licence_entries": [],
+      "model_id": null,
+      "path": ".gitignore",
+      "reason": "Git settings. It holds no data.",
+      "role": "exclude"
+    }
+  ],
+  "scope_version": "scope-v1",
+  "source_type": "github_repository"
+}

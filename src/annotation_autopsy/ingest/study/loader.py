@@ -58,6 +58,8 @@ from annotation_autopsy.ingest.study.field_mapping import (
     check_columns,
     element_parts,
     model_input_key,
+    RecordRules,
+    records_problems,
     shared_rows_problems,
 )
 from annotation_autopsy.ingest.study.paths import StudyPaths
@@ -75,6 +77,7 @@ from annotation_autopsy.ingest.study.tabular import (
     json_id_text,
     parse_json_text,
     read_header_line,
+    read_headerless_records,
     read_json_objects,
     read_json_records,
     read_records,
@@ -222,6 +225,12 @@ class _Group:
     id_column: MappedColumn | None = None
     key_only_rows: bool = False
     """The group opted in to one key-only Shared_Table row per source record (``### Shared rows``)."""
+    records_declared: bool = False
+    """The group declares ``### Records``; only then does ``load_checks.json`` get the ``records`` key."""
+    positions: tuple[str, ...] = ()
+    """Source column of each position of a headerless file, in file order; empty when the files have a header."""
+    required_links: tuple[tuple[str, str], ...] = ()
+    """(link name, source column) of every key each record must carry (R8.4)."""
 
 
 @dataclass(frozen=True)
@@ -333,6 +342,7 @@ def _build_group(
     record: DatasetRecord,
     judgement: JudgementList | None = None,
     key_only_rows: bool = False,
+    records: RecordRules | None = None,
 ) -> _Group:
     id_column = _element_id_column(columns, judgement)
     shared: dict[str, MappedColumn] = {}
@@ -378,10 +388,12 @@ def _build_group(
     makes_shared = key_only_rows or any(name not in KEY_ONLY_FIELDS for name in shared)
     parents = tuple(c for c in columns if judgement is not None and element_parts(c.source_column) is None)
     elements = tuple(c for c in columns if judgement is not None and element_parts(c.source_column) is not None)
+    links = tuple((name, shared[name].source_column) for name in records.required_links) if records else ()
     return _Group(
         group_id, tuple(files), tuple(columns), shared,
         {t: tuple(c) for t, c in linked.items()}, evals, tuple(expls), inputs, tuple(research),
         makes_shared, units, judgement, parents, elements, id_column, key_only_rows,
+        records_declared=records is not None, positions=records.positions if records else (), required_links=links,
     )
 
 
@@ -407,6 +419,21 @@ def _check_judgement_group(group_id: str, mapped: GroupMapping, scope: ScopeDeci
             f"group {group_id}: table {MODEL_INPUT_TABLE!r} is task grain and cannot take element columns "
             f"of a Judgement_List: {', '.join(on_elements)}"
         )
+
+
+def _check_records(group_id: str, mapped: GroupMapping, files: Sequence[ScopeFile]) -> None:
+    """Refusals of a ``### Records`` group before anything is read or written (a mapping built in code included)."""
+    rules = mapped.records
+    if rules is None:
+        return
+    refused = records_problems(group_id, mapped.columns, mapped.judgement_list, rules)
+    if rules.positions:
+        refused += [
+            f"{f.path}: group {group_id}: a headerless layout needs a csv or tsv file, not {f.format!r}"
+            for f in files if f.format not in DEFAULT_DELIMITERS
+        ]
+    if refused:
+        raise _fail("; ".join(refused))
 
 
 def _check_declared_model_ids(mapping: StudyMapping, scope: ScopeDecision) -> None:
@@ -449,8 +476,10 @@ def _build_plan(mapping: StudyMapping, scope: ScopeDecision, record: DatasetReco
             refused = shared_rows_problems(group_id, mapped.columns, mapped.judgement_list, mapped.shared_rows)
             if refused:
                 raise _fail("; ".join(refused))
+        if mapped.records is not None:
+            _check_records(group_id, mapped, files)
         groups.append(_build_group(group_id, mapped.columns, files, record, mapped.judgement_list,
-                                   mapped.shared_rows is not None))
+                                   mapped.shared_rows is not None, mapped.records))
     linked = _linked_schema(mapping, groups)
     for group in groups:
         for table, mapped_columns in group.linked.items():
@@ -595,6 +624,10 @@ def _group_mapping(group: _Group) -> GroupMapping:
 def _source_records(path: Path, file: ScopeFile, group: _Group) -> Iterator[dict[str, str]]:
     if file.format in DEFAULT_DELIMITERS:
         delimiter = file.delimiter or DEFAULT_DELIMITERS[file.format]
+        if group.positions:  # declared headerless layout (### Records); a header is never detected
+            for cells in read_headerless_records(path, len(group.positions), delimiter):
+                yield dict(zip(group.positions, cells, strict=True))
+            return
         header = _check_header(path, file, group)
         for record in read_records(path, header, delimiter):
             yield dict(zip(header, record, strict=True))
@@ -705,9 +738,27 @@ def _model_rows(plan: _Plan, group: _Group, file: ScopeFile, rec_id: str, values
     return evaluation, rows
 
 
+def _link_missing(link: str, value: Cell) -> bool:
+    """A worker link is missing unless the value is a Usable_Worker_ID; a task link is missing when null or blank."""
+    if value is None:
+        return True
+    return not is_usable_worker_id(value) if link == "worker_id" else value.strip() == ""
+
+
+def _check_links(group: _Group, file: ScopeFile, number: int, values: Mapping[str, Cell]) -> None:
+    """Stop the load when a record lacks a required link (R8.4). The message never holds a cell value."""
+    for link, source in group.required_links:
+        if _link_missing(link, values[source]):
+            raise _fail(
+                f"{file.path}: record {number}: missing {link} link: column {source!r} is a Missing_Value, "
+                "empty or whitespace-only"
+            )
+
+
 def _route(plan: _Plan, group: _Group, file: ScopeFile, number: int, cells: Mapping[str, str]) -> _Routed:
     rec_id = f"{file.path}#{number}"
     values = _values(group, cells)
+    _check_links(group, file, number, values)
     routed = _Routed(source_file=file.path)
     if file.format in ("json", "jsonl"):
         for column in group.columns:
@@ -1095,6 +1146,12 @@ def _checks_document(
     enabled = sorted(g.group_id for g in plan.groups if g.key_only_rows)
     if enabled:  # written only when a group opted in, so every other dataset keeps its bytes (R9.15)
         document["key_only_shared_rows"] = enabled
+    declared = {
+        g.group_id: {"header_row": "absent" if g.positions else "present", "required_links": [n for n, _ in g.required_links]}
+        for g in plan.groups if g.records_declared
+    }
+    if declared:  # written only when a group declares ### Records, so every other dataset keeps its bytes
+        document["records"] = dict(sorted(declared.items()))
     return document
 
 

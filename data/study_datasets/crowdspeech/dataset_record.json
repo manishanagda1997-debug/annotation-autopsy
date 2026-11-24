@@ -1,0 +1,286 @@
+{
+  "annotators": {
+    "author_source": "Paper arXiv:2107.01091v2, Section 1 (Our Contributions), Section 4.1 (Compensation, Workers Well-Being), Section 4.2 (Worker Selection and Quality Control) and Section 4.3 (Running the Task). Hugging Face card toloka/CrowdSpeech, section Annotations.",
+    "description": "Crowd workers on the Toloka platform. The paper says the task was available only to workers who self-reported knowledge of English, and that incoming eligible workers had to pass an entrance exam on ten recordings with a word error rate of 40% or less (acceptance rate 64%). Workers were paid one cent per annotation for the clean recordings and three cents for the other recordings. Each recording was annotated by seven workers, and a recording was reassigned to another worker when a worker reported technical issues. Section 1 says the CrowdSpeech annotations come from 3,994 crowd workers. No source read describes any other characteristic of the workers, and the files release no demographic column.",
+    "reported_count": 3994
+  },
+  "author_figures": [
+    {
+      "author_source": "Paper arXiv:2107.01091v2, Section 1, Our Contributions: annotations of English speech from 3,994 crowd workers.",
+      "definition_status": "definition_unchecked",
+      "figure_id": "crowdspeech_worker_count",
+      "unit": "crowd workers of CrowdSpeech (whether it counts exam-only workers and how IDs relate across the five files is not stated)",
+      "value": 3994,
+      "version": "arXiv:2107.01091v2"
+    }
+  ],
+  "author_split": null,
+  "collection_period": {
+    "author_source": null,
+    "value": null
+  },
+  "counts": null,
+  "dataset_id": "crowdspeech",
+  "gold_definition": {
+    "author_source": "README.md of Toloka/CrowdSpeech at commit 7a43b79ef02bd91790b9d499136e3b9697e1123d, About (ground-truth transcriptions stored in data/*-gt.txt) and section Data (two tab-separated columns without header: an audio file and the ground-truth transcription); paper arXiv:2107.01091v2, Section 3 (LibriSpeech Benchmark), Section 4.1 (Instructions and Interface), Section 4.2 (Golden set questions and footnote 5) and Section 5 (post-processing for analysis).",
+    "text": "The five data/crowdspeech-<split>-gt.txt files hold dataset-provided reference transcriptions, one per recording. The recordings come from LibriSpeech, read English speech from audiobooks (paper Section 3), so the reference text is the LibriSpeech transcription, released by the CrowdSpeech authors as ground truth. It is not an expert review, not a check of any individual transcription and not anyone's judgement about a worker. Limits: no source read describes how the LibriSpeech texts were made or whether the authors changed them; the paper says the transcription rules were written to match the specific formatting of the ground truth; during collection the authors used these references as golden set questions to block workers (Section 4.2). The reference text is kept exactly as stored. Lowercasing, punctuation removal or any other normalisation for comparison is a separate derived value and never replaces it."
+  },
+  "human_reasons": {
+    "author_source": "README.md of Toloka/CrowdSpeech, section Data: the crowd file contains three columns, the audio, the worker's transcription and the worker identifier. annotation/interface.json defines two outputs only, playing (the answer to Does the audio play properly?) and transcription. Paper Section 4.1 and Appendix B describe the same interface. No field for a reason or comment exists.",
+    "state": "do_not_exist"
+  },
+  "instructions": {
+    "author_source": "Paper arXiv:2107.01091v2, Appendix A: Figure 3 displays the task instruction presented to the workers. HTML template of the instruction is also available on our GitHub data release.",
+    "kind": "original",
+    "location": "annotation/instructions.html of https://github.com/Toloka/CrowdSpeech at commit 7a43b79ef02bd91790b9d499136e3b9697e1123d (git blob e990d024ec4e8806453793cba2a41f7b00eb22c7); the same text is reproduced in Appendix A of arXiv:2107.01091v2.",
+    "sources": [
+      {
+        "parts_taken": "The goal, the transcription rules, the important details, the pipeline, the exam paragraph and the FAQ.",
+        "source": "annotation/instructions.html of Toloka/CrowdSpeech at commit 7a43b79ef02bd91790b9d499136e3b9697e1123d"
+      },
+      {
+        "parts_taken": "The question Does the audio play properly? with the answers yes and no, and the text field shown only after yes.",
+        "source": "annotation/interface.json of Toloka/CrowdSpeech at commit 7a43b79ef02bd91790b9d499136e3b9697e1123d; paper arXiv:2107.01091v2, Section 4.1 and Appendix B"
+      }
+    ],
+    "summary": "Transcribe recordings of English speech into text. Rules: transcribe only the clearly identifiable speaker; use only letters and apostrophes, with no digits and no other punctuation; spell numbers out in words; use the apostrophe for omitted letters (full or short form exactly as spoken), possession and plurals of letters or abbreviations. Pipeline: listen to the complete recording, which the interface requires; if the audio does not play or has no voice, answer No to the question whether the audio plays properly and skip the task; otherwise type the transcription, do not fix a speaker's mistake, and check for typos. A qualification exam of 10 recordings came first. The FAQ says tasks with technical difficulties are rejected without payment and that a worker may be blocked for consistently inadequate transcriptions."
+  },
+  "licence_entries": [
+    {
+      "attribution": null,
+      "checked_on": null,
+      "covers": [
+        "data/crowdspeech-dev-clean-crowd.tsv",
+        "data/crowdspeech-dev-other-crowd.tsv",
+        "data/crowdspeech-test-clean-crowd.tsv",
+        "data/crowdspeech-test-other-crowd.tsv",
+        "data/crowdspeech-train-clean-crowd.tsv"
+      ],
+      "entry_id": "crowdspeech-crowd-tsv",
+      "licence_id": "CC-BY-4.0",
+      "permits_redistribution": null,
+      "recorded_by": null,
+      "recorded_on": null,
+      "source_url": "https://github.com/Toloka/CrowdSpeech/blob/7a43b79ef02bd91790b9d499136e3b9697e1123d/README.md",
+      "status": "unconfirmed"
+    },
+    {
+      "attribution": null,
+      "checked_on": null,
+      "covers": [
+        "data/crowdspeech-dev-clean-gt.txt",
+        "data/crowdspeech-dev-other-gt.txt",
+        "data/crowdspeech-test-clean-gt.txt",
+        "data/crowdspeech-test-other-gt.txt",
+        "data/crowdspeech-train-clean-gt.txt"
+      ],
+      "entry_id": "crowdspeech-ground-truth",
+      "licence_id": "CC-BY-4.0",
+      "permits_redistribution": null,
+      "recorded_by": null,
+      "recorded_on": null,
+      "source_url": "https://github.com/Toloka/CrowdSpeech/blob/7a43b79ef02bd91790b9d499136e3b9697e1123d/README.md",
+      "status": "unconfirmed"
+    }
+  ],
+  "missing_reasons": [
+    {
+      "author_source": "README.md, section Data: the three columns of the crowd file.",
+      "field": "task_type",
+      "reason": "The files hold no task-type column. Every row is one transcription of one recording. The LibriSpeech subset is kept in the file part of the original_record_id."
+    },
+    {
+      "author_source": "README.md, section Data; the instructions location is recorded in this Dataset_Record.",
+      "field": "instructions_ref",
+      "reason": "No column refers to the instructions. The original instructions and their location are recorded in this Dataset_Record."
+    },
+    {
+      "author_source": "README.md, section Data.",
+      "field": "label_type",
+      "reason": "The files hold no label-type column. The human answer is free text, recorded as the human response."
+    },
+    {
+      "author_source": "README.md, section Data; annotation/interface.json.",
+      "field": "label_value",
+      "reason": "A transcription is free text and has no categorical label. It is the human response. The answer to the audio question (playing) is not a column of the files."
+    },
+    {
+      "author_source": "README.md, section Data; annotation/interface.json (see human_reasons).",
+      "field": "reason",
+      "reason": "The task has no reason or comment field, so the files hold no human reasons."
+    },
+    {
+      "author_source": "README.md, section Data: the three columns of the crowd file, none of which is a time.",
+      "field": "timing_value",
+      "reason": "no annotation timing recorded. No column of the files records time spent. The paper's spam rule (Section 4.2) used completion times on the platform, but no time is released."
+    },
+    {
+      "author_source": "README.md, section Data; see timing_value.",
+      "field": "timing_unit",
+      "reason": "There is no timing value, so there is no unit."
+    },
+    {
+      "author_source": "README.md, section Data; see timing_value.",
+      "field": "timing_meaning",
+      "reason": "There is no timing value, so there is no meaning to record."
+    }
+  ],
+  "release_date": {
+    "source": "Zenodo record 10.5281/zenodo.5574585, field publication_date (owner's decision on task 12.1). See the uncertainty release-date.",
+    "value": "2021-06-08"
+  },
+  "released_subset": null,
+  "required_output_labels": [
+    "transcriptions as typed by individual crowd workers, not verified ground truth",
+    "passing the entrance exam is worker-selection context, not evidence that a released transcription is accurate",
+    "reference transcriptions are dataset-provided LibriSpeech texts, not expert reviews and not judgements about a worker"
+  ],
+  "revision": "7a43b79ef02bd91790b9d499136e3b9697e1123d",
+  "revision_note": "Source revision by the owner's decision on task 12.1: commit 7a43b79ef02bd91790b9d499136e3b9697e1123d of https://github.com/Toloka/CrowdSpeech, the head of the main branch when the sources were read on 2026-11-24 (committed 2021-11-17, message: Add CITATION.cff). It is not yet pinned: task 12.3 captures the files and computes their SHA-256, and task 12.4 approves the Pin_File, whose Revision then becomes the dataset version here. The Zenodo MD5 checksums are cross-checks only (uncertainty revision-route).",
+  "screenshots": null,
+  "strata_forbidden": [],
+  "timing": [],
+  "uncertainties": [
+    {
+      "acknowledged": null,
+      "id": "revision-route",
+      "item": "revision",
+      "text": "Owner's decision on task 12.1: the source is GitHub Toloka/CrowdSpeech at commit 7a43b79ef02bd91790b9d499136e3b9697e1123d (revision kind commit). GitHub gives git blob IDs and sizes and no SHA-256, so the SHA-256 is computed at capture in task 12.3. Zenodo record 10.5281/zenodo.5574585 (a version DOI, the only and last version of concept 10.5281/zenodo.5574584) lists the same ten collected files with the same byte sizes and with MD5 checksums. The MD5 values are cross-checks of the captured bytes, not pins. Its file names have no data/ folder. Equal sizes do not prove equal bytes."
+    },
+    {
+      "acknowledged": null,
+      "id": "github-identifiers-crowd",
+      "item": "revision",
+      "text": "Git blob IDs and sizes at commit 7a43b79ef02bd91790b9d499136e3b9697e1123d, read from the GitHub tree API on 2026-11-24: dev-clean-crowd 302a85add211a76aa99964f413fdb974333bb44e, 3469829 bytes; dev-other-crowd fec713981652caf380e5b7dffb543d5b071794ae, 3356749 bytes; test-clean-crowd 684566daf193458acb7396ef127b9aafbef97bb2, 3364479 bytes; test-other-crowd ed37381a1f0ada85c7389668d638a55ce4dc62fe, 3463680 bytes; train-clean-crowd d260779e1d6a707132376d3e3f7197a4464c3ddb, 19870038 bytes. A git blob ID is not a SHA-256 of the file. The sizes show the files are stored directly, not as Git LFS pointers."
+    },
+    {
+      "acknowledged": null,
+      "id": "github-identifiers-ground-truth",
+      "item": "revision",
+      "text": "Git blob IDs and sizes at commit 7a43b79ef02bd91790b9d499136e3b9697e1123d, read from the GitHub tree API on 2026-11-24: dev-clean-gt 5c245565d58b6be566ab83e0c3e89c93602a99b7, 490070 bytes; dev-other-gt e9e916a02d4501942233ee59adbddb0f576804da, 479640 bytes; test-clean-gt 36ed74604d30850241cf33d9698d1bf19fed4d85, 479539 bytes; test-other-gt ee27a881e9d9df378dab6b2d8b57bc9ca3a23830, 495011 bytes; train-clean-gt 16ccd654fb4ab09f007d446a83db4fdadbf1e300, 2860604 bytes. A git blob ID is not a SHA-256 of the file."
+    },
+    {
+      "acknowledged": null,
+      "id": "zenodo-identifiers-crowd",
+      "item": "revision",
+      "text": "MD5 checksums of the Zenodo record 10.5281/zenodo.5574585, cross-checks only: crowdspeech-dev-clean-crowd.tsv e1891905ac533e2b46e4c503e142b575; crowdspeech-dev-other-crowd.tsv f7eca7edd3c18587354b10121f52e591; crowdspeech-test-clean-crowd.tsv c8a83fd0cb6b158f51baf6ed1cb310c3; crowdspeech-test-other-crowd.tsv acc5cc260329036e0797ee6aa325518e; crowdspeech-train-clean-crowd.tsv 507bbe7c1b7058a997425605a4cca647. The record holds 12 files and none is a baselines file or a Hugging Face copy. MD5 is not a SHA-256."
+    },
+    {
+      "acknowledged": null,
+      "id": "zenodo-identifiers-ground-truth",
+      "item": "revision",
+      "text": "MD5 checksums of the Zenodo record 10.5281/zenodo.5574585, cross-checks only: crowdspeech-dev-clean-gt.txt 1e3f2e61677e2f8047e0da89f7db72b0; crowdspeech-dev-other-gt.txt e61e89f0842f7979b46dec4f3741e4cf; crowdspeech-test-clean-gt.txt 11184e82f9ddbb6eeb47aca0c57638ac; crowdspeech-test-other-gt.txt 78bf9a414a73682648427f8b1ead1156; crowdspeech-train-clean-gt.txt 2d2316ebfe9b1d0f7971e4c697e507da. The Zenodo sizes equal the GitHub sizes. MD5 is not a SHA-256."
+    },
+    {
+      "acknowledged": null,
+      "id": "licence-statements",
+      "item": "licence_entries",
+      "text": "What the sources say, without a decision: the README (section License, Data) says: © YANDEX LLC, 2021. Licensed under the Creative Commons Attribution 4.0 license. See data/LICENSE file for more details. It gives Apache 2.0 for the code. Paper footnote 1 says the datasets are available under the CC BY 4.0 license. The Zenodo record gives the licence id cc-by-4.0. The README (section Acknowledgements) says the LibriSpeech dataset is used under CC BY 4.0; the ground-truth texts and the recordings come from LibriSpeech, so the ground-truth files have their own entry. data/LICENSE was not read, and the dataset card text read shows no licence statement. Both entries stay unconfirmed until task 12.2."
+    },
+    {
+      "acknowledged": null,
+      "id": "worker-id-encoding",
+      "item": "worker_id_basis",
+      "text": "The authors' explanation (paper Section 4.3, Privacy Remark; the dataset card section Annotations repeats it): The Toloka crowdsourcing platform associates workers with unique identifiers and returns these identifiers to the requester. To further protect the data, we additionally encode each identifier with an integer that is eventually reported in our released datasets. Not stated: how the integers were assigned, whether the mapping is one-to-one, whether one worker has the same integer in all five files and in VoxDIY, and who can map an integer back. A stable integer links all transcriptions of one worker, so the IDs are pseudonymous, not anonymous. Hash_Only_Route."
+    },
+    {
+      "acknowledged": null,
+      "id": "header-not-read",
+      "item": "column_list",
+      "text": "The header line of the crowd TSV files was not read for this draft: no request limited to the first bytes was available without a shell or a full download, and no data row was read. The column names come from the README only. Open for tasks 12.3 and 12.6: whether each crowd file has a header row (the README neither states nor rules it out), the exact names and order, the encoding and any byte-order mark, the line endings and the quoting. The README says the ground-truth files have no header; their first line, encoding, line endings and quoting are equally unread. The loader checks a header before any data row and stops on any difference."
+    },
+    {
+      "acknowledged": null,
+      "id": "tsv-quoting",
+      "item": "files",
+      "text": "The shared reader reads a TSV file with CSV quote rules: a cell that begins with a double quote is read as a quoted cell, and a double quote inside a cell is kept. No source says whether a transcription can begin with a double quote or whether the files use quoting. The instructions allow apostrophes only, but paper Section 5 says the authors removed punctuation for their analysis, which suggests that some transcriptions hold punctuation. At load (task 12.6) the record count is compared with the line count. A difference needs an owner decision before the shared reader is changed."
+    },
+    {
+      "acknowledged": null,
+      "id": "transcription-post-processing",
+      "item": "transcription",
+      "text": "Paper Section 5: for the sake of analysis, we slightly post-process the annotations obtained in our datasets by removing punctuation marks and making all sentences lowercased. No source says whether the released TSV files hold the raw text or the post-processed text. The transcription is kept exactly as stored."
+    },
+    {
+      "acknowledged": null,
+      "id": "exam-is-selection-context",
+      "item": "annotators",
+      "text": "Paper Section 4.2: the entrance exam accepted workers with a word error rate of 40% or less on ten recordings (acceptance rate 64%); a spam rule blocked workers who completed two or more tasks in less than ten seconds; workers were blocked when the mean word error rate on the last five golden set questions reached 35%, and the paper treats all recordings as golden set questions. It also says tasks completed before a worker was flagged are included in the final datasets. The exam and these rules are context about worker selection. They are not evidence that any released transcription is accurate."
+    },
+    {
+      "acknowledged": null,
+      "id": "technical-difficulty-submissions",
+      "item": "transcription",
+      "text": "annotation/interface.json has the output playing (the answers yes and no, and a hotkey that sets error) and the output transcription, shown only after yes. The README lists no playing column. Paper Section 4.3 says a recording was reassigned when a worker reported technical issues, and the FAQ says such tasks were rejected. No source says whether submissions without a transcription are in the files. An empty transcription cell is kept as an empty text and counted by crowdspeech.transcription_links."
+    },
+    {
+      "acknowledged": null,
+      "id": "annotator-visible-context",
+      "item": "annotator_visible_context",
+      "text": "Workers listened to the audio recording, which is not collected, and saw the interface of Appendix B (paper Figure 4) and interface.json: the audio player, the question whether the audio plays properly and a text field. The released files hold only a reference to the audio, the transcription and the worker ID. No Model_Input is declared. Any later Model_Input is a text input built from the released fields only and is never a reproduction of what the workers heard or saw."
+    },
+    {
+      "acknowledged": null,
+      "id": "audio-reference-format",
+      "item": "task_id",
+      "text": "The README describes INPUT:audio as an audio file given to crowd workers. The value format in the TSV files is not documented. The dataset card shows a URL in the task field of its own restructured version, which is not the source. The value is used as task ID text only and is never fetched, opened, decoded or sent."
+    },
+    {
+      "acknowledged": null,
+      "id": "row-counts",
+      "item": "source_rows",
+      "text": "No exact row count of the five crowd files was found in a readable source. Paper Table 2 gives per-dataset counts, but the table is not rendered as text in the HTML version read. The paper totals of 176,519 annotations of 25,217 recordings by 4,386 unique workers (Section 5.1) cover CrowdSpeech and VoxDIY together. The dataset card says CrowdSpeech consists of 22K instances having around 155K annotations, which is approximate and describes the restructured Hugging Face version. The paper and the card both say seven transcriptions per recording. No source_rows figure is recorded."
+    },
+    {
+      "acknowledged": null,
+      "id": "worker-count-definition",
+      "item": "crowdspeech_worker_count",
+      "text": "The paper reports 3,994 crowd workers for CrowdSpeech (Section 1) and 4,386 unique workers for all six pools (Section 5.1). It does not say whether 3,994 counts workers who took only the exam, or whether one worker has the same integer in all five files. The figure is therefore definition_unchecked and crowdspeech.distinct_workers reports not_verifiable."
+    },
+    {
+      "acknowledged": null,
+      "id": "voxdiy-excluded",
+      "item": "excluded_files",
+      "text": "data/vox-diy-ru-crowd.tsv and its ground truth are in the same data folder and use the same three columns (README, section Data). The paper (Sections 3 and 4.3) defines VoxDIY as a separate dataset of synthetic Russian speech made with Yandex SpeechKit, collected in its own pool with a separate exam. The VoxDIY transcriptions, its ground truth and its Hugging Face copy are excluded by the owner's decision on task 12.1."
+    },
+    {
+      "acknowledged": null,
+      "id": "ground-truth-files",
+      "item": "ground_truth",
+      "text": "The five CrowdSpeech ground-truth files are collected by the owner's decision on task 12.1 (gold_definition). The README says each contains two tab-separated columns without header: an audio file and the ground-truth transcription. The Field_Mapping declares this layout in a Records sub-section (header_row absent, two positions, a required task link), so the loader reads the first line as record 1 and never as a header. The names gt_audio_ref and gt_transcription are project names for positions 1 and 2. A reference gives no Shared_Table row and no Worker_Key."
+    },
+    {
+      "acknowledged": null,
+      "id": "reference-join",
+      "item": "ground_truth",
+      "text": "No source read says that the first column of a ground-truth file holds the same text as INPUT:audio of the crowd file, that every recorded crowd task has exactly one reference, or that no reference repeats. The README describes the evaluation scripts as taking the ground-truth file and the crowd file together, but the scripts were not read. At load (task 12.6) the matched, unmatched and repeated references are counted. No join is assumed before then."
+    },
+    {
+      "acknowledged": null,
+      "id": "release-date",
+      "item": "release_date",
+      "text": "Dates found: the Zenodo record gives the publication date 2021-06-08 and was created on 2021-10-18. GitHub commit 4d725e574d07d02cafb1b428cbb5448b12493321 on 2021-09-03 (message: Move repository to Toloka) is the only commit in the history of data/crowdspeech-dev-clean-crowd.tsv; the histories of the other files were not queried. arXiv v1 2021-07-02 and v2 2021-10-20. The release_date value is the Zenodo publication date, by the owner's decision on task 12.1."
+    },
+    {
+      "acknowledged": null,
+      "id": "collection-period",
+      "item": "collection_period",
+      "text": "No source read gives the period in which the transcriptions were collected."
+    },
+    {
+      "acknowledged": null,
+      "id": "sources-not-read",
+      "item": "instructions",
+      "text": "The sources were read on 2026-11-24. Not read for this record: the NeurIPS 2021 Datasets and Benchmarks version (the OpenReview page asked for a browser check and the proceedings page was not found), data/LICENSE, the YAML licence field of the dataset card, annotation/annotation.ipynb, annotation/task_processor.py and the paper's Table 2 and Figure 4 images. The paper's Appendix A FAQ omits one sentence that instructions.html has (If the problem persists, let us know, and we will try to work it out with you.)."
+    }
+  ],
+  "worker_id_basis": {
+    "author_source": "Paper arXiv:2107.01091v2, Section 4.3, Privacy Remark: The Toloka crowdsourcing platform associates workers with unique identifiers and returns these identifiers to the requester. To further protect the data, we additionally encode each identifier with an integer that is eventually reported in our released datasets. README.md, section Data: ASSIGNMENT:worker_id is a unique worker identifier.",
+    "committed_route_justification": null,
+    "id_classification": "pseudonymous",
+    "licence_entry": "crowdspeech-crowd-tsv",
+    "location": "Paper arXiv:2107.01091v2, Section 4.3 (Privacy Remark); Hugging Face card toloka/CrowdSpeech, section Annotations; README.md of Toloka/CrowdSpeech at commit 7a43b79ef02bd91790b9d499136e3b9697e1123d, section Data",
+    "owner_approval": null,
+    "route": "hash_only"
+  }
+}

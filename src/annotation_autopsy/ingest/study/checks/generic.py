@@ -29,7 +29,7 @@ from annotation_autopsy.ingest.study.docs import ScopeFile
 from annotation_autopsy.ingest.study.field_mapping import check_columns
 from annotation_autopsy.ingest.study.loader import DEFAULT_DELIMITERS, TABULAR_FORMATS
 from annotation_autopsy.ingest.study.tables import SHARED_COLUMNS, read_shared_table, read_table
-from annotation_autopsy.ingest.study.tabular import read_header_line, read_json_records, read_records
+from annotation_autopsy.ingest.study.tabular import read_header_line, read_headerless_records, read_json_records, read_records
 from annotation_autopsy.ingest.study.timing import (
     TIMING_FIELDS,
     TIMING_MEANING_FIELD,
@@ -172,8 +172,16 @@ def _header_problem(ctx: StudyCheckContext, file: ScopeFile) -> str | None:
     return None if problems.ok else f"{file.path}: {problems.describe()}"
 
 
+def _positions(ctx: StudyCheckContext, file: ScopeFile) -> tuple[str, ...]:
+    """Declared positions of a headerless group (``### Records``); empty when the file has a header."""
+    group = ctx.mapping.groups.get(file.group)
+    return group.records.positions if group is not None and group.records is not None else ()
+
+
 def check_headers(ctx: StudyCheckContext) -> list[StudyCheckResult]:
-    files = [f for f in _collected_tabular(ctx) if f.format in DEFAULT_DELIMITERS]
+    delimited = [f for f in _collected_tabular(ctx) if f.format in DEFAULT_DELIMITERS]
+    files = [f for f in delimited if not _positions(ctx, f)]
+    headerless = [f.path for f in delimited if _positions(ctx, f)]
     problems: list[str] = []
     for file in files:
         try:
@@ -182,8 +190,11 @@ def check_headers(ctx: StudyCheckContext) -> list[StudyCheckResult]:
             problem = f"{file.path}: {type(exc).__name__}: {exc}"
         if problem is not None:
             problems.append(problem)
+    details: dict[str, JsonValue] = {"problems": problems}  # type: ignore[dict-item]
+    if headerless:  # the key exists only for a dataset with a declared headerless layout
+        details["headerless_files"] = headerless  # type: ignore[assignment]
     return [_result("header.matches_mapping", ("5.3", "10.11"), _pass_or_fail(problems), len(files),
-                    len(files) - len(problems), {"problems": problems})]
+                    len(files) - len(problems), details)]
 
 
 # ------------------------------------------------------------------ row counts
@@ -193,6 +204,9 @@ def _count_source_rows(ctx: StudyCheckContext, file: ScopeFile) -> int:
     path = _raw_path(ctx, file.path)
     if file.format in DEFAULT_DELIMITERS:
         delimiter = _delimiter(file)
+        positions = _positions(ctx, file)
+        if positions:
+            return sum(1 for _ in read_headerless_records(path, len(positions), delimiter))
         header = read_header_line(path, delimiter)
         return sum(1 for _ in read_records(path, header, delimiter))
     kind = "json" if file.format == "json" else "jsonl"

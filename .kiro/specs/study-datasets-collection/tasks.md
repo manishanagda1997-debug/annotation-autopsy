@@ -925,7 +925,7 @@ Tasks in one wave are independent. The same lists are in the Task Dependency Gra
   - Depends on: 10
   - Gates: G5, G6, G11, G13 (CrowdSpeech only); G4 (committed-route branch only); G7 (audio, default off)
   - Approval: APPROVAL REQUIRED: see 12.1, 12.2, 12.4, 12.8, 12.12 and the network steps
-  - [ ] 12.1 CrowdSpeech S1: documents, fixture, catalogue
+  - [x] 12.1 CrowdSpeech S1: documents, fixture, catalogue
     - Depends on: 10
     - Gates: G11 (blocks completion, CrowdSpeech only); G7 (audio stays off by default, nothing blocks)
     - Approval: APPROVAL REQUIRED: network yes for reading the authors' repository pages; documented missing codes per column (G11); commit of the documents; override of the no-audio default only if wanted; where: before `field_mapping.md` is final

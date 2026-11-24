@@ -106,6 +106,41 @@ def read_records(
         raise _fail(path, f"the file cannot be parsed ({error})") from None
 
 
+def read_headerless_records(path: Path, width: int, delimiter: str = ",") -> Iterator[list[str]]:
+    """Yield each record of a file that has NO header line, in file order; the first line is record 1.
+
+    Used only for a group whose Field_Mapping declares ``header_row`` absent with column positions. Nothing is
+    detected: the caller says that the file has no header. Each record must have ``width`` fields, with the same
+    error as ``read_records``. An empty file is refused, and so is a file whose first cell starts with a byte-order
+    mark, so a BOM never becomes part of a value. Quoted cells follow the same rules as ``read_records``.
+    """
+    _check_delimiter(delimiter)
+    if width < 1:
+        raise ValueError("width must be at least 1")
+    try:
+        with path.open("r", encoding=_ENCODING, newline="") as handle:
+            reader = csv.reader(handle, delimiter=delimiter, strict=True)
+            seen = 0
+            for record in reader:
+                if seen == 0 and record and record[0].startswith("\ufeff"):
+                    raise _fail(path, "the file starts with a byte-order mark")
+                if len(record) != width:
+                    raise _fail(
+                        path,
+                        f"record ending at line {reader.line_num} has {len(record)} fields, expected {width}",
+                    )
+                seen += 1
+                yield record
+            if seen == 0:
+                raise _fail(path, "the file is empty")
+    except OSError as error:
+        raise _fail(path, f"the file cannot be read ({type(error).__name__})") from None
+    except UnicodeDecodeError:
+        raise _fail(path, "the file is not valid UTF-8") from None
+    except csv.Error as error:
+        raise _fail(path, f"the file cannot be parsed ({error})") from None
+
+
 def _no_constant(name: str) -> Any:
     raise ValueError(f"the constant {name} is not valid JSON")
 
