@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "dataset_id": "judgmentbench",
+  "plan_version": "sampling-v1",
+  "plan_sha256": "96ea47b58593babaa9b0f049eb8a4562a16f6caf0691aaf7a217c0e248020765",
+  "generation_base_revision": "cc1d9796fba10b2889a1928b75e8239c1d549dac",
+  "generated_at_utc": "2026-11-24T05:34:30Z",
+  "entries": [
+    {
+      "file": "task_sample.json",
+      "sha256": "a6c4a2ac3bf7a09b90ae524c285d59cfca756e374299fb13df1fe10fc3a6ca52",
+      "seed": 20261124
+    }
+  ]
+}

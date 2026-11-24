@@ -1,0 +1,164 @@
+{
+  "allocation": "equal",
+  "dataset_id": "judgmentbench",
+  "method": "sha256-order-v1",
+  "plan_sha256": "96ea47b58593babaa9b0f049eb8a4562a16f6caf0691aaf7a217c0e248020765",
+  "plan_version": "sampling-v1",
+  "sample_size": 30,
+  "seed": 20261124,
+  "shortfalls": [],
+  "strata_fields": [],
+  "tasks": [
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "task_027"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "task_020"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "task_024"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "task_008"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "task_030"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "task_012"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "task_018"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "task_009"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "task_021"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "task_004"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "task_025"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "task_006"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "task_029"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "task_011"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "task_019"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "task_010"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "task_017"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "task_028"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "task_022"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "task_015"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "task_023"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "task_013"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "task_005"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "task_026"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "task_001"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "task_016"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "task_003"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "task_007"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "task_014"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "task_002"
+    }
+  ],
+  "unallocated": 0
+}

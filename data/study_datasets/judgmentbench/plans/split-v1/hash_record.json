@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "dataset_id": "judgmentbench",
+  "plan_version": "split-v1",
+  "plan_sha256": "6410cef499ce9acaa26cc8ec6bbaa821c227cfd4ca2d116d2d40a8e2bf9a6c13",
+  "generation_base_revision": "cc1d9796fba10b2889a1928b75e8239c1d549dac",
+  "generated_at_utc": "2026-11-24T05:34:39Z",
+  "entries": [
+    {
+      "file": "worker_split.json",
+      "sha256": "8bb9227f48f7e2b6687e667eedc83b96fb7de7b1c1787b64834844eecb2af9c3",
+      "seed": 20261124
+    }
+  ]
+}
