@@ -1110,7 +1110,7 @@ Tasks in one wave are independent. The same lists are in the Task Dependency Gra
     - Gates: none
     - Approval: APPROVAL REQUIRED: commit of the Evidence_Summary files; where: after a clean full pass
     - _Requirements: 10.12 to 10.15_
-  - [ ] 14.8 GoEmotions S8: plan parameters approval
+  - [x] 14.8 GoEmotions S8: plan parameters approval
     - Depends on: 14.6
     - Gates: G13 (this task clears it)
     - Approval: APPROVAL REQUIRED: sampling and split plan parameters; where: before plan files are committed
@@ -1205,7 +1205,7 @@ Tasks in one wave are independent. The same lists are in the Task Dependency Gra
     - Approval: APPROVAL REQUIRED: NOTICE draft with both licences and the snapshot wording; where: before `NOTICE` is edited. A requested change means a REVISED draft is shown and any earlier approval is void (R18.6). No entry unless every covering Licence_Entry is `confirmed` (R18.4); run `test_notice_entries.py` and `test_notice_and_docs_unchanged.py` after the edit. The second test enforces that the original NOTICE bytes stay unchanged and that new entries are only appended after them.
     - _Requirements: 3.15, 18.2, 18.3, 18.4, 18.6, 18.8_
 
-- [ ] 16. JudgmentBench (CRLF CSV, research-only annotators, model evaluations, timing)
+- [x] 16. JudgmentBench (CRLF CSV, research-only annotators, model evaluations, timing)
   - Depends on: 10
   - Gates: G5, G6, G11, G13 (JudgmentBench only); G4 (committed-route branch only); G3 (decision stays open)
   - Approval: APPROVAL REQUIRED: see 16.1, 16.2, 16.4, 16.8, 16.12 and the network steps
