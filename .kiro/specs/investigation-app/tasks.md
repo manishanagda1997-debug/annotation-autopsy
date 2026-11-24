@@ -34,46 +34,46 @@ Rules for every task:
 
 ## Tasks
 
-- [ ] 1. Dossier format models and versioned contract
-  - [ ] 1.1 Create the packages, test folders and the purity guard
+- [x] 1. Dossier format models and versioned contract
+  - [x] 1.1 Create the packages, test folders and the purity guard
     - Create `src/annotation_autopsy/report/__init__.py` and `src/annotation_autopsy/app/__init__.py` (empty). Create `tests/dossier/`, `tests/app/` and `tests/fixtures/dossiers/` with `__init__.py` where the existing test folders have one. Create `tests/support/expected_fields.py` (empty for now).
     - Create the guard test that scans the pure modules for imports of `flask`, `jinja2` and `werkzeug`. It lists the modules by pattern (`report/*.py`, `app/*.py` except `app/web/`), so new pure modules are covered automatically.
     - Depends on: none.
     - Files: the packages above; `tests/app/test_purity_guard.py`.
     - Tests: `test_report_and_app_packages_import`, `test_pure_modules_do_not_import_flask_jinja2_or_werkzeug`, `test_guard_detects_a_planted_flask_import` (uses a temporary module).
     - _Requirements: 21.3_
-  - [ ] 1.2 Constants, enumerations, patterns and version parsing
+  - [x] 1.2 Constants, enumerations, patterns and version parsing
     - `report/dossier_format.py`: `FORMAT_ID`, first version `"1.0"`, `SUPPORTED_MAJORS = ("1",)`, `APP_MINOR = 0`, size limits (2 MiB dossier, 128 identifier, 20,000 free text), identifier and timestamp patterns, and every enumeration of `design.md` 5.3 to 5.6: the four outcomes (with their `product.md` meaning sentences kept in the message catalogue, not here), card types, availability values, part codes per card type, directions, clause roles, reference kinds, duration bases, comparisons, `decision_class`, `reason_category`, the dossier reason codes with their allowed contexts (`decision_value_unmapped` and `timing_elapsed_notice` are catalogue keys only and are not dossier reason codes), recommended actions, guideline statuses, generator kinds and provenance kinds.
     - `parse_format_version(value) -> tuple[int, int] | None` and `classify_version(value, supported_majors, app_minor)` returning one of `missing`, `malformed`, `unsupported_major`, `newer_minor`, `ok`.
     - Depends on: 1.1.
     - Files: `src/annotation_autopsy/report/dossier_format.py`; `tests/dossier/test_format_constants.py`.
     - Tests: `test_format_id_and_first_version`, `test_outcomes_are_exactly_the_four_product_labels`, `test_card_types_are_the_three_in_display_order`, `test_recommended_actions_are_exactly_the_five`, `test_decision_classes_are_exactly_three`, `test_reason_categories_are_the_two_values_and_null`, `test_reason_codes_match_design_table_5_6`, `test_reason_code_contexts_match_design`, `test_part_codes_per_card_type`, `test_parse_version_accepts_1_0_and_rejects_1_x_1_and_numeric`, `test_classify_version_missing`, `test_classify_version_malformed`, `test_classify_version_unsupported_major`, `test_classify_version_newer_minor`, `test_classify_version_equal_and_older_minor`.
     - _Requirements: 5.1, 5.2, 5.3, 7.1, 13.3, 23.1_
-  - [ ] 1.3 Dossier models
+  - [x] 1.3 Dossier models
     - Strict pydantic models (`extra="forbid"`) for the top level, `case`, `guideline_ref`, `reviewer_record`, `system_assessment`, evidence reference, missing-information item, the three card types with their detail objects, clauses, findings, unavailable parts and observations, exactly as in `design.md` 5.3 to 5.5. `assessment_status` is a plain string here, and rule C13 checks its value. The models carry types, ranges, patterns and enumerations only. They hold no cross-field rule.
     - Depends on: 1.2.
     - Files: `src/annotation_autopsy/report/dossier_format.py` (extended); `tests/dossier/test_dossier_models.py`.
     - Tests: `test_model_accepts_the_builder_minimal_dossier`, `test_model_forbids_unknown_keys`, `test_model_requires_every_required_field` (parametrised over the required fields of 5.3 to 5.5), `test_model_allows_absent_optional_fields`, `test_model_has_no_human_decision_field`, `test_model_has_no_demographic_field`.
     - _Requirements: 5.1, 5.4, 5.5, 5.6, 23.1_
-  - [ ] 1.4 Decision file models
+  - [x] 1.4 Decision file models
     - `report/decision_format.py`: `FORMAT_ID = "annotation-autopsy-decision"`, first version `"1.0"`, supported majors, the four decision values, the four role values (`qa_lead`, `project_manager`, `reviewer`, `other`), the 256 KiB limit and the strict model of `design.md` 5.7.
     - Depends on: 1.2.
     - Files: `src/annotation_autopsy/report/decision_format.py`; `tests/dossier/test_decision_models.py`.
     - Tests: `test_decision_values_are_exactly_the_four`, `test_roles_are_exactly_the_four_and_have_no_free_text`, `test_decision_model_requires_every_required_field`, `test_decision_model_forbids_unknown_keys`, `test_decision_model_accepts_the_builder_minimal_file`.
     - _Requirements: 22.2, 22.3, 22.4_
-  - [ ] 1.5 Constructed sample builder core
+  - [x] 1.5 Constructed sample builder core
     - `report/constructed_samples.py`: `minimal_valid_dossier()`, `minimal_decision(dossier_bytes)`, `serialise(obj) -> bytes` (the fixed serialisation used for every committed sample: 2-space indent, UTF-8, no BOM, LF, trailing newline), `sha256_hex(bytes)`, and single-defect helpers `with_changes(obj, path, value)`, `without(obj, path)`. All identifiers follow the fictional patterns `DEMO-T-001`, `DEMO-A-001`, `worker-demo-01`, `reviewer-demo-01`. Provenance is `constructed_demonstration` and the statement says the data is constructed demonstration data.
     - Depends on: 1.3, 1.4.
     - Files: `src/annotation_autopsy/report/constructed_samples.py`; `tests/dossier/test_constructed_samples_core.py`.
     - Tests: `test_minimal_dossier_parses_with_the_models`, `test_minimal_dossier_uses_only_fictional_identifier_patterns`, `test_minimal_dossier_is_marked_constructed`, `test_serialise_is_byte_stable`, `test_with_changes_does_not_mutate_the_input`, `test_without_removes_exactly_one_path`, `test_sha256_hex_matches_hashlib`.
     - _Requirements: 17.2, 17.3_
-  - [ ] 1.6 JSON Schema and agreement with the design tables
+  - [x] 1.6 JSON Schema and agreement with the design tables
     - `dossier_json_schema()` and `decision_json_schema()` generate JSON Schema from the models. `tests/support/expected_fields.py` holds the field names, required flags and enumerations transcribed from `design.md` 5.3 to 5.5 and 5.7. The engine stage uses the same schema functions.
     - Depends on: 1.3, 1.4.
     - Files: `src/annotation_autopsy/report/dossier_format.py`, `src/annotation_autopsy/report/decision_format.py` (extended); `tests/support/expected_fields.py`; `tests/dossier/test_schema_agreement.py`.
     - Tests: `test_dossier_schema_fields_match_design_tables`, `test_dossier_schema_required_flags_match_design_tables`, `test_dossier_schema_enumerations_match_design_tables`, `test_decision_schema_fields_match_design_table`, `test_schema_has_no_demographic_property`.
     - _Requirements: 4.4, 5.1, 20.1_
-  - [ ] 1.7 Checkpoint: run the full suite. Ask the user if questions arise.
+  - [x] 1.7 Checkpoint: run the full suite. Ask the user if questions arise.
 
 - [ ] 2. Validator with every S, C, W and DS rule
   - [ ] 2.1 Issue model and plain-language messages
