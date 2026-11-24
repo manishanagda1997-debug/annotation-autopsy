@@ -7,7 +7,7 @@
 - rank-bm25 for guideline search
 - pytest and hypothesis for unit and property-based tests
 - Dependency versions are pinned in requirements.txt and tested in a clean environment.
-- The user interface comes in a later stage; its library is decided then.
+- The user interface uses Flask with Jinja2 templates and a hand-written stylesheet. Versions are pinned in requirements.txt.
 
 ## External AI use
 - The application works without an external AI provider.

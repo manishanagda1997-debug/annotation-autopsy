@@ -1,0 +1,412 @@
+# Implementation Plan: investigation-app
+
+## Overview
+
+The plan builds the investigation app in this order: the dossier format and its versioned contract, the validator with every S, C, W and DS rule, the message catalogue, the view model, the constructed sample bundle with valid and invalid fixtures, the decision file reader and writer, the Flask web layer, the stylesheet and accessibility checks, and the full journey tests. Tasks 1 to 6 contain no web code. No web task starts before the dossier contract (task 1), the validator (task 2) and the view model (task 4) are done.
+
+The language is Python 3.13. The product importer is not part of this plan. It has its own spec, written after this plan is approved. This plan builds the `ImportResult` contract (`design.md`, section 3.5) and a constructed sample import result, so Import and Select can be built and tested without the importer.
+
+Rules for every task:
+- Tasks that use the network (7.1, 9.6) and tasks that run `git commit` must ask the user first and wait for an explicit yes. Never commit or push without approval.
+- Gate tasks (3.2) show the full draft in chat, stop and wait for explicit approval. A revised draft voids the earlier approval.
+- Do not create or change anything under `.kiro/specs/study-datasets-collection`, `NOTICE`, `src/annotation_autopsy/ingest` or `data/study_datasets`. Read access to `ingest/split.py` (`DEMOGRAPHIC_FIELDS`) is allowed, for tests only. Do not write product importer code.
+- Do not change steering files. A task that needs a steering change stops and asks.
+- Never read, write or reference the held-out folder. Samples contain fictional data only.
+- Every fixed interface string comes from the message catalogue. A string that is not in the catalogue is added as blocked and stops for approval.
+- Routes and templates read the view model only. They never apply investigation or evidence rules.
+- Code is typed and small (`tech.md`). Tests use pytest and hypothesis with the existing fixed-seed profile in `tests/conftest.py`. The existing fast-tests-on-save hook already runs any `.py` file under `src/` and `tests/`, so the new tests run on save without a hook change.
+- Run the full suite (`python -m pytest`) at each checkpoint.
+- Test and rule IDs follow `design.md`: S1 to S9, C1 to C19, W1 to W3, DS1 to DS8, samples S01 to S25, D01 to D15, I01 to I25, messages E1 to E7 and N1 to N4.
+
+## Dependency overview
+
+| Task | Depends on |
+|---|---|
+| 1 Format and contract | none |
+| 2 Validator | 1 |
+| 3 Message catalogue | 1 |
+| 4 View model | 1, 2, 3 |
+| 5 Sample bundle and provider | 1, 2, 4 |
+| 6 Decision files and case service | 1, 2, 3, 4, 5 |
+| 7 Flask web layer | 4, 5, 6 |
+| 8 Stylesheet and accessibility | 7 |
+| 9 Full journey tests and close | 7, 8 |
+
+## Tasks
+
+- [ ] 1. Dossier format models and versioned contract
+  - [ ] 1.1 Create the packages, test folders and the purity guard
+    - Create `src/annotation_autopsy/report/__init__.py` and `src/annotation_autopsy/app/__init__.py` (empty). Create `tests/dossier/`, `tests/app/` and `tests/fixtures/dossiers/` with `__init__.py` where the existing test folders have one. Create `tests/support/expected_fields.py` (empty for now).
+    - Create the guard test that scans the pure modules for imports of `flask`, `jinja2` and `werkzeug`. It lists the modules by pattern (`report/*.py`, `app/*.py` except `app/web/`), so new pure modules are covered automatically.
+    - Depends on: none.
+    - Files: the packages above; `tests/app/test_purity_guard.py`.
+    - Tests: `test_report_and_app_packages_import`, `test_pure_modules_do_not_import_flask_jinja2_or_werkzeug`, `test_guard_detects_a_planted_flask_import` (uses a temporary module).
+    - _Requirements: 21.3_
+  - [ ] 1.2 Constants, enumerations, patterns and version parsing
+    - `report/dossier_format.py`: `FORMAT_ID`, first version `"1.0"`, `SUPPORTED_MAJORS = ("1",)`, `APP_MINOR = 0`, size limits (2 MiB dossier, 128 identifier, 20,000 free text), identifier and timestamp patterns, and every enumeration of `design.md` 5.3 to 5.6: the four outcomes (with their `product.md` meaning sentences kept in the message catalogue, not here), card types, availability values, part codes per card type, directions, clause roles, reference kinds, duration bases, comparisons, `decision_class`, `reason_category`, the dossier reason codes with their allowed contexts (`decision_value_unmapped` and `timing_elapsed_notice` are catalogue keys only and are not dossier reason codes), recommended actions, guideline statuses, generator kinds and provenance kinds.
+    - `parse_format_version(value) -> tuple[int, int] | None` and `classify_version(value, supported_majors, app_minor)` returning one of `missing`, `malformed`, `unsupported_major`, `newer_minor`, `ok`.
+    - Depends on: 1.1.
+    - Files: `src/annotation_autopsy/report/dossier_format.py`; `tests/dossier/test_format_constants.py`.
+    - Tests: `test_format_id_and_first_version`, `test_outcomes_are_exactly_the_four_product_labels`, `test_card_types_are_the_three_in_display_order`, `test_recommended_actions_are_exactly_the_five`, `test_decision_classes_are_exactly_three`, `test_reason_categories_are_the_two_values_and_null`, `test_reason_codes_match_design_table_5_6`, `test_reason_code_contexts_match_design`, `test_part_codes_per_card_type`, `test_parse_version_accepts_1_0_and_rejects_1_x_1_and_numeric`, `test_classify_version_missing`, `test_classify_version_malformed`, `test_classify_version_unsupported_major`, `test_classify_version_newer_minor`, `test_classify_version_equal_and_older_minor`.
+    - _Requirements: 5.1, 5.2, 5.3, 7.1, 13.3, 23.1_
+  - [ ] 1.3 Dossier models
+    - Strict pydantic models (`extra="forbid"`) for the top level, `case`, `guideline_ref`, `reviewer_record`, `system_assessment`, evidence reference, missing-information item, the three card types with their detail objects, clauses, findings, unavailable parts and observations, exactly as in `design.md` 5.3 to 5.5. `assessment_status` is a plain string here, and rule C13 checks its value. The models carry types, ranges, patterns and enumerations only. They hold no cross-field rule.
+    - Depends on: 1.2.
+    - Files: `src/annotation_autopsy/report/dossier_format.py` (extended); `tests/dossier/test_dossier_models.py`.
+    - Tests: `test_model_accepts_the_builder_minimal_dossier`, `test_model_forbids_unknown_keys`, `test_model_requires_every_required_field` (parametrised over the required fields of 5.3 to 5.5), `test_model_allows_absent_optional_fields`, `test_model_has_no_human_decision_field`, `test_model_has_no_demographic_field`.
+    - _Requirements: 5.1, 5.4, 5.5, 5.6, 23.1_
+  - [ ] 1.4 Decision file models
+    - `report/decision_format.py`: `FORMAT_ID = "annotation-autopsy-decision"`, first version `"1.0"`, supported majors, the four decision values, the four role values (`qa_lead`, `project_manager`, `reviewer`, `other`), the 256 KiB limit and the strict model of `design.md` 5.7.
+    - Depends on: 1.2.
+    - Files: `src/annotation_autopsy/report/decision_format.py`; `tests/dossier/test_decision_models.py`.
+    - Tests: `test_decision_values_are_exactly_the_four`, `test_roles_are_exactly_the_four_and_have_no_free_text`, `test_decision_model_requires_every_required_field`, `test_decision_model_forbids_unknown_keys`, `test_decision_model_accepts_the_builder_minimal_file`.
+    - _Requirements: 22.2, 22.3, 22.4_
+  - [ ] 1.5 Constructed sample builder core
+    - `report/constructed_samples.py`: `minimal_valid_dossier()`, `minimal_decision(dossier_bytes)`, `serialise(obj) -> bytes` (the fixed serialisation used for every committed sample: 2-space indent, UTF-8, no BOM, LF, trailing newline), `sha256_hex(bytes)`, and single-defect helpers `with_changes(obj, path, value)`, `without(obj, path)`. All identifiers follow the fictional patterns `DEMO-T-001`, `DEMO-A-001`, `worker-demo-01`, `reviewer-demo-01`. Provenance is `constructed_demonstration` and the statement says the data is constructed demonstration data.
+    - Depends on: 1.3, 1.4.
+    - Files: `src/annotation_autopsy/report/constructed_samples.py`; `tests/dossier/test_constructed_samples_core.py`.
+    - Tests: `test_minimal_dossier_parses_with_the_models`, `test_minimal_dossier_uses_only_fictional_identifier_patterns`, `test_minimal_dossier_is_marked_constructed`, `test_serialise_is_byte_stable`, `test_with_changes_does_not_mutate_the_input`, `test_without_removes_exactly_one_path`, `test_sha256_hex_matches_hashlib`.
+    - _Requirements: 17.2, 17.3_
+  - [ ] 1.6 JSON Schema and agreement with the design tables
+    - `dossier_json_schema()` and `decision_json_schema()` generate JSON Schema from the models. `tests/support/expected_fields.py` holds the field names, required flags and enumerations transcribed from `design.md` 5.3 to 5.5 and 5.7. The engine stage uses the same schema functions.
+    - Depends on: 1.3, 1.4.
+    - Files: `src/annotation_autopsy/report/dossier_format.py`, `src/annotation_autopsy/report/decision_format.py` (extended); `tests/support/expected_fields.py`; `tests/dossier/test_schema_agreement.py`.
+    - Tests: `test_dossier_schema_fields_match_design_tables`, `test_dossier_schema_required_flags_match_design_tables`, `test_dossier_schema_enumerations_match_design_tables`, `test_decision_schema_fields_match_design_table`, `test_schema_has_no_demographic_property`.
+    - _Requirements: 4.4, 5.1, 20.1_
+  - [ ] 1.7 Checkpoint: run the full suite. Ask the user if questions arise.
+
+- [ ] 2. Validator with every S, C, W and DS rule
+  - [ ] 2.1 Issue model and plain-language messages
+    - `report/dossier_validate.py`: `Issue(code, path, message, severity, error_view)` where `error_view` is one of E1 to E6 or none, `ValidationResult(dossier, issues, notices, absent_optional_fields)`. Paths are written in plain words (`system_assessment, provisional_outcome`). Issue order is deterministic: rule order, then document order.
+    - Depends on: 1.3.
+    - Files: `src/annotation_autopsy/report/dossier_validate.py`; `tests/dossier/test_issue_model.py`.
+    - Tests: `test_issue_path_is_rendered_in_plain_words`, `test_issues_are_sorted_by_rule_then_document_order`, `test_same_input_gives_identical_issue_list`, `test_issue_messages_name_no_person`.
+    - _Requirements: 6.5, 6.6_
+  - [ ] 2.2 Byte-level entry point and rules S1 to S3
+    - `validate_dossier_bytes(data, *, app_minor=0, guideline_lookup=None) -> ValidationResult`. Step order: S1, S2, S3, then 2.3, 2.4 and later rules. A refused file shows nothing from its content (E1, E2, E3).
+    - Depends on: 2.1, 1.2.
+    - Files: `src/annotation_autopsy/report/dossier_validate.py`; `tests/dossier/test_rules_s1_s3.py`.
+    - Tests:
+      - S1: `test_S1_rejects_invalid_utf8`, `test_S1_rejects_invalid_json`, `test_S1_rejects_file_over_2_MiB` (I02 built in memory), `test_S1_rejects_json_that_is_not_an_object` (I01 also covers not JSON), `test_S1_accepts_valid_bytes`.
+      - S2: `test_S2_rejects_wrong_format_id` (I03), `test_S2_rejects_missing_format_id`, `test_S2_accepts_correct_format_id`.
+      - S3: `test_S3_rejects_missing_version` (I04), `test_S3_rejects_malformed_version` (parametrised: `"1"`, `"1.x"`, `1.0` as number, `""`), `test_S3_rejects_unsupported_major` (I05, message states the version found and the versions read), `test_S3_accepts_1_0`.
+    - _Requirements: 6.1, 6.2, 6.3_
+  - [ ] 2.3 Rules S7, S8 and S9
+    - Key rules run on the parsed JSON before the models. `report/forbidden_keys.py` holds the demographic-name list (seeded from the project's demographic field names plus generic names) and the key scan. S7 applies the unknown-key rule by version. Unknown optional keys are dropped from the validated copy at a newer MINOR and reported in `notices`.
+    - Depends on: 2.2.
+    - Files: `src/annotation_autopsy/report/forbidden_keys.py`, `src/annotation_autopsy/report/dossier_validate.py`; `tests/dossier/test_rules_s7_s9.py`.
+    - Tests:
+      - S7: `test_S7_rejects_unknown_key_at_equal_minor` (I17), `test_S7_rejects_unknown_key_at_older_minor`, `test_S7_ignores_unknown_optional_key_at_newer_minor`, `test_S7_newer_minor_still_rejects_a_missing_required_field`.
+      - S8: `test_S8_rejects_rater_gender_key_inside_a_card` (I13), `test_S8_rejects_demographic_key_at_top_level`, `test_S8_rejects_demographic_key_inside_a_list_item`, `test_S8_rejects_each_generic_name` (parametrised: gender, race, ethnicity, age, religion, nationality), `test_S8_applies_at_a_newer_minor`, `test_S8_list_covers_every_project_demographic_field` (reads `DEMOGRAPHIC_FIELDS` from `ingest/split.py` read-only).
+      - S9: `test_S9_rejects_human_decision_key_at_top_level` (I22), `test_S9_rejects_human_decision_key_nested`, `test_S9_applies_at_a_newer_minor`.
+    - _Requirements: 5.4, 5.6, 6.4, 16.1_
+  - [ ] 2.4 Rules S4, S5 and S6 through the models
+    - Map pydantic errors to issues with plain paths and messages (E4). Missing, wrong type and disallowed value are reported separately.
+    - Depends on: 2.3, 1.3.
+    - Files: `src/annotation_autopsy/report/dossier_validate.py`; `tests/dossier/test_rules_s4_s6.py`.
+    - Tests:
+      - S4: `test_S4_rejects_missing_required_field` (I06, names `system_assessment, provisional_outcome`), `test_S4_rejects_wrong_type`, `test_S4_rejects_outcome_not_one_of_the_four` (I07), `test_S4_rejects_action_not_in_the_five` (I23), `test_S4_rejects_decision_class_outside_the_three`, `test_S4_rejects_reason_category_outside_its_values`, `test_S4_rejects_card_type_or_availability_outside_enumeration`, `test_S4_accepts_all_four_outcomes`.
+      - S5: `test_S5_rejects_identifier_over_128_characters`, `test_S5_rejects_identifier_pattern_violation`, `test_S5_rejects_free_text_over_20000_characters`, `test_S5_rejects_line_start_below_1_and_line_end_below_start`, `test_S5_rejects_count_fields_below_their_minimum` (rater_count 0, compared 0, ambiguous_match_count 1), `test_S5_rejects_text_sha256_that_is_not_64_hex`.
+      - S6: `test_S6_rejects_impossible_date` (I18), `test_S6_rejects_timestamp_without_Z`, `test_S6_rejects_non_utc_offset`, `test_S6_accepts_whole_second_utc`.
+    - _Requirements: 5.1, 6.5_
+  - [ ] 2.5 Cross-field rules C1 to C5
+    - Depends on: 2.4.
+    - Files: `src/annotation_autopsy/report/dossier_validate.py`; `tests/dossier/test_rules_c1_c5.py`.
+    - Tests:
+      - C1: `test_C1_rejects_two_timing_cards_and_no_peer_expert_card` (I15), `test_C1_rejects_duplicate_card_id`, `test_C1_rejects_duplicate_finding_id_in_a_card`, `test_C1_accepts_one_card_of_each_type`.
+      - C2: `test_C2_rejects_available_card_with_unavailable_parts`, `test_C2_rejects_unavailable_card_with_findings` (I16), `test_C2_rejects_unavailable_card_with_detail`, `test_C2_rejects_unavailable_card_with_summary`, `test_C2_rejects_unavailable_card_missing_a_part`, `test_C2_rejects_partial_card_without_unavailable_part`, `test_C2_rejects_partial_card_without_finding_or_detail`, `test_C2_accepts_each_valid_availability_shape`.
+      - C3: `test_C3_rejects_empty_cannot_establish` (I14), `test_C3_rejects_empty_supports_on_available_card`, `test_C3_accepts_empty_supports_on_unavailable_card`.
+      - C4: `test_C4_rejects_reference_to_unknown_card`, `test_C4_rejects_reference_to_unknown_finding`, `test_C4_rejects_finding_in_two_lists`, `test_C4_rejects_supporting_finding_listed_as_contradicting` (I25), `test_C4_rejects_context_only_finding_listed_as_supporting`, `test_C4_accepts_direction_matching_lists`.
+      - C5: `test_C5_rejects_peer_finding_that_supports` (I10), `test_C5_rejects_expert_finding_that_contradicts`, `test_C5_accepts_context_only_peer_findings`.
+    - _Requirements: 7.5, 9.1, 9.4, 9.5, 11.3, 13.2_
+  - [ ] 2.6 Cross-field rules C6 to C10
+    - Depends on: 2.5.
+    - Files: `src/annotation_autopsy/report/dossier_validate.py`; `tests/dossier/test_rules_c6_c10.py`.
+    - Tests:
+      - C6: `test_C6_rejects_supported_with_unavailable_guideline_card` (I09), `test_C6_rejects_supported_without_applicable_rule_clause`, `test_C6_rejects_supported_without_supporting_reference_to_guideline_card`, `test_C6_accepts_supported_with_rule_and_reference`.
+      - C7: `test_C7_rejects_contradicted_without_contradicting_reference`, `test_C7_accepts_contradiction_by_explicit_evidence_without_guideline_clause`.
+      - C8: `test_C8_rejects_conflicting_with_one_conflicting_clause_only`, `test_C8_rejects_conflicting_with_no_conflict_or_ambiguity`, `test_C8_accepts_two_conflicting_clauses`, `test_C8_accepts_one_ambiguous_clause`.
+      - C9: `test_C9_rejects_insufficient_when_all_cards_available_and_nothing_missing`, `test_C9_accepts_when_a_card_is_unavailable`, `test_C9_accepts_when_missing_information_is_listed`.
+      - C10: `test_C10_rejects_found_with_different_resolved_version`, `test_C10_rejects_not_found_with_a_resolved_version`, `test_C10_rejects_not_found_with_clauses` (I12), `test_C10_rejects_clause_detail_version_other_than_resolved`, `test_C10_accepts_found_with_matching_version`.
+    - _Requirements: 7.4, 10.4_
+  - [ ] 2.7 Cross-field rules C11 to C14
+    - Depends on: 2.5.
+    - Files: `src/annotation_autopsy/report/dossier_validate.py`; `tests/dossier/test_rules_c11_c14.py`.
+    - Tests:
+      - C11: `test_C11_rejects_available_record_with_reason_code`, `test_C11_rejects_unavailable_record_without_reason_code`, `test_C11_rejects_ambiguous_record_with_the_wrong_code`, `test_C11_rejects_unavailable_record_with_fields_set`, `test_C11_rejects_available_record_with_a_null_field`, `test_C11_accepts_each_valid_record_shape` (available, sidecar missing, no matching record, ambiguous).
+      - C12: `test_C12_rejects_constructed_sample_generator_with_public_provenance`, `test_C12_rejects_engine_generator_with_constructed_provenance`, `test_C12_accepts_matching_pairs`.
+      - C13: `test_C13_rejects_assessment_status_final` (I08), `test_C13_accepts_provisional`.
+      - C14: `test_C14_rejects_decision_class_null_on_available_record`, `test_C14_rejects_decision_class_set_on_unavailable_record`, `test_C14_rejects_reason_category_set_on_unavailable_record`, `test_C14_rejects_category_without_source` (I24), `test_C14_rejects_source_without_category`, `test_C14_accepts_null_category_with_null_source`.
+    - _Requirements: 2.8, 2.10, 7.6, 23.1, 23.2_
+  - [ ] 2.8 Cross-field rules C15 to C19
+    - Depends on: 2.5.
+    - Files: `src/annotation_autopsy/report/dossier_validate.py`; `tests/dossier/test_rules_c15_c19.py`.
+    - Tests:
+      - C15: `test_C15_rejects_not_relevant_benchmark_on_an_available_card`, `test_C15_rejects_not_relevant_benchmark_with_other_reason_code`, `test_C15_rejects_identified_benchmark_without_benchmark_object`, `test_C15_accepts_not_relevant_benchmark_with_unavailable_card`.
+      - C16: `test_C16_rejects_duration_basis_none_with_short_duration_part_available`, `test_C16_accepts_duration_basis_none_with_short_duration_unavailable`.
+      - C17: `test_C17_rejects_peer_code_in_a_timing_part`, `test_C17_rejects_timing_code_in_a_guideline_part`, `test_C17_rejects_qc_code_in_a_card_part`, `test_C17_rejects_single_submission_code_on_short_duration`, `test_C17_accepts_each_code_in_its_own_context`.
+      - C18: `test_C18_rejects_clause_text_changed_with_hash_unchanged` (I11), `test_C18_accepts_hash_of_utf8_text_as_stored`.
+      - C19: `test_C19_rejects_timing_contradiction_when_category_is_not_time_related` (I19), `test_C19_rejects_timing_support_when_category_is_null` (I20), `test_C19_rejects_timing_contradiction_when_record_is_unavailable` (I21), `test_C19_rejects_timing_support_when_record_is_ambiguous`, `test_C19_accepts_timing_support_when_category_is_time_related` (S21), `test_C19_accepts_context_only_timing_in_every_other_state` (S22, S23).
+    - _Requirements: 11.2, 12.3, 23.3, 23.4, 23.5_
+  - [ ] 2.9 Warnings W1 to W3
+    - W2 uses an injected `guideline_lookup(version) -> list[str] | None` that returns the lines of the guideline file. The validator never reads the file system itself.
+    - Depends on: 2.4.
+    - Files: `src/annotation_autopsy/report/dossier_validate.py`; `tests/dossier/test_rules_w1_w3.py`.
+    - Tests:
+      - W1: `test_W1_newer_minor_adds_notice_N1`, `test_W1_equal_minor_adds_no_notice`.
+      - W2: `test_W2_warns_when_clause_text_differs_from_file_lines` (S19), `test_W2_no_warning_when_text_matches`, `test_W2_no_warning_when_the_guideline_file_is_unavailable`, `test_W2_normalises_line_endings_before_comparing`, `test_W2_warns_when_the_line_range_is_outside_the_file`.
+      - W3: `test_W3_reports_each_absent_optional_field` (notes, worker_ref, task_type, source_file_sha256, source_tag, ambiguous_match_count), `test_W3_reports_nothing_when_all_optional_fields_are_present`.
+    - _Requirements: 6.4, 6.7, 10.3_
+  - [ ] 2.10 Decision file rules DS1 to DS8
+    - `validate_decision_bytes(data, *, app_minor=0) -> DecisionValidationResult` with the same issue model. Error view E6.
+    - Depends on: 2.1, 1.4.
+    - Files: `src/annotation_autopsy/report/dossier_validate.py` or `report/decision_validate.py`; `tests/dossier/test_rules_ds1_ds8.py`.
+    - Tests:
+      - DS1: `test_DS1_rejects_invalid_utf8`, `test_DS1_rejects_invalid_json`, `test_DS1_rejects_file_over_256_KiB`, `test_DS1_accepts_valid_bytes`.
+      - DS2: `test_DS2_rejects_wrong_format_id`, `test_DS2_rejects_missing_format_id`.
+      - DS3: `test_DS3_rejects_missing_version`, `test_DS3_rejects_malformed_version`, `test_DS3_rejects_unsupported_major`, `test_DS3_accepts_1_0`.
+      - DS4: `test_DS4_rejects_missing_required_field`, `test_DS4_rejects_wrong_type`, `test_DS4_rejects_decision_outside_the_four` (D08), `test_DS4_rejects_role_outside_the_four`, `test_DS4_rejects_free_text_role_that_looks_like_a_name`.
+      - DS5: `test_DS5_rejects_missing_recorded_at` (D09), `test_DS5_rejects_impossible_date`, `test_DS5_rejects_timestamp_without_Z`.
+      - DS6: `test_DS6_rejects_uppercase_hash` (D10), `test_DS6_rejects_short_hash`, `test_DS6_rejects_non_hex_characters`, `test_DS6_accepts_64_lowercase_hex`.
+      - DS7: `test_DS7_rejects_demographic_key_at_top_level`, `test_DS7_rejects_demographic_key_nested`.
+      - DS8: `test_DS8_rejects_unknown_key_at_equal_minor`, `test_DS8_ignores_unknown_optional_key_at_newer_minor`.
+    - _Requirements: 22.4, 22.10_
+  - [ ] 2.11 Property tests and determinism
+    - Depends on: 2.2 to 2.10.
+    - Files: `tests/dossier/test_validator_properties.py`.
+    - Tests (hypothesis, existing fixed-seed profile): `test_property_removing_any_required_field_names_that_path`, `test_property_unknown_key_at_app_minor_is_rejected`, `test_property_demographic_named_key_at_any_depth_is_rejected`, `test_property_outcome_outside_the_four_is_rejected`, `test_property_action_outside_the_five_is_rejected`, `test_property_timing_direction_other_than_context_only_needs_time_related_category`, `test_property_valid_dossier_round_trips_through_the_models_unchanged`, `test_property_validation_is_deterministic`, `test_property_validator_never_raises_on_arbitrary_bytes`.
+    - _Requirements: 20.1, 20.5_
+  - [ ] 2.12 Checkpoint: run the full suite. Ask the user if questions arise.
+
+- [ ] 3. Message catalogue
+  - [ ] 3.1 Catalogue structure and approved wording
+    - `app/messages.py`: an entry has `key`, `text` (template with `{version}` and `{value}` placeholders where the design shows them), `status` (`approved` or `blocked`), `source` (`product.md` or `design.md` section) and `shown_where`. A blocked entry cannot be rendered (`render` raises). Entries: every catalogue key of `design.md` 5.6 (the dossier reason codes, `decision_value_unmapped` and `timing_elapsed_notice`); the four outcome meaning sentences; the four outcome display names; the five action labels; the four decision labels; the four role labels; availability labels; "Not provided"; step names; panel headings; E1 to E7 and N1 to N4.
+    - Depends on: 1.2.
+    - Files: `src/annotation_autopsy/app/messages.py`; `tests/support/expected_copy.py` (the approved strings transcribed from `design.md`); `tests/app/test_messages.py`.
+    - Tests: `test_steering_sentences_equal_product_md_word_for_word` (parametrised over the sentences in `product.md`, compared after whitespace normalisation), `test_qc_sidecar_missing_sentence_exact`, `test_timing_data_unavailable_sentence_exact`, `test_each_approved_reason_code_sentence_equals_design_5_6`, `test_every_reason_code_has_an_entry`, `test_outcome_meanings_equal_product_md`, `test_outcome_display_names_equal_design_6`, `test_action_decision_and_role_labels_equal_design`, `test_availability_labels_not_provided_step_names_and_headings_equal_design_6`, `test_E1_to_E7_and_N1_to_N4_equal_design_5_9`, `test_placeholders_are_filled_and_unfilled_placeholder_raises`, `test_blocked_entry_cannot_be_rendered`, `test_no_catalogue_entry_is_blocked_after_gate_3_2` (added by 3.2).
+    - _Requirements: 7.1, 7.2, 12.4, 12.5, 12.8, 13.3, 14.1 to 14.6, 22.3_
+  - [ ] 3.2 Gate: remaining interface strings
+    - The approved copy does not cover every fixed string the screens need, for example the constructed-demonstration banner label, button and link labels, form field labels, table column headers, the waiting message and the section headings inside a card. Build the inventory from `design.md` sections 3, 5.7, 6, 11 and 12. Mark strings that `design.md` already quotes as approved as written. Show every other string in chat as a proposal, add them to the catalogue as blocked, stop and wait for approval. After approval, unblock them and add the exact strings to `tests/support/expected_copy.py`.
+    - Depends on: 3.1.
+    - Files: `src/annotation_autopsy/app/messages.py`; `tests/support/expected_copy.py`.
+    - Tests: `test_no_catalogue_entry_is_blocked` (the release-build test of requirement 14.6; it fails while any entry is blocked), `test_new_strings_equal_the_approved_text`.
+    - _Requirements: 14.5, 14.6_
+  - [ ] 3.3 Copy lint
+    - `app/copy_lint.py`: a scanner with the banned-word list (accusing terms, "bot", "verdict", "final outcome", "confirmed", "proven", "guilty", "cheat", "fraud", "fake") that reports each hit with its source.
+    - Depends on: 3.1.
+    - Files: `src/annotation_autopsy/app/copy_lint.py`; `tests/app/test_copy_lint.py`.
+    - Tests: `test_scanner_reports_each_banned_word`, `test_scanner_is_case_insensitive_and_matches_whole_words`, `test_scanner_reports_nothing_on_clean_text`, `test_catalogue_text_has_no_banned_word`, `test_catalogue_never_uses_verdict_wording_for_system_output`.
+    - _Requirements: 8.4, 15.1, 15.4_
+  - [ ] 3.4 Checkpoint: run the full suite. Ask the user if questions arise.
+
+- [ ] 4. View model
+  - [ ] 4.1 Decision summary types and the ImportResult contract
+    - `app/decision_summary.py`: frozen dataclasses for the classified decision files: `CurrentDecision`, `AmbiguousDecision`, `HistoryEntry`, `NotApplyingEntry`, `InvalidEntry`, `DecisionSummary`. The reader (task 6) fills them. `app/import_result.py`: the `ImportResult` dataclasses of `design.md` 3.5, the `Importer` protocol, `selectable_submissions(result)` and `needs_mapping(result)`.
+    - Depends on: 1.2, 3.1.
+    - Files: `src/annotation_autopsy/app/decision_summary.py`, `src/annotation_autopsy/app/import_result.py`; `tests/app/test_import_result.py`.
+    - Tests: `test_select_lists_only_rejected_and_disputed`, `test_accepted_submissions_are_not_listed`, `test_unmapped_value_submissions_appear_only_in_needs_mapping`, `test_unmapped_submission_is_never_selectable`, `test_ambiguous_submission_is_selectable_and_marked`, `test_no_submission_has_a_guessed_decision_class`, `test_import_result_rejects_decision_class_outside_the_three`, `test_import_result_rejects_demographic_keys`, `test_decision_summary_types_are_immutable`.
+    - _Requirements: 2.8, 2.9, 3.1, 3.2, 3.4_
+  - [ ] 4.2 Dossier view model: notices, case header and outcome panel
+    - `app/viewmodel.py` (frozen dataclasses, pure functions, no Flask). The outcome panel holds, in order, display name, internal label in small text, the unchanged meaning sentence, the provisional marker, `outcome_summary`, and the suggested next step with the action label and the escaped note. It holds a CSS class token and a shape name per outcome, taken from a lookup table, so templates never branch on outcome labels.
+    - Depends on: 2.9, 3.1, 4.1.
+    - Files: `src/annotation_autopsy/app/viewmodel.py`; `tests/app/test_viewmodel_outcome.py`.
+    - Tests: `test_outcome_panel_order_is_display_name_label_meaning` (all four outcomes), `test_outcome_panel_is_marked_provisional`, `test_outcome_panel_heading_is_the_approved_heading`, `test_constructed_banner_present_only_for_constructed_provenance`, `test_notice_N1_present_only_for_newer_minor`, `test_case_header_shows_ids_task_type_version_and_time`, `test_action_label_comes_from_the_catalogue_and_note_is_plain_text`, `test_view_model_is_pure_and_does_not_mutate_input`, `test_view_model_imports_no_flask_jinja2_or_validator_rules`.
+    - _Requirements: 7.2, 7.6, 8.1, 8.3, 13.3 to 13.6_
+  - [ ] 4.3 Reviewer record, evidence summary and human decision panel
+    - Reviewer record: fields and decision class, or the catalogue message for the reason code. Evidence summary: supporting, contradicting, context and missing information, each item linked to its card and finding. Human decision panel: current decision, ambiguous state (N3), history (N4), not-applying list (N2) and invalid files (E6), each in its own part, from a `DecisionSummary`.
+    - Depends on: 4.2.
+    - Files: `src/annotation_autopsy/app/viewmodel.py`; `tests/app/test_viewmodel_panels.py`.
+    - Tests: `test_human_decision_panel_is_a_separate_object_from_the_outcome_panel`, `test_panel_state_none_shows_the_approved_empty_sentence`, `test_panel_state_current_shows_label_time_role_rationale_and_recorded_by_a_person`, `test_panel_state_ambiguous_shows_N3_and_lists_tied_files`, `test_history_is_newest_first_and_apart_from_the_current_decision`, `test_not_applying_files_are_listed_apart_from_history`, `test_invalid_files_show_a_plain_reason`, `test_reviewer_record_shows_catalogue_message_for_each_reason_code`, `test_reviewer_record_shows_source_decision_value_and_class`, `test_evidence_items_link_to_card_and_finding`, `test_peer_and_expert_items_never_appear_as_supporting_or_contradicting`, `test_missing_information_is_never_shown_as_a_finding`, `test_absent_optional_fields_show_not_provided`, `test_no_system_output_is_labelled_final`.
+    - _Requirements: 6.7, 8.1 to 8.3, 13.1, 13.2, 22.6, 22.12 to 22.14_
+  - [ ] 4.4 Card views
+    - Common card view: title, availability label with shape name, summary, supports, cannot-establish (same weight), findings, unavailable parts with catalogue message and missing inputs, and the detail view per card type: clause blocks (id, role, exact text, version, file, line range), peer and expert counts and benchmark, timing basis, history window, reference and observations, and the `timing_elapsed_notice` when `duration_basis` is `start_completion_events`.
+    - Depends on: 4.2.
+    - Files: `src/annotation_autopsy/app/viewmodel.py`; `tests/app/test_viewmodel_cards.py`.
+    - Tests: `test_cards_are_in_the_fixed_display_order`, `test_each_card_has_supports_and_cannot_establish_parts`, `test_unavailable_card_keeps_place_title_and_cannot_establish`, `test_unavailable_card_shows_no_finding`, `test_partial_card_shows_findings_and_unavailable_parts_separately`, `test_unavailable_part_shows_catalogue_message_and_missing_inputs`, `test_clause_text_is_exact_and_unshortened`, `test_clause_block_shows_version_file_and_line_range`, `test_clause_warning_W2_is_shown_on_that_clause`, `test_timing_card_shows_the_defined_timing_sentence`, `test_timing_card_shows_elapsed_notice_only_for_start_completion_events`, `test_timing_card_never_states_ai_use_honesty_or_intent`, `test_peer_card_never_shows_dices_as_evidence_for_a_not_relevant_benchmark`, `test_view_model_shows_no_number_or_sentence_absent_from_dossier_and_catalogue`.
+    - _Requirements: 9.1 to 9.6, 10.1 to 10.4, 11.1 to 11.3, 12.1 to 12.8_
+  - [ ] 4.5 Import, Select and error view models
+    - Import view: per-file status, missing-field report, the sidecar message, guideline version messages, join counts, the "Needs mapping" list with the unmapped-value message. Select view: listed submissions with `task_id`, `annotation_id`, source value, class, `reviewed_at`, ambiguity mark, and the separate non-selectable list. Error view: E1 to E7 with the issue list in plain words and technical details (rule codes and paths) kept apart.
+    - Depends on: 4.1, 2.1, 3.1.
+    - Files: `src/annotation_autopsy/app/viewmodel.py`; `tests/app/test_viewmodel_import_select_errors.py`.
+    - Tests: `test_import_view_shows_the_defined_qc_sidecar_sentence_when_the_sidecar_is_missing`, `test_import_view_creates_no_review_record_when_the_sidecar_is_missing`, `test_import_view_lists_each_missing_field_by_name_and_file`, `test_import_view_names_a_rejected_demographic_column`, `test_import_view_reports_guideline_version_not_found_without_fallback`, `test_import_view_lists_unmapped_values_with_rows_and_the_approved_message`, `test_select_view_columns_and_marks`, `test_select_view_keeps_unmapped_apart_and_not_selectable`, `test_error_view_E1_to_E7_headings_and_bodies`, `test_error_view_says_nothing_was_shown_from_the_file`, `test_error_view_keeps_rule_codes_in_technical_details_only`, `test_error_view_names_no_person`.
+    - _Requirements: 2.2 to 2.4, 2.6, 2.9, 3.2 to 3.4, 6.2, 6.3, 6.5, 6.6_
+  - [ ] 4.6 Checkpoint: run the full suite. Ask the user if questions arise.
+
+- [ ] 5. Constructed sample bundle, fixtures and provider
+  - [ ] 5.1 Valid dossier samples S01 to S25
+    - Builders for every row of the sample matrix in `design.md` section 8, built from the 1.5 core with fictional data only. Clause text is copied exactly from `data/demo_guideline/demo_safety_guideline_v1.md` (read-only), with line ranges. S18 uses version `1.1` with one extra optional field. S19 differs from the file on one clause. `tests/support/expected_matrix.py` transcribes the matrix (outcome, card availability, reason codes, action, record state, decision class, reason category).
+    - Depends on: 1.5, 2.9, 4.
+    - Files: `src/annotation_autopsy/report/constructed_samples.py`; `tests/support/expected_matrix.py`; `tests/dossier/test_sample_builders.py`.
+    - Tests: `test_S01_to_S25_build_and_validate` (one parametrised case per sample ID, so each failure names its sample), `test_each_sample_matches_the_expected_matrix_row`, `test_clause_texts_equal_the_demo_guideline_lines`, `test_S19_is_the_only_sample_with_a_W2_warning`, `test_S18_gives_notice_N1`.
+    - _Requirements: 17.1, 17.2, 17.3_
+  - [ ] 5.2 Invalid fixtures I01 to I25
+    - Builders for every row of the invalid fixture table. I02 (over 2 MiB) is built in memory and never committed.
+    - Depends on: 5.1.
+    - Files: `src/annotation_autopsy/report/constructed_samples.py`; `tests/dossier/test_invalid_fixtures.py`.
+    - Tests: `test_I01_to_I25_each_fail_with_the_expected_rule_and_error_view` (one parametrised case per fixture ID), `test_each_invalid_fixture_has_exactly_one_defect` (the only issues are the expected ones), `test_I19_I20_I21_cover_the_timing_and_reason_category_rule`.
+    - _Requirements: 17.1, 20.1, 23.5_
+  - [ ] 5.3 Decision file samples D01 to D15 and sample import results
+    - Builders for D01 to D15 as in `design.md` section 8. Each hash is computed over the serialised bytes of the paired sample. D05 uses the hash of a re-serialised copy. D06 pairs with a one-character variant of S06. Sample import results: one with all three decision classes and one unmapped value, one with no sidecar, one with an ambiguous join, one with a missing guideline version, one with a rejected demographic column.
+    - Depends on: 5.1.
+    - Files: `src/annotation_autopsy/report/constructed_samples.py`; `tests/dossier/test_decision_samples.py`.
+    - Tests: `test_D01_to_D15_build`, `test_D01_to_D04_hash_equals_sha256_of_the_paired_sample_bytes`, `test_D05_hash_is_over_reserialised_json_and_differs_from_the_original_bytes_hash`, `test_D06_hash_is_of_the_original_S06_bytes_not_the_variant`, `test_D07_uses_another_dossier_id`, `test_D08_to_D10_each_fail_the_expected_DS_rule`, `test_sample_import_results_follow_the_contract`.
+    - _Requirements: 17.1, 22.2_
+  - [ ] 5.4 Bundle writer script and committed files
+    - `scripts/build_demo_samples.py` writes `data/demo_samples/manifest.json`, `dossiers/` (S01 to S25), `decisions/` (D01 to D04) and `import/` (sample import results) from the builders. It writes D05 to D15 and I01, I03 to I25 to `tests/fixtures/dossiers/`. It writes only files whose bytes differ and refuses to run outside the repository root. The manifest lists every file with its sample ID, SHA-256 and provenance.
+    - Depends on: 5.1, 5.2, 5.3.
+    - Files: `scripts/build_demo_samples.py`; the generated files under `data/demo_samples/` and `tests/fixtures/dossiers/`; `tests/test_build_demo_samples_script.py`.
+    - Tests: `test_script_writes_exactly_the_planned_files_to_a_temporary_root`, `test_script_is_idempotent_and_byte_stable`, `test_script_does_not_write_outside_the_two_target_folders`, `test_manifest_lists_every_file_with_its_hash`.
+    - _Requirements: 17.1, 17.4_
+  - [ ] 5.5 Bundle tests
+    - Depends on: 5.4.
+    - Files: `tests/dossier/test_sample_bundle.py`.
+    - Tests: `test_committed_files_equal_the_regenerated_bytes` (drift check), `test_every_committed_dossier_validates_with_the_expected_result`, `test_every_committed_file_is_marked_constructed_demonstration`, `test_all_identifiers_follow_the_fictional_patterns`, `test_bundle_contains_no_reference_to_raw_data_or_the_held_out_folder` (the folder name is built in the test as in `tests/test_project_hygiene.py`), `test_bundle_covers_all_four_outcomes`, `test_bundle_covers_every_reason_code`, `test_bundle_covers_every_recommended_action`, `test_bundle_covers_available_unavailable_partial_and_mixed_evidence`, `test_bundle_covers_both_listed_decision_classes_and_all_reason_category_states`, `test_bundle_contains_no_demographic_key`.
+    - _Requirements: 16.1, 17.1 to 17.4_
+  - [ ] 5.6 Dossier provider interface and sample provider
+    - `app/provider.py`: `DossierProvider` protocol (`get_dossier(import_result, task_id, annotation_id) -> bytes`), `ProviderError` with a plain message, and `SampleProvider(root)` that returns the exact bytes of the committed sample whose case key matches. It never parses or validates.
+    - Depends on: 5.4.
+    - Files: `src/annotation_autopsy/app/provider.py`; `tests/app/test_provider.py`.
+    - Tests: `test_sample_provider_returns_the_exact_file_bytes`, `test_sample_provider_unknown_case_raises_provider_error_with_plain_message`, `test_sample_provider_does_not_parse_or_modify_bytes`, `test_provider_module_imports_no_engine_or_research_module`, `test_provider_interface_has_a_single_method`.
+    - _Requirements: 4.1, 4.2, 4.3_
+  - [ ] 5.7 Checkpoint: run the full suite. Ask the user if questions arise.
+
+- [ ] 6. Decision file reader, writer and case service
+  - [ ] 6.1 Exact-byte hash, reader and classification
+    - `app/decision_file.py`: `sha256_of_bytes(data)` over the bytes as given, `scan_decisions(folder, dossier_id, dossier_sha256) -> Classified` that reads each file once as bytes, validates it (DS rules) and classifies it: invalid, other dossier (ignored), not applying (same `dossier_id`, different hash) or matching. The scan never writes, renames or deletes.
+    - Depends on: 2.10, 4.1.
+    - Files: `src/annotation_autopsy/app/decision_file.py`; `tests/app/test_decision_hash_and_scan.py`.
+    - Tests: `test_hash_equals_hashlib_sha256_of_the_exact_bytes`, `test_hash_changes_when_only_a_trailing_newline_changes`, `test_hash_changes_when_only_line_endings_change`, `test_hash_changes_when_only_key_order_changes`, `test_hash_path_never_calls_json_dumps` (spy), `test_reserialised_dossier_gives_a_different_hash_and_the_file_is_not_applying` (D05), `test_one_changed_character_gives_not_applying` (D06), `test_mismatched_hash_is_listed_as_not_applying`, `test_not_applying_file_is_never_current_and_never_history`, `test_other_dossier_id_is_ignored` (D07), `test_invalid_files_are_listed_with_reason_and_not_used` (D08, D09, D10), `test_scan_leaves_every_file_byte_identical_and_present`.
+    - _Requirements: 22.2, 22.5, 22.6, 22.10, 22.14_
+  - [ ] 6.2 Current decision, history and ties
+    - `current_decision(matching) -> CurrentDecision | AmbiguousDecision | None` and the history list. The order comes only from the `recorded_at` stored in each file.
+    - Depends on: 6.1.
+    - Files: `src/annotation_autopsy/app/decision_file.py`; `tests/app/test_decision_current.py`.
+    - Tests: `test_current_is_the_latest_recorded_at_whatever_the_file_name_order`, `test_file_modification_time_is_ignored` (D14, `os.utime` set in reverse), `test_creation_time_and_folder_order_are_ignored`, `test_older_matching_files_are_history_newest_first` (D11), `test_tie_with_the_same_decision_is_current_and_lists_all_tied_files` (D13), `test_tie_with_different_decisions_is_ambiguous_and_chooses_none` (D12 with D03), `test_a_later_file_resolves_an_ambiguity`, `test_no_matching_file_gives_no_decision`, `test_nonmatching_file_never_changes_the_current_decision` (D15), `test_scan_result_feeds_the_view_model_decision_panel` (integration with 4.3), `test_property_current_is_independent_of_input_order` (hypothesis).
+    - _Requirements: 8.2, 22.12, 22.13, 22.14_
+  - [ ] 6.3 Writer and record flow
+    - `write_decision(folder, decision, *, clock, id_factory) -> Path` creates the file with exclusive create (`open(..., "xb")`), builds the name from the generated `decision_id`, and writes bytes from `serialise`. The writer does not use the replace-based writer in `ingest/fileio.py`. `record_decision(provider, import_result, case, shown_sha256, ...)` re-obtains the bytes, compares the hash with the one shown, and either writes or returns E7 with no file written. The module has no delete, edit or overwrite function.
+    - Depends on: 6.1, 5.6.
+    - Files: `src/annotation_autopsy/app/decision_file.py`; `tests/app/test_decision_writer.py`.
+    - Tests: `test_writer_creates_a_new_file_with_the_expected_fields`, `test_writer_refuses_an_existing_path_and_leaves_its_bytes_unchanged`, `test_writer_uses_exclusive_create`, `test_changed_decision_is_a_second_file_and_the_first_is_untouched`, `test_file_name_comes_from_decision_id_not_from_role_or_rationale` (path characters in rationale), `test_module_has_no_delete_edit_or_overwrite_function_or_call` (AST scan for `remove`, `unlink`, `rmtree`, `replace`, `rename`, write-mode opens), `test_recorded_at_is_utc_whole_seconds_from_the_clock`, `test_record_writes_the_hash_of_the_bytes_just_obtained`, `test_record_refuses_with_E7_when_the_bytes_changed_and_writes_no_file`, `test_record_validates_role_and_decision_values`, `test_record_has_no_link_to_the_recommended_action` (the function signature takes no action), `test_viewing_a_dossier_writes_no_file`.
+    - _Requirements: 1.6, 8.5, 22.1, 22.7 to 22.9_
+  - [ ] 6.4 Case service
+    - `app/service.py`: `open_case(provider, import_result, key, decisions_dir, guideline_lookup) -> CaseView | ErrorView`. Steps: provider bytes, SHA-256 of those bytes, validation, decision scan, view model. `submit_decision(...)` calls the record flow. Routes call only this module.
+    - Depends on: 6.2, 6.3, 4.5.
+    - Files: `src/annotation_autopsy/app/service.py`; `tests/app/test_service.py`.
+    - Tests: `test_service_returns_a_case_view_for_every_valid_sample`, `test_service_returns_error_views_E1_to_E5_for_invalid_fixtures`, `test_service_hashes_the_bytes_before_parsing`, `test_service_shows_decision_files_for_the_matching_hash_only`, `test_service_never_calls_the_provider_on_import_or_select`, `test_service_has_no_flask_import`, `test_service_reports_provider_failure_as_a_plain_error`.
+    - _Requirements: 3.5, 3.6, 3.7, 4.1, 6.1, 22.5_
+  - [ ] 6.5 Checkpoint: run the full suite. Ask the user if questions arise.
+
+- [ ] 7. Flask web layer and templates
+  - [ ] 7.1 Pinned Flask, Jinja2 and Werkzeug and the app factory
+    - Check the candidate pins against Python 3.13 and the existing pins before adding them. Run `python -m pip install --dry-run --ignore-installed --report <file> -c requirements.txt -r requirements.txt Flask Jinja2 Werkzeug` in `.venv`. Record the resolved versions in the task notes. The earlier resolution gave Flask 3.1.3, Jinja2 3.1.6 and Werkzeug 3.1.9, with no conflict with `pandas==3.1.1`, `pydantic==2.14.3`, `pytest==9.2.0` and `hypothesis==6.170.15`. Use the versions the new run reports. Ask the user before any install (network), then install into `.venv`.
+    - Add exact `==` pins for `Flask`, `Jinja2` and `Werkzeug` to `requirements.txt`. The hygiene test requires every pin to be imported directly in `src`, `scripts` or `tests`, so this task also creates the direct imports: `flask` in the app factory, `jinja2` in the Jinja environment settings (strict undefined variables, autoescape on), `werkzeug` in the error handlers. Do not import `markupsafe` directly.
+    - Update the expected pin set in `tests/test_project_hygiene.py` from four names to seven (`flask`, `jinja2`, `werkzeug` added). Ask the user, then regenerate `requirements-lock.txt` with `python scripts/make_lock.py` (network, fresh environments, full suite).
+    - Depends on: 4, 5.6, 6.4.
+    - Files: `requirements.txt`; `requirements-lock.txt`; `tests/test_project_hygiene.py`; `src/annotation_autopsy/app/web/__init__.py` (`create_app`); `src/annotation_autopsy/app/web/jinja_env.py`; `src/annotation_autopsy/app/web/errors.py`; `tests/app/test_web_setup.py`.
+    - Tests: `test_requirements_pins_are_exact_and_match_imports` (updated, existing), `test_lock_file_contains_every_pin_when_present` (existing), `test_flask_jinja2_werkzeug_are_pinned_with_double_equals`, `test_installed_versions_equal_the_pins`, `test_python_is_3_13`, `test_create_app_returns_a_flask_app`, `test_jinja_environment_uses_strict_undefined_and_autoescape`, `test_error_handlers_return_plain_pages_for_400_404_405_413_500`, `test_pure_modules_still_do_not_import_flask` (the guard of 1.1).
+    - _Requirements: 21.1, 21.2, 21.3_
+  - [ ] 7.2 Base layout, forms token and template rules
+    - `base.html` with `lang="en"`, page `title` per screen, skip link, `header`, `nav` (step list with `aria-current="step"`), `main` and `footer`, and macros for panels, cards, notices and error lists. Forms carry a per-process token. Uploads are limited by `MAX_CONTENT_LENGTH`. Templates receive only view-model objects.
+    - Depends on: 7.1.
+    - Files: `src/annotation_autopsy/app/web/templates/base.html`; `src/annotation_autopsy/app/web/templates/macros.html`; `src/annotation_autopsy/app/web/forms.py`; `tests/app/test_web_base.py`.
+    - Tests: `test_templates_contain_no_safe_filter_and_no_markup`, `test_templates_contain_no_outcome_label_reason_code_or_rule_literals` (scan for `supported`, `contradicted`, `conflicting_or_ambiguous`, `insufficient_evidence`, every reason code and every rule ID), `test_templates_use_only_view_model_names` (render with strict undefined), `test_post_without_token_is_refused`, `test_upload_over_limit_is_refused_with_a_plain_page`, `test_step_list_marks_the_current_step`, `test_later_steps_are_not_links_until_reachable`.
+    - _Requirements: 6.8, 15.2, 18.7, 21.1_
+  - [ ] 7.3 Import route and template
+    - `GET|POST /import`. The route passes the user's files to the `Importer` port and shows the resulting view model. Only the sample importer exists in this plan. The route calls neither the provider nor the dossier validator.
+    - Depends on: 7.2, 4.5.
+    - Files: `src/annotation_autopsy/app/web/routes_import.py`; `src/annotation_autopsy/app/web/templates/import.html`; `tests/app/test_web_import.py`.
+    - Tests: `test_import_page_renders_the_view_model`, `test_import_page_shows_the_defined_qc_sidecar_sentence_when_the_sidecar_is_missing`, `test_import_page_shows_each_missing_field_by_name_and_file`, `test_import_page_names_a_rejected_demographic_column`, `test_import_page_shows_guideline_version_not_found_without_fallback`, `test_import_page_lists_unmapped_values_with_the_approved_message`, `test_import_route_never_calls_the_provider`, `test_import_route_imports_only_service_and_view_model_modules`.
+    - _Requirements: 2.1 to 2.10, 14.1_
+  - [ ] 7.4 Select route and template
+    - `GET /select` and the case request. Waiting state, then redirect to the dossier route. A provider failure shows a plain error with no partial content.
+    - Depends on: 7.3.
+    - Files: `src/annotation_autopsy/app/web/routes_select.py`; `src/annotation_autopsy/app/web/templates/select.html`; `tests/app/test_web_select.py`.
+    - Tests: `test_select_page_lists_only_rejected_and_disputed`, `test_select_page_shows_the_required_columns`, `test_select_page_marks_ambiguous_submissions_and_keeps_them_selectable`, `test_select_page_keeps_needs_mapping_apart_and_not_selectable`, `test_select_page_shows_a_waiting_state_announced_to_assistive_technology`, `test_select_shows_a_plain_error_when_the_provider_fails`, `test_select_route_never_reads_a_dossier`.
+    - _Requirements: 3.1 to 3.7_
+  - [ ] 7.5 Dossier route and templates
+    - `GET /dossier/<case_key>`: notices, case header, the two panels, reviewer record, evidence summary and three cards, or an error view (E1 to E5). All content comes from the view model.
+    - Depends on: 7.4, 4.2, 4.3, 4.4.
+    - Files: `src/annotation_autopsy/app/web/routes_dossier.py`; `src/annotation_autopsy/app/web/templates/dossier.html`; `src/annotation_autopsy/app/web/templates/error.html`; `tests/app/test_web_dossier.py`.
+    - Tests: `test_dossier_page_reading_order_matches_design_section_6`, `test_outcome_and_human_decision_are_two_separate_panels_with_their_own_headings`, `test_outcome_panel_shows_display_name_then_label_then_meaning`, `test_outcome_panel_heading_says_not_a_final_decision`, `test_three_cards_in_fixed_order_each_with_supports_and_cannot_establish`, `test_unavailable_card_is_shown_with_message_and_missing_inputs`, `test_defined_timing_sentence_appears_in_the_timing_card`, `test_defined_qc_sentence_appears_in_the_reviewer_record_panel`, `test_error_pages_E1_to_E5_show_nothing_from_the_refused_file`, `test_notice_N1_and_the_constructed_banner_render`, `test_dossier_route_imports_only_service_and_view_model_modules`.
+    - _Requirements: 6.1 to 6.7, 7.2, 8.1, 9.1 to 9.5, 10 to 14_
+  - [ ] 7.6 Decision routes
+    - `GET /dossier/<case_key>/decision` (form), `POST .../decision/confirm`, `POST .../decision/record`. The form uses the approved statement and the four roles as a choice. The record route calls `submit_decision` and shows E7 on a changed dossier.
+    - Depends on: 7.5, 6.4.
+    - Files: `src/annotation_autopsy/app/web/routes_decision.py`; `src/annotation_autopsy/app/web/templates/decision_form.html`; `src/annotation_autopsy/app/web/templates/decision_confirm.html`; `tests/app/test_web_decision.py`.
+    - Tests: `test_record_form_is_a_separate_page_with_the_approved_statement`, `test_record_form_offers_exactly_the_four_decisions_and_four_roles`, `test_record_form_has_no_free_text_role_field`, `test_record_form_notes_that_the_earlier_decision_moves_to_history`, `test_confirm_step_repeats_the_choice_and_dossier_id`, `test_record_writes_one_new_file_and_shows_it_as_current`, `test_record_after_dossier_change_shows_E7_and_writes_nothing`, `test_viewing_or_following_the_recommended_action_writes_no_file`, `test_ambiguous_tie_page_shows_N3_and_no_current_decision`, `test_not_applying_files_render_under_N2`, `test_history_renders_under_N4`.
+    - _Requirements: 8.2, 8.3, 8.5, 13.5, 22.1 to 22.14_
+  - [ ] 7.7 Run script, configuration and local-only binding
+    - `scripts/run_app.py` starts the app on `127.0.0.1`. Paths (bundle root, decisions folder `data/processed/decisions/`) come from configuration, with no absolute path in code. `--demo` uses `data/demo_samples` and a temporary decisions folder seeded with copies of D01 to D04. The script has no network client import.
+    - Depends on: 7.6, 5.4.
+    - Files: `scripts/run_app.py`; `src/annotation_autopsy/app/web/config.py`; `tests/app/test_run_app_script.py`.
+    - Tests: `test_script_binds_to_127_0_0_1_only`, `test_script_rejects_a_host_argument_other_than_loopback`, `test_default_decisions_folder_is_data_processed_decisions`, `test_demo_mode_uses_a_temporary_decisions_folder_and_leaves_the_bundle_unchanged`, `test_no_absolute_paths_in_app_code`, `test_no_network_client_import_in_src_or_scripts` (the existing hygiene test stays green).
+    - _Requirements: 22.11, 24.1, 24.2_
+  - [ ] 7.8 Checkpoint: run the full suite. Ask the user if questions arise.
+
+- [ ] 8. Stylesheet and accessibility checks
+  - [ ] 8.1 Stylesheet
+    - `static/app.css` with design tokens (palette of `design.md` section 11), system font stack, 18 px base size, 1.55 line height, the single content column, two-panel row from about 900 px, card, notice and error styles, the four outcome tints, the dashed unavailable style, a 3 px `#0b5cad` focus outline with a 2 px offset on `:focus-visible`, stacked tables under a narrow width, no animation and no transition.
+    - Depends on: 7.5.
+    - Files: `src/annotation_autopsy/app/web/static/app.css`; `tests/app/test_stylesheet.py`.
+    - Tests: `test_focus_rule_has_3px_outline_2px_offset_and_the_documented_colour`, `test_no_rule_removes_the_outline_without_a_replacement`, `test_stylesheet_has_no_animation_or_transition`, `test_stylesheet_has_no_red_or_green_outcome_colours`, `test_stylesheet_has_unavailable_style_with_dashed_outline`, `test_stylesheet_has_stacking_rules_for_narrow_widths`, `test_stylesheet_uses_system_fonts_and_loads_no_external_resource`.
+    - _Requirements: 18.2, 19.1 to 19.3_
+  - [ ] 8.2 Shapes and icons
+    - Inline SVG macros for the four outcome shapes (filled circle, hollow circle, two overlapping circles, dashed circle), the availability icons and the person icon. Icons beside a visible label are hidden from assistive technology. An icon-only element has an accessible name.
+    - Depends on: 8.1.
+    - Files: `src/annotation_autopsy/app/web/templates/icons.html`; `tests/app/test_icons.py`.
+    - Tests: `test_each_outcome_has_a_distinct_shape_and_a_text_label`, `test_each_availability_state_has_icon_label_and_outline_style`, `test_decorative_icons_are_hidden_from_assistive_technology`, `test_icon_only_elements_have_accessible_names`, `test_no_image_carries_information`.
+    - _Requirements: 18.4, 18.5, 19.2, 19.3_
+  - [ ] 8.3 HTML accessibility checker and per-screen checks
+    - `tests/support/a11y_html.py`: a standard-library `html.parser` checker with findings for each basic. First test the checker on planted defects, then run it on every screen for every sample.
+    - Depends on: 8.2.
+    - Files: `tests/support/a11y_html.py`; `tests/app/test_a11y_checker.py`; `tests/app/test_a11y_screens.py`.
+    - Tests: `test_checker_flags_missing_h1_or_two_h1`, `test_checker_flags_skipped_heading_level`, `test_checker_flags_missing_landmarks`, `test_checker_flags_missing_title_or_lang`, `test_checker_flags_skip_link_not_first_focusable`, `test_checker_flags_unlabelled_input`, `test_checker_flags_positive_tabindex_and_click_handlers_on_non_controls`, `test_checker_flags_error_region_without_live_announcement`, `test_checker_flags_img_without_alt`, `test_every_screen_has_one_h1_ordered_headings_landmarks_title_and_lang` (Import, Select, Dossier for every sample, record form, confirm, error views), `test_skip_link_is_first_and_targets_main`, `test_every_input_has_a_visible_label`, `test_errors_are_in_a_live_region_and_receive_focus_after_submit`, `test_required_error_messages_state_what_where_and_what_to_do`.
+    - _Requirements: 18.1, 18.5 to 18.7_
+  - [ ] 8.4 Contrast and responsive checks
+    - `tests/support/contrast.py` parses the CSS custom properties and computes WCAG ratios.
+    - Depends on: 8.1.
+    - Files: `tests/support/contrast.py`; `tests/app/test_contrast_and_responsive.py`.
+    - Tests: `test_contrast_helper_matches_known_wcag_values`, `test_body_secondary_link_and_error_text_meet_4_5_to_1`, `test_each_outcome_tint_meets_4_5_to_1_and_matches_the_documented_ratio`, `test_unavailable_text_meets_4_5_to_1`, `test_borders_and_focus_ring_meet_3_to_1`, `test_viewport_meta_is_present_on_every_page`, `test_no_fixed_width_container_exceeds_320px_on_narrow_screens`.
+    - _Requirements: 18.3, 18.8_
+  - [ ] 8.5 Manual accessibility checklist
+    - Write the checklist for the checks no script can do: keyboard-only walk through Import, Select, Dossier and the record form; visible focus at every stop; 200% zoom; 320 px width; one screen-reader pass on the dossier view. The user runs it before the stage closes.
+    - Depends on: 8.3.
+    - Files: `.kiro/specs/investigation-app/accessibility-checklist.md`.
+    - Tests: `test_checklist_lists_every_manual_check_of_design_section_13` (reads the file and checks each named item is present).
+    - _Requirements: 18.1, 18.2, 18.8, 20.4_
+  - [ ] 8.6 Checkpoint: run the full suite. Ask the user if questions arise.
+
+- [ ] 9. Full journey tests and close
+  - [ ] 9.1 Journey Import → Select → Dossier for every sample
+    - A fake provider and the sample bundle, with sockets blocked by a fixture in `tests/app/conftest.py`.
+    - Depends on: 7, 8.
+    - Files: `tests/app/test_journey.py`; `tests/app/conftest.py`.
+    - Tests: `test_journey_for_each_sample_S01_to_S25` (one parametrised case per sample ID), `test_journey_runs_with_no_engine_and_no_external_ai_provider`, `test_journey_makes_no_network_connection` (socket blocked), `test_journey_shows_the_expected_outcome_label_and_card_availability_for_each_sample` (against `expected_matrix.py`).
+    - _Requirements: 1.1, 1.3, 17.4, 20.2_
+  - [ ] 9.2 Decision journeys
+    - Depends on: 9.1.
+    - Files: `tests/app/test_journey_decisions.py`.
+    - Tests: `test_journey_no_decision`, `test_journey_current_decision_D01`, `test_journey_history_D11_under_D02`, `test_journey_tie_same_decision_D13_with_D03`, `test_journey_tie_different_decisions_D12_with_D03`, `test_journey_not_applying_D05_and_D06`, `test_journey_record_new_decision_then_it_becomes_current`, `test_journey_dossier_changed_before_recording_shows_E7`, `test_journey_no_decision_file_is_modified_or_deleted`.
+    - _Requirements: 8.2, 22_
+  - [ ] 9.3 Wording, tone and required sentences
+    - Depends on: 9.1.
+    - Files: `tests/app/test_wording_and_tone.py`.
+    - Tests: `test_every_rendered_fixed_string_comes_from_the_catalogue` (render with unique sentinel data values and check that every remaining text node is a catalogue entry), `test_banned_word_scan_passes_on_every_rendered_page`, `test_qc_sidecar_sentence_appears_on_the_import_screen_and_in_the_reviewer_record_panel`, `test_timing_sentence_appears_in_the_timing_card_only`, `test_no_page_calls_system_output_a_verdict_final_confirmed_or_proven`, `test_no_page_says_or_implies_misconduct_or_calls_anyone_a_bot`, `test_no_page_shows_ai_use_or_ai_reference_similarity`, `test_recommended_action_text_never_states_a_decision`.
+    - _Requirements: 8.4, 14.1 to 14.6, 15.1 to 15.4_
+  - [ ] 9.4 Escaping
+    - Depends on: 9.1.
+    - Files: `tests/app/test_escaping.py`.
+    - Tests: `test_html_and_script_in_dossier_text_render_as_plain_text`, `test_markdown_in_dossier_text_is_not_rendered`, `test_hostile_notes_rationale_and_action_note_render_as_plain_text`, `test_hostile_import_values_render_as_plain_text`, `test_text_that_looks_like_an_instruction_is_not_followed`.
+    - _Requirements: 6.8, 13.6_
+  - [ ] 9.5 Boundary and write scope
+    - Depends on: 9.1.
+    - Files: `tests/app/test_boundaries.py` (extends 1.1).
+    - Tests: `test_app_imports_no_engine_module`, `test_app_imports_nothing_from_the_research_package`, `test_app_never_reads_the_demographics_files`, `test_pure_modules_do_not_import_flask_jinja2_or_werkzeug`, `test_web_package_imports_only_service_viewmodel_and_config_modules`, `test_no_dossier_is_read_on_import_and_select` (provider call counter), `test_app_writes_only_decision_files` (directory listing before and after a run over every sample), `test_app_makes_no_outbound_connection`, `test_app_does_not_open_image_audio_or_video_files`, `test_no_identifier_becomes_a_person_level_score_history_or_ranking`.
+    - _Requirements: 1.3 to 1.6, 4.2, 16.1 to 16.4, 24.1_
+  - [ ] 9.6 Final checks and report
+    - Run the full suite in `.venv`. Run `python scripts/make_lock.py verify` after asking the user (network). Confirm the fast-tests-on-save hook still covers the new tests without a change, and compare the suite duration with the hook timeout of 120 seconds. If the suite is slower, report it and propose a hook change for approval. Ask the user to run the manual checklist (8.5) and record the result in chat. Report which steering files and which requirements remain unchanged. Do not commit without approval.
+    - Depends on: 9.1 to 9.5.
+    - Files: none.
+    - Tests: the full suite passes with `python -m pytest`, including `test_no_catalogue_entry_is_blocked`, `test_requirements_pins_are_exact_and_match_imports` and `test_lock_file_contains_every_pin_when_present`.
+    - _Requirements: 20.1 to 20.5_

@@ -31,8 +31,22 @@ Join rules for review records:
 If the sidecar is missing, the application shows: "Annotation information imported. QC decision
 evidence unavailable." It never creates review records.
 
+If the QC evidence is ambiguous, the application shows: "QC decision evidence marked ambiguous: this
+review record matches more than one annotation, so none is assigned."
+If a sidecar exists but no review record matches an annotation, the application shows: "QC decision
+evidence unavailable: no review record matches this annotation."
+If a reviewer_decision value has no mapping to accepted, rejected or disputed, the application shows:
+"Decision value '{value}' has no mapping to accepted, rejected or disputed. Add a mapping before this
+submission can be selected."
+
 A guideline manifest maps each guideline_version to its file. If the requested version is not
 found, the application reports it and never falls back to another version.
+When the requested version is not found, the application shows: "Guideline evidence unavailable:
+version {version} was not found in the guideline manifest. No other version was used."
+When no guideline manifest is provided, the application shows: "Guideline evidence unavailable: no
+guideline manifest was provided."
+When no applicable guideline clause is found, the application shows: "Guideline evidence unavailable:
+no applicable guideline clause was found. This neither supports nor contradicts the reviewer's reason."
 
 Timing fields, mapped from the source data where available:
 | Field | Purpose |
@@ -51,6 +65,11 @@ Timing variation and submission patterns need a history window with several task
 worker. With a single submission, the application reports that this evidence is unavailable.
 When suitable timing data is unavailable, the application shows: "Timing evidence unavailable:
 this dataset does not contain comparable duration information."
+When the history window holds a single submission, the application shows: "Timing evidence
+unavailable: timing variation, intervals and gaps need several tasks from the same worker, and only one
+is available."
+When no task-specific reference data is available, the application shows: "Timing evidence
+unavailable: no task-specific reference data is available for this task type."
 
 ## Evidence cards
 - Guideline evidence: which rule applies, with the exact clause text and version.
@@ -61,6 +80,17 @@ this dataset does not contain comparable duration information."
   submissions and unusual gaps, compared with task-specific reference data.
 
 Each card states what its evidence supports and what it cannot establish.
+
+The dossier is a fixed, versioned JSON format defined in `.kiro/specs/investigation-app/design.md`, section 5.
+
+When the peer and expert card has no data for the task, the application shows: "Peer and expert evidence
+unavailable: this dataset has no other ratings or expert labels for this task."
+When the available benchmark is not relevant to the task, the application shows: "Peer and expert
+evidence unavailable: the available benchmark is not relevant to this task."
+When peer data is missing, the application shows: "Peer reference unavailable: no other raters' answers
+are available for this task."
+When expert data is missing, the application shows: "Expert reference unavailable: no expert label is
+available for this task."
 
 AI-reference similarity is a separate research experiment. It is not part of the main dossier and does
 not produce a worker-level AI-use judgement. Any experimental results are reported separately with the

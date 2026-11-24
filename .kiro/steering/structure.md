@@ -24,13 +24,15 @@ annotation-autopsy/
 │   ├── simulation/      simulated-worker generator (timing, labelling, writing and video-test
 │   │                    patterns); reads no real data
 │   ├── timing/          timing anomaly analysis
-│   └── report/          dossier assembly
+│   ├── report/          dossier format, format validator and dossier assembly
+│   └── app/             investigation app: dossier provider, decision file, message catalogue, view model, web layer
 ├── data/
 │   ├── raw/             downloaded DICES and study-dataset files (raw/<dataset_id>/) and
 │   │                    provenance records (gitignored)
 │   ├── processed/       working outputs: operational CSV, research-only demographics files,
 │   │                    processed/<dataset_id>/ tables, full validation reports, and split and
 │   │                    sample files of a dataset whose worker IDs may not be committed (gitignored)
+│   │   └── decisions/   human decision files written by the app (gitignored)
 │   ├── cohorts/         committed cohort file dices350_cohorts.json and the worker split files
 │   │                    (the DICES split and one split per study dataset)
 │   ├── study_datasets/  committed, one folder per dataset (<dataset_id>/): dataset record, scope
@@ -40,7 +42,8 @@ annotation-autopsy/
 │   ├── simulated/
 │   │   ├── plans/       committed simulation plans and the video test plan
 │   │   └── generated/   generated simulated records and ground-truth tables (gitignored)
-│   └── demo_guideline/  the frozen demonstration guideline (fictional) and the DICES field mapping
+│   ├── demo_guideline/  the frozen demonstration guideline (fictional) and the DICES field mapping
+│   └── demo_samples/    committed constructed demonstration bundle (fictional): sample dossiers, decision files and import inputs
 ├── benchmark/
 │   ├── protocol.md      frozen case-construction rules and outcome definitions
 │   └── dev/             the 20 development cases
@@ -62,7 +65,10 @@ annotation-autopsy/
 │                          counts and summary values only
 ├── docs/                notes on how Unsure answers and ties are handled
 ├── tests/
+│   ├── app/             investigation app tests
+│   ├── dossier/         dossier format and decision file tests
 │   ├── fixtures/        synthetic DICES-shaped fixture and synthetic study-dataset fixtures
+│   │   └── dossiers/    valid and invalid constructed dossiers and decision files
 │   └── support/         test helpers
 ├── requirements.txt     pinned dependency versions
 ├── requirements-lock.txt  exact versions of the tested environment, including transitive packages
