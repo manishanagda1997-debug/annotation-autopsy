@@ -48,7 +48,7 @@ from annotation_autopsy.ingest.study.checks.goemotions import (
 from annotation_autopsy.ingest.study.classes import target_kind
 from annotation_autopsy.ingest.study.docs import DatasetRecord, ScopeDecision, dumps_document, read_document
 from annotation_autopsy.ingest.study.field_mapping import SharedRows, StudyMapping, read_study_mapping
-from annotation_autopsy.ingest.study.licence import decide_route, gate_files
+from annotation_autopsy.ingest.study.licence import decide_route, gate_files, is_complete_confirmed
 from annotation_autopsy.ingest.study.paths import StudyPaths
 from annotation_autopsy.ingest.study.tables import SHARED_COLUMNS, read_shared_table, read_table, write_table
 from annotation_autopsy.ingest.study.timing import TIMING_FIELDS
@@ -312,12 +312,16 @@ def test_record_holds_the_object_identifiers_of_each_file_and_no_sha256(record: 
     assert not re.search(r"\b[0-9a-f]{64}\b", documents)  # no SHA-256 value exists before capture
 
 
-def test_record_licence_entry_is_unconfirmed_with_the_conflicting_evidence(record: DatasetRecord) -> None:
+def test_record_licence_entry_is_confirmed_without_rights_clearance(record: DatasetRecord) -> None:
     (entry,) = record.licence_entries
-    assert entry.status == "unconfirmed" and entry.permits_redistribution is None
-    assert (entry.recorded_by, entry.recorded_on, entry.attribution) == (None, None, None)
+    assert entry.status == "confirmed" and entry.permits_redistribution is None  # null: redistribution not established
+    assert (entry.recorded_by, entry.recorded_on) == ("Manisha Nagda", "2026-11-24")
+    assert is_complete_confirmed(entry)
     assert set(entry.covers) == set(gx.FILES_IN_ORDER)
-    assert "CC BY 4.0" in entry.licence_id and "Apache-2.0" in entry.licence_id
+    assert entry.licence_id == "CC-BY-4.0" and entry.checked_on == "2026-11-24"
+    assert entry.source_url.endswith("ee4298226f21649f45c0d0427f7c0f3f682d2a20/README.md")  # type: ignore[union-attr]
+    assert "Dorottya Demszky" in entry.attribution and "Sujith Ravi" in entry.attribution  # type: ignore[operator]
+    assert "copyright" not in entry.attribution.lower() and "Google" not in entry.attribution  # type: ignore[union-attr]
     texts = {u.id: u.text for u in record.uncertainties}
     conflict, coverage, rights = texts["licence-conflict"], texts["licence-coverage"], texts["reddit-comment-rights"]
     assert "All datasets in this repository are released under the CC BY 4.0 International license" in conflict
@@ -326,13 +330,20 @@ def test_record_licence_entry_is_unconfirmed_with_the_conflicting_evidence(recor
     assert "license apache-2.0" in conflict and "The GitHub repository which houses this dataset has an Apache License 2.0" in conflict
     assert "unmodified Apache License 2.0" in conflict
     assert "not files of the repository" in coverage and "gresearch storage bucket" in coverage
-    assert "no source says so" in coverage and "which licence, CC BY 4.0 or Apache-2.0" in coverage
+    assert "no source says so" in coverage and "Coverage is not established" in coverage
+    assert "Proposed licensor: Google LLC, a proposal" in coverage and "No source read names a licensor" in coverage
+    assert ("Redistribution permission for the separately hosted files is not established because coverage of the storage-bucket files "
+            "and the rights in the original Reddit comments remain unresolved.") in coverage
     assert "rights of the original comment authors" in rights and "does not resolve the licence entry" in rights
+    for text in (conflict, coverage, rights):
+        assert "Treatment in the entry:" in text and "This confirmation is not rights clearance." in text and len(text) < 1000
+        assert "unconfirmed" not in text
 
 
-def test_licence_gate_refuses_every_file_while_the_entry_is_unconfirmed(record: DatasetRecord, scope: ScopeDecision) -> None:
-    refusals = gate_files(record, scope, list(gx.FILES_IN_ORDER))
-    assert len(refusals) == 3 and {r.file for r in refusals} == set(gx.FILES_IN_ORDER)
+def test_licence_gate_clears_every_file_but_redistribution_stays_unestablished(record: DatasetRecord, scope: ScopeDecision) -> None:
+    assert gate_files(record, scope, list(gx.FILES_IN_ORDER)) == []
+    assert record.licence_entries[0].permits_redistribution is None
+    assert decide_route(record) == "hash_only"
 
 
 def test_record_worker_route_timing_and_reasons(record: DatasetRecord) -> None:

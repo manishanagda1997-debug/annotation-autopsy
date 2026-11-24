@@ -35,7 +35,7 @@
   },
   "licence_entries": [
     {
-      "attribution": null,
+      "attribution": "GoEmotions dataset, created by Dorottya Demszky, Dana Movshovitz-Attias, Jeongwoo Ko, Alan Cowen, Gaurav Nemade and Sujith Ravi. Paper: \"GoEmotions: A Dataset of Fine-Grained Emotions\", ACL 2020, arXiv:2005.00547. Published in the goemotions folder of google-research/google-research, https://github.com/google-research/google-research/tree/ee4298226f21649f45c0d0427f7c0f3f682d2a20/goemotions, with the three CSV files stored as objects in the gresearch storage bucket.",
       "checked_on": "2026-11-24",
       "covers": [
         "goemotions_1.csv",
@@ -43,12 +43,12 @@
         "goemotions_3.csv"
       ],
       "entry_id": "goemotions-raw-csv",
-      "licence_id": "unresolved: CC BY 4.0 (root README) or Apache-2.0 (Hugging Face card)",
+      "licence_id": "CC-BY-4.0",
       "permits_redistribution": null,
-      "recorded_by": null,
-      "recorded_on": null,
+      "recorded_by": "Manisha Nagda",
+      "recorded_on": "2026-11-24",
       "source_url": "https://github.com/google-research/google-research/blob/ee4298226f21649f45c0d0427f7c0f3f682d2a20/README.md",
-      "status": "unconfirmed"
+      "status": "confirmed"
     }
   ],
   "missing_reasons": [
@@ -141,19 +141,19 @@
       "acknowledged": null,
       "id": "licence-conflict",
       "item": "licence_entries",
-      "text": "Three statements differ. (1) The root README of google-research/google-research says: All datasets in this repository are released under the CC BY 4.0 International license ... All source files in this repository are released under the Apache 2.0 license, the text of which can be found in the LICENSE file. Commit 665545a340b14a447969b433a19a72c672c3ad83 added this wording on 2020-07-02. (2) The root LICENSE is the unmodified Apache License 2.0 text and does not mention datasets. (3) The Hugging Face card (revision add492243ff905527e67aeb8b80c082af02207c3) declares license apache-2.0 in its metadata and says: The GitHub repository which houses this dataset has an Apache License 2.0. The card does not say whether apache-2.0 was meant for the data and does not mention the CC BY 4.0 sentence. The GoEmotions README, the full_dataset README and the paper (arXiv v2) state no licence."
+      "text": "Three statements differ. (1) The root README of google-research/google-research says: All datasets in this repository are released under the CC BY 4.0 International license ... All source files in this repository are released under the Apache 2.0 license, the text of which can be found in the LICENSE file. Commit 665545a340b14a447969b433a19a72c672c3ad83 added this wording on 2020-07-02. (2) The root LICENSE is the unmodified Apache License 2.0 text and does not mention datasets. (3) The Hugging Face card (revision add492243ff905527e67aeb8b80c082af02207c3) declares license apache-2.0 and says: The GitHub repository which houses this dataset has an Apache License 2.0. The card does not say if this was meant for the data. The GoEmotions READMEs and the paper state no licence. Treatment in the entry: it records CC BY 4.0, the licence the root README gives for datasets. The Hugging Face statement stays recorded as unresolved conflicting evidence. This confirmation is not rights clearance."
     },
     {
       "acknowledged": null,
       "id": "licence-coverage",
       "item": "licence_entries",
-      "text": "The CC BY 4.0 sentence covers datasets in this repository. The three CSV files are not files of the repository: the folder goemotions/data/full_dataset holds only a README with wget and gcloud commands, and the files are objects in the gresearch storage bucket. The GoEmotions README presents them as the raw dataset of the release, which supports reading the sentence as covering them, but no source says so. The objects were created on 2020-06-25, a week before the sentence was added (2020-07-02). The object metadata carries no licence or rights field. Open question for the licence approval (task 14.2): which licence, CC BY 4.0 or Apache-2.0, applies to the three files hosted in the storage bucket, and who is the licensor."
+      "text": "The CC BY 4.0 sentence covers datasets in this repository. The three CSV files are not files of the repository: the folder goemotions/data/full_dataset holds only a README with download commands, and the files are objects in the gresearch storage bucket. The GoEmotions README presents them as the raw dataset of the release, which supports that reading, but no source says so. The objects were created on 2020-06-25, a week before the sentence was added (2020-07-02). The object metadata carries no licence or rights field. Treatment in the entry: it records CC BY 4.0 for the three files on that supported reading only. Coverage is not established. Proposed licensor: Google LLC, a proposal subject to the open questions. No source read names a licensor. Redistribution permission for the separately hosted files is not established because coverage of the storage-bucket files and the rights in the original Reddit comments remain unresolved. This confirmation is not rights clearance."
     },
     {
       "acknowledged": null,
       "id": "reddit-comment-rights",
       "item": "licence_entries",
-      "text": "The comments, subreddit names and comment identifiers originate from Reddit users, and the Hugging Face card says the dataset includes the original usernames of those users. None of the licence statements above addresses the rights of the original comment authors or Reddit's terms. This is a separate open question. The fact that no comment text is committed to the repository does not resolve the licence entry. The author column is dropped for privacy, which is not a licensing decision."
+      "text": "The comments, subreddit names and comment identifiers originate from Reddit users, and the Hugging Face card says the dataset includes the original usernames of those users. None of the licence statements above addresses the rights of the original comment authors or Reddit's terms. This is a separate open question. The fact that no comment text is committed to the repository does not resolve the licence entry. The author column is dropped for privacy, which is not a licensing decision. Treatment in the entry: the recorded CC BY 4.0 licence and the proposed licensor do not cover or settle these rights, which stay open. This confirmation is not rights clearance."
     },
     {
       "acknowledged": null,

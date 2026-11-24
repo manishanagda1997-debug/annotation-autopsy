@@ -1077,7 +1077,7 @@ Tasks in one wave are independent. The same lists are in the Task Dependency Gra
     - Scope: the three original CSV files in order 1, 2, 3 on their host; revision kind `content_pinned` with the reason recorded (R3.16) and the snapshot wording (R3.15). Mapping: `author` dropped with a reason, `created_utc` `content_time` in a linked table, `source_file` per row in a linked table, rater column as worker ID if the source confirms it. Catalogue `checks/goemotions.py` (no timing, author not loaded). Fixture and `tests/study/test_goemotions.py` (author values never in any output, no timing value).
     - Dataset_Record statements (S1, each with its source, read at this step): all-missing Shared_Table fields with reason (expected: the three timing fields, since the dataset has no annotation timing; also `reason` if no human reasons exist); route decision with Worker_ID_Basis if the rater column is a Usable_Worker_ID (Hash_Only default), else the Group_Level_Dataset statement; `human_reasons` value (`unconfirmed` unless a source settles it); instructions `original` or `reconstructed`, and if reconstructed the source list and the parts taken from each (R2.5, R17.6).
     - _Requirements: 2.5, 2.17, 3.15, 3.16, 5.1, 6.8, 7.3, 7.7, 10.1, 14.14, 17.6, 21.3_
-  - [ ] 14.2 GoEmotions S2: licence approval
+  - [x] 14.2 GoEmotions S2: licence approval
     - Depends on: 14.1
     - Gates: G5 (this task clears it)
     - Approval: APPROVAL REQUIRED: licence identifier (card states CC BY 4.0 as a starting point), source URL, checked date, attribution text; where: explicit approval message before `confirmed`; a requested change means a REVISED draft is shown and any earlier approval is void (R18.6)
