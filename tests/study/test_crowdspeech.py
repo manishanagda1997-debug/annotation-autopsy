@@ -2,8 +2,8 @@
 
 No real data, no network and no audio. The committed Scope_Decision, Field_Mapping and Dataset_Record are read as
 they are. The Scope_Decision used for loading is synthetic: it keeps the path, group, format and delimiter of every
-collected file of the draft and its audio policy, and replaces only the licence entries, because the draft licence
-entry is unconfirmed.
+collected file of the draft and its audio policy, and replaces only the licence entries with synthetic ones, so the
+loader tests do not depend on the committed licence state.
 The Dataset_Record used by the loader is synthetic; the checks run with the committed Dataset_Record. The
 Synthetic_Fixture is ``tests/fixtures/study_crowdspeech.py``.
 
@@ -45,7 +45,7 @@ from annotation_autopsy.ingest.study.checks.crowdspeech import (
 from annotation_autopsy.ingest.study.classes import target_kind
 from annotation_autopsy.ingest.study.docs import DatasetRecord, ScopeDecision, dumps_document, read_document
 from annotation_autopsy.ingest.study.field_mapping import MappedColumn, StudyMapping, read_study_mapping
-from annotation_autopsy.ingest.study.licence import decide_route, gate_files
+from annotation_autopsy.ingest.study.licence import decide_route, gate_files, is_complete_confirmed
 from annotation_autopsy.ingest.study.paths import StudyPaths
 from annotation_autopsy.ingest.study.tables import SHARED_COLUMNS, read_shared_table, read_table, write_table
 from annotation_autopsy.ingest.study.timing import TIMING_FIELDS
@@ -271,23 +271,45 @@ def test_record_is_in_canonical_form(record: DatasetRecord) -> None:
 def test_record_revision_is_the_github_commit_and_not_yet_pinned(record: DatasetRecord) -> None:
     assert record.dataset_id == "crowdspeech" and record.revision == PROPOSED_COMMIT
     note = record.revision_note or ""
-    assert note.startswith("Source revision by the owner's decision on task 12.1") and "not yet pinned" in note
+    assert note.startswith("Source revision: commit") and "not yet pinned" in note
     assert "2026-11-24" in note and "cross-checks only" in note
     assert record.release_date.value == "2021-06-08" and "publication_date" in record.release_date.source
     assert "Zenodo record 10.5281/zenodo.5574585" in record.release_date.source
     assert not re.search(r"\b[0-9a-f]{64}\b", documents_text())  # no SHA-256 exists before capture
 
 
-def test_licence_entries_stay_unconfirmed_and_the_gate_refuses(record: DatasetRecord, scope: ScopeDecision) -> None:
+def test_licence_entries_are_confirmed_and_the_gate_clears_every_file(record: DatasetRecord, scope: ScopeDecision) -> None:
     entries = {e.entry_id: e for e in record.licence_entries}
     assert set(entries) == {"crowdspeech-crowd-tsv", "crowdspeech-ground-truth"}
     assert entries["crowdspeech-crowd-tsv"].covers == list(cx.FILES_IN_ORDER)
     assert entries["crowdspeech-ground-truth"].covers == list(cx.GT_FILES_IN_ORDER)
     for entry in entries.values():
-        assert entry.status == "unconfirmed" and entry.permits_redistribution is None
-        assert (entry.checked_on, entry.recorded_by, entry.recorded_on, entry.attribution) == (None, None, None, None)
-    refused = gate_files(record, scope, [*cx.FILES_IN_ORDER, *cx.GT_FILES_IN_ORDER])
-    assert {r.file for r in refused} == {*cx.FILES_IN_ORDER, *cx.GT_FILES_IN_ORDER}  # all refused before task 12.2
+        assert entry.status == "confirmed" and is_complete_confirmed(entry)
+        assert entry.permits_redistribution is None  # null: redistribution not established (licence-worker-transcriptions)
+        assert (entry.recorded_by, entry.recorded_on, entry.checked_on) == ("Manisha Nagda", "2026-11-25", "2026-11-25")
+        assert entry.licence_id == "CC-BY-4.0" and entry.source_url.endswith(f"{PROPOSED_COMMIT}/README.md")  # type: ignore[union-attr]
+        attribution = entry.attribution or ""
+        assert "Nikita Pavlichenko, Ivan Stelmakh and Dmitry Ustalov" in attribution and "arXiv:2107.01091" in attribution
+        assert "according to the repository README" in attribution
+        assert "copyright" not in attribution.lower() and "©" not in attribution and "YANDEX" not in attribution
+    gt = entries["crowdspeech-ground-truth"].attribution or ""
+    assert "LibriSpeech, created by Vassil Panayotov, Guoguo Chen, Daniel Povey and Sanjeev Khudanpur" in gt
+    assert "which the CrowdSpeech README states is used under the Creative Commons Attribution 4.0 license" in gt
+    assert "LibriSpeech" not in (entries["crowdspeech-crowd-tsv"].attribution or "")
+    texts = {u.id: u.text for u in record.uncertainties}
+    assert {"licence-statements", "licence-data-file", "licence-code-and-citation", "licence-ground-truth-librispeech",
+            "licence-worker-transcriptions", "title-variants"} <= set(texts)
+    assert all("2026-11-25" in texts[name] for name in ("licence-statements", "licence-data-file"))
+    assert "permits_redistribution stays null in both entries" in texts["licence-worker-transcriptions"]
+    librispeech = texts["licence-ground-truth-librispeech"]
+    assert "https://www.openslr.org/12/" in librispeech and "read on 2026-11-25" in librispeech
+    assert "License: CC BY 4.0" in librispeech and "no source read says who holds the rights in the reference texts" in librispeech
+    assert "https://www.openslr.org/12/" in texts["sources-not-read"] and "LibriSpeech's own licence page" not in texts["sources-not-read"]
+    for name in ("licence-statements", "licence-ground-truth-librispeech"):
+        assert texts[name].endswith("This confirmation is not rights clearance."), name
+    assert all(len(u.text) < 1000 for u in record.uncertainties)
+    assert gate_files(record, scope, [*cx.FILES_IN_ORDER, *cx.GT_FILES_IN_ORDER]) == []  # all ten files cleared
+    assert decide_route(record) == "hash_only"
 
 
 def test_gold_definition_describes_a_dataset_provided_librispeech_reference(record: DatasetRecord) -> None:

@@ -932,7 +932,7 @@ Tasks in one wave are independent. The same lists are in the Task Dependency Gra
     - Source: the authors' TSV files `data/*-crowd.tsv` (not the Hugging Face loading script); instructions kind `original` from `annotation/instructions.html` if confirmed. Mapping handles `ASSIGNMENT:worker_id`-style names. Scope: audio not collected (R3.3). Create `checks/crowdspeech.py` (transcription link, row count equals source transcriptions), `tests/fixtures/study_crowdspeech.py`, `tests/study/test_crowdspeech.py` (R8.4, R8.5 fixture tests).
     - Dataset_Record statements (S1, each with its source, read at this step): all-missing Shared_Table fields with reason (expected: `reason`, and timing if the TSV has no duration column; the list is recorded as read, or "none"); route decision with Worker_ID_Basis (worker IDs exist, Hash_Only default); `human_reasons` value (`unconfirmed` unless an Author_Source says otherwise); instructions are `original` if confirmed above; otherwise `reconstructed` with the source list and the parts taken from each (R2.5, R17.6).
     - _Requirements: 2.1 to 2.9, 2.17, 3.1, 3.2, 3.3, 5.1, 5.15, 6.8, 8.4, 8.5, 10.1, 10.2, 14.3, 14.14, 21.3_
-  - [ ] 12.2 CrowdSpeech S2: licence approval
+  - [x] 12.2 CrowdSpeech S2: licence approval
     - Depends on: 12.1
     - Gates: G5 (this task clears it)
     - Approval: APPROVAL REQUIRED: licence identifier, source URL, checked date, attribution text shown in chat; where: explicit approval message before `status` becomes `confirmed`; a requested change means a REVISED draft is shown and any earlier approval is void (R18.6)

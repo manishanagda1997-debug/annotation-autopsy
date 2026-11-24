@@ -47,8 +47,8 @@
   },
   "licence_entries": [
     {
-      "attribution": null,
-      "checked_on": null,
+      "attribution": "CrowdSpeech dataset, created by Nikita Pavlichenko, Ivan Stelmakh and Dmitry Ustalov. Paper: \"CrowdSpeech and Vox DIY: Benchmark Dataset for Crowdsourced Audio Transcription\", Proceedings of the Neural Information Processing Systems Track on Datasets and Benchmarks, 2021, arXiv:2107.01091. Crowd transcriptions collected on the Toloka crowdsourcing platform. Published at https://github.com/Toloka/CrowdSpeech (commit 7a43b79ef02bd91790b9d499136e3b9697e1123d) and https://doi.org/10.5281/zenodo.5574585, distributed under the Creative Commons Attribution 4.0 International licence (CC BY 4.0) according to the repository README.",
+      "checked_on": "2026-11-25",
       "covers": [
         "data/crowdspeech-dev-clean-crowd.tsv",
         "data/crowdspeech-dev-other-crowd.tsv",
@@ -59,14 +59,14 @@
       "entry_id": "crowdspeech-crowd-tsv",
       "licence_id": "CC-BY-4.0",
       "permits_redistribution": null,
-      "recorded_by": null,
-      "recorded_on": null,
+      "recorded_by": "Manisha Nagda",
+      "recorded_on": "2026-11-25",
       "source_url": "https://github.com/Toloka/CrowdSpeech/blob/7a43b79ef02bd91790b9d499136e3b9697e1123d/README.md",
-      "status": "unconfirmed"
+      "status": "confirmed"
     },
     {
-      "attribution": null,
-      "checked_on": null,
+      "attribution": "Reference transcriptions of the CrowdSpeech dataset, created by Nikita Pavlichenko, Ivan Stelmakh and Dmitry Ustalov. Paper: \"CrowdSpeech and Vox DIY: Benchmark Dataset for Crowdsourced Audio Transcription\", Proceedings of the Neural Information Processing Systems Track on Datasets and Benchmarks, 2021, arXiv:2107.01091. Published at https://github.com/Toloka/CrowdSpeech (commit 7a43b79ef02bd91790b9d499136e3b9697e1123d) and https://doi.org/10.5281/zenodo.5574585, distributed under the Creative Commons Attribution 4.0 International licence (CC BY 4.0) according to the repository README. The reference texts come from LibriSpeech, created by Vassil Panayotov, Guoguo Chen, Daniel Povey and Sanjeev Khudanpur (\"Librispeech: An ASR corpus based on public domain audio books\", ICASSP 2015), which the CrowdSpeech README states is used under the Creative Commons Attribution 4.0 license.",
+      "checked_on": "2026-11-25",
       "covers": [
         "data/crowdspeech-dev-clean-gt.txt",
         "data/crowdspeech-dev-other-gt.txt",
@@ -77,10 +77,10 @@
       "entry_id": "crowdspeech-ground-truth",
       "licence_id": "CC-BY-4.0",
       "permits_redistribution": null,
-      "recorded_by": null,
-      "recorded_on": null,
+      "recorded_by": "Manisha Nagda",
+      "recorded_on": "2026-11-25",
       "source_url": "https://github.com/Toloka/CrowdSpeech/blob/7a43b79ef02bd91790b9d499136e3b9697e1123d/README.md",
-      "status": "unconfirmed"
+      "status": "confirmed"
     }
   ],
   "missing_reasons": [
@@ -126,7 +126,7 @@
     }
   ],
   "release_date": {
-    "source": "Zenodo record 10.5281/zenodo.5574585, field publication_date (owner's decision on task 12.1). See the uncertainty release-date.",
+    "source": "Zenodo record 10.5281/zenodo.5574585, field publication_date. See the uncertainty release-date.",
     "value": "2021-06-08"
   },
   "released_subset": null,
@@ -136,7 +136,7 @@
     "reference transcriptions are dataset-provided LibriSpeech texts, not expert reviews and not judgements about a worker"
   ],
   "revision": "7a43b79ef02bd91790b9d499136e3b9697e1123d",
-  "revision_note": "Source revision by the owner's decision on task 12.1: commit 7a43b79ef02bd91790b9d499136e3b9697e1123d of https://github.com/Toloka/CrowdSpeech, the head of the main branch when the sources were read on 2026-11-24 (committed 2021-11-17, message: Add CITATION.cff). It is not yet pinned: task 12.3 captures the files and computes their SHA-256, and task 12.4 approves the Pin_File, whose Revision then becomes the dataset version here. The Zenodo MD5 checksums are cross-checks only (uncertainty revision-route).",
+  "revision_note": "Source revision: commit 7a43b79ef02bd91790b9d499136e3b9697e1123d of https://github.com/Toloka/CrowdSpeech, the head of the main branch when the sources were read on 2026-11-24 (committed 2021-11-17, message: Add CITATION.cff). It is not yet pinned: task 12.3 captures the files and computes their SHA-256, and task 12.4 approves the Pin_File, whose Revision then becomes the dataset version here. The Zenodo MD5 checksums are cross-checks only (uncertainty revision-route).",
   "screenshots": null,
   "strata_forbidden": [],
   "timing": [],
@@ -175,7 +175,43 @@
       "acknowledged": null,
       "id": "licence-statements",
       "item": "licence_entries",
-      "text": "What the sources say, without a decision: the README (section License, Data) says: © YANDEX LLC, 2021. Licensed under the Creative Commons Attribution 4.0 license. See data/LICENSE file for more details. It gives Apache 2.0 for the code. Paper footnote 1 says the datasets are available under the CC BY 4.0 license. The Zenodo record gives the licence id cc-by-4.0. The README (section Acknowledgements) says the LibriSpeech dataset is used under CC BY 4.0; the ground-truth texts and the recordings come from LibriSpeech, so the ground-truth files have their own entry. data/LICENSE was not read, and the dataset card text read shows no licence statement. Both entries stay unconfirmed until task 12.2."
+      "text": "Checked on 2026-11-25. README.md at commit 7a43b79ef02bd91790b9d499136e3b9697e1123d, section License, Data: © YANDEX LLC, 2021. Licensed under the Creative Commons Attribution 4.0 license. See data/LICENSE file for more details. Paper arXiv:2107.01091v2, footnote 1: datasets are available under the CC BY 4.0 license. Zenodo record 10.5281/zenodo.5574585: licence id cc-by-4.0. Hugging Face dataset toloka/CrowdSpeech at revision c7d51910dc4a955d961bc2e6a175ff708ce46a49: license cc-by-4.0. These four sources agree on CC BY 4.0 for the data. None names the files it covers: the README statement is under the heading Data, and the five crowd and five ground-truth files lie in the data folder. Both entries are confirmed on this reading. This confirmation is not rights clearance."
+    },
+    {
+      "acknowledged": null,
+      "id": "licence-data-file",
+      "item": "licence_entries",
+      "text": "data/LICENSE at commit 7a43b79ef02bd91790b9d499136e3b9697e1123d (git blob da6ab6cc8f333d7e89a99812866df8f24374d47c, 18657 bytes), read on 2026-11-25: its beginning and its end are the text of the Creative Commons Attribution 4.0 International Public License, with the Creative Commons notice that closes the legal code. It names no licensor, no material and no file. The text was not compared word for word with the legal code published by Creative Commons."
+    },
+    {
+      "acknowledged": null,
+      "id": "licence-code-and-citation",
+      "item": "licence_entries",
+      "text": "Statements about the code, recorded because they sit next to the data statements. The root LICENSE at commit 7a43b79ef02bd91790b9d499136e3b9697e1123d says: Copyright 2021 YANDEX LLC, Licensed under the Apache License, Version 2.0. README section License, Code: © YANDEX LLC, 2021. Licensed under the Apache License, Version 2.0. CITATION.cff at the same commit gives the title Crowd-Kit and license Apache-2.0, and its preferred citation is the CrowdSpeech paper. The README and the paper give Apache 2.0 for the code and CC BY 4.0 for the data, so the Apache 2.0 statements are not read as covering the collected files. CITATION.cff does not separate code and data."
+    },
+    {
+      "acknowledged": null,
+      "id": "licence-ground-truth-librispeech",
+      "item": "licence_entries",
+      "text": "The README (section Acknowledgements) says: LibriSpeech dataset is used under the Creative Commons Attribution 4.0 license. The LibriSpeech page https://www.openslr.org/12/ (identifier SLR12), read on 2026-11-25, lists the LibriSpeech ASR corpus with License: CC BY 4.0, and says it was prepared by Vassil Panayotov with the assistance of Daniel Povey and is derived from read audiobooks from the LibriVox project. The page names no licensor and does not list the files or texts it covers. The README's Data statement (© YANDEX LLC, 2021) is written for the whole data folder, while the reference texts come from LibriSpeech; no source read says who holds the rights in the reference texts or whether the authors changed them. The attribution of the ground-truth entry credits LibriSpeech and names no rights holder. This confirmation is not rights clearance."
+    },
+    {
+      "acknowledged": null,
+      "id": "licence-worker-transcriptions",
+      "item": "licence_entries",
+      "text": "The crowd transcriptions were written by workers on the Toloka platform (paper Section 4). No source read says on what terms the workers' transcriptions were obtained or how the platform terms relate to the CC BY 4.0 statement; the Toloka terms were not read. permits_redistribution stays null in both entries: the CC BY 4.0 text grants sharing of the licensed material, but no source read names the files covered or addresses the rights of the workers or of LibriSpeech, so redistribution is not treated as established."
+    },
+    {
+      "acknowledged": null,
+      "id": "title-variants",
+      "item": "licence_entries",
+      "text": "The README citation, CITATION.cff and the Zenodo record give the title CrowdSpeech and Vox DIY: Benchmark Dataset for Crowdsourced Audio Transcription. arXiv:2107.01091v2 gives CrowdSpeech and VoxDIY: Benchmark Datasets for Crowdsourced Audio Transcription. The attributions use the README title."
+    },
+    {
+      "acknowledged": null,
+      "id": "card-description-figures",
+      "item": "annotators",
+      "text": "The Hugging Face dataset description (API field description, revision c7d51910dc4a955d961bc2e6a175ff708ce46a49) says the dataset contains annotations for more than 50 hours of English speech transcriptions from more than 1,000 crowd workers. Paper Section 1 says more than 60 hours of English speech from 3,994 crowd workers. The two statements differ and are not reconciled. Neither is an author figure of a check."
     },
     {
       "acknowledged": null,
@@ -241,13 +277,13 @@
       "acknowledged": null,
       "id": "voxdiy-excluded",
       "item": "excluded_files",
-      "text": "data/vox-diy-ru-crowd.tsv and its ground truth are in the same data folder and use the same three columns (README, section Data). The paper (Sections 3 and 4.3) defines VoxDIY as a separate dataset of synthetic Russian speech made with Yandex SpeechKit, collected in its own pool with a separate exam. The VoxDIY transcriptions, its ground truth and its Hugging Face copy are excluded by the owner's decision on task 12.1."
+      "text": "data/vox-diy-ru-crowd.tsv and its ground truth are in the same data folder and use the same three columns (README, section Data). The paper (Sections 3 and 4.3) defines VoxDIY as a separate dataset of synthetic Russian speech made with Yandex SpeechKit, collected in its own pool with a separate exam. The VoxDIY transcriptions, its ground truth and its Hugging Face copy are excluded."
     },
     {
       "acknowledged": null,
       "id": "ground-truth-files",
       "item": "ground_truth",
-      "text": "The five CrowdSpeech ground-truth files are collected by the owner's decision on task 12.1 (gold_definition). The README says each contains two tab-separated columns without header: an audio file and the ground-truth transcription. The Field_Mapping declares this layout in a Records sub-section (header_row absent, two positions, a required task link), so the loader reads the first line as record 1 and never as a header. The names gt_audio_ref and gt_transcription are project names for positions 1 and 2. A reference gives no Shared_Table row and no Worker_Key."
+      "text": "The five CrowdSpeech ground-truth files are collected (gold_definition). The README says each contains two tab-separated columns without header: an audio file and the ground-truth transcription. The Field_Mapping declares this layout in a Records sub-section (header_row absent, two positions, a required task link), so the loader reads the first line as record 1 and never as a header. The names gt_audio_ref and gt_transcription are project names for positions 1 and 2. A reference gives no Shared_Table row and no Worker_Key."
     },
     {
       "acknowledged": null,
@@ -259,7 +295,7 @@
       "acknowledged": null,
       "id": "release-date",
       "item": "release_date",
-      "text": "Dates found: the Zenodo record gives the publication date 2021-06-08 and was created on 2021-10-18. GitHub commit 4d725e574d07d02cafb1b428cbb5448b12493321 on 2021-09-03 (message: Move repository to Toloka) is the only commit in the history of data/crowdspeech-dev-clean-crowd.tsv; the histories of the other files were not queried. arXiv v1 2021-07-02 and v2 2021-10-20. The release_date value is the Zenodo publication date, by the owner's decision on task 12.1."
+      "text": "Dates found: the Zenodo record gives the publication date 2021-06-08 and was created on 2021-10-18. GitHub commit 4d725e574d07d02cafb1b428cbb5448b12493321 on 2021-09-03 (message: Move repository to Toloka) is the only commit in the history of data/crowdspeech-dev-clean-crowd.tsv; the histories of the other files were not queried. arXiv v1 2021-07-02 and v2 2021-10-20. The release_date value is the Zenodo publication date."
     },
     {
       "acknowledged": null,
@@ -271,7 +307,7 @@
       "acknowledged": null,
       "id": "sources-not-read",
       "item": "instructions",
-      "text": "The sources were read on 2026-11-24. Not read for this record: the NeurIPS 2021 Datasets and Benchmarks version (the OpenReview page asked for a browser check and the proceedings page was not found), data/LICENSE, the YAML licence field of the dataset card, annotation/annotation.ipynb, annotation/task_processor.py and the paper's Table 2 and Figure 4 images. The paper's Appendix A FAQ omits one sentence that instructions.html has (If the problem persists, let us know, and we will try to work it out with you.)."
+      "text": "The sources were read on 2026-11-24, and the licence sources (data/LICENSE, the root LICENSE, CITATION.cff, the README licence lines, paper footnote 1 and reference 37, the Zenodo licence field, the Hugging Face licence field and the LibriSpeech page https://www.openslr.org/12/) on 2026-11-25. Not read for this record: the NeurIPS 2021 Datasets and Benchmarks version (the OpenReview page asked for a browser check and the proceedings page was not found), the Toloka terms, annotation/annotation.ipynb, annotation/task_processor.py and the paper's Table 2 and Figure 4 images. The paper's Appendix A FAQ omits one sentence that instructions.html has (If the problem persists, let us know, and we will try to work it out with you.)."
     }
   ],
   "worker_id_basis": {
