@@ -75,14 +75,14 @@ Rules for every task:
     - _Requirements: 4.4, 5.1, 20.1_
   - [x] 1.7 Checkpoint: run the full suite. Ask the user if questions arise.
 
-- [ ] 2. Validator with every S, C, W and DS rule
-  - [ ] 2.1 Issue model and plain-language messages
+- [x] 2. Validator with every S, C, W and DS rule
+  - [x] 2.1 Issue model and plain-language messages
     - `report/dossier_validate.py`: `Issue(code, path, message, severity, error_view)` where `error_view` is one of E1 to E6 or none, `ValidationResult(dossier, issues, notices, absent_optional_fields)`. Paths are written in plain words (`system_assessment, provisional_outcome`). Issue order is deterministic: rule order, then document order.
     - Depends on: 1.3.
     - Files: `src/annotation_autopsy/report/dossier_validate.py`; `tests/dossier/test_issue_model.py`.
     - Tests: `test_issue_path_is_rendered_in_plain_words`, `test_issues_are_sorted_by_rule_then_document_order`, `test_same_input_gives_identical_issue_list`, `test_issue_messages_name_no_person`.
     - _Requirements: 6.5, 6.6_
-  - [ ] 2.2 Byte-level entry point and rules S1 to S3
+  - [x] 2.2 Byte-level entry point and rules S1 to S3
     - `validate_dossier_bytes(data, *, app_minor=0, guideline_lookup=None) -> ValidationResult`. Step order: S1, S2, S3, then 2.3, 2.4 and later rules. A refused file shows nothing from its content (E1, E2, E3).
     - Depends on: 2.1, 1.2.
     - Files: `src/annotation_autopsy/report/dossier_validate.py`; `tests/dossier/test_rules_s1_s3.py`.
@@ -91,7 +91,7 @@ Rules for every task:
       - S2: `test_S2_rejects_wrong_format_id` (I03), `test_S2_rejects_missing_format_id`, `test_S2_accepts_correct_format_id`.
       - S3: `test_S3_rejects_missing_version` (I04), `test_S3_rejects_malformed_version` (parametrised: `"1"`, `"1.x"`, `1.0` as number, `""`), `test_S3_rejects_unsupported_major` (I05, message states the version found and the versions read), `test_S3_accepts_1_0`.
     - _Requirements: 6.1, 6.2, 6.3_
-  - [ ] 2.3 Rules S7, S8 and S9
+  - [x] 2.3 Rules S7, S8 and S9
     - Key rules run on the parsed JSON before the models. `report/forbidden_keys.py` holds the demographic-name list (seeded from the project's demographic field names plus generic names) and the key scan. S7 applies the unknown-key rule by version. Unknown optional keys are dropped from the validated copy at a newer MINOR and reported in `notices`.
     - Depends on: 2.2.
     - Files: `src/annotation_autopsy/report/forbidden_keys.py`, `src/annotation_autopsy/report/dossier_validate.py`; `tests/dossier/test_rules_s7_s9.py`.
@@ -100,7 +100,7 @@ Rules for every task:
       - S8: `test_S8_rejects_rater_gender_key_inside_a_card` (I13), `test_S8_rejects_demographic_key_at_top_level`, `test_S8_rejects_demographic_key_inside_a_list_item`, `test_S8_rejects_each_generic_name` (parametrised: gender, race, ethnicity, age, religion, nationality), `test_S8_applies_at_a_newer_minor`, `test_S8_list_covers_every_project_demographic_field` (reads `DEMOGRAPHIC_FIELDS` from `ingest/split.py` read-only).
       - S9: `test_S9_rejects_human_decision_key_at_top_level` (I22), `test_S9_rejects_human_decision_key_nested`, `test_S9_applies_at_a_newer_minor`.
     - _Requirements: 5.4, 5.6, 6.4, 16.1_
-  - [ ] 2.4 Rules S4, S5 and S6 through the models
+  - [x] 2.4 Rules S4, S5 and S6 through the models
     - Map pydantic errors to issues with plain paths and messages (E4). Missing, wrong type and disallowed value are reported separately.
     - Depends on: 2.3, 1.3.
     - Files: `src/annotation_autopsy/report/dossier_validate.py`; `tests/dossier/test_rules_s4_s6.py`.
@@ -109,7 +109,7 @@ Rules for every task:
       - S5: `test_S5_rejects_identifier_over_128_characters`, `test_S5_rejects_identifier_pattern_violation`, `test_S5_rejects_free_text_over_20000_characters`, `test_S5_rejects_line_start_below_1_and_line_end_below_start`, `test_S5_rejects_count_fields_below_their_minimum` (rater_count 0, compared 0, ambiguous_match_count 1), `test_S5_rejects_text_sha256_that_is_not_64_hex`.
       - S6: `test_S6_rejects_impossible_date` (I18), `test_S6_rejects_timestamp_without_Z`, `test_S6_rejects_non_utc_offset`, `test_S6_accepts_whole_second_utc`.
     - _Requirements: 5.1, 6.5_
-  - [ ] 2.5 Cross-field rules C1 to C5
+  - [x] 2.5 Cross-field rules C1 to C5
     - Depends on: 2.4.
     - Files: `src/annotation_autopsy/report/dossier_validate.py`; `tests/dossier/test_rules_c1_c5.py`.
     - Tests:
@@ -119,7 +119,7 @@ Rules for every task:
       - C4: `test_C4_rejects_reference_to_unknown_card`, `test_C4_rejects_reference_to_unknown_finding`, `test_C4_rejects_finding_in_two_lists`, `test_C4_rejects_supporting_finding_listed_as_contradicting` (I25), `test_C4_rejects_context_only_finding_listed_as_supporting`, `test_C4_accepts_direction_matching_lists`.
       - C5: `test_C5_rejects_peer_finding_that_supports` (I10), `test_C5_rejects_expert_finding_that_contradicts`, `test_C5_accepts_context_only_peer_findings`.
     - _Requirements: 7.5, 9.1, 9.4, 9.5, 11.3, 13.2_
-  - [ ] 2.6 Cross-field rules C6 to C10
+  - [x] 2.6 Cross-field rules C6 to C10
     - Depends on: 2.5.
     - Files: `src/annotation_autopsy/report/dossier_validate.py`; `tests/dossier/test_rules_c6_c10.py`.
     - Tests:
@@ -129,7 +129,7 @@ Rules for every task:
       - C9: `test_C9_rejects_insufficient_when_all_cards_available_and_nothing_missing`, `test_C9_accepts_when_a_card_is_unavailable`, `test_C9_accepts_when_missing_information_is_listed`.
       - C10: `test_C10_rejects_found_with_different_resolved_version`, `test_C10_rejects_not_found_with_a_resolved_version`, `test_C10_rejects_not_found_with_clauses` (I12), `test_C10_rejects_clause_detail_version_other_than_resolved`, `test_C10_accepts_found_with_matching_version`.
     - _Requirements: 7.4, 10.4_
-  - [ ] 2.7 Cross-field rules C11 to C14
+  - [x] 2.7 Cross-field rules C11 to C14
     - Depends on: 2.5.
     - Files: `src/annotation_autopsy/report/dossier_validate.py`; `tests/dossier/test_rules_c11_c14.py`.
     - Tests:
@@ -138,7 +138,7 @@ Rules for every task:
       - C13: `test_C13_rejects_assessment_status_final` (I08), `test_C13_accepts_provisional`.
       - C14: `test_C14_rejects_decision_class_null_on_available_record`, `test_C14_rejects_decision_class_set_on_unavailable_record`, `test_C14_rejects_reason_category_set_on_unavailable_record`, `test_C14_rejects_category_without_source` (I24), `test_C14_rejects_source_without_category`, `test_C14_accepts_null_category_with_null_source`.
     - _Requirements: 2.8, 2.10, 7.6, 23.1, 23.2_
-  - [ ] 2.8 Cross-field rules C15 to C19
+  - [x] 2.8 Cross-field rules C15 to C19
     - Depends on: 2.5.
     - Files: `src/annotation_autopsy/report/dossier_validate.py`; `tests/dossier/test_rules_c15_c19.py`.
     - Tests:
@@ -148,7 +148,7 @@ Rules for every task:
       - C18: `test_C18_rejects_clause_text_changed_with_hash_unchanged` (I11), `test_C18_accepts_hash_of_utf8_text_as_stored`.
       - C19: `test_C19_rejects_timing_contradiction_when_category_is_not_time_related` (I19), `test_C19_rejects_timing_support_when_category_is_null` (I20), `test_C19_rejects_timing_contradiction_when_record_is_unavailable` (I21), `test_C19_rejects_timing_support_when_record_is_ambiguous`, `test_C19_accepts_timing_support_when_category_is_time_related` (S21), `test_C19_accepts_context_only_timing_in_every_other_state` (S22, S23).
     - _Requirements: 11.2, 12.3, 23.3, 23.4, 23.5_
-  - [ ] 2.9 Warnings W1 to W3
+  - [x] 2.9 Warnings W1 to W3
     - W2 uses an injected `guideline_lookup(version) -> list[str] | None` that returns the lines of the guideline file. The validator never reads the file system itself.
     - Depends on: 2.4.
     - Files: `src/annotation_autopsy/report/dossier_validate.py`; `tests/dossier/test_rules_w1_w3.py`.
@@ -157,7 +157,7 @@ Rules for every task:
       - W2: `test_W2_warns_when_clause_text_differs_from_file_lines` (S19), `test_W2_no_warning_when_text_matches`, `test_W2_no_warning_when_the_guideline_file_is_unavailable`, `test_W2_normalises_line_endings_before_comparing`, `test_W2_warns_when_the_line_range_is_outside_the_file`.
       - W3: `test_W3_reports_each_absent_optional_field` (notes, worker_ref, task_type, source_file_sha256, source_tag, ambiguous_match_count), `test_W3_reports_nothing_when_all_optional_fields_are_present`.
     - _Requirements: 6.4, 6.7, 10.3_
-  - [ ] 2.10 Decision file rules DS1 to DS8
+  - [x] 2.10 Decision file rules DS1 to DS8
     - `validate_decision_bytes(data, *, app_minor=0) -> DecisionValidationResult` with the same issue model. Error view E6.
     - Depends on: 2.1, 1.4.
     - Files: `src/annotation_autopsy/report/dossier_validate.py` or `report/decision_validate.py`; `tests/dossier/test_rules_ds1_ds8.py`.
@@ -171,12 +171,12 @@ Rules for every task:
       - DS7: `test_DS7_rejects_demographic_key_at_top_level`, `test_DS7_rejects_demographic_key_nested`.
       - DS8: `test_DS8_rejects_unknown_key_at_equal_minor`, `test_DS8_ignores_unknown_optional_key_at_newer_minor`.
     - _Requirements: 22.4, 22.10_
-  - [ ] 2.11 Property tests and determinism
+  - [x] 2.11 Property tests and determinism
     - Depends on: 2.2 to 2.10.
     - Files: `tests/dossier/test_validator_properties.py`.
     - Tests (hypothesis, existing fixed-seed profile): `test_property_removing_any_required_field_names_that_path`, `test_property_unknown_key_at_app_minor_is_rejected`, `test_property_demographic_named_key_at_any_depth_is_rejected`, `test_property_outcome_outside_the_four_is_rejected`, `test_property_action_outside_the_five_is_rejected`, `test_property_timing_direction_other_than_context_only_needs_time_related_category`, `test_property_valid_dossier_round_trips_through_the_models_unchanged`, `test_property_validation_is_deterministic`, `test_property_validator_never_raises_on_arbitrary_bytes`.
     - _Requirements: 20.1, 20.5_
-  - [ ] 2.12 Checkpoint: run the full suite. Ask the user if questions arise.
+  - [x] 2.12 Checkpoint: run the full suite. Ask the user if questions arise.
 
 - [ ] 3. Message catalogue
   - [ ] 3.1 Catalogue structure and approved wording

@@ -266,7 +266,7 @@ Supports and limits are stored as plain strings written by the dossier's produce
 Unavailability is stored as `availability` plus `unavailable_parts`, each with a `reason_code` and the names of the missing inputs:
 - `available`: no unavailable parts.
 - `partially_available`: at least one unavailable part and at least one finding or detail.
-- `unavailable`: every part of the card type is listed as unavailable, no findings, `detail` null, `summary` null.
+- `unavailable`: every part of the card type is listed as unavailable, no findings, `detail` null, `summary` null. One exception: a peer and expert card unavailable because its benchmark is not relevant keeps a `detail` that holds only the identified benchmark (`peer` and `expert` null), so the card can name the benchmark and why it was not used.
 
 ### 5.5 Card detail objects
 
@@ -453,7 +453,7 @@ Cross-field (C)
 | C12 | `generator.kind = constructed_sample` if and only if `data_provenance.kind = constructed_demonstration` |
 | C13 | `assessment_status` is `provisional` |
 | C14 | In `reviewer_record`: `decision_class` is non-null if and only if `availability` is `available`; `reason_category` is null unless `availability` is `available`; `reason_category_source` is non-null if and only if `reason_category` is non-null |
-| C15 | Peer and expert card: `benchmark.relevant_to_task = false` implies the card is `unavailable` with reason `peer_expert_benchmark_not_relevant`. `identified_benchmark` requires a benchmark object |
+| C15 | Peer and expert card: `benchmark.relevant_to_task = false` implies the card is `unavailable`, every unavailable part has reason `peer_expert_benchmark_not_relevant`, and `peer` and `expert` are null. `identified_benchmark` requires a benchmark object |
 | C16 | Timing card: `duration_basis = none` implies the `short_duration` part is unavailable |
 | C17 | Reason codes appear only in the contexts listed in 5.6 |
 | C18 | Clause `text_sha256` equals the SHA-256 of `text` |
