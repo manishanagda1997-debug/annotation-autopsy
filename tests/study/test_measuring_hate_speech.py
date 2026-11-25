@@ -52,7 +52,7 @@ from annotation_autopsy.ingest.study.docs import (
     read_document,
 )
 from annotation_autopsy.ingest.study.field_mapping import SharedRows, StudyMapping, read_study_mapping
-from annotation_autopsy.ingest.study.licence import decide_route, gate_files
+from annotation_autopsy.ingest.study.licence import decide_route, gate_files, is_complete_confirmed
 from annotation_autopsy.ingest.study.paths import StudyPaths
 from annotation_autopsy.ingest.study.tables import SHARED_COLUMNS, read_table
 from annotation_autopsy.ingest.study.timing import TIMING_FIELDS
@@ -99,6 +99,12 @@ PUBLISHED: dict[str, int] = {
     "mhs_site_annotations": 50000, "mhs_site_comments": 10000, "mhs_arxiv_comments": 50070,
     "mhs_arxiv_annotators": 11143, "mhs_acl_comments": 50070, "mhs_acl_annotators": 11143,
 }
+ATTRIBUTION = (
+    "Measuring Hate Speech dataset, curated by @ck37, @pssachdeva, et al. at D-Lab, University of California, Berkeley. "
+    "Published at https://huggingface.co/datasets/ucberkeley-dlab/measuring-hate-speech. "
+    "Licensed under CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. "
+    "Papers: Kennedy et al. (2020), arXiv:2009.10277, and Sachdeva et al. (2022)."
+)
 OBSERVED = {"table_rows": 6, "distinct_comments": 4, "distinct_annotators": 3}
 
 
@@ -325,15 +331,23 @@ def test_record_revision_is_the_full_commit_hash_and_both_files_are_listed(recor
     assert "0d65ce8cfb857f5db90e74ce295067bba7473fe12115715f9dd18d2a5f87e976" in texts["file-identifiers-train"]
 
 
-def test_licence_entry_is_unconfirmed_with_empty_dates(record: DatasetRecord, scope: ScopeDecision) -> None:
+def test_licence_entry_is_confirmed_without_rights_clearance(record: DatasetRecord, scope: ScopeDecision) -> None:
     (entry,) = record.licence_entries
-    assert entry.status == "unconfirmed" and entry.entry_id == "mhs-hf-repository"
-    assert (entry.checked_on, entry.recorded_by, entry.recorded_on, entry.attribution) == (None, None, None, None)
+    assert entry.status == "confirmed" and entry.entry_id == "mhs-hf-repository" and is_complete_confirmed(entry)
+    assert (entry.checked_on, entry.recorded_by, entry.recorded_on) == ("2026-11-25", "Manisha Nagda", "2026-11-25")
     assert entry.permits_redistribution is None and entry.licence_id == "CC-BY-4.0"
+    assert entry.attribution == ATTRIBUTION and len(entry.attribution) < 1000
+    texts = {u.id: u.text for u in record.uncertainties}
+    note = texts["licence-statements"]
+    assert len(note) < 1000 and "social media platforms" in note and "@ck37 and @pssachdeva" in note
+    assert "declares CC BY 4.0 for the released dataset" in note
+    assert "does not show that the original posters or the platforms have licensed every right they may keep" in note
+    assert "is not complete rights clearance" in note and "unconfirmed" not in note
     assert entry.covers == [TRAIN_FILE] and entry.source_url is not None and REVISION in entry.source_url
     collected = [f.path for f in scope.files if f.role == "collect"]
     assert collected == [TRAIN_FILE]
-    assert gate_files(record, scope, collected) != []  # the gate refuses until the entry is confirmed
+    assert gate_files(record, scope, collected) == []  # the confirmed entry clears the gate for the collected file
+    assert decide_route(record) == "hash_only"  # redistribution is not established, so no committed route
 
 
 def test_published_counts_carry_unit_version_source_and_the_unchecked_mark(record: DatasetRecord) -> None:

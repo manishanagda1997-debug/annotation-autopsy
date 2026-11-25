@@ -1455,7 +1455,7 @@ Tasks in one wave are independent. The same lists are in the Task Dependency Gra
     - Record every published count with its unit and version and mark them `definition_unchecked` (R2.14). Mapping: `target_*` columns as labels, `annotator_*` columns research-only. Catalogue `checks/measuring_hate_speech.py` (`mhs.count_gap` listing both values, units and versions). Fixture and `tests/study/test_measuring_hate_speech.py` (research-only values never in any output). Header checks of the generic Parquet path run on fixtures only.
     - Dataset_Record statements (S1, each with its source, read at this step): all-missing Shared_Table fields with reason (the list as read, or "none"); route decision with Worker_ID_Basis if a Usable_Worker_ID exists (Hash_Only default), else the Group_Level_Dataset statement; `human_reasons` value (`unconfirmed` unless a source says); instructions `original` or `reconstructed`, and if reconstructed the source list and the parts taken from each (R2.5, R17.6).
     - _Requirements: 2.5, 2.14, 2.17, 5.4, 6.8, 10.7, 10.19, 14.14, 17.6, 21.3_
-  - [ ] 19.2 MHS S2: licence approval
+  - [x] 19.2 MHS S2: licence approval
     - Depends on: 19.1
     - Gates: G5 (this task clears it)
     - Approval: APPROVAL REQUIRED: licence identifier, source URL, checked date, attribution text; where: explicit approval message before `confirmed`; a requested change means a REVISED draft is shown and any earlier approval is void (R18.6)

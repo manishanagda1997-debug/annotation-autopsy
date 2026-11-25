@@ -164,18 +164,18 @@
   },
   "licence_entries": [
     {
-      "attribution": null,
-      "checked_on": null,
+      "attribution": "Measuring Hate Speech dataset, curated by @ck37, @pssachdeva, et al. at D-Lab, University of California, Berkeley. Published at https://huggingface.co/datasets/ucberkeley-dlab/measuring-hate-speech. Licensed under CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Papers: Kennedy et al. (2020), arXiv:2009.10277, and Sachdeva et al. (2022).",
+      "checked_on": "2026-11-25",
       "covers": [
         "data/train-00000-of-00001.parquet"
       ],
       "entry_id": "mhs-hf-repository",
       "licence_id": "CC-BY-4.0",
       "permits_redistribution": null,
-      "recorded_by": null,
-      "recorded_on": null,
+      "recorded_by": "Manisha Nagda",
+      "recorded_on": "2026-11-25",
       "source_url": "https://huggingface.co/datasets/ucberkeley-dlab/measuring-hate-speech/blob/5468f6e118396646b02a2f691e771f6b6d9502ea/README.md",
-      "status": "unconfirmed"
+      "status": "confirmed"
     }
   ],
   "missing_reasons": [
@@ -263,7 +263,7 @@
       "acknowledged": null,
       "id": "licence-statements",
       "item": "licence_entries",
-      "text": "The metadata of the card states license cc-by-4.0 at commit c65a95699c29e1374686b4bfe041dd3d31e89a24 and at commit 5468f6e118396646b02a2f691e771f6b6d9502ea, and the Hugging Face model information carries the tag license:cc-by-4.0. A commit titled Fix license metadata (#1) is dated 2022-07-01. The card text has no licence section and no attribution wording. The repository listing holds .gitattributes, README.md and the two Parquet files and no LICENSE or NOTICE file. The metadata statement does not name the files it covers. The comments come from YouTube, Reddit and Twitter, and no source read addresses the rights of the original comment authors or the platform terms. The entry stays unconfirmed and its dates and attribution are empty."
+      "text": "The metadata of the card states license cc-by-4.0 at commit c65a95699c29e1374686b4bfe041dd3d31e89a24 and at commit 5468f6e118396646b02a2f691e771f6b6d9502ea. The card credits @ck37 and @pssachdeva as curators and gives no attribution wording. The repository listing holds no LICENSE or NOTICE file. The metadata statement does not name the files it covers. The comments come from social media platforms (YouTube, Reddit and Twitter). The repository declares CC BY 4.0 for the released dataset. That declaration does not show that the original posters or the platforms have licensed every right they may keep, and no source read addresses their rights or the platform terms. The entry is confirmed for the repository licence only. permits_redistribution stays null. Confirming the repository licence is not complete rights clearance."
     },
     {
       "acknowledged": null,
