@@ -18,7 +18,7 @@
 <ul class="file-list">
 {% for f in view.files %}
 <li>
-<p><strong>{{ f.role.value }}</strong>: {{ f.name.value }} ({{ f.status.value }})</p>
+<p><strong>{{ f.role.value }}</strong>: <span class="file-name">{{ f.name.value }}</span> <span class="file-status">({{ f.status.value }})</span></p>
 {% if f.missing_fields %}<p>{{ labels.missing_fields }}: {% for name in f.missing_fields %}<code>{{ name.value }}</code>{% if not loop.last %}, {% endif %}{% endfor %}</p>{% endif %}
 {% if f.rejected_columns %}<p>{{ labels.rejected_columns }}: {% for name in f.rejected_columns %}<code>{{ name.value }}</code>{% if not loop.last %}, {% endif %}{% endfor %}</p>{% endif %}
 </li>

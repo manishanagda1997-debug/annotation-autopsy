@@ -55,6 +55,58 @@ def test_hygiene_always_runs_first_and_only_once() -> None:
     assert all(t.startswith("tests/test_") for t in other) and "tests/test_cohorts.py" in other
 
 
+def fake_repo(tmp_path: Path, modules: list[str], tests: list[str]) -> Path:
+    for rel in [*modules, *tests]:
+        (tmp_path / rel).parent.mkdir(parents=True, exist_ok=True)
+        (tmp_path / rel).write_text("", encoding="utf-8")
+    (tmp_path / "scripts").mkdir(exist_ok=True)
+    return tmp_path
+
+
+def test_other_area_runs_the_one_matching_test_file(tmp_path: Path) -> None:
+    root = fake_repo(tmp_path, ["src/pkg/cohorts.py", "src/pkg/mapping.py"], ["tests/test_cohorts.py", "tests/test_mapping.py"])
+    assert ht.test_targets("other", root, "src/pkg/cohorts.py") == (ht.HYGIENE, "tests/test_cohorts.py")
+    assert ht.test_targets("other", root, "tests/test_mapping.py") == (ht.HYGIENE, "tests/test_mapping.py")
+
+
+def test_other_area_falls_back_to_the_full_set_when_nothing_matches(tmp_path: Path) -> None:
+    root = fake_repo(tmp_path, ["src/pkg/names.py", "src/pkg/cohorts.py"], ["tests/test_cohorts.py", "tests/test_other.py"])
+    full = (ht.HYGIENE, "tests/test_cohorts.py", "tests/test_other.py")
+    assert ht.test_targets("other", root, "src/pkg/names.py") == full
+    assert ht.test_targets("other", root, "pytest.ini") == full
+    assert ht.test_targets("other", root, None) == full
+
+
+def test_other_area_falls_back_when_more_than_one_file_could_match(tmp_path: Path) -> None:
+    root = fake_repo(tmp_path, ["src/pkg/evidence.py"], ["tests/test_evidence.py", "tests/test_evidence_unchanged.py", "tests/test_other.py"])
+    assert ht.matching_tests("src/pkg/evidence.py", root) == (("tests/test_evidence.py", "tests/test_evidence_unchanged.py"), False)
+    assert ht.test_targets("other", root, "src/pkg/evidence.py") == (ht.HYGIENE, "tests/test_evidence.py", "tests/test_evidence_unchanged.py", "tests/test_other.py")
+
+
+def test_other_area_falls_back_when_several_modules_share_the_name(tmp_path: Path) -> None:
+    root = fake_repo(tmp_path, ["src/pkg/loader.py", "src/pkg/sub/loader.py"], ["tests/test_loader.py", "tests/test_other.py"])
+    assert ht.matching_tests("src/pkg/loader.py", root) == (("tests/test_loader.py",), True)
+    assert ht.test_targets("other", root, "src/pkg/loader.py") == (ht.HYGIENE, "tests/test_loader.py", "tests/test_other.py")
+
+
+def test_matching_is_deterministic(tmp_path: Path) -> None:
+    root = fake_repo(tmp_path, ["src/pkg/cohorts.py"], ["tests/test_cohorts_b.py", "tests/test_cohorts_a.py"])
+    first = ht.matching_tests("src/pkg/cohorts.py", root)
+    assert first == ht.matching_tests("src/pkg/cohorts.py", root) == (("tests/test_cohorts_a.py", "tests/test_cohorts_b.py"), False)
+
+
+def test_main_passes_the_saved_path_to_the_other_area(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+    seen: list[list[str]] = []
+
+    class Done:
+        returncode = 0
+
+    monkeypatch.setattr(ht, "lock_path", lambda root=ht.REPO_ROOT: tmp_path / "hook.lock")
+    monkeypatch.setattr(ht.subprocess, "run", lambda cmd, **k: seen.append(cmd) or Done())
+    assert ht.main(["src/annotation_autopsy/reference/cohorts.py"]) == 0
+    assert seen[0][3:5] == [ht.HYGIENE, "tests/test_cohorts.py"] and not [a for a in seen[0] if a.startswith("--ignore=")]
+
+
 def test_a_second_run_cannot_take_the_lock_while_the_first_holds_it(tmp_path: Path) -> None:
     lock = tmp_path / "hook.lock"
     first = ht.try_lock(lock)
@@ -113,3 +165,17 @@ def test_main_runs_pytest_on_the_area_targets(monkeypatch: pytest.MonkeyPatch, t
     assert ht.main(["tests/app/test_messages.py"]) == 0
     assert seen[0][3:7] == [ht.HYGIENE, "tests/app", "tests/dossier", "tests/test_build_demo_samples_script.py"]
     assert "not real_data" in seen[0] and "--hypothesis-profile=hook" in seen[0]
+    assert [a for a in seen[0] if a.startswith("--ignore=")] == [f"--ignore={p}" for p in ht.HOOK_SKIPPED_APP_TESTS]
+
+
+def test_only_the_app_area_leaves_out_the_six_whole_journey_modules() -> None:
+    assert ht.HOOK_SKIPPED_APP_TESTS == (
+        "tests/app/test_journey.py",
+        "tests/app/test_journey_decisions.py",
+        "tests/app/test_wording_and_tone.py",
+        "tests/app/test_escaping.py",
+        "tests/app/test_boundaries.py",
+        "tests/app/test_a11y_screens.py",
+    )
+    assert all((ht.REPO_ROOT / p).is_file() for p in ht.HOOK_SKIPPED_APP_TESTS)
+    assert len(ht.ignored_options("app")) == 6 and ht.ignored_options("study") == () and ht.ignored_options("other") == ()

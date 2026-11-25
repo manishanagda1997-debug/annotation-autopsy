@@ -12,7 +12,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from annotation_autopsy.app.decision_file import Clock, DecisionRefused, DossierChanged, IdFactory, Recorded, new_decision_id, record_decision, scan_decisions, sha256_of_bytes, summarise, utc_now
-from annotation_autopsy.app.import_result import ImportResult, find_selectable
+from annotation_autopsy.app.import_result import FILE_ROLES, ImportContractError, ImportResult, find_selectable
 from annotation_autopsy.app.messages import Catalogue
 from annotation_autopsy.app.provider import DossierProvider, ProviderError
 from annotation_autopsy.app.viewmodel import Text, fixed
@@ -20,6 +20,9 @@ from annotation_autopsy.app.vm_screens import DossierView, ErrorView, ImportView
 from annotation_autopsy.report.dossier_validate import validate_dossier_bytes
 
 GuidelineLookup = Callable[[str], Sequence[str] | None]
+
+# Names the web routes need from other modules, offered here so that routes import only the service.
+__all__ = ["FILE_ROLES", "CaseView", "DecisionRefused", "ImportContractError", "ProviderFailure", "Recorded", "case_key", "import_view", "is_selectable", "open_case", "parse_case_key", "select_view", "submit_decision"]
 
 
 @dataclass(frozen=True)

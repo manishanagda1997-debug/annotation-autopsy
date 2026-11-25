@@ -113,7 +113,7 @@ def _peer_rows(card: PeerExpertCard, catalogue: Catalogue) -> tuple[DetailRow, .
             DetailRow(
                 (
                     _lv("label.peer_raters", data(f"{d.peer.rater_count} ({counts})"), catalogue),
-                    _lv("label.peer_agreeing", data(f"{d.peer.agreeing_with_submission} of {d.peer.compared}"), catalogue),
+                    _lv("label.peer_agreeing", fixed("peer.agreeing_count", catalogue, agreeing=d.peer.agreeing_with_submission, compared=d.peer.compared), catalogue),
                 )
             )
         )

@@ -154,6 +154,10 @@ _STEP_NOTES: tuple[Entry, ...] = (
     _approved("step.dossier.locked", "Available after a submission is selected.", "user decision (step list)", "Step list, while Dossier is locked"),
 )
 
+_PEER_COUNT: tuple[Entry, ...] = (
+    _approved("peer.agreeing_count", "{agreeing} of {compared}", "user decision (peer card)", "Peer and expert card, Agreeing with the submission"),
+)
+
 # ---------------------------------------------------------------- approved: strings that design.md quotes (task 3.2 rule)
 
 _QUOTED_ENTRIES: tuple[Entry, ...] = (
@@ -303,7 +307,7 @@ _Q20: tuple[Entry, ...] = (
     _q20("title.error", "This page cannot be shown", "Page title"),
 )
 
-ENTRIES: tuple[Entry, ...] = (*_REASON_SENTENCES, *_LABELS, *_MESSAGES, *_STEP_NOTES, *_QUOTED_ENTRIES, *_Q20)
+ENTRIES: tuple[Entry, ...] = (*_REASON_SENTENCES, *_LABELS, *_MESSAGES, *_STEP_NOTES, *_PEER_COUNT, *_QUOTED_ENTRIES, *_Q20)
 
 
 class Catalogue:

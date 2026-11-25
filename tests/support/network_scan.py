@@ -55,6 +55,10 @@ NETWORK_IMPORT_ALLOWED_TESTS: tuple[str, ...] = (
     "tests/study/conftest.py",
     "tests/study/test_fetch_study.py",
     "tests/study/test_path_set.py",
+    # Investigation app tests: they use socket only to block connections and to prove they are blocked.
+    "tests/app/conftest.py",
+    "tests/app/test_journey.py",
+    "tests/app/test_boundaries.py",
 )
 
 _SPLIT = re.compile(r"[\s;&|\"'`(),]+")

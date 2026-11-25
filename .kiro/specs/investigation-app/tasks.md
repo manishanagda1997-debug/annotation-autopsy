@@ -378,35 +378,35 @@ Rules for every task:
   - [x] 8.6 Checkpoint: run the full suite. Ask the user if questions arise.
 
 - [ ] 9. Full journey tests and close
-  - [ ] 9.1 Journey Import → Select → Dossier for every sample
+  - [x] 9.1 Journey Import → Select → Dossier for every sample
     - A fake provider and the sample bundle, with sockets blocked by a fixture in `tests/app/conftest.py`.
     - S09 and S25 have no review record, so Select does not list them (requirement 3.1). Their journey tests open the dossier directly. S09 keeps the existing QC sidecar message.
     - Depends on: 7, 8.
     - Files: `tests/app/test_journey.py`; `tests/app/conftest.py`.
     - Tests: `test_journey_for_each_sample_S01_to_S25` (one parametrised case per sample ID), `test_journey_runs_with_no_engine_and_no_external_ai_provider`, `test_journey_makes_no_network_connection` (socket blocked), `test_journey_shows_the_expected_outcome_label_and_card_availability_for_each_sample` (against `expected_matrix.py`).
     - _Requirements: 1.1, 1.3, 17.4, 20.2_
-  - [ ] 9.2 Decision journeys
+  - [x] 9.2 Decision journeys
     - Depends on: 9.1.
     - Files: `tests/app/test_journey_decisions.py`.
     - Tests: `test_journey_no_decision`, `test_journey_current_decision_D01`, `test_journey_history_D11_under_D02`, `test_journey_tie_same_decision_D13_with_D03`, `test_journey_tie_different_decisions_D12_with_D03`, `test_journey_not_applying_D05_and_D06`, `test_journey_record_new_decision_then_it_becomes_current`, `test_journey_dossier_changed_before_recording_shows_E7`, `test_journey_no_decision_file_is_modified_or_deleted`.
     - _Requirements: 8.2, 22_
-  - [ ] 9.3 Wording, tone and required sentences
+  - [x] 9.3 Wording, tone and required sentences
     - Depends on: 9.1.
     - Files: `tests/app/test_wording_and_tone.py`.
     - Tests: `test_every_rendered_fixed_string_comes_from_the_catalogue` (render with unique sentinel data values and check that every remaining text node is a catalogue entry), `test_banned_word_scan_passes_on_every_rendered_page`, `test_qc_sidecar_sentence_appears_on_the_import_screen_and_in_the_reviewer_record_panel`, `test_timing_sentence_appears_in_the_timing_card_only`, `test_no_page_calls_system_output_a_verdict_final_confirmed_or_proven`, `test_no_page_says_or_implies_misconduct_or_calls_anyone_a_bot`, `test_no_page_shows_ai_use_or_ai_reference_similarity`, `test_recommended_action_text_never_states_a_decision`.
     - _Requirements: 8.4, 14.1 to 14.6, 15.1 to 15.4_
-  - [ ] 9.4 Escaping
+  - [x] 9.4 Escaping
     - Depends on: 9.1.
     - Files: `tests/app/test_escaping.py`.
     - Tests: `test_html_and_script_in_dossier_text_render_as_plain_text`, `test_markdown_in_dossier_text_is_not_rendered`, `test_hostile_notes_rationale_and_action_note_render_as_plain_text`, `test_hostile_import_values_render_as_plain_text`, `test_text_that_looks_like_an_instruction_is_not_followed`.
     - _Requirements: 6.8, 13.6_
-  - [ ] 9.5 Boundary and write scope
+  - [x] 9.5 Boundary and write scope
     - Depends on: 9.1.
     - Files: `tests/app/test_boundaries.py` (extends 1.1).
     - Tests: `test_app_imports_no_engine_module`, `test_app_imports_nothing_from_the_research_package`, `test_app_never_reads_the_demographics_files`, `test_pure_modules_do_not_import_flask_jinja2_or_werkzeug`, `test_web_package_imports_only_service_viewmodel_and_config_modules`, `test_no_dossier_is_read_on_import_and_select` (provider call counter), `test_app_writes_only_decision_files` (directory listing before and after a run over every sample), `test_app_makes_no_outbound_connection`, `test_app_does_not_open_image_audio_or_video_files`, `test_no_identifier_becomes_a_person_level_score_history_or_ranking`.
     - _Requirements: 1.3 to 1.6, 4.2, 16.1 to 16.4, 24.1_
   - [ ] 9.6 Final checks and report
-    - Run the full suite in `.venv`. Run `python scripts/make_lock.py verify` after asking the user (network). Confirm the fast-tests-on-save hook still covers the new tests without a change, and compare the suite duration with the hook timeout of 120 seconds. If the suite is slower, report it and propose a hook change for approval. Ask the user to run the manual checklist (8.5) and record the result in chat. Report which steering files and which requirements remain unchanged. Do not commit without approval.
+    - Run the full suite in `.venv`. Run `python scripts/make_lock.py verify` after asking the user (network). The save hook runs a focused set per area (`scripts/hook_tests.py`), not the full suite: measure the focused hook run for each of the three areas (app, study, other) again after the group 9 tests are added, and report the times. If any area takes more than 60 seconds, propose a change and wait for the user's approval. The user runs the manual checklist (8.5) and fills in the Results section of `accessibility-checklist.md`. Report which steering files and which requirements remain unchanged. Do not commit without approval.
     - Depends on: 9.1 to 9.5.
     - Files: none.
     - Tests: the full suite passes with `python -m pytest`, including `test_no_catalogue_entry_is_blocked`, `test_requirements_pins_are_exact_and_match_imports` and `test_lock_file_contains_every_pin_when_present`.

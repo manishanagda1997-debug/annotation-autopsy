@@ -6,7 +6,6 @@ from flask import Blueprint, abort, current_app, redirect, render_template, requ
 from werkzeug.wrappers import Response
 
 from annotation_autopsy.app import service
-from annotation_autopsy.app.import_result import FILE_ROLES, ImportContractError
 from annotation_autopsy.app.web.layout import STATE_KEY, page
 
 blueprint = Blueprint("import_page", __name__)
@@ -22,7 +21,7 @@ def show() -> str:
         "import.html",
         view=service.import_view(result, catalogue) if result is not None else None,
         accepts_files=getattr(config.importer, "accepts_files", True),
-        file_inputs=[(role, catalogue.render(f"role.{role}")) for role in FILE_ROLES],
+        file_inputs=[(role, catalogue.render(f"role.{role}")) for role in service.FILE_ROLES],
         submit_label=catalogue.render("button.import"),
         heading=catalogue.render("heading.import"),
         files_heading=catalogue.render("heading.import_files"),
@@ -37,10 +36,10 @@ def show() -> str:
 @blueprint.post("/import")
 def run() -> Response:
     state = current_app.extensions[STATE_KEY]
-    files = {role: request.files[role].read() for role in FILE_ROLES if role in request.files and request.files[role].filename}
+    files = {role: request.files[role].read() for role in service.FILE_ROLES if role in request.files and request.files[role].filename}
     try:
         state["import_result"] = state["config"].importer.run(files)
-    except ImportContractError:
+    except service.ImportContractError:
         abort(400)
     state["selected_case"] = None  # a new import starts a new selection
     return redirect(url_for("import_page.show"))

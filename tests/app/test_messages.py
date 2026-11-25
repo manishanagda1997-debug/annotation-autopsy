@@ -162,6 +162,14 @@ def test_locked_step_notes_equal_the_approved_text() -> None:
     assert CATALOGUE.render("step.dossier.locked") == "Available after a submission is selected."
 
 
+def test_peer_count_reads_agreeing_of_compared() -> None:
+    entry = CATALOGUE.entry("peer.agreeing_count")
+    assert entry.text == "{agreeing} of {compared}" and entry.status == "approved" and entry.placeholders == ("agreeing", "compared")
+    assert CATALOGUE.render("peer.agreeing_count", agreeing=4, compared=5) == "4 of 5"
+    with pytest.raises(MessageError):
+        CATALOGUE.render("peer.agreeing_count", agreeing=4)
+
+
 def test_duration_basis_none_reads_no_usable_duration_data() -> None:
     assert CATALOGUE.render("basis.none") == "No usable duration data"
 

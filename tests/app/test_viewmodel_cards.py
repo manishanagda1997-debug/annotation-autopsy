@@ -43,6 +43,14 @@ def test_partial_card_shows_findings_and_unavailable_parts_separately() -> None:
     assert [p.part.value for p in peer.unavailable_parts] == ["Expert reference"]
 
 
+def test_peer_agreement_reads_as_a_number_of_a_number_from_the_catalogue() -> None:
+    peer = view_of(minimal_valid_dossier()).cards[1]
+    values = {i.label.value: i.value for row in peer.detail_rows for i in row.items}
+    agreeing = values["Agreeing with the submission"]
+    assert agreeing.value == "4 of 5" and agreeing.origin == "catalogue"
+    assert "4/5" not in [i.value.value for row in peer.detail_rows for i in row.items]
+
+
 def test_unavailable_part_shows_catalogue_message_and_missing_inputs() -> None:
     peer = view_of(make_partial(minimal_valid_dossier(), "peer_expert_reference", "expert_reference", "expert_data_missing")).cards[1]
     part = peer.unavailable_parts[0]

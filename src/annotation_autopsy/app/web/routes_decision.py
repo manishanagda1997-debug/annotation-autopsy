@@ -10,7 +10,6 @@ from flask import Blueprint, abort, current_app, redirect, render_template, requ
 from werkzeug.wrappers import Response
 
 from annotation_autopsy.app import service
-from annotation_autopsy.app.decision_file import DecisionRefused, Recorded
 from annotation_autopsy.app.vm_decision import build_confirm, build_decision_form
 from annotation_autopsy.app.web.layout import STATE_KEY, page
 from annotation_autopsy.app.web.routes_dossier import render_outcome
@@ -73,8 +72,8 @@ def record(case: str) -> Response | tuple[str, int]:
         config.decisions_dir,
         config.catalogue,
     )
-    if isinstance(outcome, Recorded):
+    if isinstance(outcome, service.Recorded):
         return redirect(url_for("dossier_page.show", case=case, recorded="1"))
-    if isinstance(outcome, DecisionRefused):
+    if isinstance(outcome, service.DecisionRefused):
         abort(400)
     return render_outcome(outcome, case)

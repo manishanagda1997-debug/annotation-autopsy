@@ -7,10 +7,14 @@ instead when given. Runs tests/test_project_hygiene.py plus the tests for the ar
 - app area (src/annotation_autopsy/app/, src/annotation_autopsy/report/, tests/app/, tests/dossier/,
   the app test helpers in tests/support/, tests/test_build_demo_samples_script.py,
   scripts/build_demo_samples.py, scripts/run_app.py):
-  tests/app, tests/dossier and tests/test_build_demo_samples_script.py
+  tests/app, tests/dossier and tests/test_build_demo_samples_script.py, without the six whole-journey
+  modules test_journey.py, test_journey_decisions.py, test_wording_and_tone.py, test_escaping.py,
+  test_boundaries.py and test_a11y_screens.py (they still run in the full suite at the end of each task)
 - study area (src/annotation_autopsy/ingest/study/, tests/study/, tests/fixtures/study_*,
   tests/support/study_*): no extra tests (the study tests take over two minutes; the full suite covers them)
-- anything else, or a path that cannot be read: the top-level tests/test_*.py files
+- anything else: the one top-level test file named after the saved file (tests/test_x.py or
+  tests/test_x_*.py for x.py; a saved top-level test file matches itself). With no match, more than one
+  match, several source modules named x.py, or a path that cannot be read: all top-level tests/test_*.py
 
 Real-data tests are excluded and the light Hypothesis profile is used. The hook system has no setting
 that prevents overlapping runs, so this script takes a non-blocking lock: while one run is active, a
@@ -30,6 +34,16 @@ from pathlib import Path, PurePosixPath
 REPO_ROOT = Path(__file__).resolve().parents[1]
 HYGIENE = "tests/test_project_hygiene.py"
 APP_TESTS = ("tests/app", "tests/dossier", "tests/test_build_demo_samples_script.py")
+# Whole-journey modules: they walk every sample and take most of the app area's time. The hook leaves
+# them out; they still run in the full suite at the end of each task.
+HOOK_SKIPPED_APP_TESTS = (
+    "tests/app/test_journey.py",
+    "tests/app/test_journey_decisions.py",
+    "tests/app/test_wording_and_tone.py",
+    "tests/app/test_escaping.py",
+    "tests/app/test_boundaries.py",
+    "tests/app/test_a11y_screens.py",
+)
 APP_PREFIXES = ("src/annotation_autopsy/app/", "src/annotation_autopsy/report/", "tests/app/", "tests/dossier/")
 APP_FILES = frozenset(
     {
@@ -46,6 +60,8 @@ APP_FILES = frozenset(
         "tests/support/expected_q20.py",
         "tests/support/a11y_html.py",
         "tests/support/contrast.py",
+        "tests/support/journey_tools.py",
+        "tests/support/page_corpus.py",
     }
 )
 STUDY_PREFIXES = ("src/annotation_autopsy/ingest/study/", "tests/study/", "tests/fixtures/study_", "tests/support/study_")
@@ -80,10 +96,44 @@ def top_level_tests(root: Path = REPO_ROOT) -> tuple[str, ...]:
     return tuple(f"tests/{p.name}" for p in sorted((root / "tests").glob("test_*.py")))
 
 
-def test_targets(area: str, root: Path = REPO_ROOT) -> tuple[str, ...]:
+def matching_tests(rel: str | None, root: Path = REPO_ROOT) -> tuple[tuple[str, ...], bool]:
+    """Top-level test files named after the saved file, in name order, and whether the name is ambiguous.
+
+    A saved top-level test file matches itself. A saved module ``x.py`` matches ``tests/test_x.py`` and
+    ``tests/test_x_*.py``. The name is ambiguous when more than one source or script module is called
+    ``x.py`` (for example two ``loader.py`` files): then the name does not say which module a test covers.
+    """
+    if rel is None or not rel.endswith(".py"):
+        return (), False
+    path = PurePosixPath(rel)
+    if path.parent.as_posix() == "tests" and path.name.startswith("test_"):
+        return ((rel,) if (root / rel).is_file() else ()), False
+    stem = path.stem
+    candidates = sorted({*(root / "tests").glob(f"test_{stem}.py"), *(root / "tests").glob(f"test_{stem}_*.py")})
+    modules = [*(root / "src").rglob(f"{stem}.py"), *(root / "scripts").glob(f"{stem}.py")]
+    return tuple(f"tests/{p.name}" for p in candidates), len(modules) > 1
+
+
+def other_area_tests(rel: str | None, root: Path = REPO_ROOT) -> tuple[str, ...]:
+    """The one matching test file. No match, more than one match or an ambiguous name: the full top-level set."""
+    found, ambiguous = matching_tests(rel, root)
+    return found if len(found) == 1 and not ambiguous else top_level_tests(root)
+
+
+def test_targets(area: str, root: Path = REPO_ROOT, rel: str | None = None) -> tuple[str, ...]:
     """Hygiene first, then the area's tests, without duplicates."""
-    extra: tuple[str, ...] = {"app": APP_TESTS, "study": ()}.get(area, top_level_tests(root))
+    if area == "app":
+        extra: tuple[str, ...] = APP_TESTS
+    elif area == "study":
+        extra = ()
+    else:
+        extra = other_area_tests(rel, root)
     return tuple(dict.fromkeys((HYGIENE, *extra)))
+
+
+def ignored_options(area: str) -> tuple[str, ...]:
+    """``--ignore`` options for the whole-journey modules, which the app area leaves to the full suite."""
+    return tuple(f"--ignore={path}" for path in HOOK_SKIPPED_APP_TESTS) if area == "app" else ()
 
 
 def lock_path(root: Path = REPO_ROOT) -> Path:
@@ -180,9 +230,9 @@ def main(argv: Sequence[str] | None = None, stdin_text: str | None = None) -> in
         return 0
     log_run(raw, area, "started")
     try:
-        targets = test_targets(area)
+        targets = test_targets(area, REPO_ROOT, rel)
         print(f"hook tests for {rel or 'an unknown path'} (area: {area}): {' '.join(targets)}", flush=True)
-        return subprocess.run([sys.executable, "-m", "pytest", *targets, *PYTEST_OPTIONS], cwd=REPO_ROOT, check=False).returncode
+        return subprocess.run([sys.executable, "-m", "pytest", *targets, *ignored_options(area), *PYTEST_OPTIONS], cwd=REPO_ROOT, check=False).returncode
     finally:
         os.close(fd)
 
