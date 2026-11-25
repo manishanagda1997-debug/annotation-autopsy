@@ -1482,7 +1482,7 @@ Tasks in one wave are independent. The same lists are in the Task Dependency Gra
     - Create `tests/study/test_real_measuring_hate_speech.py` (`real_data`, `study_dataset("measuring_hate_speech")`): raw hashes unchanged, schema check before any table, row count.
     - Review item (not testable): S6 R17.6 check, mapping and loader code written from the paper, dataset card or README, none copied from a repository without an open-source licence.
     - _Requirements: 4.12, 17.6, 24.3, 24.4_
-  - [ ] 19.7 MHS S7: validate and Evidence_Summary
+  - [x] 19.7 MHS S7: validate and Evidence_Summary
     - Depends on: 19.6, 7.7
     - Gates: none
     - Approval: APPROVAL REQUIRED: commit of the Evidence_Summary files; where: after a clean full pass. The count-gap check stays `not_verifiable` until the owner records that units and versions were checked.

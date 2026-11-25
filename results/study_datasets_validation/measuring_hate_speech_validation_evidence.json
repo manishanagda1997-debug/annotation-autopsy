@@ -1,0 +1,226 @@
+{
+  "schema_version": 1,
+  "dataset_id": "measuring_hate_speech",
+  "revision": "5468f6e118396646b02a2f691e771f6b6d9502ea",
+  "raw_files": [
+    {
+      "name": "data/train-00000-of-00001.parquet",
+      "size": 20097387,
+      "sha256": "0d65ce8cfb857f5db90e74ce295067bba7473fe12115715f9dd18d2a5f87e976"
+    }
+  ],
+  "required_output_labels": [
+    "ratings as marked by individual annotators, not verified ground truth",
+    "hate_speech_score and the fit statistics are model outputs calculated by the authors, not annotator answers",
+    "annotator_ columns are research-only and never product input"
+  ],
+  "validated_at_utc": "2026-11-25T14:12:33Z",
+  "project_revision": "305e296a811b1af3a48c16b08f963beb97aace5b",
+  "summary": {
+    "total": 13,
+    "pass": 12,
+    "reported_difference": 0,
+    "not_verifiable": 1,
+    "fail": 0
+  },
+  "reported_differences": [],
+  "not_verifiable": [
+    "mhs.count_gap"
+  ],
+  "checks": [
+    {
+      "name": "files.present",
+      "requirements": [
+        "10.1",
+        "10.2"
+      ],
+      "status": "pass",
+      "expected": 1,
+      "observed": 1,
+      "author_sources": []
+    },
+    {
+      "name": "files.pins_match",
+      "requirements": [
+        "10.1",
+        "10.2"
+      ],
+      "status": "pass",
+      "expected": 1,
+      "observed": 1,
+      "author_sources": []
+    },
+    {
+      "name": "mapping.complete",
+      "requirements": [
+        "5.1",
+        "10.11"
+      ],
+      "status": "pass",
+      "expected": 144,
+      "observed": 144,
+      "author_sources": []
+    },
+    {
+      "name": "header.matches_mapping",
+      "requirements": [
+        "5.3",
+        "10.11"
+      ],
+      "status": "pass",
+      "expected": 0,
+      "observed": 0,
+      "author_sources": []
+    },
+    {
+      "name": "rows.source_count",
+      "requirements": [
+        "10.1",
+        "10.2",
+        "10.3"
+      ],
+      "status": "pass",
+      "expected": 135556,
+      "observed": 135556,
+      "author_sources": [
+        "Dataset card at commit 5468f6e118396646b02a2f691e771f6b6d9502ea (https://huggingface.co/datasets/ucberkeley-dlab/measuring-hate-speech/blob/5468f6e118396646b02a2f691e771f6b6d9502ea/README.md), front matter dataset_info: splits, train, num_examples 135556; the configs entry maps the train split to data/train-*."
+      ]
+    },
+    {
+      "name": "tables.row_counts",
+      "requirements": [
+        "10.1",
+        "10.11"
+      ],
+      "status": "pass",
+      "expected": 813336,
+      "observed": 813336,
+      "author_sources": []
+    },
+    {
+      "name": "missing.counts_by_field",
+      "requirements": [
+        "6.9",
+        "10.11"
+      ],
+      "status": "pass",
+      "expected": null,
+      "observed": {},
+      "author_sources": []
+    },
+    {
+      "name": "missing.reason_recorded",
+      "requirements": [
+        "6.8",
+        "10.11"
+      ],
+      "status": "pass",
+      "expected": 9,
+      "observed": 9,
+      "author_sources": []
+    },
+    {
+      "name": "timing.rules",
+      "requirements": [
+        "7.1",
+        "7.3",
+        "7.4",
+        "10.11"
+      ],
+      "status": "pass",
+      "expected": 0,
+      "observed": 0,
+      "author_sources": []
+    },
+    {
+      "name": "research.consistent_per_worker",
+      "requirements": [
+        "5.7",
+        "10.11"
+      ],
+      "status": "pass",
+      "expected": 0,
+      "observed": 0,
+      "author_sources": []
+    },
+    {
+      "name": "worker_ids.counts",
+      "requirements": [
+        "10.11",
+        "20.18"
+      ],
+      "status": "pass",
+      "expected": null,
+      "observed": {
+        "total_rows": 135556,
+        "usable_rows": 135556,
+        "missing_rows": 0,
+        "unique_usable_workers": 7912,
+        "included_rows": 135556,
+        "excluded_rows": 0
+      },
+      "author_sources": []
+    },
+    {
+      "name": "quality.model_rows_not_workers",
+      "requirements": [
+        "8.1",
+        "10.11"
+      ],
+      "status": "pass",
+      "expected": 0,
+      "observed": 0,
+      "author_sources": []
+    },
+    {
+      "name": "mhs.count_gap",
+      "requirements": [
+        "2.14",
+        "10.1",
+        "10.7",
+        "10.19"
+      ],
+      "status": "not_verifiable",
+      "expected": {
+        "mhs_card_comments": 39565,
+        "mhs_card_annotators": 7912,
+        "mhs_card_rows": 135556,
+        "mhs_card_dataset_info_rows": 135556,
+        "mhs_card_target_groups": 8,
+        "mhs_card_target_subgroups": 42,
+        "mhs_card_annotator_demographics": 6,
+        "mhs_card_annotator_subgroups": 40,
+        "mhs_card_ordinal_labels": 10,
+        "mhs_site_annotations": 50000,
+        "mhs_site_comments": 10000,
+        "mhs_arxiv_comments": 50070,
+        "mhs_arxiv_annotators": 11143,
+        "mhs_acl_comments": 50070,
+        "mhs_acl_annotators": 11143
+      },
+      "observed": {
+        "table_rows": 135556,
+        "distinct_comments": 39565,
+        "distinct_annotators": 7912
+      },
+      "author_sources": [
+        "mhs_card_comments (unit: comments, as worded by the card (the card does not say whether this counts unique comment IDs); version: Card text, the same sentence at commit c65a95699c29e1374686b4bfe041dd3d31e89a24 (2022-11-15) and at commit 5468f6e118396646b02a2f691e771f6b6d9502ea (2025-12-28)): Hugging Face card at commit 5468f6e118396646b02a2f691e771f6b6d9502ea, section Dataset card for Measuring Hate Speech: consisting of 39,565 comments annotated by 7,912 annotators, for 135,556 combined rows.",
+        "mhs_card_annotators (unit: annotators, as worded by the card (the card does not say whether this counts unique annotator IDs); version: Card text, the same sentence at commit c65a95699c29e1374686b4bfe041dd3d31e89a24 (2022-11-15) and at commit 5468f6e118396646b02a2f691e771f6b6d9502ea (2025-12-28)): Hugging Face card at commit 5468f6e118396646b02a2f691e771f6b6d9502ea, section Dataset card for Measuring Hate Speech: consisting of 39,565 comments annotated by 7,912 annotators, for 135,556 combined rows.",
+        "mhs_card_rows (unit: combined rows, as worded by the card (the card does not define a row and names no file); version: Card text, the same sentence at commit c65a95699c29e1374686b4bfe041dd3d31e89a24 (2022-11-15) and at commit 5468f6e118396646b02a2f691e771f6b6d9502ea (2025-12-28)): Hugging Face card at commit 5468f6e118396646b02a2f691e771f6b6d9502ea, section Dataset card for Measuring Hate Speech: consisting of 39,565 comments annotated by 7,912 annotators, for 135,556 combined rows.",
+        "mhs_card_dataset_info_rows (unit: examples of the train split in the dataset_info block (num_examples); the configs entry points at data/train-*, which matches data/train-00000-of-00001.parquet; version: Card metadata at commit 5468f6e118396646b02a2f691e771f6b6d9502ea only. The card at commit c65a95699c29e1374686b4bfe041dd3d31e89a24 has no dataset_info block): Hugging Face card at commit 5468f6e118396646b02a2f691e771f6b6d9502ea, metadata dataset_info, splits, name train: num_examples 135556. The configs entry maps the train split to data_files path data/train-*.",
+        "mhs_card_target_groups (unit: target identity groups, as worded by the card; version: Card text at commit 5468f6e118396646b02a2f691e771f6b6d9502ea (the same sentence is in the card at commit c65a95699c29e1374686b4bfe041dd3d31e89a24)): Hugging Face card at commit 5468f6e118396646b02a2f691e771f6b6d9502ea, introduction: includes 8 target identity groups (race/ethnicity, religion, national origin/citizenship, gender, sexual orientation, age, disability, political ideology) and 42 target identity subgroups. The ACL 2022 abstract says 8 groups, 42 subgroups.",
+        "mhs_card_target_subgroups (unit: target identity subgroups, as worded by the card (the card's column list holds more target_ subgroup columns than this number; see the uncertainty subgroup-counts); version: Card text at commit 5468f6e118396646b02a2f691e771f6b6d9502ea (the same sentence is in the card at commit c65a95699c29e1374686b4bfe041dd3d31e89a24)): Hugging Face card at commit 5468f6e118396646b02a2f691e771f6b6d9502ea, introduction: includes 8 target identity groups and 42 target identity subgroups. The ACL 2022 abstract says 8 groups, 42 subgroups.",
+        "mhs_card_annotator_demographics (unit: annotator demographics, as worded by the card; version: Card text at commit 5468f6e118396646b02a2f691e771f6b6d9502ea (the same sentence is in the card at commit c65a95699c29e1374686b4bfe041dd3d31e89a24)): Hugging Face card at commit 5468f6e118396646b02a2f691e771f6b6d9502ea, introduction: as well as 6 annotator demographics and 40 subgroups. The ACL 2022 abstract says annotator demographics (6 groups, 40 subgroups).",
+        "mhs_card_annotator_subgroups (unit: annotator demographic subgroups, as worded by the card (the card's column list holds more annotator_ indicator columns than this number; see the uncertainty subgroup-counts); version: Card text at commit 5468f6e118396646b02a2f691e771f6b6d9502ea (the same sentence is in the card at commit c65a95699c29e1374686b4bfe041dd3d31e89a24)): Hugging Face card at commit 5468f6e118396646b02a2f691e771f6b6d9502ea, introduction: as well as 6 annotator demographics and 40 subgroups. The ACL 2022 abstract says annotator demographics (6 groups, 40 subgroups).",
+        "mhs_card_ordinal_labels (unit: constituent ordinal labels, as worded by the card; version: Card text at commit 5468f6e118396646b02a2f691e771f6b6d9502ea (the same sentence is in the card at commit c65a95699c29e1374686b4bfe041dd3d31e89a24)): Hugging Face card at commit 5468f6e118396646b02a2f691e771f6b6d9502ea, introduction: the 10 constituent ordinal labels (sentiment, (dis)respect, insult, humiliation, inferior status, violence, dehumanization, genocide, attack/defense, hate speech benchmark). The ACL 2022 abstract says each observation includes 10 ordinal labels.",
+        "mhs_site_annotations (unit: annotations, as worded by the project site ('nearly 50,000', so 50000 is the nearest round figure and an approximation; the site does not define an annotation); version: Project site home page as read on 2026-11-25. The page states no date and no dataset version): Project site https://hatespeech.berkeley.edu/, section Datasets and Models: The Measuring Hate Speech dataset contains nearly 50,000 annotations, with over 10,000 unique social media comments (from YouTube, Reddit, and Twitter).",
+        "mhs_site_comments (unit: unique social media comments, as worded by the project site ('over 10,000', so 10000 is a lower bound); version: Project site home page as read on 2026-11-25. The page states no date and no dataset version): Project site https://hatespeech.berkeley.edu/, section Datasets and Models: The Measuring Hate Speech dataset contains nearly 50,000 annotations, with over 10,000 unique social media comments (from YouTube, Reddit, and Twitter).",
+        "mhs_arxiv_comments (unit: social media comments, as worded by the abstract; version: arXiv:2009.10277v2, abstract page showing v1 submitted 2020-09-22 and v2 submitted 2026-06-08; the abstract of v1 was not read): Abstract of arXiv:2009.10277v2: a new, open source dataset of 50,070 social media comments sourced from YouTube, Twitter, and Reddit, annotated and labeled by 11,143 United States-based Amazon Mechanical Turk workers.",
+        "mhs_arxiv_annotators (unit: United States-based Amazon Mechanical Turk workers, as worded by the abstract; version: arXiv:2009.10277v2, abstract page showing v1 submitted 2020-09-22 and v2 submitted 2026-06-08; the abstract of v1 was not read): Abstract of arXiv:2009.10277v2: a new, open source dataset of 50,070 social media comments sourced from YouTube, Twitter, and Reddit, annotated and labeled by 11,143 United States-based Amazon Mechanical Turk workers.",
+        "mhs_acl_comments (unit: social media comments, as worded by the abstract; version: Proceedings of the 1st Workshop on Perspectivist Approaches to NLP at LREC 2022, pages 83-94, abstract as read on 2026-11-25): Abstract of Sachdeva et al., NLPerspectives 2022 (https://aclanthology.org/2022.nlperspectives-1.11/): It consists of 50,070 social media comments spanning YouTube, Reddit, and Twitter, labeled by 11,143 annotators recruited from Amazon Mechanical Turk.",
+        "mhs_acl_annotators (unit: annotators recruited from Amazon Mechanical Turk, as worded by the abstract; version: Proceedings of the 1st Workshop on Perspectivist Approaches to NLP at LREC 2022, pages 83-94, abstract as read on 2026-11-25): Abstract of Sachdeva et al., NLPerspectives 2022 (https://aclanthology.org/2022.nlperspectives-1.11/): It consists of 50,070 social media comments spanning YouTube, Reddit, and Twitter, labeled by 11,143 annotators recruited from Amazon Mechanical Turk."
+      ],
+      "reason": "The units and versions of the published counts are definition_unchecked. Every published value is listed with its unit, version and source next to the observed counts, and none is compared."
+    }
+  ]
+}
