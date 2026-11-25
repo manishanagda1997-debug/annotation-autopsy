@@ -344,38 +344,38 @@ Rules for every task:
     - _Requirements: 22.11, 24.1, 24.2_
   - [x] 7.8 Checkpoint: run the full suite. Ask the user if questions arise.
 
-- [ ] 8. Stylesheet and accessibility checks
-  - [ ] 8.1 Stylesheet
+- [x] 8. Stylesheet and accessibility checks
+  - [x] 8.1 Stylesheet
     - `static/app.css` with design tokens (palette of `design.md` section 11), system font stack, 18 px base size, 1.55 line height, the single content column, two-panel row from about 900 px, card, notice and error styles, the four outcome tints, the dashed unavailable style, a 3 px `#0b5cad` focus outline with a 2 px offset on `:focus-visible`, stacked tables under a narrow width, no animation and no transition.
     - Depends on: 7.5.
     - Files: `src/annotation_autopsy/app/web/static/app.css`; `tests/app/test_stylesheet.py`.
     - Tests: `test_focus_rule_has_3px_outline_2px_offset_and_the_documented_colour`, `test_no_rule_removes_the_outline_without_a_replacement`, `test_stylesheet_has_no_animation_or_transition`, `test_stylesheet_has_no_red_or_green_outcome_colours`, `test_stylesheet_has_unavailable_style_with_dashed_outline`, `test_stylesheet_has_stacking_rules_for_narrow_widths`, `test_stylesheet_uses_system_fonts_and_loads_no_external_resource`.
     - _Requirements: 18.2, 19.1 to 19.3_
-  - [ ] 8.2 Shapes and icons
+  - [x] 8.2 Shapes and icons
     - Inline SVG macros for the four outcome shapes (filled circle, hollow circle, two overlapping circles, dashed circle), the availability icons and the person icon. Icons beside a visible label are hidden from assistive technology. An icon-only element has an accessible name.
     - Depends on: 8.1.
     - Files: `src/annotation_autopsy/app/web/templates/icons.html`; `tests/app/test_icons.py`.
     - Tests: `test_each_outcome_has_a_distinct_shape_and_a_text_label`, `test_each_availability_state_has_icon_label_and_outline_style`, `test_decorative_icons_are_hidden_from_assistive_technology`, `test_icon_only_elements_have_accessible_names`, `test_no_image_carries_information`.
     - _Requirements: 18.4, 18.5, 19.2, 19.3_
-  - [ ] 8.3 HTML accessibility checker and per-screen checks
+  - [x] 8.3 HTML accessibility checker and per-screen checks
     - `tests/support/a11y_html.py`: a standard-library `html.parser` checker with findings for each basic. First test the checker on planted defects, then run it on every screen for every sample.
     - Depends on: 8.2.
     - Files: `tests/support/a11y_html.py`; `tests/app/test_a11y_checker.py`; `tests/app/test_a11y_screens.py`.
     - Tests: `test_checker_flags_missing_h1_or_two_h1`, `test_checker_flags_skipped_heading_level`, `test_checker_flags_missing_landmarks`, `test_checker_flags_missing_title_or_lang`, `test_checker_flags_skip_link_not_first_focusable`, `test_checker_flags_unlabelled_input`, `test_checker_flags_positive_tabindex_and_click_handlers_on_non_controls`, `test_checker_flags_error_region_without_live_announcement`, `test_checker_flags_img_without_alt`, `test_every_screen_has_one_h1_ordered_headings_landmarks_title_and_lang` (Import, Select, Dossier for every sample, record form, confirm, error views), `test_skip_link_is_first_and_targets_main`, `test_every_input_has_a_visible_label`, `test_errors_are_in_a_live_region_and_receive_focus_after_submit`, `test_required_error_messages_state_what_where_and_what_to_do`.
     - _Requirements: 18.1, 18.5 to 18.7_
-  - [ ] 8.4 Contrast and responsive checks
+  - [x] 8.4 Contrast and responsive checks
     - `tests/support/contrast.py` parses the CSS custom properties and computes WCAG ratios.
     - Depends on: 8.1.
     - Files: `tests/support/contrast.py`; `tests/app/test_contrast_and_responsive.py`.
     - Tests: `test_contrast_helper_matches_known_wcag_values`, `test_body_secondary_link_and_error_text_meet_4_5_to_1`, `test_each_outcome_tint_meets_4_5_to_1_and_matches_the_documented_ratio`, `test_unavailable_text_meets_4_5_to_1`, `test_borders_and_focus_ring_meet_3_to_1`, `test_viewport_meta_is_present_on_every_page`, `test_no_fixed_width_container_exceeds_320px_on_narrow_screens`.
     - _Requirements: 18.3, 18.8_
-  - [ ] 8.5 Manual accessibility checklist
+  - [x] 8.5 Manual accessibility checklist
     - Write the checklist for the checks no script can do: keyboard-only walk through Import, Select, Dossier and the record form; visible focus at every stop; 200% zoom; 320 px width; one screen-reader pass on the dossier view. The user runs it before the stage closes.
     - Depends on: 8.3.
     - Files: `.kiro/specs/investigation-app/accessibility-checklist.md`.
     - Tests: `test_checklist_lists_every_manual_check_of_design_section_13` (reads the file and checks each named item is present).
     - _Requirements: 18.1, 18.2, 18.8, 20.4_
-  - [ ] 8.6 Checkpoint: run the full suite. Ask the user if questions arise.
+  - [x] 8.6 Checkpoint: run the full suite. Ask the user if questions arise.
 
 - [ ] 9. Full journey tests and close
   - [ ] 9.1 Journey Import → Select → Dossier for every sample

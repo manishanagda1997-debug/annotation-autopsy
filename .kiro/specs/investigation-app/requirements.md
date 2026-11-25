@@ -327,6 +327,7 @@ Account-sharing detection; image, audio and video annotation; automatic verdicts
 | Q20 remaining interface strings | The 119 proposed strings in `app/messages.py` approved as proposed, except the duration basis `none`, which reads "No usable duration data". No catalogue entry is blocked |
 | S09 and S25 on Select | Requirement 3.1 unchanged: Select lists only rejected and disputed submissions. The journey tests open S09 and S25 directly. The missing-sidecar case keeps the existing "QC decision evidence unavailable" message |
 | Flask install | Flask 3.1.3, Jinja2 3.1.6 and Werkzeug 3.1.9 pinned; `requirements-lock.txt` regenerated with `make_lock.py` |
+| Locked steps | While Select is locked the step list shows "Available after files are imported."; while Dossier is locked it shows "Available after a submission is selected.". Dossier becomes a link to the selected submission once one is selected |
 
 ## Open questions
 

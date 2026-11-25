@@ -6,10 +6,10 @@
       "trigger": "PostFileSave",
       "action": {
         "type": "command",
-        "command": ".\\.venv\\Scripts\\python.exe -m pytest -m \"not real_data\" --hypothesis-profile=hook -q"
+        "command": ".\\.venv\\Scripts\\python.exe scripts/hook_tests.py"
       },
-      "description": "Runs the fast tests, excluding real-data tests, when a Python file under src/ or tests/, or pytest.ini, is saved.",
-      "matcher": "(^|[\\\\/]annotation-autopsy[\\\\/])((src|tests)[\\\\/].+\\.py|pytest\\.ini)$",
+      "description": "On saving a Python file under src/, tests/ or scripts/, or pytest.ini, runs tests/test_project_hygiene.py plus the tests of the saved file's area, without real-data tests and with the light Hypothesis profile. The saved path comes from the hook's JSON input (file_path). App area (src/annotation_autopsy/app/, src/annotation_autopsy/report/, tests/app/, tests/dossier/, the app helpers in tests/support/, tests/test_build_demo_samples_script.py, scripts/build_demo_samples.py, scripts/run_app.py): adds tests/app, tests/dossier and tests/test_build_demo_samples_script.py. Study area (src/annotation_autopsy/ingest/study/, tests/study/, tests/fixtures/study_*, tests/support/study_*): no extra tests. Any other path: adds the top-level tests/test_*.py files. While a run is active, a new save skips its run (lock in scripts/hook_tests.py). The full suite still runs at the end of each task.",
+      "matcher": "(^|[\\\\/]annotation-autopsy[\\\\/])((src|tests|scripts)[\\\\/].+\\.py|pytest\\.ini)$",
       "timeout": 120,
       "enabled": true
     }

@@ -41,4 +41,6 @@ def choose() -> Response:
     task_id, annotation_id = service.parse_case_key(request.form.get("case", ""))
     if not service.is_selectable(result, task_id, annotation_id):
         abort(400)
-    return redirect(url_for("dossier_page.show", case=service.case_key(task_id, annotation_id)))
+    case = service.case_key(task_id, annotation_id)
+    state["selected_case"] = case  # the Dossier step opens for this submission
+    return redirect(url_for("dossier_page.show", case=case))

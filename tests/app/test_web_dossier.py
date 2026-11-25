@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import ast
 import json
+import re
 from pathlib import Path
 
 import pytest
@@ -57,7 +58,8 @@ def test_outcome_and_human_decision_are_two_separate_panels_with_their_own_headi
     outcome = page.split('<section id="outcome"', 1)[1].split("</section>", 1)[0]
     human = page.split('<section id="human-decision"', 1)[1].split("</section>", 1)[0]
     assert "Provisional outcome from the evidence (not a final decision)" in outcome and "Human decision" not in outcome
-    assert "<h2 id=\"human-heading\">Human decision</h2>" in human and "Provisional outcome" not in human
+    assert re.search(r'<h2 id="human-heading"><svg[^>]*aria-hidden="true".*?</svg>\s*<span>Human decision</span></h2>', human, re.S)
+    assert "Provisional outcome" not in human
     assert "No human decision recorded. A person makes this decision." in human
 
 
@@ -88,7 +90,7 @@ def test_every_sample_renders_its_outcome_and_card_states(tmp_path: Path, sample
     row = MATRIX[sample_id]
     assert f"<code>{row.outcome}</code>" in page and esc(OUTCOME_NAMES[row.outcome]) in page
     labels = [CATALOGUE.render(f"availability.{state}") for state in row.cards]
-    found = [part.split("</p>", 1)[0].split(">", 1)[1] for part in page.split('<p class="availability"')[1:]]
+    found = [re.sub(r"<[^>]+>", "", part.split("</p>", 1)[0].split(">", 1)[1]).strip() for part in page.split('<p class="availability"')[1:]]
     assert found == labels
     for code in row.reason_codes:
         if code != "guideline_version_not_found":

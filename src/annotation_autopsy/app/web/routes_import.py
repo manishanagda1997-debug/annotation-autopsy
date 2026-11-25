@@ -42,4 +42,5 @@ def run() -> Response:
         state["import_result"] = state["config"].importer.run(files)
     except ImportContractError:
         abort(400)
+    state["selected_case"] = None  # a new import starts a new selection
     return redirect(url_for("import_page.show"))

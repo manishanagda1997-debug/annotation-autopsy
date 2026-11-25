@@ -157,6 +157,11 @@ def test_new_strings_equal_the_approved_text() -> None:
         assert q20[key].text == text and q20[key].status == "approved", key
 
 
+def test_locked_step_notes_equal_the_approved_text() -> None:
+    assert CATALOGUE.render("step.select.locked") == "Available after files are imported."
+    assert CATALOGUE.render("step.dossier.locked") == "Available after a submission is selected."
+
+
 def test_duration_basis_none_reads_no_usable_duration_data() -> None:
     assert CATALOGUE.render("basis.none") == "No usable duration data"
 

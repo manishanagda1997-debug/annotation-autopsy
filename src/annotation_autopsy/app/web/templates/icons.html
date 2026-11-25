@@ -1,0 +1,16 @@
+{# Shapes and icons (design 11). Each one sits beside a visible text label, so it is hidden from
+   assistive technology. The view model chooses the shape name; templates never branch on outcome labels. #}
+
+{% macro shape(name) %}
+<svg class="icon icon-{{ name }}" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+{% if name == "filled-circle" %}<circle cx="10" cy="10" r="7" fill="currentColor"/>
+{% elif name == "hollow-circle" %}<circle cx="10" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/>
+{% elif name == "overlapping-circles" %}<circle cx="7.5" cy="10" r="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12.5" cy="10" r="5" fill="none" stroke="currentColor" stroke-width="2"/>
+{% elif name == "dashed-circle" %}<circle cx="10" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="3 2.5"/>
+{% elif name == "solid-square" %}<rect x="4" y="4" width="12" height="12" fill="currentColor"/>
+{% elif name == "half-square" %}<rect x="4" y="4" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2"/><rect x="4" y="4" width="6" height="12" fill="currentColor"/>
+{% elif name == "dash" %}<rect x="4" y="9" width="12" height="2.5" fill="currentColor"/>
+{% elif name == "person" %}<circle cx="10" cy="6.5" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 17c0.8-3.6 3.3-5.5 6.5-5.5s5.7 1.9 6.5 5.5" fill="none" stroke="currentColor" stroke-width="2"/>
+{% endif %}
+</svg>
+{% endmacro %}

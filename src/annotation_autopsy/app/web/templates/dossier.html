@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% import "macros.html" as m with context %}
+{% import "icons.html" as icons %}
 {% block main %}
 {% set v = case_view.view %}
 {% for notice in v.notices %}
@@ -28,7 +29,7 @@
 <div class="panels">
 <section id="outcome" class="panel outcome-panel {{ v.outcome.css_class }}" aria-labelledby="outcome-heading">
 <h2 id="outcome-heading">{{ v.outcome.heading.value }}</h2>
-<p class="outcome-name" data-shape="{{ v.outcome.shape }}">{{ v.outcome.display_name.value }}</p>
+<p class="outcome-name" data-shape="{{ v.outcome.shape }}">{{ icons.shape(v.outcome.shape) }}<span>{{ v.outcome.display_name.value }}</span></p>
 <p class="outcome-label"><small><code>{{ v.outcome.internal_label.value }}</code></small></p>
 <p class="outcome-meaning">{{ v.outcome.meaning.value }}</p>
 <p class="outcome-summary">{{ v.outcome.summary.value }}</p>
@@ -39,7 +40,7 @@
 
 {% set h = v.human_decision %}
 <section id="human-decision" class="panel human-panel" aria-labelledby="human-heading">
-<h2 id="human-heading">{{ h.heading.value }}</h2>
+<h2 id="human-heading">{{ icons.shape("person") }}<span>{{ h.heading.value }}</span></h2>
 {% if h.empty_message %}<p>{{ h.empty_message.value }}</p>{% endif %}
 {% if h.current %}
 {{ m.decision_entry(h.current) }}
@@ -105,7 +106,7 @@
 <section id="{{ card.anchor }}" class="card {{ card.availability_class }}" aria-labelledby="{{ card.anchor }}-title">
 <header class="card-header">
 <h3 id="{{ card.anchor }}-title">{{ card.title.value }}</h3>
-<p class="availability" data-shape="{{ card.availability_shape }}">{{ card.availability_label.value }}</p>
+<p class="availability" data-shape="{{ card.availability_shape }}">{{ icons.shape(card.availability_shape) }}<span>{{ card.availability_label.value }}</span></p>
 </header>
 {% if card.summary %}<p class="card-summary">{{ card.summary.value }}</p>{% endif %}
 <div class="limits">

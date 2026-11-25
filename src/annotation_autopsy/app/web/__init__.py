@@ -19,7 +19,7 @@ from annotation_autopsy.app.web.layout import STATE_KEY
 def create_app(config: AppConfig) -> Flask:
     app = Flask(__name__)
     app.config["MAX_CONTENT_LENGTH"] = config.max_upload_bytes
-    app.extensions[STATE_KEY] = {"config": config, "import_result": None}
+    app.extensions[STATE_KEY] = {"config": config, "import_result": None, "selected_case": None}
     configure_jinja(app)
     install_token(app)
     register_error_handlers(app)

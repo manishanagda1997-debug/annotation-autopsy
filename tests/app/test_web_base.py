@@ -71,6 +71,47 @@ def test_later_steps_are_not_links_until_reachable(tmp_path: Path) -> None:
     assert '<a href="/select">Select</a>' in page and '<span class="step-locked">Dossier</span>' in page
 
 
+SELECT_NOTE = "Available after files are imported."
+DOSSIER_NOTE = "Available after a submission is selected."
+
+
+def test_select_step_shows_its_note_while_locked_and_opens_after_import(tmp_path: Path) -> None:
+    client = make_app(tmp_path).test_client()
+    before = html(client.get("/import"))
+    assert f'<span class="step-locked">Select</span> <span class="step-note">{SELECT_NOTE}</span>' in before
+    imported(client)
+    after = html(client.get("/import"))
+    assert SELECT_NOTE not in after and '<a href="/select">Select</a>' in after
+
+
+def test_dossier_step_shows_its_note_while_locked_and_opens_after_selection(tmp_path: Path) -> None:
+    client = make_app(tmp_path).test_client()
+    assert f'<span class="step-locked">Dossier</span> <span class="step-note">{DOSSIER_NOTE}</span>' in html(client.get("/import"))
+    value = imported(client)
+    select_page = html(client.get("/select"))
+    assert f'<span class="step-locked">Dossier</span> <span class="step-note">{DOSSIER_NOTE}</span>' in select_page
+    client.post("/select", data={TOKEN_FIELD: value, "case": "DEMO-T-001/DEMO-A-001"})
+    dossier = html(client.get("/dossier/DEMO-T-001/DEMO-A-001"))
+    assert '<span aria-current="step">Dossier</span>' in dossier and DOSSIER_NOTE not in dossier
+    back = html(client.get("/select"))
+    assert DOSSIER_NOTE not in back and '<a href="/dossier/DEMO-T-001/DEMO-A-001">Dossier</a>' in back
+
+
+def test_a_new_import_locks_the_dossier_step_again(tmp_path: Path) -> None:
+    client = make_app(tmp_path).test_client()
+    value = imported(client)
+    client.post("/select", data={TOKEN_FIELD: value, "case": "DEMO-T-001/DEMO-A-001"})
+    client.post("/import", data={TOKEN_FIELD: value})
+    assert DOSSIER_NOTE in html(client.get("/select"))
+
+
+def test_the_current_step_carries_no_locked_note(tmp_path: Path) -> None:
+    client = make_app(tmp_path).test_client()
+    imported(client)
+    page = html(client.get("/select"))
+    assert '<span aria-current="step">Select</span></li>' in page and SELECT_NOTE not in page
+
+
 def test_every_page_has_the_base_landmarks_and_skip_link(tmp_path: Path) -> None:
     client = make_app(tmp_path).test_client()
     page = html(client.get("/import"))

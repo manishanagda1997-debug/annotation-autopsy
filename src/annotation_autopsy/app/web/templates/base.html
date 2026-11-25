@@ -13,7 +13,7 @@
 <nav>
 <ol class="steps">
 {% for step in steps %}
-<li>{% if step.current %}<span aria-current="step">{{ step.label }}</span>{% elif step.href %}<a href="{{ step.href }}">{{ step.label }}</a>{% else %}<span class="step-locked">{{ step.label }}</span>{% endif %}</li>
+<li>{% if step.current %}<span aria-current="step">{{ step.label }}</span>{% elif step.href %}<a href="{{ step.href }}">{{ step.label }}</a>{% else %}<span class="step-locked">{{ step.label }}</span>{% if step.locked_note %} <span class="step-note">{{ step.locked_note }}</span>{% endif %}{% endif %}</li>
 {% endfor %}
 </ol>
 </nav>
@@ -22,5 +22,11 @@
 {% block main %}{% endblock %}
 </main>
 <footer class="footer"><p>{{ app_name }}</p></footer>
+<script>
+(function () {
+  var summary = document.getElementById("error-summary");
+  if (summary) { summary.focus(); }
+})();
+</script>
 </body>
 </html>
