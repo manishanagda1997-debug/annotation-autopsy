@@ -51,7 +51,7 @@ from annotation_autopsy.ingest.study.docs import (
     dumps_document,
     read_document,
 )
-from annotation_autopsy.ingest.study.field_mapping import SharedRows, StudyMapping, read_study_mapping
+from annotation_autopsy.ingest.study.field_mapping import SOURCE_NULL, SharedRows, StudyMapping, read_study_mapping
 from annotation_autopsy.ingest.study.licence import decide_route, gate_files, is_complete_confirmed
 from annotation_autopsy.ingest.study.paths import StudyPaths
 from annotation_autopsy.ingest.study.tables import SHARED_COLUMNS, read_table
@@ -290,9 +290,16 @@ def test_routes_of_the_key_columns_and_the_text(mapping: StudyMapping) -> None:
     assert [c.source_column for c in mapping.groups["main"].columns if c.target == "model_input.text"] == ["text"]
 
 
-def test_mapping_documents_no_missing_code_and_no_marker(mapping: StudyMapping) -> None:
+def test_mapping_documents_only_the_native_null_for_four_research_columns_and_no_marker(mapping: StudyMapping) -> None:
     columns = mapping.groups["main"].columns
-    assert not [c for c in columns if c.missing_codes or c.marker]
+    with_codes = {c.source_column: c for c in columns if c.missing_codes}
+    counts = {"annotator_educ": 17, "annotator_income": 103, "annotator_ideology": 27, "annotator_age": 105}
+    assert set(with_codes) == set(counts)
+    for name, column in with_codes.items():
+        assert column.missing_codes == (SOURCE_NULL,) and column.field_class == "research_only"
+        assert "documents no missing codes" in column.missing_code_source and "native Parquet null" in column.missing_code_source
+        assert f"{counts[name]} nulls" in column.missing_code_source and len(column.missing_code_source) < 1000
+    assert not [c for c in columns if c.marker]
     assert all(c.note.strip() for c in columns)
     assert {t.grain for t in mapping.linked_tables.values()} == {"record"}
     assert set(mapping.linked_tables) == {"comment", "ordinal_labels", "target_labels", "derived_scores"}

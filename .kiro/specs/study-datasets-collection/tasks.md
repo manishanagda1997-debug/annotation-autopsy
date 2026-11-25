@@ -1475,7 +1475,7 @@ Tasks in one wave are independent. The same lists are in the Task Dependency Gra
     - Gates: G5, G6 (block start)
     - Approval: APPROVAL REQUIRED: network yes; where: before `download_study.py` runs
     - _Requirements: 4.1 to 4.9_
-  - [ ] 19.6 MHS S6: load and real-data test
+  - [x] 19.6 MHS S6: load and real-data test
     - Depends on: 19.5, 6.18, 11.2
     - Gates: G2 (blocks start: needs the Parquet reader)
     - Approval: none

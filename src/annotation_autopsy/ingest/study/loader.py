@@ -62,6 +62,7 @@ from annotation_autopsy.ingest.study.field_mapping import (
     records_problems,
     shared_rows_problems,
 )
+from annotation_autopsy.ingest.study.parquet import read_parquet_header, read_parquet_records
 from annotation_autopsy.ingest.study.paths import StudyPaths
 from annotation_autopsy.ingest.study.pinning import raw_root
 from annotation_autopsy.ingest.study.tables import (
@@ -85,7 +86,7 @@ from annotation_autopsy.ingest.study.tabular import (
 from annotation_autopsy.ingest.study.worker_ids import is_usable_worker_id
 
 SCHEMA_VERSION = 1
-TABULAR_FORMATS: tuple[str, ...] = ("csv", "tsv", "jsonl", "json")
+TABULAR_FORMATS: tuple[str, ...] = ("csv", "tsv", "jsonl", "json", "parquet")
 DEFAULT_DELIMITERS: Mapping[str, str] = {"csv": ",", "tsv": "\t"}
 SHARED_TARGET_FIELDS: tuple[str, ...] = (
     "worker_id",
@@ -632,6 +633,14 @@ def _source_records(path: Path, file: ScopeFile, group: _Group) -> Iterator[dict
         for record in read_records(path, header, delimiter):
             yield dict(zip(header, record, strict=True))
         return
+    if file.format == "parquet":
+        header = read_parquet_header(path)  # schema only: no data page is read before the check below
+        problems = check_columns(header, _group_mapping(group))
+        if not problems.ok:
+            raise _fail(f"{file.path}: header check failed: {problems.describe()}")
+        for cells in read_parquet_records(path, header):
+            yield dict(zip(header, cells, strict=True))
+        return
     expected = {c.source_column for c in group.columns}
     kind = "json" if file.format == "json" else "jsonl"
     for number, record in enumerate(read_json_records(path, kind, None), start=1):
@@ -654,10 +663,24 @@ def _element_count(text: str) -> int | None:
     return len(value) if isinstance(value, (list, dict)) else None
 
 
-def _values(group: _Group, cells: Mapping[str, str]) -> dict[str, Cell]:
+def _missing_checked(cell: str | None, column: MappedColumn, where: str) -> Cell:
+    """``apply_missing_code`` with an undocumented null raised as ``LoadError`` naming the place and the column.
+
+    The message holds no cell value. A native null (``None``) is kept apart from the texts ``null``, ``NA`` and the
+    empty text: only a column that documents ``SourceNull`` turns a native null into a Missing_Value.
+    """
+    try:
+        return apply_missing_code(cell, column)
+    except ValueError:
+        raise _fail(
+            f"{where}: column {column.source_column!r}: a null cell is not a documented missing code"
+        ) from None
+
+
+def _values(group: _Group, cells: Mapping[str, str | None], where: str) -> dict[str, Cell]:
     """Mapped, non-dropped columns after missing-code handling, by source column."""
     return {
-        c.source_column: apply_missing_code(cells[c.source_column], c)
+        c.source_column: _missing_checked(cells[c.source_column], c, where)
         for c in group.columns
         if target_kind(c.target) != "dropped"
     }
@@ -757,7 +780,7 @@ def _check_links(group: _Group, file: ScopeFile, number: int, values: Mapping[st
 
 def _route(plan: _Plan, group: _Group, file: ScopeFile, number: int, cells: Mapping[str, str]) -> _Routed:
     rec_id = f"{file.path}#{number}"
-    values = _values(group, cells)
+    values = _values(group, cells, f"{file.path}: record {number}")
     _check_links(group, file, number, values)
     routed = _Routed(source_file=file.path)
     if file.format in ("json", "jsonl"):
@@ -814,10 +837,10 @@ def _blank_task_error(file: str, number: int, task_field: str) -> LoadError:
     return _fail(f"{file}: record {number}: task ID field {task_field!r} is missing, empty or whitespace-only")
 
 
-def _column_values(columns: Sequence[MappedColumn], cells: Mapping[str, str]) -> dict[str, Cell]:
+def _column_values(columns: Sequence[MappedColumn], cells: Mapping[str, str | None], where: str) -> dict[str, Cell]:
     """Mapped, non-dropped columns after missing-code handling, by source column."""
     return {
-        c.source_column: apply_missing_code(cells[c.source_column], c)
+        c.source_column: _missing_checked(cells[c.source_column], c, where)
         for c in columns
         if target_kind(c.target) != "dropped"
     }
@@ -856,7 +879,7 @@ def _expand_parent(
             f"{file.path}: record {number} keys differ from the mapping: missing {missing}, unexpected {unexpected}"
         )
     parent_cells = {name: cell_text(parent[name]) for name in expected}
-    parent_values = _column_values(group.parent_columns, parent_cells)
+    parent_values = _column_values(group.parent_columns, parent_cells, f"{file.path}: record {number}")
     task_column = group.shared["task_id"]
     task_id = parent_values[task_column.source_column]
     blank = task_id is None or task_id.strip() == ""
@@ -920,7 +943,7 @@ def _judgement(
     if missing or unexpected:
         raise _fail(f"{where}: keys differ from the mapping: missing {missing}, unexpected {unexpected}")
     cells = {column.source_column: cell_text(element[name]) for name, column in by_field.items()}
-    values = {**parent_values, **_column_values(group.element_columns, cells)}
+    values = {**parent_values, **_column_values(group.element_columns, cells, where)}
     annotation_id = _annotation_id(group, element, task_id, position, where)
     routed = _Routed()
     routed.judgement = _JudgementRef(

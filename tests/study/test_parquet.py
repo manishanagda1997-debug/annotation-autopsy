@@ -30,6 +30,15 @@ def write(tmp_path: Path, columns: dict[str, pa.Array], name: str = "fixture.par
     return path
 
 
+def write_strings(path: Path, columns: dict[str, list[str | None]]) -> bytes:
+    """Write string columns (``None`` is a native null) to ``path`` and return the file bytes.
+
+    Used by ``test_loader_null_cells.py``, so that this module stays the only one that imports pyarrow.
+    """
+    pq.write_table(pa.table({name: pa.array(values, pa.string()) for name, values in columns.items()}), path)
+    return path.read_bytes()
+
+
 def records(path: Path, header: list[str], **options: Any) -> list[list[str | None]]:
     return list(read_parquet_records(path, header, **options))
 

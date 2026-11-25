@@ -269,7 +269,7 @@
       "acknowledged": null,
       "id": "mhs.count_gap",
       "item": "mhs.count_gap",
-      "text": "The published counts differ. The card says 135,556 combined rows (39,565 comments, 7,912 annotators) and its dataset_info block says 135556 examples. The project site says nearly 50,000 annotations and over 10,000 unique comments. The two papers say 50,070 comments and 11,143 annotators. Each source describes its own unit and refers to its own dataset version, and none of the definitions was checked against the data. The check mhs.count_gap lists every published value with its unit, its version and the observed value. It does not call the gap an error and does not choose one value."
+      "text": "The published counts differ. The card says 135,556 combined rows (39,565 comments, 7,912 annotators) and its dataset_info block says 135556 examples. The project site says nearly 50,000 annotations and over 10,000 unique comments. The two papers say 50,070 comments and 11,143 annotators. Each source describes its own unit and refers to its own dataset version, and none of the definitions was checked against the data. The check mhs.count_gap lists every published value with its unit, its version and the observed value. It does not call the gap an error and does not choose one value. The pinned file holds 135,556 rows, 39,565 distinct comment IDs and 7,912 distinct annotator IDs, which match the card. The figures of the project site and the two papers stay listed as published, and the gap to them stays open."
     },
     {
       "acknowledged": null,
@@ -293,13 +293,13 @@
       "acknowledged": null,
       "id": "annotator-id-meaning",
       "item": "worker_id_basis",
-      "text": "The card describes annotator_id as a unique ID for each annotator and gives dtype int32. No source read says whether it is a platform worker ID or an ID assigned by the authors, whether it is pseudonymous, or whether one annotator has the same ID everywhere in the release. The ID is classified unknown, so the hash-only route applies. The number of distinct IDs is read from the file at the load step."
+      "text": "The card describes annotator_id as a unique ID for each annotator and gives dtype int32. No source read says whether it is a platform worker ID or an ID assigned by the authors, whether it is pseudonymous, or whether one annotator has the same ID everywhere in the release. The ID is classified unknown, so the hash-only route applies. The pinned file holds 7,912 distinct annotator IDs (see observed-profile)."
     },
     {
       "acknowledged": null,
       "id": "row-grain",
       "item": "shared_table",
-      "text": "The card says 39,565 comments annotated by 7,912 annotators, for 135,556 combined rows, and lists comment_id and annotator_id as columns together with the 10 ordinal labels. It does not state that one row is one annotator's rating of one comment. The mapping reads each row that way and uses the generic Key_Only_Shared_Rows opt-in for the group main, with annotator_id as the worker ID and comment_id as the task ID. The pair of comment ID and annotator ID is not assumed to be unique and is not the row ID. No ordinal label is used as the label value. The number of repeated pairs is read from the data at the load step."
+      "text": "The card says 39,565 comments annotated by 7,912 annotators, for 135,556 combined rows, and lists comment_id and annotator_id as columns together with the 10 ordinal labels. It does not state that one row is one annotator's rating of one comment. The mapping reads each row that way and uses the generic Key_Only_Shared_Rows opt-in for the group main, with annotator_id as the worker ID and comment_id as the task ID. The pair of comment ID and annotator ID is not assumed to be unique and is not the row ID. No ordinal label is used as the label value. The pinned file holds no repeated pair of comment ID and annotator ID (see observed-profile)."
     },
     {
       "acknowledged": null,
@@ -335,7 +335,7 @@
       "acknowledged": null,
       "id": "column-list-source",
       "item": "column_list",
-      "text": "The Field_Mapping lists the 143 columns of the dataset_info block of the card at commit 5468f6e118396646b02a2f691e771f6b6d9502ea, which describes data/train. No header of a data file was read. The real header of the collected file is compared with the mapping at the load step, and a difference stops the load. The names annotator_income_<10k, annotator_income_10k-50k, annotator_income_50k-100k, annotator_income_100k-200k and annotator_income_>200k hold characters that need an internal name without them, and annotator_ideology_extremeley_conservative and annotator_ideology_extremeley_liberal keep the spelling of the card."
+      "text": "The Field_Mapping lists the 143 columns of the dataset_info block of the card at commit 5468f6e118396646b02a2f691e771f6b6d9502ea, which describes data/train. The loader compares the schema of the collected file with the mapping before it reads any row, and a difference stops the load. The schema of the pinned file has the same 143 names in the same order. The names annotator_income_<10k, annotator_income_10k-50k, annotator_income_50k-100k, annotator_income_100k-200k and annotator_income_>200k hold characters that need an internal name without them, and annotator_ideology_extremeley_conservative and annotator_ideology_extremeley_liberal keep the spelling of the card."
     },
     {
       "acknowledged": null,
@@ -353,7 +353,7 @@
       "acknowledged": null,
       "id": "missing-codes",
       "item": "missing_codes",
-      "text": "The sources read document no missing code for any column. A null in the Parquet file is a Missing_Value because the source has no value, and every other cell text is kept unchanged. Whether the float columns hold NaN values and whether the string annotator_ columns hold a text such as a prefer-not-to-say answer is read from the data at the load step and is not assumed here."
+      "text": "The card documents no missing code for any column, and the mapping converts no cell text. The pinned file holds native Parquet nulls in exactly four research-only columns: annotator_educ (17), annotator_income (103), annotator_ideology (27) and annotator_age (105). Each of these columns accepts the native null, and only the native null, as its missing value. The texts null, NA and the empty text stay ordinary values. The pinned file holds no NaN in any column."
     },
     {
       "acknowledged": null,
@@ -363,9 +363,15 @@
     },
     {
       "acknowledged": null,
+      "id": "observed-profile",
+      "item": "source_rows",
+      "text": "These are counts observed in the pinned file data/train-00000-of-00001.parquet, not figures of the authors. The file holds 143 columns, 135,556 rows, 39,565 distinct comment IDs and 7,912 distinct annotator IDs. No column holds NaN. No pair of comment ID and annotator ID repeats. Native Parquet nulls occur only in annotator_educ (17), annotator_income (103), annotator_ideology (27) and annotator_age (105). The rows, comments and annotators match the dataset card. The profile prints counts only."
+    },
+    {
+      "acknowledged": null,
       "id": "sources-not-read",
       "item": "instructions",
-      "text": "Not read for this record: the full text of the two papers, the GitHub code of the authors, any datasheet, the abstract of arXiv:2009.10277v1, the card at revisions other than commit c65a95699c29e1374686b4bfe041dd3d31e89a24 and commit 5468f6e118396646b02a2f691e771f6b6d9502ea, and the content and header of both Parquet files."
+      "text": "Not read for this record: the full text of the two papers, the GitHub code of the authors, any datasheet, the abstract of arXiv:2009.10277v1, the card at revisions other than commit c65a95699c29e1374686b4bfe041dd3d31e89a24 and commit 5468f6e118396646b02a2f691e771f6b6d9502ea, and the content of the root Parquet file measuring-hate-speech.parquet. The collected file data/train-00000-of-00001.parquet was profiled at the load step (see observed-profile)."
     }
   ],
   "worker_id_basis": {
