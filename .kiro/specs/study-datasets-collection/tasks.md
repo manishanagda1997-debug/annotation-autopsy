@@ -1285,7 +1285,7 @@ Tasks in one wave are independent. The same lists are in the Task Dependency Gra
   - Depends on: 10
   - Gates: G5, G6, G11, G13 (HelpSteer3 only); G4 (committed-route branch only)
   - Approval: APPROVAL REQUIRED: see 17.1, 17.2, 17.4, 17.8, 17.12 and the network steps
-  - [ ] 17.1 HelpSteer3 S1: documents, fixture, catalogue
+  - [x] 17.1 HelpSteer3 S1: documents, fixture, catalogue
     - Depends on: 10
     - Gates: G11 (blocks completion, HelpSteer3 only)
     - Approval: APPROVAL REQUIRED: network yes for reading the dataset card; documented missing codes (G11); commit of the documents; where: before `field_mapping.md` is final

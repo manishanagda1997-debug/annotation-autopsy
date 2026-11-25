@@ -1,0 +1,156 @@
+{
+  "allowed_redirect_hosts": [],
+  "audio_policy": null,
+  "files": [
+    {
+      "approval": null,
+      "approval_required_for_download": false,
+      "delimiter": null,
+      "format": "jsonl.gz",
+      "group": "preference",
+      "licence_entries": [
+        "helpsteer3-preference"
+      ],
+      "model_id": null,
+      "path": "preference/train.jsonl.gz",
+      "reason": null,
+      "role": "collect"
+    },
+    {
+      "approval": null,
+      "approval_required_for_download": false,
+      "delimiter": null,
+      "format": "jsonl.gz",
+      "group": "preference",
+      "licence_entries": [
+        "helpsteer3-preference"
+      ],
+      "model_id": null,
+      "path": "preference/validation.jsonl.gz",
+      "reason": null,
+      "role": "collect"
+    },
+    {
+      "approval": null,
+      "approval_required_for_download": false,
+      "delimiter": null,
+      "format": "md",
+      "group": "documentation",
+      "licence_entries": [],
+      "model_id": null,
+      "path": "README.md",
+      "reason": "The dataset card. Its facts are recorded in the Dataset_Record and the Field_Mapping. It holds no sample data.",
+      "role": "exclude"
+    },
+    {
+      "approval": null,
+      "approval_required_for_download": false,
+      "delimiter": null,
+      "format": "text",
+      "group": "repository_settings",
+      "licence_entries": [],
+      "model_id": null,
+      "path": ".gitattributes",
+      "reason": "Git storage settings. The file holds no data.",
+      "role": "exclude"
+    },
+    {
+      "approval": null,
+      "approval_required_for_download": false,
+      "delimiter": null,
+      "format": "jsonl.gz",
+      "group": "excluded_other_subsets",
+      "licence_entries": [],
+      "model_id": null,
+      "path": "feedback/train.jsonl.gz",
+      "reason": "Only the Preference subset is in scope. This file belongs to the feedback subset.",
+      "role": "exclude"
+    },
+    {
+      "approval": null,
+      "approval_required_for_download": false,
+      "delimiter": null,
+      "format": "jsonl.gz",
+      "group": "excluded_other_subsets",
+      "licence_entries": [],
+      "model_id": null,
+      "path": "feedback/validation.jsonl.gz",
+      "reason": "Only the Preference subset is in scope. This file belongs to the feedback subset.",
+      "role": "exclude"
+    },
+    {
+      "approval": null,
+      "approval_required_for_download": false,
+      "delimiter": null,
+      "format": "jsonl.gz",
+      "group": "excluded_other_subsets",
+      "licence_entries": [],
+      "model_id": null,
+      "path": "edit/train.jsonl.gz",
+      "reason": "Only the Preference subset is in scope. This file belongs to the edit subset.",
+      "role": "exclude"
+    },
+    {
+      "approval": null,
+      "approval_required_for_download": false,
+      "delimiter": null,
+      "format": "jsonl.gz",
+      "group": "excluded_other_subsets",
+      "licence_entries": [],
+      "model_id": null,
+      "path": "edit/validation.jsonl.gz",
+      "reason": "Only the Preference subset is in scope. This file belongs to the edit subset.",
+      "role": "exclude"
+    },
+    {
+      "approval": null,
+      "approval_required_for_download": false,
+      "delimiter": null,
+      "format": "jsonl.gz",
+      "group": "excluded_other_subsets",
+      "licence_entries": [],
+      "model_id": null,
+      "path": "edit_quality/train.jsonl.gz",
+      "reason": "Only the Preference subset is in scope. This file belongs to the edit_quality subset.",
+      "role": "exclude"
+    },
+    {
+      "approval": null,
+      "approval_required_for_download": false,
+      "delimiter": null,
+      "format": "jsonl.gz",
+      "group": "excluded_other_subsets",
+      "licence_entries": [],
+      "model_id": null,
+      "path": "edit_quality/validation.jsonl.gz",
+      "reason": "Only the Preference subset is in scope. This file belongs to the edit_quality subset.",
+      "role": "exclude"
+    },
+    {
+      "approval": null,
+      "approval_required_for_download": false,
+      "delimiter": null,
+      "format": "jsonl.gz",
+      "group": "excluded_other_subsets",
+      "licence_entries": [],
+      "model_id": null,
+      "path": "principle/train.jsonl.gz",
+      "reason": "Only the Preference subset is in scope. This file belongs to the principle subset.",
+      "role": "exclude"
+    },
+    {
+      "approval": null,
+      "approval_required_for_download": false,
+      "delimiter": null,
+      "format": "jsonl.gz",
+      "group": "excluded_other_subsets",
+      "licence_entries": [],
+      "model_id": null,
+      "path": "principle/validation.jsonl.gz",
+      "reason": "Only the Preference subset is in scope. This file belongs to the principle subset.",
+      "role": "exclude"
+    }
+  ],
+  "scope_version": "scope-v1",
+  "source_type": "huggingface_dataset_repository"
+}

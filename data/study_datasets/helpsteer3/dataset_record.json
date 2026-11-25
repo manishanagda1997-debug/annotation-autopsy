@@ -1,0 +1,270 @@
+{
+  "annotators": {
+    "author_source": "Card, sections Preference, Annotation process and Ethical statement. Paper arXiv:2505.11475, section 2.1 (Preference Annotation).",
+    "description": "Annotators are contractors from two vendors: Scale AI for General, STEM and Code, and Translated for Multilingual. The card reports about 7,000 annotators in more than 80 regions. The paper reports over 6,400 annotators from 77 countries or regions. The two counts differ and are not reconciled. The specialist domains set higher entry bars: a relevant degree for STEM, software engineering experience for Code and language fluency for Multilingual. Annotators may use internet search and may not use LLM tools (paper). The samples carry no annotator ID, so no judgement links to an annotator.",
+    "reported_count": null
+  },
+  "author_figures": [
+    {
+      "author_source": "Card, section Preference: HelpSteer3 contains 40,476 preference samples. Paper arXiv:2505.11475, section 2.2: 40476 samples.",
+      "definition_status": "definition_unchecked",
+      "figure_id": "preference_sample_count",
+      "unit": "preference samples (train and validation)",
+      "value": 40476,
+      "version": "Card and paper as described at repository commit f6d145777bcbde96137596340fab89793acd1031. The figure is not tied to a file row count."
+    }
+  ],
+  "author_split": {
+    "author_source": "Card, section Preference: data is split into 95% train and 5% validation.",
+    "text": "The Preference subset has two files, preference/train.jsonl.gz and preference/validation.jsonl.gz. The card gives the split as 95% train and 5% validation. The split is the authors' split and stays unchanged. The project does not redefine it."
+  },
+  "collection_period": {
+    "author_source": null,
+    "value": null
+  },
+  "counts": null,
+  "dataset_id": "helpsteer3",
+  "gold_definition": null,
+  "human_reasons": {
+    "author_source": "Card, section Preference: each individual preference contains a preference score and a concise reasoning of one to two sentences. Paper arXiv:2505.11475, section 2.1: each annotator gives a brief justification of the choice in one to two sentences (10 to 50 English words). See the uncertainty reasoning-unchanged.",
+    "state": "exist"
+  },
+  "instructions": {
+    "author_source": null,
+    "kind": "reconstructed",
+    "location": null,
+    "sources": [
+      {
+        "parts_taken": "The preference scale from -3 to 3, the one to two sentence reasoning, the context field, the annotator selection, and the statement that contractors receive guidelines and annotated examples.",
+        "source": "Dataset card at https://huggingface.co/datasets/nvidia/HelpSteer3, sections Preference and Annotation process"
+      },
+      {
+        "parts_taken": "The option list including -100 for neither response valid, the brief justification of 10 to 50 English words, three to five independent annotators per sample, internet search allowed and LLM tools prohibited, and the vendor split.",
+        "source": "Paper arXiv:2505.11475, https://arxiv.org/abs/2505.11475, section 2.1 (Preference Annotation)"
+      }
+    ],
+    "summary": "The full annotator guidelines are not read, so this summary is reconstructed. For each sample, an annotator compares two responses to a conversation context. The annotator picks a preference score from -3 (Response 1 is much better) to 3 (Response 2 is much better), or -100 when neither response is valid, and writes a brief justification of one to two sentences. Three to five annotators judge each sample independently. Annotators may use internet search and may not use LLM tools. Multilingual annotators penalize responses in the wrong language, and Code annotators assess comments and coding style. The guidelines are in an appendix of the paper, which is not read."
+  },
+  "licence_entries": [
+    {
+      "attribution": "HelpSteer3 dataset (nvidia/HelpSteer3), published at https://huggingface.co/datasets/nvidia/HelpSteer3 under CC BY 4.0 according to its dataset card. Preference paper: HelpSteer3-Preference, arXiv:2505.11475.",
+      "checked_on": null,
+      "covers": [
+        "preference/train.jsonl.gz",
+        "preference/validation.jsonl.gz"
+      ],
+      "entry_id": "helpsteer3-preference",
+      "licence_id": "CC-BY-4.0",
+      "permits_redistribution": null,
+      "recorded_by": null,
+      "recorded_on": null,
+      "source_url": "https://huggingface.co/datasets/nvidia/HelpSteer3",
+      "status": "unconfirmed"
+    }
+  ],
+  "missing_reasons": [
+    {
+      "author_source": "Card, section Preference (field list and examples). Dataset viewer columns of the Preference subset.",
+      "field": "task_id",
+      "reason": "The samples carry no publisher-provided sample ID. The card lists the fields domain, language, context, response1, response2, overall_preference and individual_preference, and none identifies a sample. A task ID would have to be derived by the project, and no task ID is derived. The task ID is a Missing_Value."
+    },
+    {
+      "author_source": "Card, section Preference (examples): each entry of individual_preference holds a score and a reasoning only.",
+      "field": "worker_id",
+      "reason": "The card lists no annotator ID. No Worker_Key and no other ID is created. The worker ID is a Missing_Value, and the dataset uses the group-level dataset statement."
+    },
+    {
+      "author_source": "Card, section Preference (field list). See the uncertainties blocked-no-ids and grain.",
+      "field": "label_value",
+      "reason": "The score of each released judgement is not loaded into the Shared_Table. One Shared_Table row per released judgement needs a task ID, and none exists. The scores stay inside the list individual_preference, in a table with one row per sample."
+    },
+    {
+      "author_source": "Card, section Preference (field list). See the uncertainties blocked-no-ids and grain.",
+      "field": "reason",
+      "reason": "The reasoning of each released judgement is human-written (human_reasons exist). It is not loaded into the Shared_Table, because one Shared_Table row per released judgement needs a task ID. The reasoning stays inside the list individual_preference, in a table with one row per sample."
+    },
+    {
+      "author_source": "Card, section Preference (field list).",
+      "field": "task_type",
+      "reason": "The card documents no task-type field. The fields domain and language describe a sample and stay in a linked table."
+    },
+    {
+      "author_source": "Paper arXiv:2505.11475, section 2.1: the guidelines are in an appendix, which is not read.",
+      "field": "instructions_ref",
+      "reason": "No location of the original annotator guidelines is known, so there is nothing to reference."
+    },
+    {
+      "author_source": "Card, section Preference (field list).",
+      "field": "human_response",
+      "reason": "The human answer is the score of a judgement. The card documents no other answer field."
+    },
+    {
+      "author_source": "Card, section Preference (field list).",
+      "field": "label_type",
+      "reason": "The card documents no label-type field. Every score is a preference score from -3 to 3."
+    },
+    {
+      "author_source": "Card, section Preference (field list).",
+      "field": "timing_value",
+      "reason": "No annotation timing recorded: the card documents no duration or timestamp field."
+    },
+    {
+      "author_source": "Card, section Preference (field list). See timing_value.",
+      "field": "timing_unit",
+      "reason": "There is no timing value, so there is no unit."
+    },
+    {
+      "author_source": "Card, section Preference (field list). See timing_value.",
+      "field": "timing_meaning",
+      "reason": "There is no timing value, so there is no meaning to record."
+    }
+  ],
+  "release_date": {
+    "source": "Field createdAt of the Hugging Face API entry of nvidia/HelpSteer3, which is the repository creation date. No source states a release date. See the uncertainty release-date.",
+    "value": "2025-03-13"
+  },
+  "released_subset": {
+    "author_source": "Card, sections Preference and Annotation process. Paper arXiv:2505.11475, section 2.1 (Preference Annotation and Preference Post-Processing). The dataset viewer on the card page shows individual_preference lists of length 1 to 3.",
+    "text": "Each sample first receives judgements from three to five independent annotators. Post-processing keeps the judgements that agree most with each other. The paper describes removing samples with any \"neither response is valid\" judgement and samples whose most agreeing judgements differ by more than 2. The card says up to three judgements are released per sample, and the observed list lengths range from one to three, so exactly three per sample is not established. The released judgements are a subset selected by the authors by agreement. They do not represent the full original disagreement, and their number is not the number of annotators."
+  },
+  "required_output_labels": [
+    "released subset selected by the authors: the released judgements do not represent the full original disagreement",
+    "released judgements are not the complete annotator responses, and their number is not the number of annotators"
+  ],
+  "revision": "f6d145777bcbde96137596340fab89793acd1031",
+  "revision_note": "The revision is the head commit of the main branch of nvidia/HelpSteer3 shown by the Hugging Face API, last modified 2025-11-16. This dataset is identified but not collected, and no Pin_File exists. No data file is read at this commit, so no file hash, size or format check exists. The revision is checked again when the Pin_File is captured.",
+  "screenshots": null,
+  "strata_forbidden": [],
+  "timing": [],
+  "uncertainties": [
+    {
+      "acknowledged": null,
+      "id": "collection-status",
+      "item": "collection",
+      "text": "This dataset is identified but not collected. The Scope_Decision lists two in-scope files, preference/train.jsonl.gz and preference/validation.jsonl.gz, and neither is downloaded. No Pin_File, Raw_File, processed table, Validation_Report or Evidence_Summary exists. Tasks 17.2 to 17.12 are open."
+    },
+    {
+      "acknowledged": null,
+      "id": "blocked-gzip",
+      "item": "loader",
+      "text": "The two in-scope files are gzip-compressed JSON lines. The loader reads plain text only, so it cannot read them. The downloader stores bytes unchanged and is not affected. Collection waits until the loader reads gzip-compressed JSON lines."
+    },
+    {
+      "acknowledged": null,
+      "id": "blocked-no-ids",
+      "item": "task_id",
+      "text": "The card lists no sample ID and no annotator ID. A task ID would have to be derived by the project, for example from a file position or a content hash, and no such ID is derived. Without a task ID, no Shared_Table row per released judgement exists. Collection waits until a task ID rule exists."
+    },
+    {
+      "acknowledged": null,
+      "id": "grain",
+      "item": "grain",
+      "text": "A sample is one record of a file, with one context, two responses, one overall_preference and one list individual_preference. A released judgement is one entry of that list, with a score and a reasoning. One sample holds one to three released judgements. The linked tables of the Field_Mapping have the grain of one sample. No table has the grain of one released judgement."
+    },
+    {
+      "acknowledged": null,
+      "id": "released-count",
+      "item": "released_subset",
+      "text": "The Annotation process section of the card says only the three most agreeing annotations are released, and its Preference section says up to three annotators. The dataset viewer shows individual_preference lists of length 1 to 3. How many samples hold fewer than three judgements is not known. Exactly three per sample is not established."
+    },
+    {
+      "acknowledged": null,
+      "id": "reasoning-unchanged",
+      "item": "human_reasons",
+      "text": "The card and the paper say each annotator writes a justification of one to two sentences, so human_reasons is exist. Whether the released reasoning text is unchanged from what the annotators wrote is not established. No source read says whether the text is edited, cleaned or filtered before release."
+    },
+    {
+      "acknowledged": null,
+      "id": "licence-declaration",
+      "item": "licence_entries",
+      "text": "The card text and metadata declare CC BY 4.0 for the dataset, and the paper states the same licence. The entry stays unconfirmed, with no checked date, no recorder and no redistribution value. The declaration does not settle the upstream questions in the next uncertainties."
+    },
+    {
+      "acknowledged": null,
+      "id": "upstream-prompts",
+      "item": "licence_entries",
+      "text": "The prompts come from ShareGPT for the Code and Multilingual domains and from WildChat-1M for the General and STEM domains (card and paper). The paper gives CC0-1.0 for ShareGPT and ODC-BY for WildChat-1M. Whether the CC BY 4.0 declaration settles the terms of these prompts, and the rights of the original prompt authors, is not established. The licence texts of the two sources are not read."
+    },
+    {
+      "acknowledged": null,
+      "id": "upstream-mistral",
+      "item": "licence_entries",
+      "text": "A footnote of the paper says that responses of Codestral 22B and Mistral Large 2 are used and released under a contractual agreement with Mistral, under a commercially permissive licence chosen as CC BY 4.0. Which responses come from these two models is not known, and the agreement is not read. Whether the CC BY 4.0 declaration settles these terms is not established."
+    },
+    {
+      "acknowledged": null,
+      "id": "model-count",
+      "item": "models",
+      "text": "The card says responses come from about 20 commercially permissively licensed models, none from proprietary providers such as OpenAI. The paper names 17 models. The two counts differ and are not reconciled. The sample fields name no model."
+    },
+    {
+      "acknowledged": null,
+      "id": "annotator-count",
+      "item": "annotators",
+      "text": "The card reports about 7,000 annotators in more than 80 regions. The paper reports over 6,400 annotators from 77 countries or regions. The counts differ and are not reconciled, so reported_count is empty."
+    },
+    {
+      "acknowledged": null,
+      "id": "null-values",
+      "item": "missing_codes",
+      "text": "The card documents no missing code and no field that holds a null. The loader turns a JSON null into the text null. A null in a field, if one occurs, loads as that text, because no missing code is documented. No missing code is recorded."
+    },
+    {
+      "acknowledged": null,
+      "id": "record-keys",
+      "item": "field_mapping",
+      "text": "The dataset viewer shows seven keys: domain, language, context, response1, response2, overall_preference and individual_preference. The files are not read, so whether every line has exactly these keys is not known. The loader refuses a record whose key set differs from the mapping."
+    },
+    {
+      "acknowledged": null,
+      "id": "score-scale",
+      "item": "label_value",
+      "text": "The card lists the scores -3 to 3, where negative values favour Response 1 and positive values favour Response 2. The paper adds -100 for neither response valid and says samples with such a judgement are removed. Whether any released judgement has the score 0 or -100 is not known."
+    },
+    {
+      "acknowledged": null,
+      "id": "overall-preference",
+      "item": "overall_preference",
+      "text": "The paper says overall_preference is the average of the three most agreeing scores, rounded to the nearest integer. It is an aggregate made by the authors and not a judgement. The value 0 can occur. It stays in the linked table authors_aggregate."
+    },
+    {
+      "acknowledged": null,
+      "id": "collection-period",
+      "item": "collection_period",
+      "text": "No source gives a collection period. The paper says the annotation starts in August 2024. The prompt sources end in April 2023 for ShareGPT and in April 2024 for WildChat-1M (paper)."
+    },
+    {
+      "acknowledged": null,
+      "id": "release-date",
+      "item": "release_date",
+      "text": "No source read states a release date. The recorded date is the repository creation date from the Hugging Face API. The paper table lists March 2025 for the dataset. The repository is last modified on 2025-11-16."
+    },
+    {
+      "acknowledged": null,
+      "id": "revision-pending",
+      "item": "revision",
+      "text": "The recorded revision is the head commit of the main branch when the page is read. The data files are not read at this commit. The revision is checked again when the Pin_File is captured."
+    },
+    {
+      "acknowledged": null,
+      "id": "other-subsets",
+      "item": "scope_decision",
+      "text": "The repository also holds the subsets feedback, edit, edit_quality and principle. Only the Preference subset is in scope, and the eight files of the other four subsets are excluded."
+    },
+    {
+      "acknowledged": null,
+      "id": "redirect-hosts",
+      "item": "scope_decision",
+      "text": "The hosts that a file download redirects to are not read, so allowed_redirect_hosts is empty. They are determined when the pin is captured."
+    },
+    {
+      "acknowledged": null,
+      "id": "sources-not-read",
+      "item": "instructions",
+      "text": "Not read: the annotator guidelines and the annotator details in the appendices of the paper, the HelpSteer3 Feedback and Edit paper arXiv:2503.04378, the data files, and the metadata of the repository beyond the API fields."
+    }
+  ],
+  "worker_id_basis": {
+    "statement": "No usable individual worker IDs are available in the collected source files."
+  }
+}
