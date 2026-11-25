@@ -234,3 +234,101 @@ Changes made by this project:
     transcription or reference text.
   - results/study_datasets_validation/ holds summary counts computed
     from the dataset.
+
+------------------------------------------------------------------------
+Dataset: GoEmotions
+------------------------------------------------------------------------
+
+GoEmotions dataset, created by Dorottya Demszky, Dana Movshovitz-Attias,
+Jeongwoo Ko, Alan Cowen, Gaurav Nemade and Sujith Ravi, published in the
+goemotions folder of https://github.com/google-research/google-research
+(commit ee4298226f21649f45c0d0427f7c0f3f682d2a20). Paper: Demszky,
+Movshovitz-Attias, Ko, Cowen, Nemade and Ravi, "GoEmotions: A Dataset of
+Fine-Grained Emotions", ACL 2020, arXiv:2005.00547.
+
+The Google Research repository README at that commit states that
+datasets in the repository are released under CC BY 4.0. The three raw
+CSV files used by this project are hosted separately in Google Cloud
+Storage, and the project has not established whether that
+repository-level statement covers those files. Rights in the original
+Reddit comments also remain unresolved.
+
+  Source:  https://storage.googleapis.com/gresearch/goemotions/data/full_dataset/
+  Files:   goemotions_1.csv
+           goemotions_2.csv
+           goemotions_3.csv
+  Version: content snapshot
+           content-sha256:21bfbb2fee7d2d4a5b7796805e64964802586d2bbd24d2b3e6e49a11e4950e56
+           of the three files, captured by this project. It is not an
+           official release.
+  Licence: Repository-stated licence: CC BY 4.0
+           https://creativecommons.org/licenses/by/4.0/
+           Coverage of the separately hosted CSV files remains
+           unestablished.
+
+The dataset is provided "AS IS" without warranty of any kind.
+
+Changes made by this project:
+  - None to the files themselves. The three files are downloaded by a
+    script and stored unchanged under data/raw/goemotions/. They are
+    git-ignored. No raw GoEmotions data file is committed.
+  - The author column is not loaded.
+  - The loader writes one row per rater annotation and keeps the emotion
+    labels, the comment details and the very-unclear flag in separate
+    tables. Values are kept as text and are not changed.
+  - Raw rater IDs are not committed. The worker sample and split files
+    that hold them stay in the git-ignored processed folder, and only
+    the SHA-256 hash of each file is committed.
+  - The committed files that relate to GoEmotions hold file paths, URLs,
+    sizes, file hashes, field descriptions, sampling and split plans,
+    hash records and an uncertainty list written for this project.
+  - data/samples/goemotions/sampling-v1/ holds the IDs of a 300-comment
+    development sample, each with a has_human_reason flag. It holds no
+    comment text or label.
+  - results/study_datasets_validation/ holds summary counts computed
+    from the dataset.
+
+------------------------------------------------------------------------
+Dataset: Measuring Hate Speech
+------------------------------------------------------------------------
+
+Measuring Hate Speech dataset, curated by @ck37, @pssachdeva, et al. at
+D-Lab, University of California, Berkeley, published at
+https://huggingface.co/datasets/ucberkeley-dlab/measuring-hate-speech.
+Papers: Kennedy et al. (2020), arXiv:2009.10277, and Sachdeva et al.
+(2022).
+
+The repository declares CC BY 4.0 for the released dataset. This
+declaration does not establish which rights the original social media
+posters or platforms retain in the underlying posts. Those rights
+remain unresolved in the project's records.
+
+  Source:  https://huggingface.co/datasets/ucberkeley-dlab/measuring-hate-speech
+  File:    data/train-00000-of-00001.parquet
+  Version: commit 5468f6e118396646b02a2f691e771f6b6d9502ea
+  Licence: Repository-declared licence: CC BY 4.0
+           https://creativecommons.org/licenses/by/4.0/
+
+The dataset is provided "AS IS" without warranty of any kind.
+
+Changes made by this project:
+  - None to the file itself. The file is downloaded by a script and
+    stored unchanged under data/raw/measuring_hate_speech/. It is
+    git-ignored. No raw Measuring Hate Speech data file is committed.
+  - The file is read with a Parquet reader into text tables. Values are
+    kept as text and are not changed. Native empty values in four
+    annotator columns are kept as missing values.
+  - The annotator_ demographic and score columns go only to a separate
+    git-ignored research file and never into any output table or
+    sample. Raw annotator IDs are not committed. The worker sample and
+    split files that hold them stay in the git-ignored processed
+    folder, and only the SHA-256 hash of each file is committed.
+  - The committed files that relate to Measuring Hate Speech hold file
+    paths, URLs, sizes, file hashes, field descriptions, sampling and
+    split plans, hash records and an uncertainty list written for this
+    project.
+  - data/samples/measuring_hate_speech/sampling-v1/ holds the IDs of a
+    300-comment development sample, each with a has_human_reason flag.
+    It holds no comment text, rating or score.
+  - results/study_datasets_validation/ holds summary counts computed
+    from the dataset.

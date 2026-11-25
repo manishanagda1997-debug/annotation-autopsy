@@ -1066,7 +1066,7 @@ Tasks in one wave are independent. The same lists are in the Task Dependency Gra
     - Cannot be tested here: that the PrivacyAlign test items are absent from Evaluation_B, because Evaluation_B is defined in `benchmark/protocol.md` outside this dataset and the held-out set is outside the workspace.
     - _Requirements: 11.11, 25.19_
 
-- [ ] 14. GoEmotions (content_pinned, three CSV files)
+- [x] 14. GoEmotions (content_pinned, three CSV files)
   - Depends on: 10
   - Gates: G5, G6, G11, G13 (GoEmotions only); G4 (committed-route branch only)
   - Approval: APPROVAL REQUIRED: see 14.1, 14.2, 14.4, 14.8, 14.12 and the network steps
@@ -1130,7 +1130,7 @@ Tasks in one wave are independent. The same lists are in the Task Dependency Gra
     - Gates: G13 (blocks start); G4 (committed-route branch only)
     - Approval: optional: same as 14.10
     - _Requirements: 20.1 to 20.8, 20.22, 20.28_
-  - [ ] 14.12 GoEmotions S12: NOTICE draft approval
+  - [x] 14.12 GoEmotions S12: NOTICE draft approval
     - Depends on: 12.12, 14.7
     - Gates: G5 (licence must be confirmed)
     - Approval: APPROVAL REQUIRED: NOTICE draft stating the Revision is a project snapshot, not an official release; where: before `NOTICE` is edited. A requested change means a REVISED draft is shown and any earlier approval is void (R18.6). No entry for a dataset whose Licence_Status is `unconfirmed` or `blocked` (R18.4); run `test_notice_entries.py` and `test_notice_and_docs_unchanged.py` after the edit. The second test enforces that the original NOTICE bytes stay unchanged and that new entries are only appended after them.
@@ -1444,7 +1444,7 @@ Tasks in one wave are independent. The same lists are in the Task Dependency Gra
     - Each file is parsed and fails the test on an image-library import (`PIL`, `cv2`, `imageio`, `skimage`, `pytesseract`, `wand`, `pyvips`, `easyocr`) or on a call or attribute named like an image operation (`imread`, `imdecode`, `resize`, `thumbnail`, `image_to_string`, `readtext`). This adds to the whole-tree image-library scan of 9.5. It cannot find an image operation written under another name or through generic byte parsing.
     - _Requirements: 23.28_
 
-- [ ] 19. Measuring Hate Speech (Parquet, last core dataset)
+- [x] 19. Measuring Hate Speech (Parquet, last core dataset)
   - Depends on: 10, 11.2 (for 19.6 only)
   - Gates: G1, G2, G5, G6, G11, G13 (Measuring Hate Speech only); G4 (committed-route branch only)
   - Approval: APPROVAL REQUIRED: see 19.1, 19.2, 19.4, 19.8, 19.12 and the network steps
@@ -1507,7 +1507,7 @@ Tasks in one wave are independent. The same lists are in the Task Dependency Gra
     - Gates: G13 (blocks start); G4 (committed-route branch only)
     - Approval: optional: same as 19.10
     - _Requirements: 20.1 to 20.8, 20.22, 20.28_
-  - [ ] 19.12 MHS S12: NOTICE draft approval
+  - [x] 19.12 MHS S12: NOTICE draft approval
     - Depends on: 18.14, 19.7
     - Gates: G5 (licence must be confirmed)
     - Approval: APPROVAL REQUIRED: NOTICE draft; where: before `NOTICE` is edited. A requested change means a REVISED draft is shown and any earlier approval is void (R18.6). No entry for a dataset whose Licence_Status is `unconfirmed` or `blocked` (R18.4); run `test_notice_entries.py` and `test_notice_and_docs_unchanged.py` after the edit. The second test enforces that the original NOTICE bytes stay unchanged and that new entries are only appended after them.
