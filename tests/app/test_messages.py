@@ -7,9 +7,10 @@ from pathlib import Path
 
 import pytest
 
-from annotation_autopsy.app.messages import CATALOGUE, DEVELOPMENT, ENTRIES, PENDING_SOURCE, BlockedMessageError, Catalogue, Entry, MessageError
+from annotation_autopsy.app.messages import CATALOGUE, DEVELOPMENT, ENTRIES, PENDING_SOURCE, Q20_SOURCE, BlockedMessageError, Catalogue, Entry, MessageError
 from annotation_autopsy.report.dossier_format import REASON_CODES
 from tests.support import expected_copy as copy
+from tests.support.expected_q20 import Q20_APPROVED
 
 REPO = Path(__file__).resolve().parents[2]
 
@@ -138,32 +139,33 @@ def test_blocked_entry_cannot_be_rendered() -> None:
     assert Catalogue((Entry("pending.example", "Proposed", "blocked", PENDING_SOURCE, "nowhere"),), allow_blocked=True).render("pending.example") == "Proposed"
 
 
-def test_release_catalogue_refuses_blocked_entries_and_development_mode_renders_them() -> None:
-    assert "title.import" in CATALOGUE.blocked_keys()
-    with pytest.raises(BlockedMessageError):
-        CATALOGUE.render("title.import")
-    assert DEVELOPMENT.render("title.import") == "Import"
-    assert DEVELOPMENT.render("confirm.repeat", dossier_id="D-1", decision="Uphold") == "You are about to record this decision for dossier D-1: Uphold."
-
-# ---------------------------------------------------------------- the Q20 gate (task 3.2)
+def test_release_catalogue_renders_the_q20_strings_and_development_mode_renders_blocked_entries() -> None:
+    assert CATALOGUE.render("title.import") == "Import"
+    assert CATALOGUE.render("confirm.repeat", dossier_id="D-1", decision="Uphold") == "You are about to record this decision for dossier D-1: Uphold."
+    pending = Entry("pending.example", "Proposed", "blocked", PENDING_SOURCE, "nowhere")
+    assert Catalogue((pending,), allow_blocked=True).render("pending.example") == "Proposed"
+    assert DEVELOPMENT.render("title.import") == CATALOGUE.render("title.import")
 
 
-def test_blocked_entries_are_exactly_the_pending_q20_entries() -> None:
-    blocked = {e.key for e in ENTRIES if e.status == "blocked"}
-    pending = {e.key for e in ENTRIES if e.source == PENDING_SOURCE}
-    assert blocked == pending and blocked
-    assert all(e.status == "approved" for e in ENTRIES if e.source != PENDING_SOURCE)
-    assert set(CATALOGUE.blocked_keys()) == blocked
+# ---------------------------------------------------------------- the Q20 gate (task 3.2), closed
+
+
+def test_new_strings_equal_the_approved_text() -> None:
+    q20 = {e.key: e for e in ENTRIES if e.source == Q20_SOURCE}
+    assert set(q20) == set(Q20_APPROVED) and len(q20) == 119
+    for key, text in Q20_APPROVED.items():
+        assert q20[key].text == text and q20[key].status == "approved", key
+
+
+def test_duration_basis_none_reads_no_usable_duration_data() -> None:
+    assert CATALOGUE.render("basis.none") == "No usable duration data"
 
 
 def test_every_entry_names_its_source_and_where_it_is_shown() -> None:
     assert all(e.source and e.shown_where and e.text for e in ENTRIES)
 
 
-@pytest.mark.xfail(
-    strict=True,
-    reason="Q20: the proposed interface strings are blocked until the user approves them. Remove this mark when they are unblocked.",
-)
 def test_no_catalogue_entry_is_blocked() -> None:
     """The release-build test of requirement 14.6. It fails while any entry is blocked."""
     assert CATALOGUE.blocked_keys() == ()
+    assert all(e.status == "approved" for e in ENTRIES)

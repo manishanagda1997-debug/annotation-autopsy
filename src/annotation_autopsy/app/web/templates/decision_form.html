@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% import "macros.html" as m with context %}
+{% block main %}
+<h1>{{ form.heading.value }}</h1>
+<p class="statement">{{ form.statement.value }}</p>
+{% if form.history_note %}<p class="notice" role="note">{{ form.history_note.value }}</p>{% endif %}
+<form method="post" action="{{ url_for('decision_page.confirm', case=case) }}" class="decision-form">
+{{ m.token() }}
+<input type="hidden" name="dossier_sha256" value="{{ dossier_sha256 }}">
+<fieldset>
+<legend>{{ form.decision_label.value }}</legend>
+{% for option in form.decisions %}
+<div class="choice"><input type="radio" id="decision-{{ option.value }}" name="decision" value="{{ option.value }}" required><label for="decision-{{ option.value }}">{{ option.label.value }}</label></div>
+{% endfor %}
+</fieldset>
+<fieldset>
+<legend>{{ form.role_label.value }}</legend>
+{% for option in form.roles %}
+<div class="choice"><input type="radio" id="role-{{ option.value }}" name="role" value="{{ option.value }}" required><label for="role-{{ option.value }}">{{ option.label.value }}</label></div>
+{% endfor %}
+</fieldset>
+<div class="field"><label for="rationale">{{ form.rationale_label.value }}</label><textarea id="rationale" name="rationale" rows="4" maxlength="20000"></textarea></div>
+<button type="submit">{{ form.submit.value }}</button>
+<a href="{{ url_for('dossier_page.show', case=case) }}">{{ form.cancel.value }}</a>
+</form>
+{% endblock %}

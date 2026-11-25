@@ -213,4 +213,3 @@ def build_cards(d: Dossier, catalogue: Catalogue, warned_clauses: set[int] | Non
     """The three cards in the fixed display order, whatever their order in the file."""
     by_type = {card.card_type: card for card in d.evidence_cards}
     return tuple(build_card(d, by_type[t], catalogue, warned_clauses if t == "guideline" else None) for t in CARD_ORDER)
-

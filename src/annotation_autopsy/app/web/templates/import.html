@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% import "macros.html" as m with context %}
+{% block main %}
+<h1>{{ heading }}</h1>
+<form method="post" action="{{ url_for('import_page.run') }}" enctype="multipart/form-data" class="import-form">
+{{ m.token() }}
+{% if accepts_files %}
+{% for role, label in file_inputs %}
+<div class="field"><label for="file-{{ role }}">{{ label }}</label><input type="file" id="file-{{ role }}" name="{{ role }}"></div>
+{% endfor %}
+{% endif %}
+<button type="submit">{{ submit_label }}</button>
+</form>
+{% if view %}
+<section aria-labelledby="files-heading">
+<h2 id="files-heading">{{ files_heading }}</h2>
+{% if view.sidecar_message %}<p class="notice" role="status">{{ view.sidecar_message.value }}</p>{% endif %}
+<ul class="file-list">
+{% for f in view.files %}
+<li>
+<p><strong>{{ f.role.value }}</strong>: {{ f.name.value }} ({{ f.status.value }})</p>
+{% if f.missing_fields %}<p>{{ labels.missing_fields }}: {% for name in f.missing_fields %}<code>{{ name.value }}</code>{% if not loop.last %}, {% endif %}{% endfor %}</p>{% endif %}
+{% if f.rejected_columns %}<p>{{ labels.rejected_columns }}: {% for name in f.rejected_columns %}<code>{{ name.value }}</code>{% if not loop.last %}, {% endif %}{% endfor %}</p>{% endif %}
+</li>
+{% endfor %}
+</ul>
+</section>
+{% if view.guideline_messages %}
+<section aria-labelledby="guideline-heading">
+<h2 id="guideline-heading">{{ guideline_heading }}</h2>
+{{ m.texts(view.guideline_messages) }}
+</section>
+{% endif %}
+<section aria-labelledby="join-heading">
+<h2 id="join-heading">{{ join_heading }}</h2>
+{{ m.values(view.join_counts) }}
+</section>
+{% if view.unmapped %}
+<section aria-labelledby="mapping-heading">
+<h2 id="mapping-heading">{{ view.needs_mapping_heading.value }}</h2>
+<ul>
+{% for row in view.unmapped %}
+<li><p>{{ row.message.value }}</p><p>{% for key in row.submissions %}<code>{{ key.value }}</code>{% if not loop.last %}, {% endif %}{% endfor %}</p></li>
+{% endfor %}
+</ul>
+</section>
+{% endif %}
+<p><a href="{{ url_for('select_page.show') }}">{{ select_link }}</a></p>
+{% endif %}
+{% endblock %}

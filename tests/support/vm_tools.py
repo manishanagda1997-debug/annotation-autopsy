@@ -1,8 +1,6 @@
 """Helpers for the view model tests.
 
-Many interface labels are proposed wording that stays blocked until Q20 is approved. The view model is
-therefore tested with the development catalogue, which renders blocked entries, and separately for the
-release rule: the release catalogue renders only approved wording.
+Every catalogue entry is approved (Q20 gate closed), so the view model is tested with the release catalogue.
 """
 
 from __future__ import annotations
@@ -13,13 +11,13 @@ from typing import Any
 
 from annotation_autopsy.app.decision_summary import EMPTY_SUMMARY, DecisionSummary
 from annotation_autopsy.app.import_result import ImportResult, import_result_from_dict
-from annotation_autopsy.app.messages import DEVELOPMENT
+from annotation_autopsy.app.messages import CATALOGUE
 from annotation_autopsy.app.viewmodel import Text
 from annotation_autopsy.app.vm_screens import DossierView, build_dossier_view
 from annotation_autopsy.report.constructed_samples import serialise
 from annotation_autopsy.report.dossier_validate import validate_dossier_bytes
 
-CAT = DEVELOPMENT
+CAT = CATALOGUE
 
 
 def view_of(obj: dict[str, Any], summary: DecisionSummary = EMPTY_SUMMARY, **kwargs: Any) -> DossierView:

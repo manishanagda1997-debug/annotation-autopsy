@@ -55,7 +55,7 @@ def test_requirements_pins_are_exact_and_match_imports() -> None:
     pins = parse_pins(text)
     imported = third_party_distributions(imported_top_level_names(ROOTS), first_party_names(ROOTS))
     assert find_pin_mismatches(imported, set(pins)) == (set(), set())
-    assert set(pins) == {"pandas", "pytest", "hypothesis", "pydantic"}
+    assert set(pins) == {"pandas", "pytest", "hypothesis", "pydantic", "flask", "jinja2", "werkzeug"}
 
 
 def test_non_exact_pin_is_rejected() -> None:

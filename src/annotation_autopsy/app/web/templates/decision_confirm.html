@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% import "macros.html" as m with context %}
+{% block main %}
+<h1>{{ confirm.heading.value }}</h1>
+<p class="statement">{{ confirm.repeat.value }}</p>
+<form method="post" action="{{ url_for('decision_page.record', case=case) }}">
+{{ m.token() }}
+<input type="hidden" name="dossier_sha256" value="{{ dossier_sha256 }}">
+<input type="hidden" name="decision" value="{{ confirm.decision }}">
+<input type="hidden" name="role" value="{{ confirm.role }}">
+<input type="hidden" name="rationale" value="{{ confirm.rationale }}">
+<button type="submit">{{ confirm.confirm.value }}</button>
+<a href="{{ url_for('dossier_page.show', case=case) }}">{{ confirm.cancel.value }}</a>
+</form>
+{% endblock %}

@@ -1,0 +1,149 @@
+{% extends "base.html" %}
+{% import "macros.html" as m with context %}
+{% block main %}
+{% set v = case_view.view %}
+{% for notice in v.notices %}
+<div class="notice notice-{{ notice.key }}" role="note">
+{% if notice.heading %}<p class="notice-heading"><strong>{{ notice.heading.value }}</strong></p>{% endif %}
+<p>{{ notice.body.value }}</p>
+</div>
+{% endfor %}
+{% if recorded %}<p class="notice notice-recorded" role="status">{{ recorded }}</p>{% endif %}
+
+<h1>{{ page_title }}</h1>
+<div class="case-header">{{ m.values(v.case_header.items) }}</div>
+
+<nav class="contents" aria-labelledby="contents-heading">
+<h2 id="contents-heading">{{ headings.on_this_page }}</h2>
+<ul>
+<li><a href="#outcome">{{ v.outcome.heading.value }}</a></li>
+<li><a href="#human-decision">{{ v.human_decision.heading.value }}</a></li>
+<li><a href="#submission">{{ v.submission.heading.value }}</a></li>
+<li><a href="#reviewer-record">{{ v.reviewer_record.heading.value }}</a></li>
+<li><a href="#evidence-summary">{{ v.evidence_summary.heading.value }}</a></li>
+{% for card in v.cards %}<li><a href="#{{ card.anchor }}">{{ card.title.value }}</a></li>{% endfor %}
+</ul>
+</nav>
+
+<div class="panels">
+<section id="outcome" class="panel outcome-panel {{ v.outcome.css_class }}" aria-labelledby="outcome-heading">
+<h2 id="outcome-heading">{{ v.outcome.heading.value }}</h2>
+<p class="outcome-name" data-shape="{{ v.outcome.shape }}">{{ v.outcome.display_name.value }}</p>
+<p class="outcome-label"><small><code>{{ v.outcome.internal_label.value }}</code></small></p>
+<p class="outcome-meaning">{{ v.outcome.meaning.value }}</p>
+<p class="outcome-summary">{{ v.outcome.summary.value }}</p>
+<h3>{{ v.outcome.next_step_heading.value }}</h3>
+<p class="next-step">{{ v.outcome.next_step_label.value }}</p>
+{% if v.outcome.next_step_note %}<p class="next-step-note">{{ v.outcome.next_step_note.value }}</p>{% endif %}
+</section>
+
+{% set h = v.human_decision %}
+<section id="human-decision" class="panel human-panel" aria-labelledby="human-heading">
+<h2 id="human-heading">{{ h.heading.value }}</h2>
+{% if h.empty_message %}<p>{{ h.empty_message.value }}</p>{% endif %}
+{% if h.current %}
+{{ m.decision_entry(h.current) }}
+<p class="recorded-by">{{ h.recorded_by_person.value }}</p>
+{% if h.current_tied %}<ul class="tied">{% for entry in h.current_tied %}<li><code>{{ entry.decision_id }}</code></li>{% endfor %}</ul>{% endif %}
+{% endif %}
+{% if h.ambiguous_message %}
+<p class="notice notice-ambiguous" role="note">{{ h.ambiguous_message.value }}</p>
+{% for entry in h.ambiguous_tied %}{{ m.decision_entry(entry) }}{% endfor %}
+{% endif %}
+<p><a class="button-link" href="{{ url_for('decision_page.form', case=case) }}">{{ h.record_action.value }}</a></p>
+{% if h.history %}
+<h3>{{ h.history_heading.value }}</h3>
+{% for entry in h.history %}{{ m.decision_entry(entry) }}{% endfor %}
+{% endif %}
+{% if h.not_applying %}
+<h3>{{ h.not_applying_heading.value }}</h3>
+<p>{{ h.not_applying_message.value }}</p>
+<ul>{% for entry in h.not_applying %}<li><code>{{ entry.decision_id }}</code> ({{ entry.recorded_at.value }})</li>{% endfor %}</ul>
+{% endif %}
+{% for entry in h.invalid %}
+<div class="invalid-decision"><p><strong>{{ entry.heading.value }}</strong></p><p>{{ entry.reason.value }}</p></div>
+{% endfor %}
+</section>
+</div>
+
+<section id="submission" aria-labelledby="submission-heading">
+<h2 id="submission-heading">{{ v.submission.heading.value }}</h2>
+{{ m.values(v.submission.items) }}
+</section>
+
+<section id="reviewer-record" aria-labelledby="reviewer-heading">
+<h2 id="reviewer-heading">{{ v.reviewer_record.heading.value }}</h2>
+{% if v.reviewer_record.available %}{{ m.values(v.reviewer_record.items) }}{% else %}<p class="unavailable-message">{{ v.reviewer_record.message.value if v.reviewer_record.message else "" }}</p>{% endif %}
+</section>
+
+{% set s = v.evidence_summary %}
+<section id="evidence-summary" aria-labelledby="summary-heading">
+<h2 id="summary-heading">{{ s.heading.value }}</h2>
+{% for title, items in ((s.supporting_heading, s.supporting), (s.contradicting_heading, s.contradicting), (s.context_heading, s.context)) %}
+<h3>{{ title.value }}</h3>
+{% if items %}
+<ul>
+{% for item in items %}
+<li><a href="#{{ item.finding_anchor or item.card_anchor }}">{{ item.card_title.value }}</a>: {{ item.text.value }}{% if item.note %} <span class="note">{{ item.note.value }}</span>{% endif %}</li>
+{% endfor %}
+</ul>
+{% endif %}
+{% endfor %}
+<h3>{{ s.missing_heading.value }}</h3>
+{% if s.missing %}
+<ul>
+{% for item in s.missing %}
+<li>{% if item.card_anchor %}<a href="#{{ item.card_anchor }}">{{ item.description.value }}</a>{% else %}{{ item.description.value }}{% endif %}{% if item.message %} <span class="message">{{ item.message.value }}</span>{% endif %}</li>
+{% endfor %}
+</ul>
+{% endif %}
+</section>
+
+<section aria-labelledby="cards-heading">
+<h2 id="cards-heading">{{ headings.evidence_cards }}</h2>
+{% for card in v.cards %}
+<section id="{{ card.anchor }}" class="card {{ card.availability_class }}" aria-labelledby="{{ card.anchor }}-title">
+<header class="card-header">
+<h3 id="{{ card.anchor }}-title">{{ card.title.value }}</h3>
+<p class="availability" data-shape="{{ card.availability_shape }}">{{ card.availability_label.value }}</p>
+</header>
+{% if card.summary %}<p class="card-summary">{{ card.summary.value }}</p>{% endif %}
+<div class="limits">
+<div class="supports"><h4>{{ card.supports_heading.value }}</h4>{% if card.supports %}{{ m.texts(card.supports) }}{% endif %}</div>
+<div class="cannot-establish"><h4>{{ card.cannot_establish_heading.value }}</h4>{{ m.texts(card.cannot_establish) }}</div>
+</div>
+{% for notice in card.notices %}<p class="card-notice">{{ notice.value }}</p>{% endfor %}
+{% if card.findings %}
+<h4>{{ card.findings_heading.value }}</h4>
+<ul class="findings">
+{% for f in card.findings %}
+<li id="{{ f.anchor }}"><span class="finding-part">{{ f.part.value }}</span>: {{ f.text.value }} <span class="finding-direction">({{ f.direction.value }})</span></li>
+{% endfor %}
+</ul>
+{% endif %}
+{% if card.unavailable_parts %}
+<h4>{{ card.unavailable_heading.value }}</h4>
+<ul class="unavailable-parts">
+{% for p in card.unavailable_parts %}
+<li><p><strong>{{ p.part.value }}</strong>: {{ p.message.value }}</p>
+{% if p.missing_inputs %}<p>{{ labels.missing_inputs }}: {% for i in p.missing_inputs %}<code>{{ i.value }}</code>{% if not loop.last %}, {% endif %}{% endfor %}</p>{% endif %}
+{% if p.detail %}<p>{{ p.detail.value }}</p>{% endif %}</li>
+{% endfor %}
+</ul>
+{% endif %}
+{% if card.clauses or card.detail_rows %}
+<h4>{{ card.detail_heading.value }}</h4>
+{% for c in card.clauses %}
+<figure class="clause">
+<figcaption><strong>{{ c.clause_id.value }}</strong> {{ c.role.value }}{{ m.values(c.meta) }}</figcaption>
+<blockquote class="clause-text">{{ c.text.value }}</blockquote>
+<p class="applies-because">{{ c.applies_because.value }}</p>
+{% if c.warning %}<p class="clause-warning" role="note">{{ c.warning.value }}</p>{% endif %}
+</figure>
+{% endfor %}
+{% for row in card.detail_rows %}{{ m.values(row.items) }}{% endfor %}
+{% endif %}
+</section>
+{% endfor %}
+</section>
+{% endblock %}

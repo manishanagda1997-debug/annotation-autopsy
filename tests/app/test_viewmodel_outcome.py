@@ -8,7 +8,7 @@ from pathlib import Path
 
 import pytest
 
-from annotation_autopsy.app.messages import CATALOGUE, OUTCOME_MEANINGS, OUTCOME_NAMES, BlockedMessageError
+from annotation_autopsy.app.messages import CATALOGUE, OUTCOME_MEANINGS, OUTCOME_NAMES
 from annotation_autopsy.app.vm_dossier import build_outcome_panel
 from annotation_autopsy.app.vm_screens import build_dossier_view
 from annotation_autopsy.report.constructed_samples import minimal_valid_dossier, serialise, with_changes
@@ -113,10 +113,9 @@ def test_view_model_imports_no_flask_jinja2_or_validator_rules() -> None:
         assert "validate_dossier_bytes" not in (APP / name).read_text(encoding="utf-8"), name
 
 
-def test_release_catalogue_shows_only_approved_wording() -> None:
-    """Until Q20 is approved the dossier view cannot be built with the release catalogue."""
+def test_release_catalogue_builds_the_whole_dossier_view() -> None:
+    """Every catalogue entry is approved, so the release catalogue renders the whole view."""
     result = validate_dossier_bytes(serialise(minimal_valid_dossier()))
-    with pytest.raises(BlockedMessageError):
-        build_dossier_view(result, catalogue=CATALOGUE)
-    panel = build_outcome_panel(result.dossier, CATALOGUE)  # the outcome panel uses approved wording only
-    assert panel.display_name.value == OUTCOME_NAMES["supported"]
+    view = build_dossier_view(result, catalogue=CATALOGUE)
+    assert view.outcome.display_name.value == OUTCOME_NAMES["supported"]
+    assert build_outcome_panel(result.dossier, CATALOGUE) == view.outcome

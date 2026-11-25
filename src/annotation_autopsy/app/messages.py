@@ -1,9 +1,10 @@
 """The message catalogue: every fixed interface string, in one place, keyed by name.
 
-An entry is ``approved`` or ``blocked``. Approved entries carry wording that the user approved (the
-steering sentences in ``product.md`` and the copy in ``design.md``). Blocked entries carry proposed
-wording that awaits approval (task 3.2, Q20). A blocked entry cannot be rendered unless the catalogue is
-opened in development mode. The release catalogue ``CATALOGUE`` never renders a blocked entry.
+An entry is ``approved`` or ``blocked``. Approved entries carry wording that the user approved: the
+steering sentences in ``product.md``, the copy in ``design.md`` and the interface strings approved at the
+Q20 gate (task 3.2). No entry is blocked now. Any future string that is not yet approved is added as
+blocked; the release catalogue ``CATALOGUE`` never renders a blocked entry, and only the development
+catalogue does.
 
 Placeholders are ``{version}``, ``{value}`` and the few named ones shown in the text. This module imports
 no UI library.
@@ -17,7 +18,8 @@ from typing import Literal
 
 Status = Literal["approved", "blocked"]
 
-PENDING_SOURCE = "pending Q20 (proposed, not approved)"
+PENDING_SOURCE = "pending approval (proposed, not approved)"
+Q20_SOURCE = "Q20 gate (approved by the user)"
 
 
 class MessageError(Exception):
@@ -46,8 +48,8 @@ def _approved(key: str, text: str, source: str, shown_where: str) -> Entry:
     return Entry(key, text, "approved", source, shown_where)
 
 
-def _pending(key: str, text: str, shown_where: str) -> Entry:
-    return Entry(key, text, "blocked", PENDING_SOURCE, shown_where)
+def _q20(key: str, text: str, shown_where: str) -> Entry:
+    return Entry(key, text, "approved", Q20_SOURCE, shown_where)
 
 
 # ---------------------------------------------------------------- approved: sentences of product.md and design 5.6
@@ -162,141 +164,141 @@ _QUOTED_ENTRIES: tuple[Entry, ...] = (
     _approved("form.record_statement", "You record this decision. It is about the reviewer's decision on this submission. It does not change any annotation.", _QUOTED, "Record form"),
 )
 
-# ---------------------------------------------------------------- blocked: proposed wording (task 3.2, Q20)
+# ---------------------------------------------------------------- approved at the Q20 gate (task 3.2)
 
-_PENDING: tuple[Entry, ...] = (
-    _pending("app.name", "Annotation Autopsy", "Top bar; page titles"),
-    _pending("banner.constructed.heading", "Constructed demonstration data", "Dossier view, top banner"),
-    _pending("banner.constructed.body", "This dossier is made up for demonstration. It contains no real annotator, worker or reviewer data.", "Dossier view, top banner"),
-    _pending("heading.on_this_page", "On this page", "Dossier view, contents list"),
+_Q20: tuple[Entry, ...] = (
+    _q20("app.name", "Annotation Autopsy", "Top bar; page titles"),
+    _q20("banner.constructed.heading", "Constructed demonstration data", "Dossier view, top banner"),
+    _q20("banner.constructed.body", "This dossier is made up for demonstration. It contains no real annotator, worker or reviewer data.", "Dossier view, top banner"),
+    _q20("heading.on_this_page", "On this page", "Dossier view, contents list"),
     # case header and section headings
-    _pending("label.task_id", "Task ID", "Dossier view, case header; Select table"),
-    _pending("label.annotation_id", "Annotation ID", "Dossier view, case header; Select table"),
-    _pending("label.task_type", "Task type", "Dossier view, case header"),
-    _pending("label.guideline_version", "Guideline version", "Dossier view, case header"),
-    _pending("label.dossier_id", "Dossier ID", "Dossier view, case header"),
-    _pending("label.generated_at", "Generated at", "Dossier view, case header"),
-    _pending("heading.submission", "Submission", "Dossier view"),
-    _pending("heading.reviewer_record", "Reviewer record", "Dossier view"),
-    _pending("heading.evidence_summary", "Evidence summary", "Dossier view"),
-    _pending("heading.supporting", "Supporting evidence", "Dossier view, evidence summary"),
-    _pending("heading.contradicting", "Contradicting evidence", "Dossier view, evidence summary"),
-    _pending("heading.context", "Context", "Dossier view, evidence summary"),
-    _pending("heading.missing_information", "Missing information", "Dossier view, evidence summary"),
-    _pending("heading.evidence_cards", "Evidence cards", "Dossier view"),
-    _pending("heading.findings", "Findings", "Evidence cards"),
-    _pending("heading.unavailable_parts", "Unavailable parts", "Evidence cards"),
-    _pending("heading.details", "Details", "Evidence cards"),
-    _pending("label.summary", "Summary", "Evidence cards"),
-    _pending("label.missing_inputs", "Missing inputs", "Evidence cards, unavailable parts"),
+    _q20("label.task_id", "Task ID", "Dossier view, case header; Select table"),
+    _q20("label.annotation_id", "Annotation ID", "Dossier view, case header; Select table"),
+    _q20("label.task_type", "Task type", "Dossier view, case header"),
+    _q20("label.guideline_version", "Guideline version", "Dossier view, case header"),
+    _q20("label.dossier_id", "Dossier ID", "Dossier view, case header"),
+    _q20("label.generated_at", "Generated at", "Dossier view, case header"),
+    _q20("heading.submission", "Submission", "Dossier view"),
+    _q20("heading.reviewer_record", "Reviewer record", "Dossier view"),
+    _q20("heading.evidence_summary", "Evidence summary", "Dossier view"),
+    _q20("heading.supporting", "Supporting evidence", "Dossier view, evidence summary"),
+    _q20("heading.contradicting", "Contradicting evidence", "Dossier view, evidence summary"),
+    _q20("heading.context", "Context", "Dossier view, evidence summary"),
+    _q20("heading.missing_information", "Missing information", "Dossier view, evidence summary"),
+    _q20("heading.evidence_cards", "Evidence cards", "Dossier view"),
+    _q20("heading.findings", "Findings", "Evidence cards"),
+    _q20("heading.unavailable_parts", "Unavailable parts", "Evidence cards"),
+    _q20("heading.details", "Details", "Evidence cards"),
+    _q20("label.summary", "Summary", "Evidence cards"),
+    _q20("label.missing_inputs", "Missing inputs", "Evidence cards, unavailable parts"),
     # submission and reviewer record
-    _pending("label.submitted_answer", "Submitted answer", "Dossier view, submission"),
-    _pending("label.submitted_at", "Submitted at", "Dossier view, submission"),
-    _pending("label.reviewer_id", "Reviewer ID", "Dossier view, reviewer record"),
-    _pending("label.reviewer_decision", "Reviewer decision (source value)", "Dossier view, reviewer record; Select table"),
-    _pending("label.decision_class", "Decision class", "Dossier view, reviewer record; Select table"),
-    _pending("label.reviewer_reason", "Reviewer reason", "Dossier view, reviewer record"),
-    _pending("label.reviewed_at", "Reviewed at", "Dossier view, reviewer record; Select table"),
-    _pending("class.accepted", "Accepted", "Decision class values"),
-    _pending("class.rejected", "Rejected", "Decision class values"),
-    _pending("class.disputed", "Disputed", "Decision class values"),
+    _q20("label.submitted_answer", "Submitted answer", "Dossier view, submission"),
+    _q20("label.submitted_at", "Submitted at", "Dossier view, submission"),
+    _q20("label.reviewer_id", "Reviewer ID", "Dossier view, reviewer record"),
+    _q20("label.reviewer_decision", "Reviewer decision (source value)", "Dossier view, reviewer record; Select table"),
+    _q20("label.decision_class", "Decision class", "Dossier view, reviewer record; Select table"),
+    _q20("label.reviewer_reason", "Reviewer reason", "Dossier view, reviewer record"),
+    _q20("label.reviewed_at", "Reviewed at", "Dossier view, reviewer record; Select table"),
+    _q20("class.accepted", "Accepted", "Decision class values"),
+    _q20("class.rejected", "Rejected", "Decision class values"),
+    _q20("class.disputed", "Disputed", "Decision class values"),
     # clause block
-    _pending("label.clause", "Clause", "Guideline card, clause block"),
-    _pending("label.clause_role", "Role", "Guideline card, clause block"),
-    _pending("label.clause_version", "Version", "Guideline card, clause block"),
-    _pending("label.clause_file", "File", "Guideline card, clause block"),
-    _pending("label.clause_lines", "Lines", "Guideline card, clause block"),
-    _pending("role.applicable_rule", "Applicable rule", "Clause roles"),
-    _pending("role.exception", "Exception", "Clause roles"),
-    _pending("role.conflicting_rule", "Conflicting rule", "Clause roles"),
-    _pending("role.ambiguous_wording", "Ambiguous wording", "Clause roles"),
-    _pending("warning.clause_text_differs", "Warning: the stored text differs from the guideline file.", "Guideline card, clause block (rule W2)"),
+    _q20("label.clause", "Clause", "Guideline card, clause block"),
+    _q20("label.clause_role", "Role", "Guideline card, clause block"),
+    _q20("label.clause_version", "Version", "Guideline card, clause block"),
+    _q20("label.clause_file", "File", "Guideline card, clause block"),
+    _q20("label.clause_lines", "Lines", "Guideline card, clause block"),
+    _q20("role.applicable_rule", "Applicable rule", "Clause roles"),
+    _q20("role.exception", "Exception", "Clause roles"),
+    _q20("role.conflicting_rule", "Conflicting rule", "Clause roles"),
+    _q20("role.ambiguous_wording", "Ambiguous wording", "Clause roles"),
+    _q20("warning.clause_text_differs", "Warning: the stored text differs from the guideline file.", "Guideline card, clause block (rule W2)"),
     # findings and parts
-    _pending("direction.supports_reviewer_reason", "Supports the reviewer's reason", "Findings"),
-    _pending("direction.contradicts_reviewer_reason", "Contradicts the reviewer's reason", "Findings"),
-    _pending("direction.context_only", "Context only", "Findings"),
-    _pending("part.guideline_version", "Guideline version", "Unavailable parts"),
-    _pending("part.applicable_clauses", "Applicable clauses", "Unavailable parts"),
-    _pending("part.peer_reference", "Peer reference", "Unavailable parts"),
-    _pending("part.expert_reference", "Expert reference", "Unavailable parts"),
-    _pending("part.short_duration", "Short task durations", "Unavailable parts"),
-    _pending("part.timing_variation", "Timing variation", "Unavailable parts"),
-    _pending("part.submission_intervals", "Intervals between submissions", "Unavailable parts"),
-    _pending("part.unusual_gaps", "Unusual gaps", "Unavailable parts"),
+    _q20("direction.supports_reviewer_reason", "Supports the reviewer's reason", "Findings"),
+    _q20("direction.contradicts_reviewer_reason", "Contradicts the reviewer's reason", "Findings"),
+    _q20("direction.context_only", "Context only", "Findings"),
+    _q20("part.guideline_version", "Guideline version", "Unavailable parts"),
+    _q20("part.applicable_clauses", "Applicable clauses", "Unavailable parts"),
+    _q20("part.peer_reference", "Peer reference", "Unavailable parts"),
+    _q20("part.expert_reference", "Expert reference", "Unavailable parts"),
+    _q20("part.short_duration", "Short task durations", "Unavailable parts"),
+    _q20("part.timing_variation", "Timing variation", "Unavailable parts"),
+    _q20("part.submission_intervals", "Intervals between submissions", "Unavailable parts"),
+    _q20("part.unusual_gaps", "Unusual gaps", "Unavailable parts"),
     # peer and expert detail
-    _pending("label.benchmark", "Benchmark", "Peer and expert card"),
-    _pending("label.benchmark_relevance", "Relevance to this task", "Peer and expert card"),
-    _pending("label.peer_raters", "Other raters", "Peer and expert card"),
-    _pending("label.peer_agreeing", "Agreeing with the submission", "Peer and expert card"),
-    _pending("label.expert_labels", "Expert labels", "Peer and expert card"),
-    _pending("label.expert_match", "Matches the submission", "Peer and expert card"),
-    _pending("match.yes", "Yes", "Peer and expert card"),
-    _pending("match.no", "No", "Peer and expert card"),
-    _pending("match.not_comparable", "Not comparable", "Peer and expert card"),
+    _q20("label.benchmark", "Benchmark", "Peer and expert card"),
+    _q20("label.benchmark_relevance", "Relevance to this task", "Peer and expert card"),
+    _q20("label.peer_raters", "Other raters", "Peer and expert card"),
+    _q20("label.peer_agreeing", "Agreeing with the submission", "Peer and expert card"),
+    _q20("label.expert_labels", "Expert labels", "Peer and expert card"),
+    _q20("label.expert_match", "Matches the submission", "Peer and expert card"),
+    _q20("match.yes", "Yes", "Peer and expert card"),
+    _q20("match.no", "No", "Peer and expert card"),
+    _q20("match.not_comparable", "Not comparable", "Peer and expert card"),
     # timing detail
-    _pending("label.duration_basis", "Duration basis", "Timing card"),
-    _pending("basis.recorded_duration", "Recorded duration", "Timing card"),
-    _pending("basis.start_completion_events", "Start and completion events", "Timing card"),
-    _pending("basis.none", "None", "Timing card"),
-    _pending("label.history_window", "Tasks in the history window", "Timing card"),
-    _pending("label.timing_reference", "Reference data", "Timing card"),
-    _pending("label.measured", "Measured", "Timing card"),
-    _pending("label.reference_value", "Reference", "Timing card"),
-    _pending("comparison.below_reference_range", "Below the reference range", "Timing card"),
-    _pending("comparison.within_reference_range", "Within the reference range", "Timing card"),
-    _pending("comparison.above_reference_range", "Above the reference range", "Timing card"),
-    _pending("comparison.not_compared", "Not compared", "Timing card"),
+    _q20("label.duration_basis", "Duration basis", "Timing card"),
+    _q20("basis.recorded_duration", "Recorded duration", "Timing card"),
+    _q20("basis.start_completion_events", "Start and completion events", "Timing card"),
+    _q20("basis.none", "No usable duration data", "Timing card"),
+    _q20("label.history_window", "Tasks in the history window", "Timing card"),
+    _q20("label.timing_reference", "Reference data", "Timing card"),
+    _q20("label.measured", "Measured", "Timing card"),
+    _q20("label.reference_value", "Reference", "Timing card"),
+    _q20("comparison.below_reference_range", "Below the reference range", "Timing card"),
+    _q20("comparison.within_reference_range", "Within the reference range", "Timing card"),
+    _q20("comparison.above_reference_range", "Above the reference range", "Timing card"),
+    _q20("comparison.not_compared", "Not compared", "Timing card"),
     # human decision panel, record form and confirmation
-    _pending("label.recorded_at", "Recorded at", "Human decision panel; history"),
-    _pending("label.decided_by_role", "Role", "Human decision panel; record form"),
-    _pending("label.rationale", "Rationale", "Human decision panel; history"),
-    _pending("field.decision", "Decision", "Record form"),
-    _pending("field.role", "Your role", "Record form"),
-    _pending("field.rationale", "Rationale (optional)", "Record form"),
-    _pending("form.history_note", "This new decision becomes the current decision. The earlier decision moves to the history.", "Record form, when a current decision exists"),
-    _pending("confirm.repeat", "You are about to record this decision for dossier {dossier_id}: {decision}.", "Confirmation step"),
-    _pending("button.confirm", "Confirm and record", "Confirmation step"),
-    _pending("button.cancel", "Cancel", "Record form; confirmation step"),
-    _pending("button.reload", "Reload the dossier", "Error view E7"),
-    _pending("decision.recorded_ok", "The decision was recorded as a new file.", "After recording"),
+    _q20("label.recorded_at", "Recorded at", "Human decision panel; history"),
+    _q20("label.decided_by_role", "Role", "Human decision panel; record form"),
+    _q20("label.rationale", "Rationale", "Human decision panel; history"),
+    _q20("field.decision", "Decision", "Record form"),
+    _q20("field.role", "Your role", "Record form"),
+    _q20("field.rationale", "Rationale (optional)", "Record form"),
+    _q20("form.history_note", "This new decision becomes the current decision. The earlier decision moves to the history.", "Record form, when a current decision exists"),
+    _q20("confirm.repeat", "You are about to record this decision for dossier {dossier_id}: {decision}.", "Confirmation step"),
+    _q20("button.confirm", "Confirm and record", "Confirmation step"),
+    _q20("button.cancel", "Cancel", "Record form; confirmation step"),
+    _q20("button.reload", "Reload the dossier", "Error view E7"),
+    _q20("decision.recorded_ok", "The decision was recorded as a new file.", "After recording"),
     # import and select
-    _pending("heading.import", "Import files", "Import screen"),
-    _pending("heading.import_files", "Files", "Import screen"),
-    _pending("button.choose_files", "Choose files", "Import screen"),
-    _pending("button.import", "Import", "Import screen"),
-    _pending("role.records", "Annotation records", "Import screen, file roles"),
-    _pending("role.sidecar", "QC decision sidecar", "Import screen, file roles"),
-    _pending("role.guideline", "Guideline file", "Import screen, file roles"),
-    _pending("role.manifest", "Guideline manifest", "Import screen, file roles"),
-    _pending("role.decision_mapping", "Decision mapping", "Import screen, file roles"),
-    _pending("file.status.read", "Read", "Import screen, file status"),
-    _pending("file.status.missing", "Missing", "Import screen, file status"),
-    _pending("file.status.rejected", "Rejected", "Import screen, file status"),
-    _pending("label.missing_fields", "Missing fields", "Import screen"),
-    _pending("label.rejected_columns", "Rejected columns", "Import screen"),
-    _pending("heading.join_counts", "Join results", "Import screen"),
-    _pending("label.joined", "Joined", "Import screen"),
-    _pending("label.ambiguous", "Ambiguous", "Import screen; Select table"),
-    _pending("label.no_matching_record", "No matching record", "Import screen"),
-    _pending("heading.guideline_versions", "Guideline versions", "Import screen"),
-    _pending("heading.select", "Select a submission", "Select screen"),
-    _pending("select.empty", "No rejected or disputed submissions were found.", "Select screen"),
-    _pending("button.select_submission", "Select this submission", "Select screen"),
-    _pending("label.qc_evidence", "QC evidence", "Select table"),
-    _pending("link.back_to_import", "Back to Import", "Select screen"),
+    _q20("heading.import", "Import files", "Import screen"),
+    _q20("heading.import_files", "Files", "Import screen"),
+    _q20("button.choose_files", "Choose files", "Import screen"),
+    _q20("button.import", "Import", "Import screen"),
+    _q20("role.records", "Annotation records", "Import screen, file roles"),
+    _q20("role.sidecar", "QC decision sidecar", "Import screen, file roles"),
+    _q20("role.guideline", "Guideline file", "Import screen, file roles"),
+    _q20("role.manifest", "Guideline manifest", "Import screen, file roles"),
+    _q20("role.decision_mapping", "Decision mapping", "Import screen, file roles"),
+    _q20("file.status.read", "Read", "Import screen, file status"),
+    _q20("file.status.missing", "Missing", "Import screen, file status"),
+    _q20("file.status.rejected", "Rejected", "Import screen, file status"),
+    _q20("label.missing_fields", "Missing fields", "Import screen"),
+    _q20("label.rejected_columns", "Rejected columns", "Import screen"),
+    _q20("heading.join_counts", "Join results", "Import screen"),
+    _q20("label.joined", "Joined", "Import screen"),
+    _q20("label.ambiguous", "Ambiguous", "Import screen; Select table"),
+    _q20("label.no_matching_record", "No matching record", "Import screen"),
+    _q20("heading.guideline_versions", "Guideline versions", "Import screen"),
+    _q20("heading.select", "Select a submission", "Select screen"),
+    _q20("select.empty", "No rejected or disputed submissions were found.", "Select screen"),
+    _q20("button.select_submission", "Select this submission", "Select screen"),
+    _q20("label.qc_evidence", "QC evidence", "Select table"),
+    _q20("link.back_to_import", "Back to Import", "Select screen"),
     # error views
-    _pending("error.nothing_shown", "Nothing from this file is shown.", "Error views"),
-    _pending("error.provider_failed", "The dossier could not be loaded. {reason}", "Select screen, provider failure"),
+    _q20("error.nothing_shown", "Nothing from this file is shown.", "Error views"),
+    _q20("error.provider_failed", "The dossier could not be loaded. {reason}", "Select screen, provider failure"),
     # page titles
-    _pending("title.import", "Import", "Page title"),
-    _pending("title.select", "Select", "Page title"),
-    _pending("title.dossier", "Dossier", "Page title"),
-    _pending("title.decision_form", "Record a human decision", "Page title"),
-    _pending("title.decision_confirm", "Confirm the decision", "Page title"),
-    _pending("title.error", "This page cannot be shown", "Page title"),
+    _q20("title.import", "Import", "Page title"),
+    _q20("title.select", "Select", "Page title"),
+    _q20("title.dossier", "Dossier", "Page title"),
+    _q20("title.decision_form", "Record a human decision", "Page title"),
+    _q20("title.decision_confirm", "Confirm the decision", "Page title"),
+    _q20("title.error", "This page cannot be shown", "Page title"),
 )
 
-ENTRIES: tuple[Entry, ...] = (*_REASON_SENTENCES, *_LABELS, *_MESSAGES, *_QUOTED_ENTRIES, *_PENDING)
+ENTRIES: tuple[Entry, ...] = (*_REASON_SENTENCES, *_LABELS, *_MESSAGES, *_QUOTED_ENTRIES, *_Q20)
 
 
 class Catalogue:

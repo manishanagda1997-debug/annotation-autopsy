@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block main %}
+<div class="error-view" role="alert" tabindex="-1" id="error-summary">
+<h1>{{ heading }}</h1>
+</div>
+<p><a href="{{ url_for('select_page.show') }}">{{ back_link }}</a></p>
+{% endblock %}

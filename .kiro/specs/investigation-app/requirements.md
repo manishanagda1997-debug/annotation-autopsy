@@ -324,7 +324,11 @@ Account-sharing detection; image, audio and video annotation; automatic verdicts
 | Q11 run mode | Local. Hosted demo with constructed data stays possible, decided at the submission stage |
 | Q12 importer | Own spec after this one, new files only |
 | UI library | Flask, Jinja2, hand-written stylesheet |
+| Q20 remaining interface strings | The 119 proposed strings in `app/messages.py` approved as proposed, except the duration basis `none`, which reads "No usable duration data". No catalogue entry is blocked |
+| S09 and S25 on Select | Requirement 3.1 unchanged: Select lists only rejected and disputed submissions. The journey tests open S09 and S25 directly. The missing-sidecar case keeps the existing "QC decision evidence unavailable" message |
+| Flask install | Flask 3.1.3, Jinja2 3.1.6 and Werkzeug 3.1.9 pinned; `requirements-lock.txt` regenerated with `make_lock.py` |
 
 ## Open questions
 
 - **Q16. Minimum history window for timing.** For the importer and engine work. Does not block this spec.
+- **Q21. Evidence that is not a guideline rule.** The dossier format keeps exactly three evidence cards. Evidence that is not a guideline rule, for example a reviewer reason that names content the submission does not contain, has no card of its own; sample S03 places it in the guideline card. The investigation engine spec (stage 9) must decide where such evidence is shown, with its source and its limits. Does not block this spec.

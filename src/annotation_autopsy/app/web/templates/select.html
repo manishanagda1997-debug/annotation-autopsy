@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% import "macros.html" as m with context %}
+{% block main %}
+<h1>{{ view.heading.value }}</h1>
+<p class="loading" role="status" aria-live="polite" data-loading-text="{{ loading }}"></p>
+{% if view.empty_message %}<p>{{ view.empty_message.value }}</p>{% endif %}
+{% if view.rows %}
+<table class="select-table">
+<thead><tr>{% for column in columns %}<th scope="col">{{ column }}</th>{% endfor %}<th scope="col"><span class="visually-hidden">{{ select_label }}</span></th></tr></thead>
+<tbody>
+{% for row in view.rows %}
+<tr{% if row.ambiguous %} class="ambiguous"{% endif %}>
+<td data-label="{{ columns[0] }}">{{ row.task_id.value }}</td>
+<td data-label="{{ columns[1] }}">{{ row.annotation_id.value }}</td>
+<td data-label="{{ columns[2] }}">{{ row.reviewer_decision.value }}</td>
+<td data-label="{{ columns[3] }}">{{ row.decision_class.value }}</td>
+<td data-label="{{ columns[4] }}">{{ row.reviewed_at.value }}</td>
+<td data-label="{{ columns[5] }}">{% if row.ambiguous %}<strong>{{ ambiguous_label }}</strong> {% endif %}{% if row.qc_message %}{{ row.qc_message.value }}{% endif %}</td>
+<td><form method="post" action="{{ url_for('select_page.choose') }}" class="select-form">{{ m.token() }}<input type="hidden" name="case" value="{{ row.key }}"><button type="submit">{{ select_label }}</button></form></td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+{% endif %}
+{% if view.needs_mapping %}
+<section aria-labelledby="mapping-heading">
+<h2 id="mapping-heading">{{ view.needs_mapping_heading.value }}</h2>
+<ul>
+{% for row in view.needs_mapping %}
+<li><code>{{ row.key }}</code>: {{ row.qc_message.value }}</li>
+{% endfor %}
+</ul>
+</section>
+{% endif %}
+<p><a href="{{ url_for('import_page.show') }}">{{ back_link }}</a></p>
+<script>
+document.querySelectorAll("form.select-form").forEach(function (form) {
+  form.addEventListener("submit", function () {
+    var status = document.querySelector("[data-loading-text]");
+    status.textContent = status.getAttribute("data-loading-text");
+  });
+});
+</script>
+{% endblock %}

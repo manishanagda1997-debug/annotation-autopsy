@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ page_title }} | {{ app_name }}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}">
+</head>
+<body>
+<a class="skip-link" href="#main">{{ skip_label }}</a>
+<header class="top-bar">
+<p class="app-name">{{ app_name }}</p>
+<nav>
+<ol class="steps">
+{% for step in steps %}
+<li>{% if step.current %}<span aria-current="step">{{ step.label }}</span>{% elif step.href %}<a href="{{ step.href }}">{{ step.label }}</a>{% else %}<span class="step-locked">{{ step.label }}</span>{% endif %}</li>
+{% endfor %}
+</ol>
+</nav>
+</header>
+<main id="main" tabindex="-1">
+{% block main %}{% endblock %}
+</main>
+<footer class="footer"><p>{{ app_name }}</p></footer>
+</body>
+</html>

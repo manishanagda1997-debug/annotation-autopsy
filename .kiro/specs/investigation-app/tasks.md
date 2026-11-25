@@ -178,14 +178,14 @@ Rules for every task:
     - _Requirements: 20.1, 20.5_
   - [x] 2.12 Checkpoint: run the full suite. Ask the user if questions arise.
 
-- [ ] 3. Message catalogue
+- [x] 3. Message catalogue
   - [x] 3.1 Catalogue structure and approved wording
     - `app/messages.py`: an entry has `key`, `text` (template with `{version}` and `{value}` placeholders where the design shows them), `status` (`approved` or `blocked`), `source` (`product.md` or `design.md` section) and `shown_where`. A blocked entry cannot be rendered (`render` raises). Entries: every catalogue key of `design.md` 5.6 (the dossier reason codes, `decision_value_unmapped` and `timing_elapsed_notice`); the four outcome meaning sentences; the four outcome display names; the five action labels; the four decision labels; the four role labels; availability labels; "Not provided"; step names; panel headings; E1 to E7 and N1 to N4.
     - Depends on: 1.2.
     - Files: `src/annotation_autopsy/app/messages.py`; `tests/support/expected_copy.py` (the approved strings transcribed from `design.md`); `tests/app/test_messages.py`.
     - Tests: `test_steering_sentences_equal_product_md_word_for_word` (parametrised over the sentences in `product.md`, compared after whitespace normalisation), `test_qc_sidecar_missing_sentence_exact`, `test_timing_data_unavailable_sentence_exact`, `test_each_approved_reason_code_sentence_equals_design_5_6`, `test_every_reason_code_has_an_entry`, `test_outcome_meanings_equal_product_md`, `test_outcome_display_names_equal_design_6`, `test_action_decision_and_role_labels_equal_design`, `test_availability_labels_not_provided_step_names_and_headings_equal_design_6`, `test_E1_to_E7_and_N1_to_N4_equal_design_5_9`, `test_placeholders_are_filled_and_unfilled_placeholder_raises`, `test_blocked_entry_cannot_be_rendered`, `test_no_catalogue_entry_is_blocked_after_gate_3_2` (added by 3.2).
     - _Requirements: 7.1, 7.2, 12.4, 12.5, 12.8, 13.3, 14.1 to 14.6, 22.3_
-  - [ ] 3.2 Gate: remaining interface strings
+  - [x] 3.2 Gate: remaining interface strings
     - The approved copy does not cover every fixed string the screens need, for example the constructed-demonstration banner label, button and link labels, form field labels, table column headers, the waiting message and the section headings inside a card. Build the inventory from `design.md` sections 3, 5.7, 6, 11 and 12. Mark strings that `design.md` already quotes as approved as written. Show every other string in chat as a proposal, add them to the catalogue as blocked, stop and wait for approval. After approval, unblock them and add the exact strings to `tests/support/expected_copy.py`.
     - Depends on: 3.1.
     - Files: `src/annotation_autopsy/app/messages.py`; `tests/support/expected_copy.py`.
@@ -297,8 +297,8 @@ Rules for every task:
     - _Requirements: 3.5, 3.6, 3.7, 4.1, 6.1, 22.5_
   - [x] 6.5 Checkpoint: run the full suite. Ask the user if questions arise.
 
-- [ ] 7. Flask web layer and templates
-  - [ ] 7.1 Pinned Flask, Jinja2 and Werkzeug and the app factory
+- [x] 7. Flask web layer and templates
+  - [x] 7.1 Pinned Flask, Jinja2 and Werkzeug and the app factory
     - Check the candidate pins against Python 3.13 and the existing pins before adding them. Run `python -m pip install --dry-run --ignore-installed --report <file> -c requirements.txt -r requirements.txt Flask Jinja2 Werkzeug` in `.venv`. Record the resolved versions in the task notes. The earlier resolution gave Flask 3.1.3, Jinja2 3.1.6 and Werkzeug 3.1.9, with no conflict with `pandas==3.1.1`, `pydantic==2.14.3`, `pytest==9.2.0` and `hypothesis==6.170.15`. Use the versions the new run reports. Ask the user before any install (network), then install into `.venv`.
     - Add exact `==` pins for `Flask`, `Jinja2` and `Werkzeug` to `requirements.txt`. The hygiene test requires every pin to be imported directly in `src`, `scripts` or `tests`, so this task also creates the direct imports: `flask` in the app factory, `jinja2` in the Jinja environment settings (strict undefined variables, autoescape on), `werkzeug` in the error handlers. Do not import `markupsafe` directly.
     - Update the expected pin set in `tests/test_project_hygiene.py` from four names to seven (`flask`, `jinja2`, `werkzeug` added). Ask the user, then regenerate `requirements-lock.txt` with `python scripts/make_lock.py` (network, fresh environments, full suite).
@@ -306,43 +306,43 @@ Rules for every task:
     - Files: `requirements.txt`; `requirements-lock.txt`; `tests/test_project_hygiene.py`; `src/annotation_autopsy/app/web/__init__.py` (`create_app`); `src/annotation_autopsy/app/web/jinja_env.py`; `src/annotation_autopsy/app/web/errors.py`; `tests/app/test_web_setup.py`.
     - Tests: `test_requirements_pins_are_exact_and_match_imports` (updated, existing), `test_lock_file_contains_every_pin_when_present` (existing), `test_flask_jinja2_werkzeug_are_pinned_with_double_equals`, `test_installed_versions_equal_the_pins`, `test_python_is_3_13`, `test_create_app_returns_a_flask_app`, `test_jinja_environment_uses_strict_undefined_and_autoescape`, `test_error_handlers_return_plain_pages_for_400_404_405_413_500`, `test_pure_modules_still_do_not_import_flask` (the guard of 1.1).
     - _Requirements: 21.1, 21.2, 21.3_
-  - [ ] 7.2 Base layout, forms token and template rules
+  - [x] 7.2 Base layout, forms token and template rules
     - `base.html` with `lang="en"`, page `title` per screen, skip link, `header`, `nav` (step list with `aria-current="step"`), `main` and `footer`, and macros for panels, cards, notices and error lists. Forms carry a per-process token. Uploads are limited by `MAX_CONTENT_LENGTH`. Templates receive only view-model objects.
     - Depends on: 7.1.
     - Files: `src/annotation_autopsy/app/web/templates/base.html`; `src/annotation_autopsy/app/web/templates/macros.html`; `src/annotation_autopsy/app/web/forms.py`; `tests/app/test_web_base.py`.
     - Tests: `test_templates_contain_no_safe_filter_and_no_markup`, `test_templates_contain_no_outcome_label_reason_code_or_rule_literals` (scan for `supported`, `contradicted`, `conflicting_or_ambiguous`, `insufficient_evidence`, every reason code and every rule ID), `test_templates_use_only_view_model_names` (render with strict undefined), `test_post_without_token_is_refused`, `test_upload_over_limit_is_refused_with_a_plain_page`, `test_step_list_marks_the_current_step`, `test_later_steps_are_not_links_until_reachable`.
     - _Requirements: 6.8, 15.2, 18.7, 21.1_
-  - [ ] 7.3 Import route and template
+  - [x] 7.3 Import route and template
     - `GET|POST /import`. The route passes the user's files to the `Importer` port and shows the resulting view model. Only the sample importer exists in this plan. The route calls neither the provider nor the dossier validator.
     - Depends on: 7.2, 4.5.
     - Files: `src/annotation_autopsy/app/web/routes_import.py`; `src/annotation_autopsy/app/web/templates/import.html`; `tests/app/test_web_import.py`.
     - Tests: `test_import_page_renders_the_view_model`, `test_import_page_shows_the_defined_qc_sidecar_sentence_when_the_sidecar_is_missing`, `test_import_page_shows_each_missing_field_by_name_and_file`, `test_import_page_names_a_rejected_demographic_column`, `test_import_page_shows_guideline_version_not_found_without_fallback`, `test_import_page_lists_unmapped_values_with_the_approved_message`, `test_import_route_never_calls_the_provider`, `test_import_route_imports_only_service_and_view_model_modules`.
     - _Requirements: 2.1 to 2.10, 14.1_
-  - [ ] 7.4 Select route and template
+  - [x] 7.4 Select route and template
     - `GET /select` and the case request. Waiting state, then redirect to the dossier route. A provider failure shows a plain error with no partial content.
     - Depends on: 7.3.
     - Files: `src/annotation_autopsy/app/web/routes_select.py`; `src/annotation_autopsy/app/web/templates/select.html`; `tests/app/test_web_select.py`.
     - Tests: `test_select_page_lists_only_rejected_and_disputed`, `test_select_page_shows_the_required_columns`, `test_select_page_marks_ambiguous_submissions_and_keeps_them_selectable`, `test_select_page_keeps_needs_mapping_apart_and_not_selectable`, `test_select_page_shows_a_waiting_state_announced_to_assistive_technology`, `test_select_shows_a_plain_error_when_the_provider_fails`, `test_select_route_never_reads_a_dossier`.
     - _Requirements: 3.1 to 3.7_
-  - [ ] 7.5 Dossier route and templates
+  - [x] 7.5 Dossier route and templates
     - `GET /dossier/<case_key>`: notices, case header, the two panels, reviewer record, evidence summary and three cards, or an error view (E1 to E5). All content comes from the view model.
     - Depends on: 7.4, 4.2, 4.3, 4.4.
     - Files: `src/annotation_autopsy/app/web/routes_dossier.py`; `src/annotation_autopsy/app/web/templates/dossier.html`; `src/annotation_autopsy/app/web/templates/error.html`; `tests/app/test_web_dossier.py`.
     - Tests: `test_dossier_page_reading_order_matches_design_section_6`, `test_outcome_and_human_decision_are_two_separate_panels_with_their_own_headings`, `test_outcome_panel_shows_display_name_then_label_then_meaning`, `test_outcome_panel_heading_says_not_a_final_decision`, `test_three_cards_in_fixed_order_each_with_supports_and_cannot_establish`, `test_unavailable_card_is_shown_with_message_and_missing_inputs`, `test_defined_timing_sentence_appears_in_the_timing_card`, `test_defined_qc_sentence_appears_in_the_reviewer_record_panel`, `test_error_pages_E1_to_E5_show_nothing_from_the_refused_file`, `test_notice_N1_and_the_constructed_banner_render`, `test_dossier_route_imports_only_service_and_view_model_modules`.
     - _Requirements: 6.1 to 6.7, 7.2, 8.1, 9.1 to 9.5, 10 to 14_
-  - [ ] 7.6 Decision routes
+  - [x] 7.6 Decision routes
     - `GET /dossier/<case_key>/decision` (form), `POST .../decision/confirm`, `POST .../decision/record`. The form uses the approved statement and the four roles as a choice. The record route calls `submit_decision` and shows E7 on a changed dossier.
     - Depends on: 7.5, 6.4.
     - Files: `src/annotation_autopsy/app/web/routes_decision.py`; `src/annotation_autopsy/app/web/templates/decision_form.html`; `src/annotation_autopsy/app/web/templates/decision_confirm.html`; `tests/app/test_web_decision.py`.
     - Tests: `test_record_form_is_a_separate_page_with_the_approved_statement`, `test_record_form_offers_exactly_the_four_decisions_and_four_roles`, `test_record_form_has_no_free_text_role_field`, `test_record_form_notes_that_the_earlier_decision_moves_to_history`, `test_confirm_step_repeats_the_choice_and_dossier_id`, `test_record_writes_one_new_file_and_shows_it_as_current`, `test_record_after_dossier_change_shows_E7_and_writes_nothing`, `test_viewing_or_following_the_recommended_action_writes_no_file`, `test_ambiguous_tie_page_shows_N3_and_no_current_decision`, `test_not_applying_files_render_under_N2`, `test_history_renders_under_N4`.
     - _Requirements: 8.2, 8.3, 8.5, 13.5, 22.1 to 22.14_
-  - [ ] 7.7 Run script, configuration and local-only binding
+  - [x] 7.7 Run script, configuration and local-only binding
     - `scripts/run_app.py` starts the app on `127.0.0.1`. Paths (bundle root, decisions folder `data/processed/decisions/`) come from configuration, with no absolute path in code. `--demo` uses `data/demo_samples` and a temporary decisions folder seeded with copies of D01 to D04. The script has no network client import.
     - Depends on: 7.6, 5.4.
     - Files: `scripts/run_app.py`; `src/annotation_autopsy/app/web/config.py`; `tests/app/test_run_app_script.py`.
     - Tests: `test_script_binds_to_127_0_0_1_only`, `test_script_rejects_a_host_argument_other_than_loopback`, `test_default_decisions_folder_is_data_processed_decisions`, `test_demo_mode_uses_a_temporary_decisions_folder_and_leaves_the_bundle_unchanged`, `test_no_absolute_paths_in_app_code`, `test_no_network_client_import_in_src_or_scripts` (the existing hygiene test stays green).
     - _Requirements: 22.11, 24.1, 24.2_
-  - [ ] 7.8 Checkpoint: run the full suite. Ask the user if questions arise.
+  - [x] 7.8 Checkpoint: run the full suite. Ask the user if questions arise.
 
 - [ ] 8. Stylesheet and accessibility checks
   - [ ] 8.1 Stylesheet
@@ -380,6 +380,7 @@ Rules for every task:
 - [ ] 9. Full journey tests and close
   - [ ] 9.1 Journey Import → Select → Dossier for every sample
     - A fake provider and the sample bundle, with sockets blocked by a fixture in `tests/app/conftest.py`.
+    - S09 and S25 have no review record, so Select does not list them (requirement 3.1). Their journey tests open the dossier directly. S09 keeps the existing QC sidecar message.
     - Depends on: 7, 8.
     - Files: `tests/app/test_journey.py`; `tests/app/conftest.py`.
     - Tests: `test_journey_for_each_sample_S01_to_S25` (one parametrised case per sample ID), `test_journey_runs_with_no_engine_and_no_external_ai_provider`, `test_journey_makes_no_network_connection` (socket blocked), `test_journey_shows_the_expected_outcome_label_and_card_availability_for_each_sample` (against `expected_matrix.py`).

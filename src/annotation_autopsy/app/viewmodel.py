@@ -60,4 +60,3 @@ class Notice:
     key: str
     heading: Text | None
     body: Text
-

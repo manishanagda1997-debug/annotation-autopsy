@@ -12,7 +12,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from annotation_autopsy.app.decision_file import Clock, DecisionRefused, DossierChanged, IdFactory, Recorded, new_decision_id, record_decision, scan_decisions, sha256_of_bytes, summarise, utc_now
-from annotation_autopsy.app.import_result import ImportResult
+from annotation_autopsy.app.import_result import ImportResult, find_selectable
 from annotation_autopsy.app.messages import Catalogue
 from annotation_autopsy.app.provider import DossierProvider, ProviderError
 from annotation_autopsy.app.viewmodel import Text, fixed
@@ -44,6 +44,21 @@ def file_guideline_lookup(files: dict[str, Path]) -> GuidelineLookup:
         return path.read_text(encoding="utf-8").split("\n")
 
     return lookup
+
+
+def parse_case_key(text: str) -> tuple[str, str | None]:
+    """``task_id`` or ``task_id/annotation_id`` (the form ``SubmissionKey.text`` produces)."""
+    task_id, _, annotation_id = text.partition("/")
+    return task_id, annotation_id or None
+
+
+def case_key(task_id: str, annotation_id: str | None) -> str:
+    return task_id if annotation_id is None else f"{task_id}/{annotation_id}"
+
+
+def is_selectable(result: ImportResult, task_id: str, annotation_id: str | None) -> bool:
+    """True only for a rejected or disputed submission of the import result (requirement 3.1)."""
+    return find_selectable(result, task_id, annotation_id) is not None
 
 
 def import_view(result: ImportResult, catalogue: Catalogue) -> ImportView:
