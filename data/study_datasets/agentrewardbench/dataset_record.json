@@ -1,0 +1,144 @@
+{
+  "annotators": {
+    "author_source": "Paper abstract (https://arxiv.org/abs/2504.08942, version 2): each trajectory is reviewed by an expert.",
+    "description": "The paper abstract states that each trajectory in the benchmark is reviewed by an expert, who answers questions about the success, side effects and repetitiveness of the agent. The number of reviewers, their selection and their identifiers are not read for this record.",
+    "reported_count": null
+  },
+  "author_figures": [
+    {
+      "author_source": "Paper abstract (https://arxiv.org/abs/2504.08942, version 2): AgentRewardBench contains 1302 trajectories across 5 benchmarks and 4 LLMs.",
+      "definition_status": "definition_unchecked",
+      "figure_id": "trajectory_count",
+      "unit": "trajectories",
+      "value": 1302,
+      "version": "paper arXiv v2 (6 Oct 2025)"
+    },
+    {
+      "author_source": "Paper abstract (https://arxiv.org/abs/2504.08942, version 2): AgentRewardBench contains 1302 trajectories across 5 benchmarks and 4 LLMs.",
+      "definition_status": "definition_unchecked",
+      "figure_id": "benchmark_count",
+      "unit": "benchmarks",
+      "value": 5,
+      "version": "paper arXiv v2 (6 Oct 2025)"
+    },
+    {
+      "author_source": "Paper abstract (https://arxiv.org/abs/2504.08942, version 2): AgentRewardBench contains 1302 trajectories across 5 benchmarks and 4 LLMs.",
+      "definition_status": "definition_unchecked",
+      "figure_id": "agent_llm_count",
+      "unit": "LLMs whose agent trajectories are included",
+      "value": 4,
+      "version": "paper arXiv v2 (6 Oct 2025)"
+    }
+  ],
+  "author_split": null,
+  "collection_period": {
+    "author_source": null,
+    "value": null
+  },
+  "counts": null,
+  "dataset_id": "agentrewardbench",
+  "gold_definition": null,
+  "human_reasons": {
+    "author_source": "Dataset card (https://huggingface.co/datasets/McGill-NLP/agent-reward-bench) and paper abstract (https://arxiv.org/abs/2504.08942): neither is read for a field that holds a written reason of the expert reviewer. No annotation file is opened for this record.",
+    "state": "unconfirmed"
+  },
+  "instructions": {
+    "author_source": null,
+    "kind": "reconstructed",
+    "location": null,
+    "sources": [
+      {
+        "parts_taken": "Only the statement that an expert reviews each trajectory and answers questions about the success, side effects and repetitiveness of the agent.",
+        "source": "Paper abstract, https://arxiv.org/abs/2504.08942 (version 2)"
+      }
+    ],
+    "summary": "The original instructions of the expert reviewers are not read for this record. The paper abstract states that an expert reviews each trajectory and answers questions about the success, side effects and repetitiveness of the agent. The wording of the questions and of the guidelines is not known."
+  },
+  "licence_entries": [
+    {
+      "attribution": "AgentRewardBench, published by McGill-NLP at https://huggingface.co/datasets/McGill-NLP/agent-reward-bench. Paper: Lu, Kazemnejad, Meade, Patel, Shin, Zambrano, Stanczak, Shaw, Pal and Reddy, \"AgentRewardBench: Evaluating Automatic Evaluations of Web Agent Trajectories\", arXiv:2504.08942.",
+      "checked_on": "2026-11-25",
+      "covers": [
+        "AgentRewardBench data files of McGill-NLP/agent-reward-bench"
+      ],
+      "entry_id": "agentrewardbench-data",
+      "licence_id": "Custom terms of use stated on the dataset card (no standard licence)",
+      "permits_redistribution": null,
+      "recorded_by": "Manisha Nagda",
+      "recorded_on": "2026-11-25",
+      "source_url": "https://huggingface.co/datasets/McGill-NLP/agent-reward-bench",
+      "status": "blocked"
+    }
+  ],
+  "missing_reasons": [],
+  "release_date": {
+    "source": "arXiv submission history of https://arxiv.org/abs/2504.08942: version 1 submitted on 11 Apr 2025, version 2 on 6 Oct 2025. These are the paper dates. The dataset card gives no dataset release date.",
+    "value": "2025-04-11 (paper v1; dataset release date not stated)"
+  },
+  "released_subset": null,
+  "required_output_labels": [],
+  "revision": "none: no Pin_File exists for this dataset and no Revision is pinned",
+  "revision_note": "No data file is collected, so no Revision is pinned. The record describes the dataset card and the paper abstract as read on 2026-11-25.",
+  "screenshots": null,
+  "strata_forbidden": [],
+  "timing": [],
+  "uncertainties": [
+    {
+      "acknowledged": null,
+      "id": "licence-terms-as-read",
+      "item": "licence_entries",
+      "text": "The dataset card (https://huggingface.co/datasets/McGill-NLP/agent-reward-bench) has a section named Terms of Use. It sets three terms: no use that is unlawful or infringes the rights of others; an acknowledgment that the data may come from third-party sources whose own terms apply; and a fair use declaration saying the data \"may be used for research if it constitutes 'fair use'\" under the copyright laws of the user's jurisdiction, with the user responsible for that judgement. The section ends by saying that derivatives must include the same terms. The front matter of the card has no licence field. The abstract and the opening of the paper (https://arxiv.org/abs/2504.08942, version 2) state no licence."
+    },
+    {
+      "acknowledged": null,
+      "id": "research-only-terms-not-permission",
+      "item": "licence_entries",
+      "text": "The terms are custom terms of use and not a standard licence. They allow research use only where that use is fair use under the law of the user's jurisdiction, and they leave that judgement to the user. Research-only terms and custom research terms are not permission for the intended use of this project. The entry agentrewardbench-data is therefore blocked and stays blocked until the terms allow that use. A blocked entry gives no download, no pin, no field mapping and no NOTICE entry."
+    },
+    {
+      "acknowledged": null,
+      "id": "third-party-terms-unidentified",
+      "item": "licence_entries",
+      "text": "The terms state that the dataset may contain data derived from third-party sources and that additional terms may apply to that data. The sources and their terms are not identified in the card text read for this record."
+    },
+    {
+      "acknowledged": null,
+      "id": "redistribution-not-stated",
+      "item": "licence_entries",
+      "text": "The terms state that derivatives must include the terms of use. They do not state whether redistribution is permitted, so permits_redistribution is unknown (null)."
+    },
+    {
+      "acknowledged": null,
+      "id": "no-data-read",
+      "item": "worker_id_basis",
+      "text": "No data file, column or row is read for this record. Worker identifiers, timing fields and reason fields are not established. The worker ID basis records no identifier documentation and keeps the Hash_Only_Route."
+    },
+    {
+      "acknowledged": null,
+      "id": "instructions-not-read",
+      "item": "instructions",
+      "text": "The reviewer instructions are not read. The kind is reconstructed and rests on the paper abstract only."
+    },
+    {
+      "acknowledged": null,
+      "id": "annotator-count-not-read",
+      "item": "annotators",
+      "text": "The paper abstract states that an expert reviews each trajectory. It gives no number of reviewers in the part read for this record, so reported_count is null."
+    },
+    {
+      "acknowledged": null,
+      "id": "collection-period-and-release-date",
+      "item": "collection_period",
+      "text": "The dataset card and the paper abstract give no collection period and no dataset release date. The release_date value is the paper submission date."
+    }
+  ],
+  "worker_id_basis": {
+    "author_source": "No documentation of annotator identifiers is read for this record. The dataset card (https://huggingface.co/datasets/McGill-NLP/agent-reward-bench) and the paper abstract (https://arxiv.org/abs/2504.08942) do not describe any.",
+    "committed_route_justification": null,
+    "id_classification": "unknown",
+    "licence_entry": "agentrewardbench-data",
+    "location": "Not applicable: no file is collected and no worker ID is read.",
+    "owner_approval": null,
+    "route": "hash_only"
+  }
+}

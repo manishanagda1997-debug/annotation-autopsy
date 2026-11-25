@@ -1513,11 +1513,11 @@ Tasks in one wave are independent. The same lists are in the Task Dependency Gra
     - Approval: APPROVAL REQUIRED: NOTICE draft; where: before `NOTICE` is edited. A requested change means a REVISED draft is shown and any earlier approval is void (R18.6). No entry for a dataset whose Licence_Status is `unconfirmed` or `blocked` (R18.4); run `test_notice_entries.py` and `test_notice_and_docs_unchanged.py` after the edit. The second test enforces that the original NOTICE bytes stay unchanged and that new entries are only appended after them.
     - _Requirements: 18.2, 18.3, 18.4, 18.6, 18.8_
 
-- [ ] 20. AgentRewardBench (blocked, no collection)
+- [x] 20. AgentRewardBench (blocked, no collection)
   - Depends on: 10
   - Gates: G5 (the entry stays `blocked`; nothing depends on it)
   - Approval: APPROVAL REQUIRED: commit of the blocked record; where: 20.1
-  - [ ] 20.1 AgentRewardBench: blocked record and refusal test
+  - [x] 20.1 AgentRewardBench: blocked record and refusal test
     - Depends on: 3.2, 3.4, 10
     - Gates: G5 (stays `blocked`; no later task depends on it)
     - Approval: APPROVAL REQUIRED: commit of `data/study_datasets/agentrewardbench/dataset_record.json` and `scope_decision.json`; where: after the owner reads them

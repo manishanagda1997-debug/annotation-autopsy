@@ -1,0 +1,32 @@
+{
+  "allowed_redirect_hosts": [],
+  "audio_policy": null,
+  "files": [
+    {
+      "approval": null,
+      "approval_required_for_download": false,
+      "delimiter": null,
+      "format": "csv",
+      "group": "main",
+      "licence_entries": [
+        "agentrewardbench-data"
+      ],
+      "path": "data/annotations.csv",
+      "reason": "Not collected: the licence entry agentrewardbench-data is blocked, and research-only terms are not permission. The card names this file as the annotations file of its default configuration.",
+      "role": "exclude"
+    },
+    {
+      "approval": null,
+      "approval_required_for_download": false,
+      "delimiter": null,
+      "format": "md",
+      "group": "documentation",
+      "licence_entries": [],
+      "path": "README.md",
+      "reason": "The dataset card. Its terms are quoted in the Dataset_Record. No file of the dataset is collected.",
+      "role": "exclude"
+    }
+  ],
+  "scope_version": "scope-v1",
+  "source_type": "huggingface_dataset_repository"
+}
