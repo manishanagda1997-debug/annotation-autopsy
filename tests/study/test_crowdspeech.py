@@ -244,9 +244,9 @@ def test_mapping_routes_each_column_to_its_shared_field(mapping: StudyMapping) -
     assert mapping.groups[cx.GROUP].shared_rows is None and mapping.groups[cx.GROUP].judgement_list is None
 
 
-def test_mapping_records_the_open_header_question_and_the_authors_words() -> None:
+def test_mapping_records_the_checked_header_and_the_authors_words() -> None:
     text = MAPPING_PATH.read_text(encoding="utf-8")
-    assert "Header not read." in text and "Order is not compared." in text
+    assert "Header checked." in text and "Order is not compared." in text and "Header not read." not in text
     assert AUTHORS_WORDS in text and "pseudonymous and not anonymous" in text
     assert "never fetched, opened, decoded or sent" in text
     assert "two tab-separated columns without header" in text and "Pending shared change." not in text
