@@ -897,7 +897,7 @@ Tasks in one wave are independent. The same lists are in the Task Dependency Gra
   - Approval: none
   - Run `python -m pytest`. Ensure all tests pass, ask the user if questions arise. Propose a commit of the foundation files by name (no `git add -A`) and wait for a yes. Tasks blocked by an open gate (G8-C1, G8-C2) are reported to the owner.
 
-- [ ] 11. Parquet reader (gated, deferrable; only Measuring Hate Speech needs it)
+- [x] 11. Parquet reader (gated, deferrable; only Measuring Hate Speech needs it)
   - Depends on: 9.5
   - Gates: G2, G8-C3/C4
   - Approval: APPROVAL REQUIRED: library and exact version, edits to `requirements.txt` and `tech.md`, the C3/C4 test edits; where: 11.1
@@ -914,7 +914,7 @@ Tasks in one wave are independent. The same lists are in the Task Dependency Gra
     - Create `ingest/study/parquet.py` (schema-first check, text conversion without loss, null kept distinct from `NA` and empty text, no network, raw file untouched); edit `requirements.txt`, `tech.md`, the two hygiene tests and `pins.py` as approved. Do not use `pandas.read_parquet`.
     - Tested by: `tests/study/test_parquet.py` (fixture file built in a temporary folder: header failure, unknown column, successful load, lossy conversion refused naming field and value).
     - _Requirements: 24.1 to 24.7, 14.7_
-  - [ ] 11.3 Lock file regeneration
+  - [x] 11.3 Lock file regeneration
     - Depends on: 11.2
     - Gates: G2 (blocks completion)
     - Approval: APPROVAL REQUIRED: network use and the commit of `requirements-lock.txt`; where: before `python scripts/make_lock.py` is run
