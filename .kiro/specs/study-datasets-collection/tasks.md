@@ -907,7 +907,7 @@ Tasks in one wave are independent. The same lists are in the Task Dependency Gra
     - Approval: APPROVAL REQUIRED: present the options of C15 with trade-offs, the exact version, the proposed `tech.md` line, the `requirements.txt` pin, and the amendments to `test_no_pyarrow_import`, `test_requirements_pins_are_exact_and_match_imports` and `tests/support/pins.py`; where: stop and wait for an explicit yes, no file is edited before it; a requested change means a REVISED draft is shown and any earlier approval is void (R18.6)
     - No compatibility with Python 3.13 or pandas is assumed; the owner decides after checking.
     - _Requirements: 24.1, 24.2, 14.7_
-  - [ ] 11.2 Parquet reader
+  - [x] 11.2 Parquet reader
     - Depends on: 6.12, 11.1
     - Gates: G2 (blocks start), G8-C3/C4 (blocks completion)
     - Approval: none (edits follow the approval of 11.1)
@@ -921,7 +921,7 @@ Tasks in one wave are independent. The same lists are in the Task Dependency Gra
     - Run `make_lock.py` unchanged in fresh Python 3.13 environments and verify the lock. Stop and report if the suite fails there.
     - _Requirements: 14.8_
 
-- [ ] 12. CrowdSpeech (TSV, worker IDs, Hash_Only default)
+- [x] 12. CrowdSpeech (TSV, worker IDs, Hash_Only default)
   - Depends on: 10
   - Gates: G5, G6, G11, G13 (CrowdSpeech only); G4 (committed-route branch only); G7 (audio, default off)
   - Approval: APPROVAL REQUIRED: see 12.1, 12.2, 12.4, 12.8, 12.12 and the network steps
@@ -986,7 +986,7 @@ Tasks in one wave are independent. The same lists are in the Task Dependency Gra
     - Gates: G13 (blocks start); G4 (committed-route branch only)
     - Approval: optional: same as 12.10
     - _Requirements: 20.1 to 20.8, 20.22, 20.27, 20.28_
-  - [ ] 12.12 CrowdSpeech S12: NOTICE draft approval
+  - [x] 12.12 CrowdSpeech S12: NOTICE draft approval
     - Depends on: 12.7, 16.12
     - Gates: G5 (licence must be confirmed)
     - Approval: APPROVAL REQUIRED: full NOTICE draft (source, Revision, licence, attribution, changes); where: before `NOTICE` is edited; the original NOTICE bytes stay unchanged and the new entry is only appended after them. A requested change means a REVISED draft is shown and any earlier approval is void (R18.6). No entry is drafted for a dataset whose Licence_Status is `unconfirmed` or `blocked` (R18.4).
@@ -1470,7 +1470,7 @@ Tasks in one wave are independent. The same lists are in the Task Dependency Gra
     - Gates: G6 (this task clears it)
     - Approval: APPROVAL REQUIRED: approval of the committed Pin_File; where: owner commits `status: approved`
     - _Requirements: 3.7_
-  - [ ] 19.5 MHS S5: download
+  - [x] 19.5 MHS S5: download
     - Depends on: 19.4, 5.7
     - Gates: G5, G6 (block start)
     - Approval: APPROVAL REQUIRED: network yes; where: before `download_study.py` runs

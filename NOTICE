@@ -174,3 +174,63 @@ Changes made by this project:
     task text, output text, rating, preference or comment.
   - results/study_datasets_validation/ holds summary counts computed from
     the dataset.
+
+------------------------------------------------------------------------
+Dataset: CrowdSpeech
+------------------------------------------------------------------------
+
+CrowdSpeech dataset, created by Nikita Pavlichenko, Ivan Stelmakh and
+Dmitry Ustalov, published at https://github.com/Toloka/CrowdSpeech and
+https://doi.org/10.5281/zenodo.5574585, licensed under the Creative
+Commons Attribution 4.0 International licence according to the
+repository README. Paper: Pavlichenko, Stelmakh and Ustalov, "CrowdSpeech
+and Vox DIY: Benchmark Dataset for Crowdsourced Audio Transcription",
+Proceedings of the Neural Information Processing Systems Track on
+Datasets and Benchmarks, 2021, arXiv:2107.01091. The crowd
+transcriptions are collected on the Toloka crowdsourcing platform.
+
+The reference transcriptions are from the LibriSpeech ASR corpus (SLR12),
+created by Vassil Panayotov, Guoguo Chen, Daniel Povey and Sanjeev
+Khudanpur ("Librispeech: An ASR corpus based on public domain audio
+books", ICASSP 2015), and published under CC BY 4.0.
+Source: https://www.openslr.org/12/
+
+  Source:  https://github.com/Toloka/CrowdSpeech
+  Files:   data/crowdspeech-dev-clean-crowd.tsv
+           data/crowdspeech-dev-other-crowd.tsv
+           data/crowdspeech-test-clean-crowd.tsv
+           data/crowdspeech-test-other-crowd.tsv
+           data/crowdspeech-train-clean-crowd.tsv
+           data/crowdspeech-dev-clean-gt.txt
+           data/crowdspeech-dev-other-gt.txt
+           data/crowdspeech-test-clean-gt.txt
+           data/crowdspeech-test-other-gt.txt
+           data/crowdspeech-train-clean-gt.txt
+  Version: commit 7a43b79ef02bd91790b9d499136e3b9697e1123d
+  Licence: Creative Commons Attribution 4.0 International (CC BY 4.0)
+           https://creativecommons.org/licenses/by/4.0/
+
+The dataset is provided "AS IS" without warranty of any kind.
+
+Changes made by this project:
+  - None to the files themselves. The ten files are downloaded by a
+    script and stored unchanged under data/raw/crowdspeech/. They are
+    git-ignored. No raw CrowdSpeech data file is committed. The project
+    commits a derived sample containing selected task-ID URLs and
+    project metadata, but does not commit crowd transcription text,
+    reference transcription text or audio recordings.
+  - The audio recordings are not downloaded or stored by this project.
+    Audio-task URLs are retained as task identifiers.
+  - The loader writes one row per crowd transcription and keeps the
+    reference transcriptions in a separate table. Values are kept as
+    text and are not changed. Worker IDs are not committed.
+  - The committed files that relate to CrowdSpeech hold file paths,
+    URLs, sizes, file hashes, field descriptions, sampling and split
+    plans, hash records and an uncertainty list written for this
+    project.
+  - data/samples/crowdspeech/sampling-v1/ holds the task IDs of a
+    300-task development sample, each with a has_human_reason flag. The
+    task IDs are the URLs of the audio files. It holds no audio,
+    transcription or reference text.
+  - results/study_datasets_validation/ holds summary counts computed
+    from the dataset.

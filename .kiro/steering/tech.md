@@ -8,6 +8,7 @@
 - pytest and hypothesis for unit and property-based tests
 - Dependency versions are pinned in requirements.txt and tested in a clean environment.
 - The user interface uses Flask with Jinja2 templates and a hand-written stylesheet. Versions are pinned in requirements.txt.
+- pyarrow, pinned in requirements.txt, only to read Parquet raw files of the Measuring Hate Speech study dataset in `ingest/study/parquet.py`; processed tables stay CSV and no other module imports it.
 
 ## External AI use
 - The application works without an external AI provider.

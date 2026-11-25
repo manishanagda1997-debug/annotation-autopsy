@@ -55,7 +55,7 @@ def test_requirements_pins_are_exact_and_match_imports() -> None:
     pins = parse_pins(text)
     imported = third_party_distributions(imported_top_level_names(ROOTS), first_party_names(ROOTS))
     assert find_pin_mismatches(imported, set(pins)) == (set(), set())
-    assert set(pins) == {"pandas", "pytest", "hypothesis", "pydantic", "flask", "jinja2", "werkzeug"}
+    assert set(pins) == {"pandas", "pytest", "hypothesis", "pydantic", "flask", "jinja2", "werkzeug", "pyarrow"}
 
 
 def test_non_exact_pin_is_rejected() -> None:
@@ -82,8 +82,17 @@ def _imports(path: Path) -> set[str]:
     return found
 
 
+PYARROW_ALLOWED = {
+    REPO_ROOT / "src" / "annotation_autopsy" / "ingest" / "study" / "parquet.py",
+    REPO_ROOT / "tests" / "study" / "test_parquet.py",
+}
+
+
 def test_no_pyarrow_import() -> None:
-    offenders = [str(p) for r in ROOTS for p in r.rglob("*.py") if any(i.split(".")[0] == "pyarrow" for i in _imports(p))]
+    offenders = [
+        str(p) for r in ROOTS for p in r.rglob("*.py")
+        if p not in PYARROW_ALLOWED and any(i.split(".")[0] == "pyarrow" for i in _imports(p))
+    ]
     assert offenders == []
 
 
