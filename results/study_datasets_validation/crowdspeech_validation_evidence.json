@@ -1,0 +1,294 @@
+{
+  "schema_version": 1,
+  "dataset_id": "crowdspeech",
+  "revision": "7a43b79ef02bd91790b9d499136e3b9697e1123d",
+  "raw_files": [
+    {
+      "name": "data/crowdspeech-dev-clean-crowd.tsv",
+      "size": 3469829,
+      "sha256": "1f4f71afab68528d45c58a3292f7246ba7e7b82c1c0d35e7a6ebd955eaf0e8cb"
+    },
+    {
+      "name": "data/crowdspeech-dev-other-crowd.tsv",
+      "size": 3356749,
+      "sha256": "25985223d43eb2108ba0b30bfb83b53ab13e8befdece1c57af56ab991e382cf7"
+    },
+    {
+      "name": "data/crowdspeech-test-clean-crowd.tsv",
+      "size": 3364479,
+      "sha256": "7ad3834d014ac46eded1dbb574872398bc93b532208f7df2e73eaab0ffceb77c"
+    },
+    {
+      "name": "data/crowdspeech-test-other-crowd.tsv",
+      "size": 3463680,
+      "sha256": "fc63b0b099eca0dd5d131ece1c55fa0acfb6dd2b7a42b82074ddc55fffecfc70"
+    },
+    {
+      "name": "data/crowdspeech-train-clean-crowd.tsv",
+      "size": 19870038,
+      "sha256": "62633247c3e9323857db096bc600a37592b2dae4b673f093681a862550fabc12"
+    },
+    {
+      "name": "data/crowdspeech-dev-clean-gt.txt",
+      "size": 490070,
+      "sha256": "a57b56c235f206ec208379f10cc42234ab306fbd2c2df8de485253d7074dc67d"
+    },
+    {
+      "name": "data/crowdspeech-dev-other-gt.txt",
+      "size": 479640,
+      "sha256": "8014ff4cea0e92dce77790d33f2ba537a5aeb5ad4ccbe16df862e15c246e45c4"
+    },
+    {
+      "name": "data/crowdspeech-test-clean-gt.txt",
+      "size": 479539,
+      "sha256": "c8fffc106d66792737c4789817be5089eccbd81df794f862392ed895824e7a14"
+    },
+    {
+      "name": "data/crowdspeech-test-other-gt.txt",
+      "size": 495011,
+      "sha256": "cb41e33548d8347cffa3c917c4d60dce43549687e322b3fd0bb328c7f8214c48"
+    },
+    {
+      "name": "data/crowdspeech-train-clean-gt.txt",
+      "size": 2860604,
+      "sha256": "925cdfe3237e84968c9bd962aa5880c346884e55930db2f13dcba20fe1bd0ed9"
+    }
+  ],
+  "required_output_labels": [
+    "transcriptions as typed by individual crowd workers, not verified ground truth",
+    "passing the entrance exam is worker-selection context, not evidence that a released transcription is accurate",
+    "reference transcriptions are dataset-provided LibriSpeech texts, not expert reviews and not judgements about a worker"
+  ],
+  "validated_at_utc": "2026-11-25T05:18:06Z",
+  "project_revision": "38cd470de125b05db4b5d7ac3e0beb5978d31813",
+  "summary": {
+    "total": 18,
+    "pass": 16,
+    "reported_difference": 0,
+    "not_verifiable": 2,
+    "fail": 0
+  },
+  "reported_differences": [],
+  "not_verifiable": [
+    "rows.source_count",
+    "crowdspeech.distinct_workers"
+  ],
+  "checks": [
+    {
+      "name": "files.present",
+      "requirements": [
+        "10.1",
+        "10.2"
+      ],
+      "status": "pass",
+      "expected": 10,
+      "observed": 10,
+      "author_sources": []
+    },
+    {
+      "name": "files.pins_match",
+      "requirements": [
+        "10.1",
+        "10.2"
+      ],
+      "status": "pass",
+      "expected": 10,
+      "observed": 10,
+      "author_sources": []
+    },
+    {
+      "name": "mapping.complete",
+      "requirements": [
+        "5.1",
+        "10.11"
+      ],
+      "status": "pass",
+      "expected": 7,
+      "observed": 7,
+      "author_sources": []
+    },
+    {
+      "name": "header.matches_mapping",
+      "requirements": [
+        "5.3",
+        "10.11"
+      ],
+      "status": "pass",
+      "expected": 5,
+      "observed": 5,
+      "author_sources": []
+    },
+    {
+      "name": "rows.source_count",
+      "requirements": [
+        "10.1",
+        "10.2",
+        "10.3"
+      ],
+      "status": "not_verifiable",
+      "expected": null,
+      "observed": 177008,
+      "author_sources": [],
+      "reason": "No author-published total of all source rows is recorded in the Dataset_Record, so the observed count has no published total to compare against."
+    },
+    {
+      "name": "tables.row_counts",
+      "requirements": [
+        "10.1",
+        "10.11"
+      ],
+      "status": "pass",
+      "expected": 177008,
+      "observed": 177008,
+      "author_sources": []
+    },
+    {
+      "name": "missing.counts_by_field",
+      "requirements": [
+        "6.9",
+        "10.11"
+      ],
+      "status": "pass",
+      "expected": null,
+      "observed": {},
+      "author_sources": []
+    },
+    {
+      "name": "missing.reason_recorded",
+      "requirements": [
+        "6.8",
+        "10.11"
+      ],
+      "status": "pass",
+      "expected": 8,
+      "observed": 8,
+      "author_sources": []
+    },
+    {
+      "name": "timing.rules",
+      "requirements": [
+        "7.1",
+        "7.3",
+        "7.4",
+        "10.11"
+      ],
+      "status": "pass",
+      "expected": 0,
+      "observed": 0,
+      "author_sources": []
+    },
+    {
+      "name": "research.consistent_per_worker",
+      "requirements": [
+        "5.7",
+        "10.11"
+      ],
+      "status": "pass",
+      "expected": 0,
+      "observed": 0,
+      "author_sources": []
+    },
+    {
+      "name": "worker_ids.counts",
+      "requirements": [
+        "10.11",
+        "20.18"
+      ],
+      "status": "pass",
+      "expected": null,
+      "observed": {
+        "total_rows": 154882,
+        "usable_rows": 154882,
+        "missing_rows": 0,
+        "unique_usable_workers": 3994,
+        "included_rows": 154882,
+        "excluded_rows": 0
+      },
+      "author_sources": []
+    },
+    {
+      "name": "quality.model_rows_not_workers",
+      "requirements": [
+        "8.1",
+        "10.11"
+      ],
+      "status": "pass",
+      "expected": 0,
+      "observed": 0,
+      "author_sources": []
+    },
+    {
+      "name": "crowdspeech.transcription_links",
+      "requirements": [
+        "8.4",
+        "8.5",
+        "10.1"
+      ],
+      "status": "pass",
+      "expected": 0,
+      "observed": 0,
+      "author_sources": []
+    },
+    {
+      "name": "crowdspeech.row_count_equals_transcriptions",
+      "requirements": [
+        "8.5",
+        "9.5",
+        "10.1"
+      ],
+      "status": "pass",
+      "expected": 0,
+      "observed": 0,
+      "author_sources": []
+    },
+    {
+      "name": "crowdspeech.no_audio",
+      "requirements": [
+        "3.2",
+        "3.3",
+        "10.1"
+      ],
+      "status": "pass",
+      "expected": 0,
+      "observed": 0,
+      "author_sources": []
+    },
+    {
+      "name": "crowdspeech.no_annotation_time",
+      "requirements": [
+        "7.2",
+        "10.1"
+      ],
+      "status": "pass",
+      "expected": 0,
+      "observed": 0,
+      "author_sources": []
+    },
+    {
+      "name": "crowdspeech.distinct_workers",
+      "requirements": [
+        "2.9",
+        "10.1",
+        "10.4"
+      ],
+      "status": "not_verifiable",
+      "expected": 3994,
+      "observed": 3994,
+      "author_sources": [
+        "Paper arXiv:2107.01091v2, Section 1, Our Contributions: annotations of English speech from 3,994 crowd workers."
+      ],
+      "reason": "The author figure has no checked definition, so the observed count cannot be compared with it."
+    },
+    {
+      "name": "crowdspeech.reference_links",
+      "requirements": [
+        "8.4",
+        "10.1"
+      ],
+      "status": "pass",
+      "expected": 0,
+      "observed": 0,
+      "author_sources": []
+    }
+  ]
+}

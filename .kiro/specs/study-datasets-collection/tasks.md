@@ -960,7 +960,7 @@ Tasks in one wave are independent. The same lists are in the Task Dependency Gra
     - Run `load_study.py`. Create `tests/study/test_real_crowdspeech.py` (`real_data`, `study_dataset("crowdspeech")`): raw hashes unchanged, row count equals source transcriptions, every row has a worker key and task link.
     - Review item (not testable): S6 R17.6 check, mapping and loader code written from the paper, dataset card or README, none copied from a repository without an open-source licence.
     - _Requirements: 4.12, 8.4, 8.5, 9.5, 14.5, 17.6_
-  - [ ] 12.7 CrowdSpeech S7: validate and Evidence_Summary
+  - [x] 12.7 CrowdSpeech S7: validate and Evidence_Summary
     - Depends on: 12.6, 7.7
     - Gates: none
     - Approval: APPROVAL REQUIRED: commit of `results/study_datasets_validation/crowdspeech_validation_evidence.json` and `.md`; where: after a clean full pass and a clean tree
