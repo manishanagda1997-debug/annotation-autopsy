@@ -1,0 +1,346 @@
+{
+  "allowed_redirect_hosts": [],
+  "audio_policy": null,
+  "files": [
+    {
+      "approval": null,
+      "approval_required_for_download": false,
+      "delimiter": null,
+      "format": "jsonl",
+      "group": "comparisons",
+      "licence_entries": [
+        "summarize-comparison-files"
+      ],
+      "model_id": null,
+      "path": "comparisons/batch3.json",
+      "reason": null,
+      "role": "collect"
+    },
+    {
+      "approval": null,
+      "approval_required_for_download": false,
+      "delimiter": null,
+      "format": "jsonl",
+      "group": "comparisons",
+      "licence_entries": [
+        "summarize-comparison-files"
+      ],
+      "model_id": null,
+      "path": "comparisons/batch4.json",
+      "reason": null,
+      "role": "collect"
+    },
+    {
+      "approval": null,
+      "approval_required_for_download": false,
+      "delimiter": null,
+      "format": "jsonl",
+      "group": "comparisons",
+      "licence_entries": [
+        "summarize-comparison-files"
+      ],
+      "model_id": null,
+      "path": "comparisons/batch5.json",
+      "reason": null,
+      "role": "collect"
+    },
+    {
+      "approval": null,
+      "approval_required_for_download": false,
+      "delimiter": null,
+      "format": "jsonl",
+      "group": "comparisons",
+      "licence_entries": [
+        "summarize-comparison-files"
+      ],
+      "model_id": null,
+      "path": "comparisons/batch6.json",
+      "reason": null,
+      "role": "collect"
+    },
+    {
+      "approval": null,
+      "approval_required_for_download": false,
+      "delimiter": null,
+      "format": "jsonl",
+      "group": "comparisons",
+      "licence_entries": [
+        "summarize-comparison-files"
+      ],
+      "model_id": null,
+      "path": "comparisons/batch7.json",
+      "reason": null,
+      "role": "collect"
+    },
+    {
+      "approval": null,
+      "approval_required_for_download": false,
+      "delimiter": null,
+      "format": "jsonl",
+      "group": "comparisons",
+      "licence_entries": [
+        "summarize-comparison-files"
+      ],
+      "model_id": null,
+      "path": "comparisons/batch8.json",
+      "reason": null,
+      "role": "collect"
+    },
+    {
+      "approval": null,
+      "approval_required_for_download": false,
+      "delimiter": null,
+      "format": "jsonl",
+      "group": "comparisons",
+      "licence_entries": [
+        "summarize-comparison-files"
+      ],
+      "model_id": null,
+      "path": "comparisons/batch9.json",
+      "reason": null,
+      "role": "collect"
+    },
+    {
+      "approval": null,
+      "approval_required_for_download": false,
+      "delimiter": null,
+      "format": "jsonl",
+      "group": "comparisons",
+      "licence_entries": [
+        "summarize-comparison-files"
+      ],
+      "model_id": null,
+      "path": "comparisons/batch10.json",
+      "reason": null,
+      "role": "collect"
+    },
+    {
+      "approval": null,
+      "approval_required_for_download": false,
+      "delimiter": null,
+      "format": "jsonl",
+      "group": "comparisons",
+      "licence_entries": [
+        "summarize-comparison-files"
+      ],
+      "model_id": null,
+      "path": "comparisons/batch11.json",
+      "reason": null,
+      "role": "collect"
+    },
+    {
+      "approval": null,
+      "approval_required_for_download": false,
+      "delimiter": null,
+      "format": "jsonl",
+      "group": "comparisons",
+      "licence_entries": [
+        "summarize-comparison-files"
+      ],
+      "model_id": null,
+      "path": "comparisons/batch12.json",
+      "reason": null,
+      "role": "collect"
+    },
+    {
+      "approval": null,
+      "approval_required_for_download": false,
+      "delimiter": null,
+      "format": "jsonl",
+      "group": "comparisons",
+      "licence_entries": [
+        "summarize-comparison-files"
+      ],
+      "model_id": null,
+      "path": "comparisons/batch13.json",
+      "reason": null,
+      "role": "collect"
+    },
+    {
+      "approval": null,
+      "approval_required_for_download": false,
+      "delimiter": null,
+      "format": "jsonl",
+      "group": "comparisons",
+      "licence_entries": [
+        "summarize-comparison-files"
+      ],
+      "model_id": null,
+      "path": "comparisons/batch14.json",
+      "reason": null,
+      "role": "collect"
+    },
+    {
+      "approval": null,
+      "approval_required_for_download": false,
+      "delimiter": null,
+      "format": "jsonl",
+      "group": "comparisons",
+      "licence_entries": [
+        "summarize-comparison-files"
+      ],
+      "model_id": null,
+      "path": "comparisons/batch15.json",
+      "reason": null,
+      "role": "collect"
+    },
+    {
+      "approval": null,
+      "approval_required_for_download": false,
+      "delimiter": null,
+      "format": "jsonl",
+      "group": "comparisons",
+      "licence_entries": [
+        "summarize-comparison-files"
+      ],
+      "model_id": null,
+      "path": "comparisons/batch16.json",
+      "reason": null,
+      "role": "collect"
+    },
+    {
+      "approval": null,
+      "approval_required_for_download": false,
+      "delimiter": null,
+      "format": "jsonl",
+      "group": "comparisons",
+      "licence_entries": [
+        "summarize-comparison-files"
+      ],
+      "model_id": null,
+      "path": "comparisons/batch17.json",
+      "reason": null,
+      "role": "collect"
+    },
+    {
+      "approval": null,
+      "approval_required_for_download": false,
+      "delimiter": null,
+      "format": "jsonl",
+      "group": "comparisons",
+      "licence_entries": [
+        "summarize-comparison-files"
+      ],
+      "model_id": null,
+      "path": "comparisons/batch18.json",
+      "reason": null,
+      "role": "collect"
+    },
+    {
+      "approval": null,
+      "approval_required_for_download": false,
+      "delimiter": null,
+      "format": "jsonl",
+      "group": "comparisons",
+      "licence_entries": [
+        "summarize-comparison-files"
+      ],
+      "model_id": null,
+      "path": "comparisons/batch19.json",
+      "reason": null,
+      "role": "collect"
+    },
+    {
+      "approval": null,
+      "approval_required_for_download": false,
+      "delimiter": null,
+      "format": "jsonl",
+      "group": "comparisons",
+      "licence_entries": [
+        "summarize-comparison-files"
+      ],
+      "model_id": null,
+      "path": "comparisons/batch20.json",
+      "reason": null,
+      "role": "collect"
+    },
+    {
+      "approval": null,
+      "approval_required_for_download": false,
+      "delimiter": null,
+      "format": "jsonl",
+      "group": "comparisons",
+      "licence_entries": [
+        "summarize-comparison-files"
+      ],
+      "model_id": null,
+      "path": "comparisons/batch22.json",
+      "reason": null,
+      "role": "collect"
+    },
+    {
+      "approval": null,
+      "approval_required_for_download": false,
+      "delimiter": null,
+      "format": "jsonl",
+      "group": "excluded_cnndm",
+      "licence_entries": [],
+      "model_id": null,
+      "path": "comparisons/batch0_cnndm.json",
+      "reason": "The name suggests CNN/DM news articles, which are not Reddit TL;DR posts and are not covered by the two licences recorded. No source read describes the file.",
+      "role": "exclude"
+    },
+    {
+      "approval": null,
+      "approval_required_for_download": false,
+      "delimiter": null,
+      "format": "jsonl",
+      "group": "excluded_cnndm",
+      "licence_entries": [],
+      "model_id": null,
+      "path": "comparisons/cnndm0.json",
+      "reason": "The name suggests CNN/DM news articles, which are not Reddit TL;DR posts and are not covered by the two licences recorded. No source read describes the file.",
+      "role": "exclude"
+    },
+    {
+      "approval": null,
+      "approval_required_for_download": false,
+      "delimiter": null,
+      "format": "jsonl",
+      "group": "excluded_cnndm",
+      "licence_entries": [],
+      "model_id": null,
+      "path": "comparisons/cnndm2.json",
+      "reason": "The name suggests CNN/DM news articles, which are not Reddit TL;DR posts and are not covered by the two licences recorded. No source read describes the file.",
+      "role": "exclude"
+    },
+    {
+      "approval": null,
+      "approval_required_for_download": false,
+      "delimiter": null,
+      "format": "jsonl",
+      "group": "excluded_edit_eval",
+      "licence_entries": [],
+      "model_id": null,
+      "path": "comparisons/edit_b2_eval_test.json",
+      "reason": "The name suggests the evaluation of edited summaries. No source read describes its content or record layout.",
+      "role": "exclude"
+    },
+    {
+      "approval": null,
+      "approval_required_for_download": false,
+      "delimiter": null,
+      "format": "md",
+      "group": "documentation",
+      "licence_entries": [],
+      "model_id": null,
+      "path": "README.md",
+      "reason": "The dataset README at dataset/README.md on the blob host. It was read as a source in task 15.1, and its facts are recorded in the Dataset_Record and the Field_Mapping. It holds no comparison data.",
+      "role": "exclude"
+    },
+    {
+      "approval": null,
+      "approval_required_for_download": false,
+      "delimiter": null,
+      "format": "jsonl",
+      "group": "excluded_axis_evals",
+      "licence_entries": [],
+      "model_id": null,
+      "path": "axis_evals",
+      "reason": "The folder dataset/axis_evals holds Likert ratings of single summaries along several axes (README, section Axis evals), not comparisons. Task 15.1 scopes the comparison files only. Its file list was not read.",
+      "role": "exclude"
+    }
+  ],
+  "scope_version": "scope-v1",
+  "source_type": "openai_blob"
+}

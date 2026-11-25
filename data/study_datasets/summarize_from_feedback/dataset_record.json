@@ -1,0 +1,330 @@
+{
+  "annotators": {
+    "author_source": "Paper arXiv:2009.01325v3, Section 3.3 (footnote on recruiting), Appendix C.1 (Steps 0 to 4 and the footnote on pay), Appendix C.3 (Table 5) and Appendix C.4.",
+    "description": "The paper calls the annotators labelers. It says they were recruited from Upwork, a freelancing platform, and from two labeling services, Scale and Lionbridge (Section 3.3 and Appendix C.1). Labelers were paid an hourly wage regardless of the number of comparisons completed (Appendix C.1). They completed a paid training process, were retained when they passed a minimum threshold for speed and agreement with the researchers, received regular feedback, and the lowest-performing workers were fired (Appendix C.1). Each labeler created a separate profile on the authors' own website (Appendix C.4). Appendix C.3 reports an optional, anonymous survey answered by 21 labelers. That is the number of survey respondents, not the number of labelers. No source read gives the total number of labelers, and the comparison files release no demographic field.",
+    "reported_count": null
+  },
+  "author_figures": [
+    {
+      "author_source": "README.md of openai/summarize-from-feedback, section Human feedback data; paper arXiv:2009.01325v3, Section 1, contribution (4): the dataset contains 64,832 summary comparisons on the TL;DR dataset.",
+      "definition_status": "definition_unchecked",
+      "figure_id": "tldr_comparisons",
+      "unit": "summary comparisons on the TL;DR dataset",
+      "value": 64832,
+      "version": "the human feedback dataset as described in the repository README and in paper v3; not tied by the authors to a file list or a storage date"
+    }
+  ],
+  "author_split": {
+    "author_source": "dataset/README.md on the blob host and README.md of openai/summarize-from-feedback, section Comparisons.",
+    "text": "Each comparison has a split field. The README says split will always be train, valid1 or valid2, that posts marked valid1 were used to select models during training, and that the authors restricted final evaluations to valid2 labels. The split label is kept unchanged in a linked table. The project does not redefine it."
+  },
+  "collection_period": {
+    "author_source": null,
+    "value": null
+  },
+  "counts": null,
+  "dataset_id": "summarize_from_feedback",
+  "gold_definition": null,
+  "human_reasons": {
+    "author_source": "dataset/README.md on the blob host and README.md of openai/summarize-from-feedback, section Comparisons: note fields contain the naive interpretation notes written by the worker before seeing the post (but possibly edited afterwards), and may be null. Paper Appendix C.1, Step 2: labelers write naive interpretations of summaries without seeing the original post. Paper Appendix C.4: the website had room for labelers to express concerns or explanations for their decision, but no source read says that any released field holds that text. State unconfirmed: see the uncertainty notes-are-interpretations.",
+    "state": "unconfirmed"
+  },
+  "instructions": {
+    "author_source": null,
+    "kind": "reconstructed",
+    "location": null,
+    "sources": [
+      {
+        "parts_taken": "Section 3.1, Step 1 (labelers select the best summary of a Reddit post), Section 3.2, Task (summary quality judged by how faithfully the summary conveys the post to a reader who can only read the summary), Appendix C.1, Step 2 (naive interpretations first, then a 9-point confidence scale) and Appendix C.5 (the excerpt in Table 6 and the list of separate instruction sets).",
+        "source": "Paper arXiv:2009.01325v3, https://arxiv.org/abs/2009.01325"
+      },
+      {
+        "parts_taken": "Section Comparisons: the record layout, the note field described as the worker's naive interpretation written before seeing the post, and the split values.",
+        "source": "dataset/README.md at https://openaipublic.blob.core.windows.net/summarize-from-feedback/dataset/README.md and README.md of openai/summarize-from-feedback, read at branch master"
+      }
+    ],
+    "summary": "The full labeler instructions are not published in the sources read, so this summary is reconstructed. Labelers compared two summaries of one Reddit post and selected the better one (paper Section 3.1). Summary quality was judged by how faithfully the summary conveys the original post to a reader who can only read the summary (Section 3.2). Before comparing, labelers wrote a naive interpretation of each summary without seeing the post, then gave a value on a 9-point scale for how confident they were that summary A is better than summary B or the converse (Appendix C.1). The paper shows only an excerpt of the comparison instructions (Table 6), which names six dimensions of a good summary in order of weight. The Reddit instructions also explained Reddit and its lingo and gave examples (Appendix C.5). The exact wording is not known."
+  },
+  "licence_entries": [
+    {
+      "attribution": "summarize-from-feedback, code for the paper \"Learning to summarize from human feedback\" by Nisan Stiennon, Long Ouyang, Jeff Wu, Daniel M. Ziegler, Ryan Lowe, Chelsea Voss, Alec Radford, Dario Amodei and Paul Christiano (NeurIPS 2020, arXiv:2009.01325). Repository https://github.com/openai/summarize-from-feedback. Licence text: Modified MIT License, Software and Datasets Copyright (c) 2020 OpenAI.",
+      "checked_on": null,
+      "covers": [
+        "code of the repository openai/summarize-from-feedback (not collected)"
+      ],
+      "entry_id": "summarize-code-repository",
+      "licence_id": "LicenseRef-OpenAI-Modified-MIT",
+      "permits_redistribution": null,
+      "recorded_by": null,
+      "recorded_on": null,
+      "source_url": "https://raw.githubusercontent.com/openai/summarize-from-feedback/master/LICENSE",
+      "status": "unconfirmed"
+    },
+    {
+      "attribution": "Human feedback dataset of \"Learning to summarize from human feedback\" by Nisan Stiennon, Long Ouyang, Jeff Wu, Daniel M. Ziegler, Ryan Lowe, Chelsea Voss, Alec Radford, Dario Amodei and Paul Christiano (NeurIPS 2020, arXiv:2009.01325), stored at https://openaipublic.blob.core.windows.net/summarize-from-feedback/dataset/. Licence 1, for the feedback dataset: Modified MIT License, Software and Datasets Copyright (c) 2020 OpenAI, source https://raw.githubusercontent.com/openai/summarize-from-feedback/master/LICENSE. Licence 2, for the Reddit TL;DR dataset whose posts the comparisons contain: CC BY 4.0, Syed, Shahbaz; Voelske, Michael; Potthast, Martin; Stein, Benno (2018), Dataset for generating TL;DR, Zenodo, doi:10.5281/zenodo.1168855, source https://zenodo.org/record/1168855.",
+      "checked_on": null,
+      "covers": [
+        "comparisons/batch3.json",
+        "comparisons/batch4.json",
+        "comparisons/batch5.json",
+        "comparisons/batch6.json",
+        "comparisons/batch7.json",
+        "comparisons/batch8.json",
+        "comparisons/batch9.json",
+        "comparisons/batch10.json",
+        "comparisons/batch11.json",
+        "comparisons/batch12.json",
+        "comparisons/batch13.json",
+        "comparisons/batch14.json",
+        "comparisons/batch15.json",
+        "comparisons/batch16.json",
+        "comparisons/batch17.json",
+        "comparisons/batch18.json",
+        "comparisons/batch19.json",
+        "comparisons/batch20.json",
+        "comparisons/batch22.json"
+      ],
+      "entry_id": "summarize-comparison-files",
+      "licence_id": "LicenseRef-OpenAI-Modified-MIT (feedback dataset) and CC-BY-4.0 (Reddit TL;DR dataset)",
+      "permits_redistribution": null,
+      "recorded_by": null,
+      "recorded_on": null,
+      "source_url": "https://raw.githubusercontent.com/openai/summarize-from-feedback/master/LICENSE",
+      "status": "unconfirmed"
+    }
+  ],
+  "missing_reasons": [
+    {
+      "author_source": "dataset/README.md on the blob host, section Comparisons (record layout); see the uncertainty task-id-is-nested.",
+      "field": "task_id",
+      "reason": "No top-level field of a comparison record is documented as a task or comparison ID. The post ID is the key id inside the info object, and the loader reads only top-level fields. A post ID also names a post rather than one comparison. The task ID is therefore a Missing_Value and is not derived from the post ID."
+    },
+    {
+      "author_source": "dataset/README.md on the blob host, section Comparisons",
+      "field": "task_type",
+      "reason": "The README documents no task-type field. Every record of the in-scope source files is one comparison of two summaries."
+    },
+    {
+      "author_source": "Paper Appendix C.5 shows only an excerpt of the instructions; no source gives their location.",
+      "field": "instructions_ref",
+      "reason": "No location of the original labeler instructions is known, so there is nothing to reference."
+    },
+    {
+      "author_source": "dataset/README.md on the blob host, section Comparisons",
+      "field": "human_response",
+      "reason": "The human answer is the choice field, kept as the Shared_Table label value. The README documents no other answer field."
+    },
+    {
+      "author_source": "dataset/README.md on the blob host, section Comparisons",
+      "field": "label_type",
+      "reason": "The README documents no label-type field. The choice field selects one of the two summaries."
+    },
+    {
+      "author_source": "dataset/README.md on the blob host, section Comparisons; see human_reasons.",
+      "field": "reason",
+      "reason": "No source identifies a released field as the worker's reason for the choice. The worker-written note fields are naive interpretations of each summary and stay in a linked table."
+    },
+    {
+      "author_source": "dataset/README.md on the blob host, section Comparisons (record layout); see the uncertainty no-annotation-time.",
+      "field": "timing_value",
+      "reason": "No annotation timing recorded: the README documents no duration or timestamp field for a comparison."
+    },
+    {
+      "author_source": "dataset/README.md on the blob host, section Comparisons; see timing_value.",
+      "field": "timing_unit",
+      "reason": "There is no timing value, so there is no unit."
+    },
+    {
+      "author_source": "dataset/README.md on the blob host, section Comparisons; see timing_value.",
+      "field": "timing_meaning",
+      "reason": "There is no timing value, so there is no meaning to record."
+    }
+  ],
+  "release_date": {
+    "source": "Container listing of https://openaipublic.blob.core.windows.net/summarize-from-feedback with prefix dataset/comparisons/, read in task 15.1: every comparison file has a Last-Modified date of Wed, 21 Oct 2020. No source read states a release date. See the uncertainty release-date.",
+    "value": "2020-10-21"
+  },
+  "released_subset": null,
+  "required_output_labels": [
+    "comparison choices as made by individual labelers, not verified ground truth",
+    "note texts are labelers' naive interpretations of summaries, not reasons for the choice"
+  ],
+  "revision": "pending-content-pin",
+  "revision_note": "Revision kind: content_pinned. This dataset is recorded but not collected, and no Pin_File exists. In the sources read, the comparison files are available only as blobs in the Azure Blob Storage container openaipublic/summarize-from-feedback. The GitHub repository holds a README that links to them and no copy, and no commit hash, Hugging Face revision or Zenodo DOI identifies these files. A Revision would be content-sha256: followed by the SHA-256 of the canonical Snapshot_Manifest of the 19 in-scope source files, set at pin approval (task 15.4, open). It identifies a snapshot captured by this project, not an official release or a version published by the dataset authors. No SHA-256 of any file is known. The ETag, Last-Modified and Content-MD5 values in the listing-identifiers uncertainties are not SHA-256 values.",
+  "screenshots": null,
+  "strata_forbidden": [],
+  "timing": [],
+  "uncertainties": [
+    {
+      "acknowledged": null,
+      "id": "revision-pending",
+      "item": "revision",
+      "text": "The Revision is not known. It can be set only from an approved Snapshot_Manifest, after the pin capture of task 15.3 and the pin approval of task 15.4. Both tasks are open."
+    },
+    {
+      "acknowledged": null,
+      "id": "collection-status",
+      "item": "collection",
+      "text": "This dataset is recorded but not collected. The Scope_Decision lists 19 in-scope source files, and none of them is downloaded. No Pin_File, Raw_File, processed table, Validation_Report or Evidence_Summary exists for this dataset. The documents of task 15.1 exist. Tasks 15.2 to 15.12 are open, so the licence approval, the pin, the download, the load and the validation have not taken place."
+    },
+    {
+      "acknowledged": null,
+      "id": "listing-identifiers-1",
+      "item": "revision",
+      "text": "From the container listing with prefix dataset/comparisons/, read in task 15.1 without downloading a file. Size in bytes, ETag, Content-MD5 (base64) where the listing gives one. batch3.json 29725945, 0x8D8761B99FD9BF2, none. batch4.json 9114911, 0x8D8761B9F8ACC08, none. batch5.json 55169897, 0x8D8761B98022F13, none. batch6.json 28623557, 0x8D8761B9CAB63BC, none. batch7.json 15405620, 0x8D8761B9CD8BDEE, none. None of these is a SHA-256."
+    },
+    {
+      "acknowledged": null,
+      "id": "listing-identifiers-2",
+      "item": "revision",
+      "text": "Same listing. batch8.json 18063998, 0x8D8761B9E94A4C0, none. batch9.json 9640336, 0x8D8761B6CB37C75, none. batch10.json 46033821, 0x8D8761B9FBFEFDD, none. batch11.json 25212463, 0x8D8761B8A2FF369, none. batch12.json 18885789, 0x8D8761B9D9F1993, none. batch13.json 2321186, 0x8D8761AF7E6CFDE, gH8b6jc3Q/Ry1f4KW4gwoA==. None of these is a SHA-256."
+    },
+    {
+      "acknowledged": null,
+      "id": "listing-identifiers-3",
+      "item": "revision",
+      "text": "Same listing. batch14.json 8721735, 0x8D8761B9B667110, none. batch15.json 15293904, 0x8D8761B7BB87EE3, none. batch16.json 10376231, 0x8D8761B97C51A92, none. batch17.json 5555168, 0x8D8761B2145FED3, ONy1e93Cq/W7QM7nElboSw==. batch18.json 1360457, 0x8D8761AD8B50306, F6RMtV1wXG9w958my2c8Mg==. batch19.json 6694079, 0x8D8761B44C44FD6, oI6DT1VL2Me2LGw/E3kkPQ==. None of these is a SHA-256."
+    },
+    {
+      "acknowledged": null,
+      "id": "listing-identifiers-4",
+      "item": "revision",
+      "text": "Same listing. batch20.json 29893071, 0x8D8761B96813993, none. batch22.json 27918782, 0x8D8761B97B1DD12, none. Every file in the listing has a Last-Modified time on Wed, 21 Oct 2020 between 23:40:10 and 23:47:08 GMT. Content-MD5 is a host checksum and the ETag is a version identifier. None of them is a SHA-256. No SHA-256 is known: it can be computed only by the pin capture of task 15.3, which is open."
+    },
+    {
+      "acknowledged": null,
+      "id": "file-format",
+      "item": "scope_decision",
+      "text": "The README says the comparisons are jsonl files, where each line represents a single comparison. The file names end in .json and the listing gives the content type application/json. The Scope_Decision records the format jsonl on the strength of the README. Whether every file is one JSON object per line is not known, because no file is downloaded or read."
+    },
+    {
+      "acknowledged": null,
+      "id": "batch-numbering",
+      "item": "scope_decision",
+      "text": "The listing holds batch3.json to batch20.json and batch22.json, with no batch1, batch2 or batch21. The README says the training data for sup4 is in batch3.json through batch10.json and that later batches are primarily evaluation. No source explains the missing numbers."
+    },
+    {
+      "acknowledged": null,
+      "id": "excluded-comparison-files",
+      "item": "scope_decision",
+      "text": "The listing also holds batch0_cnndm.json, cnndm0.json, cnndm2.json and edit_b2_eval_test.json. Their names suggest CNN/DM articles and an editing evaluation, but no source read describes them. The paper says the CNN/DM evaluation data are Likert scores. CNN/DM articles are not covered by the Reddit TL;DR licence. The Scope_Decision excludes these four files, each with its reason."
+    },
+    {
+      "acknowledged": null,
+      "id": "record-keys",
+      "item": "field_mapping",
+      "text": "The README example has the keys info, summaries, choice, worker, batch, split and extra, with extra holding confidence. No source says that every record has exactly these keys or that extra always holds confidence only. The loader refuses a record whose key set differs from the mapping, so a difference would stop a load. No load has taken place."
+    },
+    {
+      "acknowledged": null,
+      "id": "task-id-is-nested",
+      "item": "shared_table.task_id",
+      "text": "The post ID is the key id inside the info object, and the loader reads only top-level fields. A post ID also names a post rather than one comparison: the same post can appear in several comparisons with different summary pairs. The Shared_Table task ID is therefore a Missing_Value. It is not derived from the post ID, and the whole info object is kept in the linked table post."
+    },
+    {
+      "acknowledged": null,
+      "id": "no-comparison-id",
+      "item": "original_record_id",
+      "text": "No source documents a comparison-level ID. original_record_id uses the loader's flat-file convention: the Canonical_Path of the file, a hash sign and the 1-based record number. It is valid only within one Revision."
+    },
+    {
+      "acknowledged": null,
+      "id": "worker-id-meaning",
+      "item": "worker_id_basis",
+      "text": "The README shows a worker field and does not describe it. The paper says each labeler created a separate profile on the authors' website (Appendix C.4). No source says whether the value is a platform ID, a website profile ID or a pseudonym assigned for the release, or whether it stays the same across batches. The ID is classified unknown, so the hash-only route applies."
+    },
+    {
+      "acknowledged": null,
+      "id": "notes-are-interpretations",
+      "item": "human_reasons",
+      "text": "The README says the note fields are written by the worker, so the text is human-written. It describes them as naive interpretation notes of each summary, written before seeing the post and possibly edited afterwards, not as a reason for the choice. The paper describes the same step (Appendix C.1, Step 2). Treatment: human_reasons is unconfirmed, no column targets shared.reason, and the notes stay inside the summaries field in the linked table summary_pair. The question is not resolved."
+    },
+    {
+      "acknowledged": null,
+      "id": "note-may-be-null",
+      "item": "missing_codes",
+      "text": "The README says a note may be null. The note is a key inside each element of the summaries list, not a top-level field, so the flat loader keeps the whole list as JSON text and a null note stays the text null inside it. No source documents a missing code for any top-level column, and no Documented_Missing_Code is recorded."
+    },
+    {
+      "acknowledged": null,
+      "id": "choice-meaning",
+      "item": "label_value",
+      "text": "The README example has choice 1 and two summaries, but does not say whether choice is a zero-based position in the summaries list. The paper says labelers gave a 9-point confidence value for summary A against summary B. The choice text is kept unchanged as the label value and is not recoded."
+    },
+    {
+      "acknowledged": null,
+      "id": "confidence-scale",
+      "item": "extra",
+      "text": "The README example has extra with confidence 8. The paper describes a 9-point scale (Appendix C.1, Step 2). No source says how confidence is coded or whether it is relative to the chosen summary. The extra object is kept unchanged as JSON text."
+    },
+    {
+      "acknowledged": null,
+      "id": "policy-field",
+      "item": "summaries",
+      "text": "Each element of summaries has a policy field, for example ref or a model policy name. The README does not define it. The paper compares model summaries with the human reference summaries of TL;DR. The policy names the source of a summary and is never a worker. It stays inside the summaries field and is never a Model_Input."
+    },
+    {
+      "acknowledged": null,
+      "id": "annotator_visible_context",
+      "item": "annotator_visible_context",
+      "text": "Labelers worked on the authors' own website, whose screens the paper shows in Figure 9 (Appendix C.4). They wrote naive interpretations before seeing the post, read instructions with a Reddit lingo table and examples, and discussed cases in a shared chat room (Appendix C.1 and C.5). The release holds the post, title, subreddit, the two summaries, the notes, the choice and the confidence, not the interface. Any Model_Input built from this dataset is a text input built from released fields only."
+    },
+    {
+      "acknowledged": null,
+      "id": "licence-split",
+      "item": "licence_entries",
+      "text": "The repository LICENSE is a Modified MIT License, Software and Datasets Copyright (c) 2020 OpenAI. Its note says it applies to the code in the repository and the feedback dataset at the dataset/ folder of the blob host, and does not apply to the authors' processed version of the Reddit TL;DR dataset, for which it points to https://zenodo.org/record/1168855. The README says the original TL;DR dataset by Syed et al. 2018 is licensed under CC BY 4.0. The Zenodo record 10.5281/zenodo.1168855 gives the licence id cc-by-4.0. Both entries stay unconfirmed."
+    },
+    {
+      "acknowledged": null,
+      "id": "tldr-content-in-comparisons",
+      "item": "licence_entries",
+      "text": "Each comparison holds the post, title and subreddit of a TL;DR post, and summaries with policy ref appear to be TL;DR reference summaries. No source says which licence governs that text inside the feedback dataset, which the LICENSE note places under the Modified MIT License. The comparison entry therefore names both licences. Which one governs which part is not established."
+    },
+    {
+      "acknowledged": null,
+      "id": "reddit-content-rights",
+      "item": "licence_entries",
+      "text": "The posts and TL;DR summaries were written by Reddit users. Neither licence statement addresses the rights of the original authors or Reddit's terms. This stays an open question. Not committing post text does not resolve the licence entries."
+    },
+    {
+      "acknowledged": null,
+      "id": "licence-read-at-branch",
+      "item": "licence_entries",
+      "text": "The LICENSE and README were read at branch master in task 15.1. The latest commit listed by the GitHub API at that time was 700967448d10004279f138666442bf1497d0e705 (2023-09-05, Merge pull request #23, Update model_card.md). The licence should be re-read at that exact commit before approval in task 15.2."
+    },
+    {
+      "acknowledged": null,
+      "id": "release-date",
+      "item": "release_date",
+      "text": "No source read states when the human feedback dataset was released. The recorded date is the Last-Modified date of the comparison blobs. Paper v1 is dated 2020-09-02 and v2 2020-10-27 on arXiv. The GitHub commit that added the Human feedback data section of the README was not read."
+    },
+    {
+      "acknowledged": null,
+      "id": "no-annotation-time",
+      "item": "timing",
+      "text": "No source documents a duration, start, completion or submission time for a comparison. Nothing is loaded as a timing value."
+    },
+    {
+      "acknowledged": null,
+      "id": "collection-period",
+      "item": "collection_period",
+      "text": "No source read gives the period in which the comparisons were collected. The paper says data collection and training procedures changed over the course of the project (Section 3.1, Appendix C.6)."
+    },
+    {
+      "acknowledged": null,
+      "id": "sources-not-read",
+      "item": "instructions",
+      "text": "Not read for this record: the full text of Table 6 and Table 7 beyond the excerpt, Figure 9, Appendices A and C.6 in full, model_card.md of the repository, the dataset website named in the README, the axis_evals folder and the filtered TL;DR files."
+    }
+  ],
+  "worker_id_basis": {
+    "author_source": "dataset/README.md on the blob host and README.md of openai/summarize-from-feedback, section Comparisons: each comparison record has a worker field, with no description of it. Paper Appendix C.4: each labeler created a separate profile on the authors' website.",
+    "committed_route_justification": null,
+    "id_classification": "unknown",
+    "licence_entry": "summarize-comparison-files",
+    "location": "dataset/README.md at https://openaipublic.blob.core.windows.net/summarize-from-feedback/dataset/README.md, section Comparisons; README.md of openai/summarize-from-feedback, section Comparisons; paper arXiv:2009.01325v3, Appendix C.4",
+    "owner_approval": null,
+    "route": "hash_only"
+  }
+}
