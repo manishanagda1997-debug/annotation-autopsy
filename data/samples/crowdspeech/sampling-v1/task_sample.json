@@ -1,0 +1,1514 @@
+{
+  "allocation": "equal",
+  "dataset_id": "crowdspeech",
+  "method": "sha256-order-v1",
+  "plan_sha256": "3e8e7356809cf01cc1697f0d931a3272286cee2da5bf1d044371096ab9813751",
+  "plan_version": "sampling-v1",
+  "sample_size": 300,
+  "seed": 20261125,
+  "shortfalls": [],
+  "strata_fields": [],
+  "tasks": [
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/train-clean/6818.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/train-clean/6484.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/train-clean/3399.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/dev-clean/1353.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/train-clean/7464.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/train-clean/2956.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/test-clean/2478.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/test-other/2081.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/test-clean/1451.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/test-other/2908.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/train-clean/4224.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/train-clean/3384.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/test-clean/2121.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/test-other/1898.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/train-clean/543.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/dev-other/68.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/dev-clean/785.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/dev-other/2474.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/train-clean/699.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/dev-other/1919.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/train-clean/3059.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/train-clean/3269.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/train-clean/1625.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/dev-other/933.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/dev-clean/1715.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/test-clean/1754.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/train-clean/2832.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/train-clean/2290.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/test-clean/764.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/dev-clean/533.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/train-clean/9950.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/train-clean/2299.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/train-clean/4038.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/train-clean/5915.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/train-clean/4622.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/dev-other/1490.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/dev-other/1581.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/dev-clean/379.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/train-clean/9118.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/test-clean/1612.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/train-clean/3079.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/test-clean/1659.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/test-other/196.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/train-clean/2589.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/test-other/1005.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/test-other/1612.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/train-clean/2457.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/test-other/2045.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/test-clean/1589.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/train-clean/1772.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/test-clean/1718.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/train-clean/8753.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/train-clean/5293.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/train-clean/5672.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/test-clean/578.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/train-clean/9170.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/train-clean/1116.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/test-other/842.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/dev-clean/509.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/train-clean/3972.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/train-clean/10174.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/test-other/1292.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/test-other/2708.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/dev-clean/746.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/test-clean/359.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/test-clean/882.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/dev-clean/589.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/train-clean/607.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/dev-other/258.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/dev-other/702.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/train-clean/3861.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/dev-clean/967.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/test-other/459.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/dev-other/552.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/train-clean/5348.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/train-clean/4741.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/train-clean/1539.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/test-clean/446.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/test-clean/794.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/train-clean/4948.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/train-clean/8369.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/train-clean/847.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/dev-other/899.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/train-clean/4124.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/dev-clean/2173.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/dev-clean/1829.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/test-other/204.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/train-clean/2122.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/train-clean/5907.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/test-clean/689.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/dev-other/1415.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/dev-other/1172.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/train-clean/2643.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/train-clean/5013.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/train-clean/4917.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/train-clean/175.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/train-clean/4599.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/dev-clean/1389.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/dev-clean/2354.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/dev-clean/2589.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/train-clean/3253.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/train-clean/4760.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/test-other/2565.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/test-clean/1955.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/train-clean/5815.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/train-clean/5739.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/test-clean/726.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/dev-clean/2603.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/train-clean/10415.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/train-clean/9522.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/train-clean/4997.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/train-clean/4721.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/test-clean/447.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/test-clean/754.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/dev-other/1719.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/test-clean/88.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/train-clean/7857.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/train-clean/7341.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/train-clean/7119.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/dev-clean/474.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/train-clean/9978.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/dev-clean/2099.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/train-clean/10137.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/train-clean/8659.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/test-other/1433.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/dev-clean/757.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/train-clean/2424.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/train-clean/185.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/train-clean/9272.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/test-other/754.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/train-clean/9905.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/test-other/1738.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/dev-clean/178.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/test-clean/2587.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/dev-clean/1394.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/train-clean/2630.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/train-clean/9465.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/train-clean/1736.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/train-clean/1511.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/train-clean/474.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/test-clean/1080.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/train-clean/9498.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/test-clean/836.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/dev-other/32.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/train-clean/7542.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/train-clean/6767.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/test-clean/1060.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/dev-other/1631.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/train-clean/3205.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/test-clean/1507.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/train-clean/10788.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/train-clean/4011.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/train-clean/4331.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/test-clean/222.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/dev-other/281.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/train-clean/7963.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/test-clean/1184.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/test-clean/1497.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/train-clean/4810.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/train-clean/2936.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/dev-other/1178.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/dev-clean/839.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/train-clean/6834.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/test-clean/2317.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/train-clean/8671.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/dev-other/2317.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/train-clean/3034.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/test-other/2837.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/dev-clean/1361.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/dev-other/2193.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/train-clean/6980.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/train-clean/2891.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/train-clean/8409.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/dev-other/2332.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/dev-clean/1247.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/train-clean/560.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/dev-other/1209.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/dev-other/2492.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/test-clean/2065.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/test-clean/2259.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/train-clean/6489.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/train-clean/8490.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/train-clean/10200.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/test-other/659.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/test-clean/2224.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/train-clean/4414.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/test-other/2600.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/train-clean/4784.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/train-clean/369.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/train-clean/5502.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/dev-other/266.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/dev-clean/1013.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/test-other/573.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/test-clean/2146.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/train-clean/6222.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/dev-clean/380.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/train-clean/2923.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/test-clean/2189.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/dev-clean/2679.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/dev-clean/2143.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/train-clean/2777.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/dev-other/1096.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/test-clean/2338.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/train-clean/8718.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/train-clean/9831.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/train-clean/3373.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/test-clean/1096.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/test-clean/2210.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/dev-other/2480.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/dev-clean/1158.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/test-clean/591.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/dev-other/271.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/train-clean/5120.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/train-clean/8989.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/train-clean/2826.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/train-clean/7711.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/dev-other/187.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/train-clean/2040.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/test-clean/1534.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/dev-clean/85.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/train-clean/3041.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/train-clean/2530.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/train-clean/425.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/train-clean/9084.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/dev-other/1908.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/train-clean/4818.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/test-other/1797.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/train-clean/5930.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/test-other/653.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/test-clean/1357.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/train-clean/2192.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/dev-clean/1343.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/train-clean/639.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/train-clean/7937.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/train-clean/6697.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/test-other/2405.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/dev-other/1729.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/dev-other/2521.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/test-other/2668.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/train-clean/542.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/train-clean/2322.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/train-clean/279.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/train-clean/8118.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/train-clean/2571.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/dev-clean/772.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/train-clean/9887.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/test-clean/559.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/dev-other/1131.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/train-clean/1514.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/test-other/954.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/train-clean/7050.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/test-clean/2108.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/test-clean/287.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/train-clean/10552.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/test-clean/125.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/train-clean/2431.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/dev-clean/1904.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/test-other/1250.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/dev-clean/2418.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/train-clean/2735.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/dev-clean/1020.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/test-other/2587.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/dev-other/1187.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/test-clean/2016.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/train-clean/10282.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/train-clean/9417.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/test-other/64.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/test-clean/1505.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/dev-other/2723.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/train-clean/7717.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/train-clean/7971.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/train-clean/4951.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/train-clean/1959.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/test-other/285.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/train-clean/8194.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/dev-clean/2626.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/test-clean/620.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/train-clean/1862.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/dev-other/2585.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/test-other/1033.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/train-clean/5871.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/test-clean/780.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/train-clean/1832.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/dev-other/2131.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/test-clean/1991.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/test-other/2796.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/train-clean/10233.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/test-other/568.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/test-other/2566.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/train-clean/31.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/dev-other/557.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/dev-other/1704.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/train-clean/2558.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/dev-clean/1848.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/train-clean/6410.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/train-clean/4744.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/train-clean/2624.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/dev-clean/2414.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/train-clean/54.mp3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "https://tlk.s3.yandex.net/annotation_tasks/librispeech/dev-clean/667.mp3"
+    }
+  ],
+  "unallocated": 0
+}

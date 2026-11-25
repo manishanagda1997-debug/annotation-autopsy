@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "dataset_id": "crowdspeech",
+  "plan_version": "sampling-v1",
+  "plan_sha256": "3e8e7356809cf01cc1697f0d931a3272286cee2da5bf1d044371096ab9813751",
+  "generation_base_revision": "2cb0eb3caca9afba830c65acad226803d8e90d97",
+  "generated_at_utc": "2026-11-25T08:22:22Z",
+  "entries": [
+    {
+      "file": "worker_sample.json",
+      "sha256": "1f5ebb4cc2575072e264692ef6d2a356a5bade7b418177a16e5809e09bde8493",
+      "seed": 20261125
+    },
+    {
+      "file": "worker_counts.json",
+      "sha256": "9a4fa011343ad67692816b2f2826cd3416c0f201a91169e32d33fefab8537e2d",
+      "seed": 20261125
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "dataset_id": "crowdspeech",
+  "plan_version": "split-v1",
+  "plan_sha256": "8a05dc972b2792979b6b1dd20aa00f78ee26b43f7f2e8205b6424a4a0722b09b",
+  "generation_base_revision": "2cb0eb3caca9afba830c65acad226803d8e90d97",
+  "generated_at_utc": "2026-11-25T08:23:22Z",
+  "entries": [
+    {
+      "file": "worker_split.json",
+      "sha256": "bb1db4be330a4eccd0103de6fbadccc7d1ac85a64b2417ac545e1e166bbb7884",
+      "seed": 20261125
+    }
+  ]
+}

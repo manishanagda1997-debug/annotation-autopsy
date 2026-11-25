@@ -970,18 +970,18 @@ Tasks in one wave are independent. The same lists are in the Task Dependency Gra
     - Gates: G13 (this task clears it)
     - Approval: APPROVAL REQUIRED: sample size, strata (task type and label strata only), eligibility, per-group worker counts, volume bounds, seeds of the sampling plan and the split plan; where: before plan files are committed
     - _Requirements: 11.1, 12.1, 20.1_
-  - [ ] 12.9 CrowdSpeech S9: sampling plan and Task_Sample
+  - [x] 12.9 CrowdSpeech S9: sampling plan and Task_Sample
     - Depends on: 12.7, 12.8, 8.14
     - Gates: G13 (blocks start)
     - Approval: APPROVAL REQUIRED: commit of `plans/sampling-v1/` and the generated sample files; where: the plan is committed before the run (guard)
     - _Requirements: 11.1 to 11.7, 11.13_
-  - [ ] 12.10 CrowdSpeech S10: Worker_Sample and Worker_Count_File
+  - [x] 12.10 CrowdSpeech S10: Worker_Sample and Worker_Count_File
     - Depends on: 12.6, 12.8, 8.14
     - Gates: G13 (blocks start); G4 (blocks start of the committed-route branch only)
     - Approval: optional: APPROVAL REQUIRED only if the Committed_ID_Route is proposed (G4, R18.9 acknowledgement); the Hash_Only default needs none; where: before any worker ID file is committed
     - Hash_Only default: files in `data/processed/crowdspeech/sampling-v1/`, `hash_record.json` committed.
     - _Requirements: 12.2 to 12.9, 12.15, 12.16, 14.13, 18.9_
-  - [ ] 12.11 CrowdSpeech S11: split plan and split
+  - [x] 12.11 CrowdSpeech S11: split plan and split
     - Depends on: 12.10, 8.14
     - Gates: G13 (blocks start); G4 (committed-route branch only)
     - Approval: optional: same as 12.10
