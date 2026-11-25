@@ -1524,7 +1524,7 @@ Tasks in one wave are independent. The same lists are in the Task Dependency Gra
     - Create the Dataset_Record with one `blocked` Licence_Entry (research-only terms are not permission) and a Scope_Decision with nothing in `collect`. Create `tests/study/test_agentrewardbench_blocked.py`: runs the real committed record through `gate_files` and `download_study.py` with a fetch that fails the test when called; the download is refused. No Field_Mapping, catalogue, pin or download. This dataset never gets a NOTICE entry (R18.4): `tests/study/test_notice_entries.py` (created in 13.10) covers it while the entry stays `blocked`.
     - _Requirements: 1.6, 1.7, 1.11, 2.1, 18.4_
 
-- [ ] 21. Checkpoint - Dataset collection complete
+- [x] 21. Checkpoint - Dataset collection complete
   - Depends on: 12.1 to 20.1
   - Gates: none
   - Approval: none
