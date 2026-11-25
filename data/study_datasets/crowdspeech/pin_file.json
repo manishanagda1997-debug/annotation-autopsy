@@ -1,0 +1,184 @@
+{
+  "allowed_redirect_hosts": [],
+  "approval": {
+    "approved_pin_sha256": "67a20cf258927f620ccf49611975c89b208d0c4544d43c1a816853cae7d6ca31",
+    "approved_revision": "7a43b79ef02bd91790b9d499136e3b9697e1123d",
+    "by": "Manisha Nagda",
+    "confirmed_query_urls": [],
+    "date": "2026-11-25"
+  },
+  "capture": {
+    "captured_at_utc": "2026-11-25T02:13:44Z",
+    "captured_by": "Manisha Nagda",
+    "tool_revision": "scripts/pin_study.py"
+  },
+  "entries": [
+    {
+      "identifiers": [
+        {
+          "type": "git_blob_id",
+          "value": "302a85add211a76aa99964f413fdb974333bb44e"
+        }
+      ],
+      "path": "data/crowdspeech-dev-clean-crowd.tsv",
+      "revision": "7a43b79ef02bd91790b9d499136e3b9697e1123d",
+      "sha256": "1f4f71afab68528d45c58a3292f7246ba7e7b82c1c0d35e7a6ebd955eaf0e8cb",
+      "sha256_label": "computed_by_download",
+      "size": 3469829,
+      "unclassified": [],
+      "url": "https://raw.githubusercontent.com/Toloka/CrowdSpeech/7a43b79ef02bd91790b9d499136e3b9697e1123d/data/crowdspeech-dev-clean-crowd.tsv",
+      "url_check": "no_query"
+    },
+    {
+      "identifiers": [
+        {
+          "type": "git_blob_id",
+          "value": "fec713981652caf380e5b7dffb543d5b071794ae"
+        }
+      ],
+      "path": "data/crowdspeech-dev-other-crowd.tsv",
+      "revision": "7a43b79ef02bd91790b9d499136e3b9697e1123d",
+      "sha256": "25985223d43eb2108ba0b30bfb83b53ab13e8befdece1c57af56ab991e382cf7",
+      "sha256_label": "computed_by_download",
+      "size": 3356749,
+      "unclassified": [],
+      "url": "https://raw.githubusercontent.com/Toloka/CrowdSpeech/7a43b79ef02bd91790b9d499136e3b9697e1123d/data/crowdspeech-dev-other-crowd.tsv",
+      "url_check": "no_query"
+    },
+    {
+      "identifiers": [
+        {
+          "type": "git_blob_id",
+          "value": "684566daf193458acb7396ef127b9aafbef97bb2"
+        }
+      ],
+      "path": "data/crowdspeech-test-clean-crowd.tsv",
+      "revision": "7a43b79ef02bd91790b9d499136e3b9697e1123d",
+      "sha256": "7ad3834d014ac46eded1dbb574872398bc93b532208f7df2e73eaab0ffceb77c",
+      "sha256_label": "computed_by_download",
+      "size": 3364479,
+      "unclassified": [],
+      "url": "https://raw.githubusercontent.com/Toloka/CrowdSpeech/7a43b79ef02bd91790b9d499136e3b9697e1123d/data/crowdspeech-test-clean-crowd.tsv",
+      "url_check": "no_query"
+    },
+    {
+      "identifiers": [
+        {
+          "type": "git_blob_id",
+          "value": "ed37381a1f0ada85c7389668d638a55ce4dc62fe"
+        }
+      ],
+      "path": "data/crowdspeech-test-other-crowd.tsv",
+      "revision": "7a43b79ef02bd91790b9d499136e3b9697e1123d",
+      "sha256": "fc63b0b099eca0dd5d131ece1c55fa0acfb6dd2b7a42b82074ddc55fffecfc70",
+      "sha256_label": "computed_by_download",
+      "size": 3463680,
+      "unclassified": [],
+      "url": "https://raw.githubusercontent.com/Toloka/CrowdSpeech/7a43b79ef02bd91790b9d499136e3b9697e1123d/data/crowdspeech-test-other-crowd.tsv",
+      "url_check": "no_query"
+    },
+    {
+      "identifiers": [
+        {
+          "type": "git_blob_id",
+          "value": "d260779e1d6a707132376d3e3f7197a4464c3ddb"
+        }
+      ],
+      "path": "data/crowdspeech-train-clean-crowd.tsv",
+      "revision": "7a43b79ef02bd91790b9d499136e3b9697e1123d",
+      "sha256": "62633247c3e9323857db096bc600a37592b2dae4b673f093681a862550fabc12",
+      "sha256_label": "computed_by_download",
+      "size": 19870038,
+      "unclassified": [],
+      "url": "https://raw.githubusercontent.com/Toloka/CrowdSpeech/7a43b79ef02bd91790b9d499136e3b9697e1123d/data/crowdspeech-train-clean-crowd.tsv",
+      "url_check": "no_query"
+    },
+    {
+      "identifiers": [
+        {
+          "type": "git_blob_id",
+          "value": "5c245565d58b6be566ab83e0c3e89c93602a99b7"
+        }
+      ],
+      "path": "data/crowdspeech-dev-clean-gt.txt",
+      "revision": "7a43b79ef02bd91790b9d499136e3b9697e1123d",
+      "sha256": "a57b56c235f206ec208379f10cc42234ab306fbd2c2df8de485253d7074dc67d",
+      "sha256_label": "computed_by_download",
+      "size": 490070,
+      "unclassified": [],
+      "url": "https://raw.githubusercontent.com/Toloka/CrowdSpeech/7a43b79ef02bd91790b9d499136e3b9697e1123d/data/crowdspeech-dev-clean-gt.txt",
+      "url_check": "no_query"
+    },
+    {
+      "identifiers": [
+        {
+          "type": "git_blob_id",
+          "value": "e9e916a02d4501942233ee59adbddb0f576804da"
+        }
+      ],
+      "path": "data/crowdspeech-dev-other-gt.txt",
+      "revision": "7a43b79ef02bd91790b9d499136e3b9697e1123d",
+      "sha256": "8014ff4cea0e92dce77790d33f2ba537a5aeb5ad4ccbe16df862e15c246e45c4",
+      "sha256_label": "computed_by_download",
+      "size": 479640,
+      "unclassified": [],
+      "url": "https://raw.githubusercontent.com/Toloka/CrowdSpeech/7a43b79ef02bd91790b9d499136e3b9697e1123d/data/crowdspeech-dev-other-gt.txt",
+      "url_check": "no_query"
+    },
+    {
+      "identifiers": [
+        {
+          "type": "git_blob_id",
+          "value": "36ed74604d30850241cf33d9698d1bf19fed4d85"
+        }
+      ],
+      "path": "data/crowdspeech-test-clean-gt.txt",
+      "revision": "7a43b79ef02bd91790b9d499136e3b9697e1123d",
+      "sha256": "c8fffc106d66792737c4789817be5089eccbd81df794f862392ed895824e7a14",
+      "sha256_label": "computed_by_download",
+      "size": 479539,
+      "unclassified": [],
+      "url": "https://raw.githubusercontent.com/Toloka/CrowdSpeech/7a43b79ef02bd91790b9d499136e3b9697e1123d/data/crowdspeech-test-clean-gt.txt",
+      "url_check": "no_query"
+    },
+    {
+      "identifiers": [
+        {
+          "type": "git_blob_id",
+          "value": "ee27a881e9d9df378dab6b2d8b57bc9ca3a23830"
+        }
+      ],
+      "path": "data/crowdspeech-test-other-gt.txt",
+      "revision": "7a43b79ef02bd91790b9d499136e3b9697e1123d",
+      "sha256": "cb41e33548d8347cffa3c917c4d60dce43549687e322b3fd0bb328c7f8214c48",
+      "sha256_label": "computed_by_download",
+      "size": 495011,
+      "unclassified": [],
+      "url": "https://raw.githubusercontent.com/Toloka/CrowdSpeech/7a43b79ef02bd91790b9d499136e3b9697e1123d/data/crowdspeech-test-other-gt.txt",
+      "url_check": "no_query"
+    },
+    {
+      "identifiers": [
+        {
+          "type": "git_blob_id",
+          "value": "16ccd654fb4ab09f007d446a83db4fdadbf1e300"
+        }
+      ],
+      "path": "data/crowdspeech-train-clean-gt.txt",
+      "revision": "7a43b79ef02bd91790b9d499136e3b9697e1123d",
+      "sha256": "925cdfe3237e84968c9bd962aa5880c346884e55930db2f13dcba20fe1bd0ed9",
+      "sha256_label": "computed_by_download",
+      "size": 2860604,
+      "unclassified": [],
+      "url": "https://raw.githubusercontent.com/Toloka/CrowdSpeech/7a43b79ef02bd91790b9d499136e3b9697e1123d/data/crowdspeech-train-clean-gt.txt",
+      "url_check": "no_query"
+    }
+  ],
+  "manifest_format": null,
+  "pin_version": "crowdspeech-v1",
+  "revision": "7a43b79ef02bd91790b9d499136e3b9697e1123d",
+  "revision_kind": "commit",
+  "revision_note": null,
+  "scope_version": "scope-v1",
+  "status": "approved"
+}

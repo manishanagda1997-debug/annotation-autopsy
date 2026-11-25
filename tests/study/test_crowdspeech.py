@@ -43,10 +43,11 @@ from annotation_autopsy.ingest.study.checks.crowdspeech import (
     check_transcription_links,
 )
 from annotation_autopsy.ingest.study.classes import target_kind
-from annotation_autopsy.ingest.study.docs import DatasetRecord, ScopeDecision, dumps_document, read_document
+from annotation_autopsy.ingest.study.docs import DatasetRecord, PinFile, ScopeDecision, dumps_document, read_document
 from annotation_autopsy.ingest.study.field_mapping import MappedColumn, StudyMapping, read_study_mapping
 from annotation_autopsy.ingest.study.licence import decide_route, gate_files, is_complete_confirmed
 from annotation_autopsy.ingest.study.paths import StudyPaths
+from annotation_autopsy.ingest.study.pinning import check_pin_file
 from annotation_autopsy.ingest.study.tables import SHARED_COLUMNS, read_shared_table, read_table, write_table
 from annotation_autopsy.ingest.study.timing import TIMING_FIELDS
 from tests.fixtures import study_crowdspeech as cx
@@ -58,6 +59,7 @@ FOLDER = ROOT / "data" / "study_datasets" / "crowdspeech"
 RECORD_PATH = FOLDER / "dataset_record.json"
 SCOPE_PATH = FOLDER / "scope_decision.json"
 MAPPING_PATH = FOLDER / "field_mapping.md"
+PIN_PATH = FOLDER / "pin_file.json"
 ATTRIBUTES_NAME = "crowdspeech_attributes_research_only.csv"
 SHARED = "shared_table.csv"
 REFERENCE = "linked_reference_transcription.csv"
@@ -268,14 +270,35 @@ def test_record_is_in_canonical_form(record: DatasetRecord) -> None:
     assert raw == dumps_document(record).encode("utf-8") and b"\r" not in raw
 
 
-def test_record_revision_is_the_github_commit_and_not_yet_pinned(record: DatasetRecord) -> None:
+def test_record_revision_is_the_revision_of_the_approved_pin_file(record: DatasetRecord, scope: ScopeDecision) -> None:
     assert record.dataset_id == "crowdspeech" and record.revision == PROPOSED_COMMIT
     note = record.revision_note or ""
-    assert note.startswith("Source revision: commit") and "not yet pinned" in note
+    assert note.startswith("Source revision: commit") and "not yet pinned" not in note
+    assert "approved project Pin_File crowdspeech-v1, approved by the owner on 2026-11-25" in note
+    assert "is not a dataset revision" in note and "computed_by_download" in note
     assert "2026-11-24" in note and "cross-checks only" in note
     assert record.release_date.value == "2021-06-08" and "publication_date" in record.release_date.source
     assert "Zenodo record 10.5281/zenodo.5574585" in record.release_date.source
-    assert not re.search(r"\b[0-9a-f]{64}\b", documents_text())  # no SHA-256 exists before capture
+    assert not re.search(r"\b[0-9a-f]{64}\b", documents_text())  # the SHA-256 values live in the Pin_File only
+    pin = read_document(PIN_PATH, PinFile)
+    assert (pin.status, pin.revision_kind, pin.revision, pin.pin_version) == ("approved", "commit", record.revision, "crowdspeech-v1")
+    assert (pin.approval.by, pin.approval.date, pin.approval.approved_revision) == ("Manisha Nagda", "2026-11-25", record.revision)
+    assert pin.approval.confirmed_query_urls == [] and pin.allowed_redirect_hosts == []
+    assert [e.path for e in pin.entries] == [*cx.FILES_IN_ORDER, *cx.GT_FILES_IN_ORDER]
+    assert all(e.sha256_label == "computed_by_download" and e.url_check == "no_query" for e in pin.entries)
+    assert all(e.url.startswith(f"https://raw.githubusercontent.com/Toloka/CrowdSpeech/{record.revision}/") for e in pin.entries)
+    assert check_pin_file(pin, scope) == []  # includes the Pin_Digest check (approved_pin_sha256)
+
+
+def test_identifier_uncertainties_record_the_check_against_the_captured_bytes(record: DatasetRecord) -> None:
+    texts = {u.id: u.text for u in record.uncertainties}
+    for name in ("github-identifiers-crowd", "github-identifiers-ground-truth"):
+        assert "Confirmed against the captured bytes on 2026-11-25" in texts[name]
+        assert "recomputed in git's blob format equals the value above" in texts[name]
+    for name in ("zenodo-identifiers-crowd", "zenodo-identifiers-ground-truth"):
+        assert "the MD5 of each of the five captured files equals the value above" in texts[name]
+    assert "raw.githubusercontent.com only, with 0 redirects" in texts["revision-route"]
+    assert all(len(u.text) < 1000 for u in record.uncertainties)
 
 
 def test_licence_entries_are_confirmed_and_the_gate_clears_every_file(record: DatasetRecord, scope: ScopeDecision) -> None:

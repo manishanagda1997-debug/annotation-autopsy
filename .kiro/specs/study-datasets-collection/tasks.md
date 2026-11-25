@@ -937,13 +937,13 @@ Tasks in one wave are independent. The same lists are in the Task Dependency Gra
     - Gates: G5 (this task clears it)
     - Approval: APPROVAL REQUIRED: licence identifier, source URL, checked date, attribution text shown in chat; where: explicit approval message before `status` becomes `confirmed`; a requested change means a REVISED draft is shown and any earlier approval is void (R18.6)
     - _Requirements: 1.9, 18.1_
-  - [ ] 12.3 CrowdSpeech S3: pin
+  - [x] 12.3 CrowdSpeech S3: pin
     - Depends on: 12.2, 5.6
     - Gates: G5 (blocks start)
     - Approval: APPROVAL REQUIRED: network yes; where: before `pin_study.py` runs
     - Run `list`, then `capture` for each file with no published SHA-256 (a plain repository host usually gives a git blob id only). Write the proposed Pin_File and open items.
     - _Requirements: 3.4 to 3.14_
-  - [ ] 12.4 CrowdSpeech S4: pin approval
+  - [x] 12.4 CrowdSpeech S4: pin approval
     - Depends on: 12.3
     - Gates: G6 (this task clears it)
     - Approval: APPROVAL REQUIRED: approval of the committed Pin_File; where: owner commits `status: approved`

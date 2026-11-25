@@ -136,7 +136,7 @@
     "reference transcriptions are dataset-provided LibriSpeech texts, not expert reviews and not judgements about a worker"
   ],
   "revision": "7a43b79ef02bd91790b9d499136e3b9697e1123d",
-  "revision_note": "Source revision: commit 7a43b79ef02bd91790b9d499136e3b9697e1123d of https://github.com/Toloka/CrowdSpeech, the head of the main branch when the sources were read on 2026-11-24 (committed 2021-11-17, message: Add CITATION.cff). It is not yet pinned: task 12.3 captures the files and computes their SHA-256, and task 12.4 approves the Pin_File, whose Revision then becomes the dataset version here. The Zenodo MD5 checksums are cross-checks only (uncertainty revision-route).",
+  "revision_note": "Source revision: commit 7a43b79ef02bd91790b9d499136e3b9697e1123d of https://github.com/Toloka/CrowdSpeech, the head of the main branch when the sources were read on 2026-11-24 (committed 2021-11-17, message: Add CITATION.cff). It is the revision of the approved project Pin_File crowdspeech-v1, approved by the owner on 2026-11-25. The name crowdspeech-v1 is the version of that Pin_File and is not a dataset revision. The SHA-256 of each of the ten collected files was computed by this project at capture (label computed_by_download), because GitHub publishes no SHA-256. The Zenodo MD5 checksums are cross-checks only (uncertainty revision-route).",
   "screenshots": null,
   "strata_forbidden": [],
   "timing": [],
@@ -145,31 +145,31 @@
       "acknowledged": null,
       "id": "revision-route",
       "item": "revision",
-      "text": "Owner's decision on task 12.1: the source is GitHub Toloka/CrowdSpeech at commit 7a43b79ef02bd91790b9d499136e3b9697e1123d (revision kind commit). GitHub gives git blob IDs and sizes and no SHA-256, so the SHA-256 is computed at capture in task 12.3. Zenodo record 10.5281/zenodo.5574585 (a version DOI, the only and last version of concept 10.5281/zenodo.5574584) lists the same ten collected files with the same byte sizes and with MD5 checksums. The MD5 values are cross-checks of the captured bytes, not pins. Its file names have no data/ folder. Equal sizes do not prove equal bytes."
+      "text": "Owner's decision on task 12.1: the source is GitHub Toloka/CrowdSpeech at commit 7a43b79ef02bd91790b9d499136e3b9697e1123d (revision kind commit). GitHub gives git blob IDs and sizes and no SHA-256, so the SHA-256 is computed at capture in task 12.3. Zenodo record 10.5281/zenodo.5574585 (a version DOI, the only and last version of concept 10.5281/zenodo.5574584) lists the same ten collected files with the same byte sizes and with MD5 checksums. The MD5 values are cross-checks of the captured bytes, not pins. Its file names have no data/ folder. Equal sizes do not prove equal bytes. The capture of 2026-11-25 contacted raw.githubusercontent.com only, with 0 redirects for every file, and every captured size equals the size recorded in the two github-identifiers uncertainties."
     },
     {
       "acknowledged": null,
       "id": "github-identifiers-crowd",
       "item": "revision",
-      "text": "Git blob IDs and sizes at commit 7a43b79ef02bd91790b9d499136e3b9697e1123d, read from the GitHub tree API on 2026-11-24: dev-clean-crowd 302a85add211a76aa99964f413fdb974333bb44e, 3469829 bytes; dev-other-crowd fec713981652caf380e5b7dffb543d5b071794ae, 3356749 bytes; test-clean-crowd 684566daf193458acb7396ef127b9aafbef97bb2, 3364479 bytes; test-other-crowd ed37381a1f0ada85c7389668d638a55ce4dc62fe, 3463680 bytes; train-clean-crowd d260779e1d6a707132376d3e3f7197a4464c3ddb, 19870038 bytes. A git blob ID is not a SHA-256 of the file. The sizes show the files are stored directly, not as Git LFS pointers."
+      "text": "Git blob IDs and sizes at commit 7a43b79ef02bd91790b9d499136e3b9697e1123d, read from the GitHub tree API on 2026-11-24: dev-clean-crowd 302a85add211a76aa99964f413fdb974333bb44e, 3469829 bytes; dev-other-crowd fec713981652caf380e5b7dffb543d5b071794ae, 3356749 bytes; test-clean-crowd 684566daf193458acb7396ef127b9aafbef97bb2, 3364479 bytes; test-other-crowd ed37381a1f0ada85c7389668d638a55ce4dc62fe, 3463680 bytes; train-clean-crowd d260779e1d6a707132376d3e3f7197a4464c3ddb, 19870038 bytes. A git blob ID is not a SHA-256 of the file. The sizes show the files are stored directly, not as Git LFS pointers. Confirmed against the captured bytes on 2026-11-25: for each of the five files the git blob ID recomputed in git's blob format equals the value above, and the captured size equals the size above."
     },
     {
       "acknowledged": null,
       "id": "github-identifiers-ground-truth",
       "item": "revision",
-      "text": "Git blob IDs and sizes at commit 7a43b79ef02bd91790b9d499136e3b9697e1123d, read from the GitHub tree API on 2026-11-24: dev-clean-gt 5c245565d58b6be566ab83e0c3e89c93602a99b7, 490070 bytes; dev-other-gt e9e916a02d4501942233ee59adbddb0f576804da, 479640 bytes; test-clean-gt 36ed74604d30850241cf33d9698d1bf19fed4d85, 479539 bytes; test-other-gt ee27a881e9d9df378dab6b2d8b57bc9ca3a23830, 495011 bytes; train-clean-gt 16ccd654fb4ab09f007d446a83db4fdadbf1e300, 2860604 bytes. A git blob ID is not a SHA-256 of the file."
+      "text": "Git blob IDs and sizes at commit 7a43b79ef02bd91790b9d499136e3b9697e1123d, read from the GitHub tree API on 2026-11-24: dev-clean-gt 5c245565d58b6be566ab83e0c3e89c93602a99b7, 490070 bytes; dev-other-gt e9e916a02d4501942233ee59adbddb0f576804da, 479640 bytes; test-clean-gt 36ed74604d30850241cf33d9698d1bf19fed4d85, 479539 bytes; test-other-gt ee27a881e9d9df378dab6b2d8b57bc9ca3a23830, 495011 bytes; train-clean-gt 16ccd654fb4ab09f007d446a83db4fdadbf1e300, 2860604 bytes. A git blob ID is not a SHA-256 of the file. Confirmed against the captured bytes on 2026-11-25: for each of the five files the git blob ID recomputed in git's blob format equals the value above, and the captured size equals the size above."
     },
     {
       "acknowledged": null,
       "id": "zenodo-identifiers-crowd",
       "item": "revision",
-      "text": "MD5 checksums of the Zenodo record 10.5281/zenodo.5574585, cross-checks only: crowdspeech-dev-clean-crowd.tsv e1891905ac533e2b46e4c503e142b575; crowdspeech-dev-other-crowd.tsv f7eca7edd3c18587354b10121f52e591; crowdspeech-test-clean-crowd.tsv c8a83fd0cb6b158f51baf6ed1cb310c3; crowdspeech-test-other-crowd.tsv acc5cc260329036e0797ee6aa325518e; crowdspeech-train-clean-crowd.tsv 507bbe7c1b7058a997425605a4cca647. The record holds 12 files and none is a baselines file or a Hugging Face copy. MD5 is not a SHA-256."
+      "text": "MD5 checksums of the Zenodo record 10.5281/zenodo.5574585, cross-checks only: crowdspeech-dev-clean-crowd.tsv e1891905ac533e2b46e4c503e142b575; crowdspeech-dev-other-crowd.tsv f7eca7edd3c18587354b10121f52e591; crowdspeech-test-clean-crowd.tsv c8a83fd0cb6b158f51baf6ed1cb310c3; crowdspeech-test-other-crowd.tsv acc5cc260329036e0797ee6aa325518e; crowdspeech-train-clean-crowd.tsv 507bbe7c1b7058a997425605a4cca647. The record holds 12 files and none is a baselines file or a Hugging Face copy. MD5 is not a SHA-256. Confirmed against the captured bytes on 2026-11-25: the MD5 of each of the five captured files equals the value above."
     },
     {
       "acknowledged": null,
       "id": "zenodo-identifiers-ground-truth",
       "item": "revision",
-      "text": "MD5 checksums of the Zenodo record 10.5281/zenodo.5574585, cross-checks only: crowdspeech-dev-clean-gt.txt 1e3f2e61677e2f8047e0da89f7db72b0; crowdspeech-dev-other-gt.txt e61e89f0842f7979b46dec4f3741e4cf; crowdspeech-test-clean-gt.txt 11184e82f9ddbb6eeb47aca0c57638ac; crowdspeech-test-other-gt.txt 78bf9a414a73682648427f8b1ead1156; crowdspeech-train-clean-gt.txt 2d2316ebfe9b1d0f7971e4c697e507da. The Zenodo sizes equal the GitHub sizes. MD5 is not a SHA-256."
+      "text": "MD5 checksums of the Zenodo record 10.5281/zenodo.5574585, cross-checks only: crowdspeech-dev-clean-gt.txt 1e3f2e61677e2f8047e0da89f7db72b0; crowdspeech-dev-other-gt.txt e61e89f0842f7979b46dec4f3741e4cf; crowdspeech-test-clean-gt.txt 11184e82f9ddbb6eeb47aca0c57638ac; crowdspeech-test-other-gt.txt 78bf9a414a73682648427f8b1ead1156; crowdspeech-train-clean-gt.txt 2d2316ebfe9b1d0f7971e4c697e507da. The Zenodo sizes equal the GitHub sizes. MD5 is not a SHA-256. Confirmed against the captured bytes on 2026-11-25: the MD5 of each of the five captured files equals the value above."
     },
     {
       "acknowledged": null,
