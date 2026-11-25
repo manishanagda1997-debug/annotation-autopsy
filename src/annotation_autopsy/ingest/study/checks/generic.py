@@ -28,6 +28,7 @@ from annotation_autopsy.ingest.study.checks.context import StudyCheckContext, St
 from annotation_autopsy.ingest.study.docs import ScopeFile
 from annotation_autopsy.ingest.study.field_mapping import check_columns
 from annotation_autopsy.ingest.study.loader import DEFAULT_DELIMITERS, TABULAR_FORMATS
+from annotation_autopsy.ingest.study.parquet import read_parquet_header, read_parquet_records
 from annotation_autopsy.ingest.study.tables import SHARED_COLUMNS, read_shared_table, read_table
 from annotation_autopsy.ingest.study.tabular import read_header_line, read_headerless_records, read_json_records, read_records
 from annotation_autopsy.ingest.study.timing import (
@@ -209,6 +210,8 @@ def _count_source_rows(ctx: StudyCheckContext, file: ScopeFile) -> int:
             return sum(1 for _ in read_headerless_records(path, len(positions), delimiter))
         header = read_header_line(path, delimiter)
         return sum(1 for _ in read_records(path, header, delimiter))
+    if file.format == "parquet":  # same reader and header rule as the loader; the binary file is never decoded as text
+        return sum(1 for _ in read_parquet_records(path, read_parquet_header(path)))
     kind = "json" if file.format == "json" else "jsonl"
     return sum(1 for _ in read_json_records(path, kind, None))
 
