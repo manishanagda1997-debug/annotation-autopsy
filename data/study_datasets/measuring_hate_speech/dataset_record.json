@@ -4,7 +4,16 @@
     "description": "The card says the comments were annotated by 7,912 annotators and lists annotations_creators: crowdsourced. The abstract of arXiv:2009.10277v2 says the comments were annotated and labeled by 11,143 United States-based Amazon Mechanical Turk workers. The abstract of the ACL 2022 paper says the labels come from 11,143 annotators recruited from Amazon Mechanical Turk. The card and the two abstracts give different annotator counts, and the difference is not reconciled here. The card and the ACL abstract say the corpus has 6 annotator demographic groups and 40 subgroups. The annotator attribute columns sit in the same table as the ratings. No source read gives pay, qualification rules or the instructions the annotators saw.",
     "reported_count": null
   },
-  "author_figures": [],
+  "author_figures": [
+    {
+      "author_source": "Dataset card at commit 5468f6e118396646b02a2f691e771f6b6d9502ea (https://huggingface.co/datasets/ucberkeley-dlab/measuring-hate-speech/blob/5468f6e118396646b02a2f691e771f6b6d9502ea/README.md), front matter dataset_info: splits, train, num_examples 135556; the configs entry maps the train split to data/train-*.",
+      "definition_status": "checked",
+      "figure_id": "source_rows",
+      "unit": "rows of the train split, which is the one collected file data/train-00000-of-00001.parquet (one row per annotator rating of one comment)",
+      "value": 135556,
+      "version": "dataset card front matter at commit 5468f6e118396646b02a2f691e771f6b6d9502ea"
+    }
+  ],
   "author_split": null,
   "collection_period": {
     "author_source": null,

@@ -363,7 +363,9 @@ def test_published_counts_carry_unit_version_source_and_the_unchecked_mark(recor
     for count in counts:
         assert count.unit and count.version and count.author_source, count.figure_id
         assert count.definition_status == "definition_unchecked", count.figure_id
-    assert record.author_figures == []
+    (rows,) = record.author_figures
+    assert (rows.figure_id, rows.value, rows.definition_status) == ("source_rows", 135556, "checked")
+    assert "num_examples 135556" in rows.author_source and "5468f6e" in rows.version
     assert next(u for u in record.uncertainties if u.id == NAME_GAP).item == NAME_GAP
 
 
