@@ -219,8 +219,8 @@ def test_scope_excludes_the_card_and_the_git_settings_with_reasons(scope: ScopeD
     excluded = {f.path: f for f in scope.files if f.role == "exclude"}
     assert {"README.md", ".gitattributes"} <= set(excluded)
     assert all(f.reason and not f.licence_entries for f in excluded.values())
-    assert (scope.scope_version, scope.source_type) == ("scope-v1", "huggingface_dataset_repository")
-    assert scope.allowed_redirect_hosts == [] and scope.audio_policy is None
+    assert (scope.scope_version, scope.source_type) == ("scope-v2", "huggingface_dataset_repository")
+    assert scope.allowed_redirect_hosts == ["us.aws.cdn.hf.co"] and scope.audio_policy is None
 
 
 # ---------------------------------------------------------------- committed Field_Mapping
