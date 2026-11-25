@@ -1,0 +1,50 @@
+{
+  "allowed_redirect_hosts": [
+    "us.aws.cdn.hf.co"
+  ],
+  "approval": {
+    "approved_pin_sha256": "1e0de350d059c6e58d54317eb16aa4ea360032c36c63f4585cd25c2e54b5c342",
+    "approved_revision": "5468f6e118396646b02a2f691e771f6b6d9502ea",
+    "by": "Manisha Nagda",
+    "confirmed_query_urls": [],
+    "date": "2026-11-25"
+  },
+  "capture": {
+    "captured_at_utc": "2026-11-25T08:38:45Z",
+    "captured_by": "Manisha Nagda",
+    "tool_revision": "scripts/pin_study.py"
+  },
+  "entries": [
+    {
+      "identifiers": [
+        {
+          "type": "lfs_sha256",
+          "value": "0d65ce8cfb857f5db90e74ce295067bba7473fe12115715f9dd18d2a5f87e976"
+        },
+        {
+          "type": "xet_hash",
+          "value": "71cdb8d74e6eb4324497465834d8a49970194557cfe9cd60ea9852d9463db771"
+        },
+        {
+          "type": "git_blob_id",
+          "value": "7c9c2a32153c2adec0f85378ec4d7a34a0f9ca4b"
+        }
+      ],
+      "path": "data/train-00000-of-00001.parquet",
+      "revision": "5468f6e118396646b02a2f691e771f6b6d9502ea",
+      "sha256": "0d65ce8cfb857f5db90e74ce295067bba7473fe12115715f9dd18d2a5f87e976",
+      "sha256_label": "lfs_sha256",
+      "size": 20097387,
+      "unclassified": [],
+      "url": "https://huggingface.co/datasets/ucberkeley-dlab/measuring-hate-speech/resolve/5468f6e118396646b02a2f691e771f6b6d9502ea/data/train-00000-of-00001.parquet",
+      "url_check": "no_query"
+    }
+  ],
+  "manifest_format": null,
+  "pin_version": "measuring_hate_speech-v1",
+  "revision": "5468f6e118396646b02a2f691e771f6b6d9502ea",
+  "revision_kind": "commit",
+  "revision_note": null,
+  "scope_version": "scope-v2",
+  "status": "approved"
+}
