@@ -11,9 +11,7 @@
     "allocation": "equal",
     "development_splits": [],
     "eligible_rule": {
-      "require_fields": [
-        "text"
-      ]
+      "require_fields": []
     },
     "sample_size": 300,
     "seed": 20261125,
