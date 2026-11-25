@@ -374,7 +374,7 @@
       "acknowledged": null,
       "id": "observed-profile",
       "item": "source_rows",
-      "text": "These are counts observed in the pinned file data/train-00000-of-00001.parquet, not figures of the authors. The file holds 143 columns, 135,556 rows, 39,565 distinct comment IDs and 7,912 distinct annotator IDs. No column holds NaN. No pair of comment ID and annotator ID repeats. Native Parquet nulls occur only in annotator_educ (17), annotator_income (103), annotator_ideology (27) and annotator_age (105). The rows, comments and annotators match the dataset card. The profile prints counts only."
+      "text": "These are counts observed in the pinned file data/train-00000-of-00001.parquet, not figures of the authors. The file holds 143 columns, 135,556 rows, 39,565 distinct comment IDs and 7,912 distinct annotator IDs. No column holds NaN. No pair of comment ID and annotator ID repeats. Native Parquet nulls occur only in annotator_educ (17), annotator_income (103), annotator_ideology (27) and annotator_age (105). The rows, comments and annotators match the dataset card. Ratings per annotator range from 6 to 26. Ratings per comment: 10,077 comments have one, 12,136 two, 11,362 three, 5,709 four and 211 five or six. 70 comments have between 243 and 815 ratings each. This is an observed distribution: the group may be a shared reference set, and no source read says how these comments are chosen. The profile prints counts only."
     },
     {
       "acknowledged": null,

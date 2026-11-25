@@ -595,7 +595,11 @@ def test_count_gap_is_not_verifiable_when_a_required_value_or_the_table_is_missi
 
 
 def test_the_full_catalogue_has_no_failure_on_the_fixture(loaded: Loaded, tmp_path: Path) -> None:
-    results = run_catalogue(build_full_catalogue(mx.DATASET_ID), _context(loaded))
+    # The committed source_rows figure (135,556) describes the real file, so the fixture run uses the fixture's own row count.
+    committed = read_document(RECORD_PATH, DatasetRecord)
+    fixture_rows = [f.model_copy(update={"value": 6}) for f in committed.author_figures]
+    record = committed.model_copy(update={"author_figures": fixture_rows})
+    results = run_catalogue(build_full_catalogue(mx.DATASET_ID), _context(loaded, record=record))
     assert {r.name: r.details for r in results if r.status == "fail"} == {}
     assert next(r for r in results if r.name == NAME_GAP).status == "not_verifiable"
     json_path, md_path = tmp_path / "report.json", tmp_path / "report.md"

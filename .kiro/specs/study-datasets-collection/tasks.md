@@ -1487,7 +1487,7 @@ Tasks in one wave are independent. The same lists are in the Task Dependency Gra
     - Gates: none
     - Approval: APPROVAL REQUIRED: commit of the Evidence_Summary files; where: after a clean full pass. The count-gap check stays `not_verifiable` until the owner records that units and versions were checked.
     - _Requirements: 10.7, 10.12 to 10.15, 10.19_
-  - [ ] 19.8 MHS S8: plan parameters approval
+  - [x] 19.8 MHS S8: plan parameters approval
     - Depends on: 19.6
     - Gates: G13 (this task clears it)
     - Approval: APPROVAL REQUIRED: sampling and split plan parameters; where: before plan files are committed

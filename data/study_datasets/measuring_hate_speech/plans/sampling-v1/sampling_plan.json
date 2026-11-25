@@ -1,0 +1,36 @@
+{
+  "dataset_id": "measuring_hate_speech",
+  "final_comparison_sample": {
+    "enabled": false,
+    "final_splits": []
+  },
+  "method": "sha256-order-v1",
+  "plan_kind": "sampling",
+  "plan_version": "sampling-v1",
+  "task_sample": {
+    "allocation": "equal",
+    "development_splits": [],
+    "eligible_rule": {
+      "require_fields": [
+        "text"
+      ]
+    },
+    "sample_size": 300,
+    "seed": 20261125,
+    "strata_fields": []
+  },
+  "volume_group_rule": {
+    "kind": "terciles",
+    "low_max": null,
+    "medium_max": null,
+    "tie_rule": "boundary_value_to_lower_group"
+  },
+  "worker_sample": {
+    "per_group": {
+      "high": 20,
+      "low": 20,
+      "medium": 20
+    },
+    "seed": 20261125
+  }
+}
