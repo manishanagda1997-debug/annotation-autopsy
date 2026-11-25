@@ -1,0 +1,380 @@
+{
+  "annotators": {
+    "author_source": "Hugging Face card ucberkeley-dlab/measuring-hate-speech at commit 5468f6e118396646b02a2f691e771f6b6d9502ea (README.md, metadata annotations_creators and the section Dataset card for Measuring Hate Speech); abstract of arXiv:2009.10277v2; abstract of Sachdeva et al., NLPerspectives 2022 (https://aclanthology.org/2022.nlperspectives-1.11/).",
+    "description": "The card says the comments were annotated by 7,912 annotators and lists annotations_creators: crowdsourced. The abstract of arXiv:2009.10277v2 says the comments were annotated and labeled by 11,143 United States-based Amazon Mechanical Turk workers. The abstract of the ACL 2022 paper says the labels come from 11,143 annotators recruited from Amazon Mechanical Turk. The card and the two abstracts give different annotator counts, and the difference is not reconciled here. The card and the ACL abstract say the corpus has 6 annotator demographic groups and 40 subgroups. The annotator attribute columns sit in the same table as the ratings. No source read gives pay, qualification rules or the instructions the annotators saw.",
+    "reported_count": null
+  },
+  "author_figures": [],
+  "author_split": null,
+  "collection_period": {
+    "author_source": null,
+    "value": null
+  },
+  "counts": [
+    {
+      "author_source": "Hugging Face card at commit 5468f6e118396646b02a2f691e771f6b6d9502ea, section Dataset card for Measuring Hate Speech: consisting of 39,565 comments annotated by 7,912 annotators, for 135,556 combined rows.",
+      "definition_status": "definition_unchecked",
+      "figure_id": "mhs_card_comments",
+      "unit": "comments, as worded by the card (the card does not say whether this counts unique comment IDs)",
+      "value": 39565,
+      "version": "Card text, the same sentence at commit c65a95699c29e1374686b4bfe041dd3d31e89a24 (2022-11-15) and at commit 5468f6e118396646b02a2f691e771f6b6d9502ea (2025-12-28)"
+    },
+    {
+      "author_source": "Hugging Face card at commit 5468f6e118396646b02a2f691e771f6b6d9502ea, section Dataset card for Measuring Hate Speech: consisting of 39,565 comments annotated by 7,912 annotators, for 135,556 combined rows.",
+      "definition_status": "definition_unchecked",
+      "figure_id": "mhs_card_annotators",
+      "unit": "annotators, as worded by the card (the card does not say whether this counts unique annotator IDs)",
+      "value": 7912,
+      "version": "Card text, the same sentence at commit c65a95699c29e1374686b4bfe041dd3d31e89a24 (2022-11-15) and at commit 5468f6e118396646b02a2f691e771f6b6d9502ea (2025-12-28)"
+    },
+    {
+      "author_source": "Hugging Face card at commit 5468f6e118396646b02a2f691e771f6b6d9502ea, section Dataset card for Measuring Hate Speech: consisting of 39,565 comments annotated by 7,912 annotators, for 135,556 combined rows.",
+      "definition_status": "definition_unchecked",
+      "figure_id": "mhs_card_rows",
+      "unit": "combined rows, as worded by the card (the card does not define a row and names no file)",
+      "value": 135556,
+      "version": "Card text, the same sentence at commit c65a95699c29e1374686b4bfe041dd3d31e89a24 (2022-11-15) and at commit 5468f6e118396646b02a2f691e771f6b6d9502ea (2025-12-28)"
+    },
+    {
+      "author_source": "Hugging Face card at commit 5468f6e118396646b02a2f691e771f6b6d9502ea, metadata dataset_info, splits, name train: num_examples 135556. The configs entry maps the train split to data_files path data/train-*.",
+      "definition_status": "definition_unchecked",
+      "figure_id": "mhs_card_dataset_info_rows",
+      "unit": "examples of the train split in the dataset_info block (num_examples); the configs entry points at data/train-*, which matches data/train-00000-of-00001.parquet",
+      "value": 135556,
+      "version": "Card metadata at commit 5468f6e118396646b02a2f691e771f6b6d9502ea only. The card at commit c65a95699c29e1374686b4bfe041dd3d31e89a24 has no dataset_info block"
+    },
+    {
+      "author_source": "Hugging Face card at commit 5468f6e118396646b02a2f691e771f6b6d9502ea, introduction: includes 8 target identity groups (race/ethnicity, religion, national origin/citizenship, gender, sexual orientation, age, disability, political ideology) and 42 target identity subgroups. The ACL 2022 abstract says 8 groups, 42 subgroups.",
+      "definition_status": "definition_unchecked",
+      "figure_id": "mhs_card_target_groups",
+      "unit": "target identity groups, as worded by the card",
+      "value": 8,
+      "version": "Card text at commit 5468f6e118396646b02a2f691e771f6b6d9502ea (the same sentence is in the card at commit c65a95699c29e1374686b4bfe041dd3d31e89a24)"
+    },
+    {
+      "author_source": "Hugging Face card at commit 5468f6e118396646b02a2f691e771f6b6d9502ea, introduction: includes 8 target identity groups and 42 target identity subgroups. The ACL 2022 abstract says 8 groups, 42 subgroups.",
+      "definition_status": "definition_unchecked",
+      "figure_id": "mhs_card_target_subgroups",
+      "unit": "target identity subgroups, as worded by the card (the card's column list holds more target_ subgroup columns than this number; see the uncertainty subgroup-counts)",
+      "value": 42,
+      "version": "Card text at commit 5468f6e118396646b02a2f691e771f6b6d9502ea (the same sentence is in the card at commit c65a95699c29e1374686b4bfe041dd3d31e89a24)"
+    },
+    {
+      "author_source": "Hugging Face card at commit 5468f6e118396646b02a2f691e771f6b6d9502ea, introduction: as well as 6 annotator demographics and 40 subgroups. The ACL 2022 abstract says annotator demographics (6 groups, 40 subgroups).",
+      "definition_status": "definition_unchecked",
+      "figure_id": "mhs_card_annotator_demographics",
+      "unit": "annotator demographics, as worded by the card",
+      "value": 6,
+      "version": "Card text at commit 5468f6e118396646b02a2f691e771f6b6d9502ea (the same sentence is in the card at commit c65a95699c29e1374686b4bfe041dd3d31e89a24)"
+    },
+    {
+      "author_source": "Hugging Face card at commit 5468f6e118396646b02a2f691e771f6b6d9502ea, introduction: as well as 6 annotator demographics and 40 subgroups. The ACL 2022 abstract says annotator demographics (6 groups, 40 subgroups).",
+      "definition_status": "definition_unchecked",
+      "figure_id": "mhs_card_annotator_subgroups",
+      "unit": "annotator demographic subgroups, as worded by the card (the card's column list holds more annotator_ indicator columns than this number; see the uncertainty subgroup-counts)",
+      "value": 40,
+      "version": "Card text at commit 5468f6e118396646b02a2f691e771f6b6d9502ea (the same sentence is in the card at commit c65a95699c29e1374686b4bfe041dd3d31e89a24)"
+    },
+    {
+      "author_source": "Hugging Face card at commit 5468f6e118396646b02a2f691e771f6b6d9502ea, introduction: the 10 constituent ordinal labels (sentiment, (dis)respect, insult, humiliation, inferior status, violence, dehumanization, genocide, attack/defense, hate speech benchmark). The ACL 2022 abstract says each observation includes 10 ordinal labels.",
+      "definition_status": "definition_unchecked",
+      "figure_id": "mhs_card_ordinal_labels",
+      "unit": "constituent ordinal labels, as worded by the card",
+      "value": 10,
+      "version": "Card text at commit 5468f6e118396646b02a2f691e771f6b6d9502ea (the same sentence is in the card at commit c65a95699c29e1374686b4bfe041dd3d31e89a24)"
+    },
+    {
+      "author_source": "Project site https://hatespeech.berkeley.edu/, section Datasets and Models: The Measuring Hate Speech dataset contains nearly 50,000 annotations, with over 10,000 unique social media comments (from YouTube, Reddit, and Twitter).",
+      "definition_status": "definition_unchecked",
+      "figure_id": "mhs_site_annotations",
+      "unit": "annotations, as worded by the project site ('nearly 50,000', so 50000 is the nearest round figure and an approximation; the site does not define an annotation)",
+      "value": 50000,
+      "version": "Project site home page as read on 2026-11-25. The page states no date and no dataset version"
+    },
+    {
+      "author_source": "Project site https://hatespeech.berkeley.edu/, section Datasets and Models: The Measuring Hate Speech dataset contains nearly 50,000 annotations, with over 10,000 unique social media comments (from YouTube, Reddit, and Twitter).",
+      "definition_status": "definition_unchecked",
+      "figure_id": "mhs_site_comments",
+      "unit": "unique social media comments, as worded by the project site ('over 10,000', so 10000 is a lower bound)",
+      "value": 10000,
+      "version": "Project site home page as read on 2026-11-25. The page states no date and no dataset version"
+    },
+    {
+      "author_source": "Abstract of arXiv:2009.10277v2: a new, open source dataset of 50,070 social media comments sourced from YouTube, Twitter, and Reddit, annotated and labeled by 11,143 United States-based Amazon Mechanical Turk workers.",
+      "definition_status": "definition_unchecked",
+      "figure_id": "mhs_arxiv_comments",
+      "unit": "social media comments, as worded by the abstract",
+      "value": 50070,
+      "version": "arXiv:2009.10277v2, abstract page showing v1 submitted 2020-09-22 and v2 submitted 2026-06-08; the abstract of v1 was not read"
+    },
+    {
+      "author_source": "Abstract of arXiv:2009.10277v2: a new, open source dataset of 50,070 social media comments sourced from YouTube, Twitter, and Reddit, annotated and labeled by 11,143 United States-based Amazon Mechanical Turk workers.",
+      "definition_status": "definition_unchecked",
+      "figure_id": "mhs_arxiv_annotators",
+      "unit": "United States-based Amazon Mechanical Turk workers, as worded by the abstract",
+      "value": 11143,
+      "version": "arXiv:2009.10277v2, abstract page showing v1 submitted 2020-09-22 and v2 submitted 2026-06-08; the abstract of v1 was not read"
+    },
+    {
+      "author_source": "Abstract of Sachdeva et al., NLPerspectives 2022 (https://aclanthology.org/2022.nlperspectives-1.11/): It consists of 50,070 social media comments spanning YouTube, Reddit, and Twitter, labeled by 11,143 annotators recruited from Amazon Mechanical Turk.",
+      "definition_status": "definition_unchecked",
+      "figure_id": "mhs_acl_comments",
+      "unit": "social media comments, as worded by the abstract",
+      "value": 50070,
+      "version": "Proceedings of the 1st Workshop on Perspectivist Approaches to NLP at LREC 2022, pages 83-94, abstract as read on 2026-11-25"
+    },
+    {
+      "author_source": "Abstract of Sachdeva et al., NLPerspectives 2022 (https://aclanthology.org/2022.nlperspectives-1.11/): It consists of 50,070 social media comments spanning YouTube, Reddit, and Twitter, labeled by 11,143 annotators recruited from Amazon Mechanical Turk.",
+      "definition_status": "definition_unchecked",
+      "figure_id": "mhs_acl_annotators",
+      "unit": "annotators recruited from Amazon Mechanical Turk, as worded by the abstract",
+      "value": 11143,
+      "version": "Proceedings of the 1st Workshop on Perspectivist Approaches to NLP at LREC 2022, pages 83-94, abstract as read on 2026-11-25"
+    }
+  ],
+  "dataset_id": "measuring_hate_speech",
+  "gold_definition": null,
+  "human_reasons": {
+    "author_source": "Hugging Face card at commit 5468f6e118396646b02a2f691e771f6b6d9502ea: the dataset_info block lists every column of the data/train file and holds no reason or comment column, and the section Key dataset columns names none. The card, the project site and the two abstracts describe the annotation as ordinal survey items and target and demographic information, and none of them says whether annotators could write a reason. The full papers were not read.",
+    "state": "unconfirmed"
+  },
+  "instructions": {
+    "author_source": null,
+    "kind": "reconstructed",
+    "location": null,
+    "sources": [
+      {
+        "parts_taken": "The list of the 10 ordinal labels, the 8 target identity groups and 42 subgroups, the 6 annotator demographics and 40 subgroups, the description of text as lightly processed text of a social media post, and the description of each ordinal label as combined into the continuous score.",
+        "source": "Hugging Face card ucberkeley-dlab/measuring-hate-speech, README.md at commit 5468f6e118396646b02a2f691e771f6b6d9502ea"
+      },
+      {
+        "parts_taken": "The statement that the annotations contain responses to 10 survey items that span the hate speech construct, information about the targets of the speech and annotator demographics, and that the comments come from YouTube, Reddit and Twitter.",
+        "source": "Project site https://hatespeech.berkeley.edu/ (home page as read on 2026-11-25)"
+      },
+      {
+        "parts_taken": "The abstract: the 10 ordinal labels, the 3-valued hate speech benchmark label, and the design that assigned comments to multiple annotators.",
+        "source": "Sachdeva et al., The Measuring Hate Speech Corpus, NLPerspectives 2022, https://aclanthology.org/2022.nlperspectives-1.11/"
+      },
+      {
+        "parts_taken": "The abstract: the 10 ordinal labels, the faceted Rasch item response theory scaling and the annotator recruitment on Amazon Mechanical Turk.",
+        "source": "arXiv:2009.10277v2, https://arxiv.org/abs/2009.10277"
+      }
+    ],
+    "summary": "The original annotator instructions are not in the sources read, so this summary is reconstructed from the card, the project site and the two abstracts. Annotators answered 10 ordinal survey items about each social media comment. The items span the hate speech construct: sentiment, (dis)respect, insult, humiliation, inferior status, violence, dehumanization, genocide, attack/defense and a hate speech benchmark label, which the ACL abstract calls 3-valued. The project site says the annotations hold responses to these items, information about the targets of the speech, and annotator demographics. The release holds target identity flags for 8 groups and 42 subgroups, as the card states. The wording of the items, the answer scales, the definitions shown to the annotators and any examples are not known."
+  },
+  "licence_entries": [
+    {
+      "attribution": null,
+      "checked_on": null,
+      "covers": [
+        "data/train-00000-of-00001.parquet"
+      ],
+      "entry_id": "mhs-hf-repository",
+      "licence_id": "CC-BY-4.0",
+      "permits_redistribution": null,
+      "recorded_by": null,
+      "recorded_on": null,
+      "source_url": "https://huggingface.co/datasets/ucberkeley-dlab/measuring-hate-speech/blob/5468f6e118396646b02a2f691e771f6b6d9502ea/README.md",
+      "status": "unconfirmed"
+    }
+  ],
+  "missing_reasons": [
+    {
+      "author_source": "Hugging Face card at commit 5468f6e118396646b02a2f691e771f6b6d9502ea, metadata dataset_info features (complete column list of data/train).",
+      "field": "task_type",
+      "reason": "The column list holds no task-type column. Every row is one record of a comment with an annotator ID. The platform column is comment context and is kept in the linked table comment."
+    },
+    {
+      "author_source": "Hugging Face card at commit 5468f6e118396646b02a2f691e771f6b6d9502ea; the instructions location is recorded in this Dataset_Record.",
+      "field": "instructions_ref",
+      "reason": "No column refers to the instructions, and no location of the original instructions is known, so there is nothing to reference."
+    },
+    {
+      "author_source": "Hugging Face card at commit 5468f6e118396646b02a2f691e771f6b6d9502ea, metadata dataset_info features.",
+      "field": "human_response",
+      "reason": "The human answers are the 10 ordinal columns and the target_ indicator columns, kept in the linked tables ordinal_labels and target_labels. The column list holds no other human answer field."
+    },
+    {
+      "author_source": "Hugging Face card at commit 5468f6e118396646b02a2f691e771f6b6d9502ea, metadata dataset_info features.",
+      "field": "label_type",
+      "reason": "The column list holds no label-type column. The labels are ordinal columns and binary target indicator columns."
+    },
+    {
+      "author_source": "Hugging Face card at commit 5468f6e118396646b02a2f691e771f6b6d9502ea, section Key dataset columns: each ordinal label is combined into the continuous score.",
+      "field": "label_value",
+      "reason": "A row holds 10 ordinal labels and many target indicator columns and has no single answer column. All of them are kept in linked tables. The hate_speech_score column is calculated by the authors from the labels and is never used as the label value."
+    },
+    {
+      "author_source": "Hugging Face card at commit 5468f6e118396646b02a2f691e771f6b6d9502ea, metadata dataset_info features (see human_reasons).",
+      "field": "reason",
+      "reason": "The column list holds no reason or comment column, so the released table holds no human reasons."
+    },
+    {
+      "author_source": "Hugging Face card at commit 5468f6e118396646b02a2f691e771f6b6d9502ea, metadata dataset_info features (complete column list); see the uncertainty no-annotation-time.",
+      "field": "timing_value",
+      "reason": "No column of the list is documented as an annotation time or duration."
+    },
+    {
+      "author_source": "Hugging Face card at commit 5468f6e118396646b02a2f691e771f6b6d9502ea, metadata dataset_info features; see timing_value.",
+      "field": "timing_unit",
+      "reason": "There is no timing value, so there is no unit."
+    },
+    {
+      "author_source": "Hugging Face card at commit 5468f6e118396646b02a2f691e771f6b6d9502ea, metadata dataset_info features; see timing_value.",
+      "field": "timing_meaning",
+      "reason": "There is no timing value, so there is no meaning to record."
+    }
+  ],
+  "release_date": {
+    "source": "2025-12-28 is the date on which the collected file data/train-00000-of-00001.parquet was uploaded to the repository, in commit 5468f6e118396646b02a2f691e771f6b6d9502ea titled Upload dataset (commit list of ucberkeley-dlab/measuring-hate-speech, read on 2026-11-25). No source read announces a separate release on that date. Data first appeared in the repository in 2022: the commit list shows a Parquet file uploaded at the repository root on 2022-01-20. No source read says how that file relates to the collected file.",
+    "value": "2025-12-28"
+  },
+  "released_subset": null,
+  "required_output_labels": [
+    "ratings as marked by individual annotators, not verified ground truth",
+    "hate_speech_score and the fit statistics are model outputs calculated by the authors, not annotator answers",
+    "annotator_ columns are research-only and never product input"
+  ],
+  "revision": "5468f6e118396646b02a2f691e771f6b6d9502ea",
+  "revision_note": "Revision kind: commit. The Revision is the full Hugging Face commit hash that was the head of the main branch of ucberkeley-dlab/measuring-hate-speech when the sources were read on 2026-11-25 (commit date 2025-12-28T05:04:27Z, title Upload dataset). Both Parquet files of the repository are present at this commit. The Scope_Decision records which one is collected. Hugging Face publishes an LFS SHA-256 for each of them, listed in the uncertainties file-identifiers-root and file-identifiers-train.",
+  "screenshots": null,
+  "strata_forbidden": [],
+  "timing": [],
+  "uncertainties": [
+    {
+      "acknowledged": null,
+      "id": "file-choice",
+      "item": "files",
+      "text": "The repository holds two Parquet files. measuring-hate-speech.parquet at the repository root was last changed in commit 6af514edf250926f59c8ec00af96cdbffd3602a6, titled Remove slur tagging, on 2022-01-20. data/train-00000-of-00001.parquet was added in commit 5468f6e118396646b02a2f691e771f6b6d9502ea, titled Upload dataset, on 2025-12-28. The two files differ in size, and no source read says what differs in their content. The card's dataset_info (columns, example count, sizes) describes the train split at data/train-*. No source read lists the columns or rows of the root file. The Scope_Decision collects data/train-00000-of-00001.parquet and excludes measuring-hate-speech.parquet, because the published schema, row count and size describe only the collected file. The card's published row count for the collected file is 135,556, and the load step checks it against the file. No statement here says that the two files hold the same data or that either is more accurate."
+    },
+    {
+      "acknowledged": null,
+      "id": "file-identifiers-root",
+      "item": "revision",
+      "text": "measuring-hate-speech.parquet, read from the Hugging Face file listing (API tree and model information with blobs) on 2026-11-25 without downloading the file. Size 14123673 bytes. Git blob ID 7a959c185829d151ccbcd5447c1a69f05b3d770a. Git LFS SHA-256 6819525ce61bc24344df9fc3f7bf48270b31038273cc27c67fc225b51433b0e1 (LFS pointer size 133 bytes). Xet hash 4a270becd5a503b8c97f718cad4c786ea73951af12b916284d90d3de298512ec. The LFS SHA-256 is a content SHA-256 published by the host. The Git blob ID is the hash of the LFS pointer and the Xet hash is a host storage identifier, so neither is a SHA-256 of the file."
+    },
+    {
+      "acknowledged": null,
+      "id": "file-identifiers-train",
+      "item": "revision",
+      "text": "data/train-00000-of-00001.parquet, read from the Hugging Face file listing (API tree and model information with blobs) on 2026-11-25 without downloading the file. Size 20097387 bytes, equal to download_size 20097387 in the dataset_info block of the card. Git blob ID 7c9c2a32153c2adec0f85378ec4d7a34a0f9ca4b. Git LFS SHA-256 0d65ce8cfb857f5db90e74ce295067bba7473fe12115715f9dd18d2a5f87e976 (LFS pointer size 133 bytes). Xet hash 71cdb8d74e6eb4324497465834d8a49970194557cfe9cd60ea9852d9463db771. The LFS SHA-256 is a content SHA-256 published by the host. The Git blob ID is the hash of the LFS pointer and the Xet hash is a host storage identifier, so neither is a SHA-256 of the file."
+    },
+    {
+      "acknowledged": null,
+      "id": "licence-statements",
+      "item": "licence_entries",
+      "text": "The metadata of the card states license cc-by-4.0 at commit c65a95699c29e1374686b4bfe041dd3d31e89a24 and at commit 5468f6e118396646b02a2f691e771f6b6d9502ea, and the Hugging Face model information carries the tag license:cc-by-4.0. A commit titled Fix license metadata (#1) is dated 2022-07-01. The card text has no licence section and no attribution wording. The repository listing holds .gitattributes, README.md and the two Parquet files and no LICENSE or NOTICE file. The metadata statement does not name the files it covers. The comments come from YouTube, Reddit and Twitter, and no source read addresses the rights of the original comment authors or the platform terms. The entry stays unconfirmed and its dates and attribution are empty."
+    },
+    {
+      "acknowledged": null,
+      "id": "mhs.count_gap",
+      "item": "mhs.count_gap",
+      "text": "The published counts differ. The card says 135,556 combined rows (39,565 comments, 7,912 annotators) and its dataset_info block says 135556 examples. The project site says nearly 50,000 annotations and over 10,000 unique comments. The two papers say 50,070 comments and 11,143 annotators. Each source describes its own unit and refers to its own dataset version, and none of the definitions was checked against the data. The check mhs.count_gap lists every published value with its unit, its version and the observed value. It does not call the gap an error and does not choose one value."
+    },
+    {
+      "acknowledged": null,
+      "id": "annotator-count-differs",
+      "item": "annotators",
+      "text": "The card says 7,912 annotators. The abstract of arXiv:2009.10277v2 and the abstract of the ACL 2022 paper say 11,143. No source read says whether the card counts the annotators of the released rows only. The annotators reported_count stays empty."
+    },
+    {
+      "acknowledged": null,
+      "id": "comment-count-differs",
+      "item": "source_rows",
+      "text": "The card says 39,565 comments, the two papers say 50,070 comments, and the project site says over 10,000 unique comments. Whether the card describes a subset of the corpus of the papers is not stated in the sources read."
+    },
+    {
+      "acknowledged": null,
+      "id": "paper-title-and-version",
+      "item": "annotators",
+      "text": "The card cites Kennedy et al. (2020) under the title Constructing interval variables via faceted Rasch measurement and multitask deep learning: a hate speech application. The arXiv page of arXiv:2009.10277 now shows the title Measuring a hate speech spectrum with faceted Rasch item response theory and perspective-aware, explainable-by-design deep learning, with v1 submitted 2020-09-22 and v2 submitted 2026-06-08. The counts of the abstract are read from this page, which is version v2. The abstract of v1 was not read."
+    },
+    {
+      "acknowledged": null,
+      "id": "annotator-id-meaning",
+      "item": "worker_id_basis",
+      "text": "The card describes annotator_id as a unique ID for each annotator and gives dtype int32. No source read says whether it is a platform worker ID or an ID assigned by the authors, whether it is pseudonymous, or whether one annotator has the same ID everywhere in the release. The ID is classified unknown, so the hash-only route applies. The number of distinct IDs is read from the file at the load step."
+    },
+    {
+      "acknowledged": null,
+      "id": "row-grain",
+      "item": "shared_table",
+      "text": "The card says 39,565 comments annotated by 7,912 annotators, for 135,556 combined rows, and lists comment_id and annotator_id as columns together with the 10 ordinal labels. It does not state that one row is one annotator's rating of one comment. The mapping reads each row that way and uses the generic Key_Only_Shared_Rows opt-in for the group main, with annotator_id as the worker ID and comment_id as the task ID. The pair of comment ID and annotator ID is not assumed to be unique and is not the row ID. No ordinal label is used as the label value. The number of repeated pairs is read from the data at the load step."
+    },
+    {
+      "acknowledged": null,
+      "id": "annotator-columns-scope",
+      "item": "field_mapping",
+      "text": "Every column whose name starts with annotator_ is research-only, except annotator_id, which is the worker ID. This includes annotator_severity, annotator_infitms and annotator_outfitms, which are model scores of the annotator and not demographic attributes. The card describes annotator_severity as the annotator's estimated survey interpretation bias. The research-only class keeps all of them out of every shared and linked table, every sample and every report."
+    },
+    {
+      "acknowledged": null,
+      "id": "derived-columns",
+      "item": "field_mapping",
+      "text": "The card describes hate_speech_score as a continuous measure that incorporates an IRT adjustment, and annotator_severity as an estimated bias. It gives no description of infitms, outfitms, std_err, annotator_infitms, annotator_outfitms and hypothesis. The mapping marks all eight columns as derived because their names and the IRT description suggest scaling outputs, which is not confirmed by a source. A derived column never enters the label value or a Model_Input."
+    },
+    {
+      "acknowledged": null,
+      "id": "target-columns-meaning",
+      "item": "field_mapping",
+      "text": "The card lists the target_ columns as bool without a description. The project site says the annotations hold information about the targets of the speech. Whether a target_ column is an annotator's own answer on each row or a comment-level label repeated on each row is not stated. The mapping keeps all of them as labels in the linked table target_labels and does not mark them derived."
+    },
+    {
+      "acknowledged": null,
+      "id": "target-group-values",
+      "item": "field_mapping",
+      "text": "No source read states how the group-level target_ values (target_race, target_religion, target_origin, target_gender, target_sexuality, target_age, target_disability and target_politics) were produced, for example whether they come from the subgroup columns. The mapping keeps derived false for them, because derived means calculated by the authors from other responses and no source says the authors calculated them."
+    },
+    {
+      "acknowledged": null,
+      "id": "subgroup-counts",
+      "item": "mhs_card_target_subgroups",
+      "text": "The card says 42 target identity subgroups and 40 annotator demographic subgroups. Its column list holds 57 target_ subgroup columns and 8 group-level target_ columns, and 50 annotator_ indicator columns that are not strings, ages or scores. The card does not say what its subgroup count includes, so the numbers are not compared with the column counts."
+    },
+    {
+      "acknowledged": null,
+      "id": "column-list-source",
+      "item": "column_list",
+      "text": "The Field_Mapping lists the 143 columns of the dataset_info block of the card at commit 5468f6e118396646b02a2f691e771f6b6d9502ea, which describes data/train. No header of a data file was read. The real header of the collected file is compared with the mapping at the load step, and a difference stops the load. The names annotator_income_<10k, annotator_income_10k-50k, annotator_income_50k-100k, annotator_income_100k-200k and annotator_income_>200k hold characters that need an internal name without them, and annotator_ideology_extremeley_conservative and annotator_ideology_extremeley_liberal keep the spelling of the card."
+    },
+    {
+      "acknowledged": null,
+      "id": "platform-codes",
+      "item": "platform",
+      "text": "The card gives platform as int8 and does not define its codes. The project site and the abstracts name YouTube, Reddit and Twitter as the sources of the comments. No mapping from a code to a platform is recorded. The column is kept as the exact text in the linked table comment."
+    },
+    {
+      "acknowledged": null,
+      "id": "no-annotation-time",
+      "item": "timing",
+      "text": "No column of the complete column list is documented as an annotation time, duration or submission time. Nothing is loaded as a timing value."
+    },
+    {
+      "acknowledged": null,
+      "id": "missing-codes",
+      "item": "missing_codes",
+      "text": "The sources read document no missing code for any column. A null in the Parquet file is a Missing_Value because the source has no value, and every other cell text is kept unchanged. Whether the float columns hold NaN values and whether the string annotator_ columns hold a text such as a prefer-not-to-say answer is read from the data at the load step and is not assumed here."
+    },
+    {
+      "acknowledged": null,
+      "id": "annotator-visible-context",
+      "item": "annotator_visible_context",
+      "text": "The card describes text as lightly processed text of a social media post. The sources read do not say what the annotators saw, such as the interface, the thread around a comment, an image or a link. Any Model_Input is a text input built from the released fields only and is not a reproduction of what the annotators saw."
+    },
+    {
+      "acknowledged": null,
+      "id": "sources-not-read",
+      "item": "instructions",
+      "text": "Not read for this record: the full text of the two papers, the GitHub code of the authors, any datasheet, the abstract of arXiv:2009.10277v1, the card at revisions other than commit c65a95699c29e1374686b4bfe041dd3d31e89a24 and commit 5468f6e118396646b02a2f691e771f6b6d9502ea, and the content and header of both Parquet files."
+    }
+  ],
+  "worker_id_basis": {
+    "author_source": "Hugging Face card at commit 5468f6e118396646b02a2f691e771f6b6d9502ea, section Key dataset columns: annotator_id - unique ID for each annotator.",
+    "committed_route_justification": null,
+    "id_classification": "unknown",
+    "licence_entry": "mhs-hf-repository",
+    "location": "README.md, section Key dataset columns; metadata dataset_info features (annotator_id, dtype int32)",
+    "owner_approval": null,
+    "route": "hash_only"
+  }
+}

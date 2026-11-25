@@ -1448,7 +1448,7 @@ Tasks in one wave are independent. The same lists are in the Task Dependency Gra
   - Depends on: 10, 11.2 (for 19.6 only)
   - Gates: G1, G2, G5, G6, G11, G13 (Measuring Hate Speech only); G4 (committed-route branch only)
   - Approval: APPROVAL REQUIRED: see 19.1, 19.2, 19.4, 19.8, 19.12 and the network steps
-  - [ ] 19.1 MHS S1: documents, fixture, catalogue
+  - [x] 19.1 MHS S1: documents, fixture, catalogue
     - Depends on: 10
     - Gates: G1 (blocks start of the file entry), G11 (blocks completion)
     - Approval: APPROVAL REQUIRED: choice of the Parquet file (2022 root file or the December 2025 `data/train` file); network yes for reading the dataset card; documented missing codes (G11); where: before the Scope_Decision file entry is written
