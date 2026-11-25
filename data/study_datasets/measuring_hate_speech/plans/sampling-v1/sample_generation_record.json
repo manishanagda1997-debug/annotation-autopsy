@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "dataset_id": "measuring_hate_speech",
+  "plan_version": "sampling-v1",
+  "plan_sha256": "742acfdaec0420d75f0bfbaa514ff10786b74fb054fe7f0c7af7a88d6c2b57b5",
+  "generation_base_revision": "10ead961a390a8b74cef33fb77f05274a06f9b87",
+  "generated_at_utc": "2026-11-25T15:39:17Z",
+  "entries": [
+    {
+      "file": "task_sample.json",
+      "sha256": "c57a0315422e8edde39dd6c14b0bee2caa55375c0ab9d800c7c5f456158b3073",
+      "seed": 20261125
+    }
+  ]
+}

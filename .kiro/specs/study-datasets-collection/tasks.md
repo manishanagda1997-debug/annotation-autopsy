@@ -1492,17 +1492,17 @@ Tasks in one wave are independent. The same lists are in the Task Dependency Gra
     - Gates: G13 (this task clears it)
     - Approval: APPROVAL REQUIRED: sampling and split plan parameters; where: before plan files are committed
     - _Requirements: 11.1, 12.1, 20.1_
-  - [ ] 19.9 MHS S9: sampling plan and Task_Sample
+  - [x] 19.9 MHS S9: sampling plan and Task_Sample
     - Depends on: 19.7, 19.8, 8.14
     - Gates: G13 (blocks start)
     - Approval: APPROVAL REQUIRED: commit of plan and generated files; where: plan committed before the run
     - _Requirements: 11.1 to 11.7, 11.13_
-  - [ ] 19.10 MHS S10: Worker_Sample and Worker_Count_File
+  - [x] 19.10 MHS S10: Worker_Sample and Worker_Count_File
     - Depends on: 19.6, 19.8, 8.14
     - Gates: G13 (blocks start); G4 (committed-route branch only)
     - Approval: optional: APPROVAL REQUIRED only for the Committed_ID_Route (G4, R18.9); where: before any worker ID file is committed. No usable IDs: record Group_Level_Dataset and write nothing.
     - _Requirements: 12.2 to 12.9, 12.15, 12.16, 14.13_
-  - [ ] 19.11 MHS S11: split plan and split
+  - [x] 19.11 MHS S11: split plan and split
     - Depends on: 19.10, 8.14
     - Gates: G13 (blocks start); G4 (committed-route branch only)
     - Approval: optional: same as 19.10
