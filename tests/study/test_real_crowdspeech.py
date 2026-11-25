@@ -2,7 +2,7 @@
 
 Needs ``data/raw/crowdspeech/``; skipped when that folder is missing. No network and no audio. The expected SHA-256
 values and sizes come from the approved Pin_File through the existing pin validation, not from a second copy. The
-expected counts were read once by the owner from the captured files with ``csv.reader`` (tab delimiter, UTF-8,
+expected counts were read once from the captured files with ``csv.reader`` (tab delimiter, UTF-8,
 ``newline=''``), counts only, and are recorded in the Dataset_Record uncertainty ``captured-file-counts``. A quoted
 transcription with an embedded line break counts as one record. The load writes into a temporary folder, so
 ``data/processed/`` is never touched by these tests.
@@ -50,7 +50,7 @@ CROWD = {split: f"data/crowdspeech-{split}-crowd.tsv" for split in SPLITS}
 GROUND_TRUTH = {split: f"data/crowdspeech-{split}-gt.txt" for split in SPLITS}
 FILES = (*CROWD.values(), *GROUND_TRUTH.values())
 
-# Counted once by the owner from the captured files (Dataset_Record uncertainty captured-file-counts).
+# Counted once from the captured files (Dataset_Record uncertainty captured-file-counts).
 EXPECTED_RECORDS = {"dev-clean": 18921, "dev-other": 20048, "test-clean": 18340, "test-other": 20573, "train-clean": 77000}
 EXPECTED_TASKS = {"dev-clean": 2703, "dev-other": 2864, "test-clean": 2620, "test-other": 2939, "train-clean": 11000}
 EXPECTED_RECORD_TOTAL = 154882
@@ -58,6 +58,11 @@ EXPECTED_TASK_TOTAL = 22126
 TRANSCRIPTIONS_PER_TASK = 7
 EXPECTED_WITH_LINE_BREAK = 7669
 EXPECTED_EMPTY = {"train-clean": 1}
+# Seven transcriptions per task are not always seven different workers (captured-file-counts).
+EXPECTED_DISTINCT_PAIRS = 154862
+EXPECTED_TASKS_WITH_A_REPEATED_WORKER = 20
+EXPECTED_WORKERS_REPEATING_A_TASK = 6
+EXPECTED_MAX_PAIR_COUNT = 2
 
 SHARED = "shared_table.csv"
 REFERENCE = "linked_reference_transcription.csv"
@@ -156,6 +161,21 @@ def test_totals_line_breaks_blank_workers_and_empty_transcriptions() -> None:
     _require(blank == 0, f"{blank} blank worker ID(s)")
     empty = {split: sum(1 for _, text, _ in _crowd(split)[1] if text == "") for split in SPLITS}
     _require({s: n for s, n in empty.items() if n} == EXPECTED_EMPTY, "the empty transcriptions are not exactly one in train-clean")
+
+
+def test_some_tasks_have_two_transcriptions_from_the_same_worker() -> None:
+    """Counts of worker and task pairs over all five crowd files. Only counts are compared or shown."""
+    pairs = Counter((audio, worker) for split in SPLITS for audio, _, worker in _crowd(split)[1])
+    repeated = [pair for pair, n in pairs.items() if n > 1]
+    _require(len(pairs) == EXPECTED_DISTINCT_PAIRS, f"{len(pairs)} distinct worker and task pairs, expected {EXPECTED_DISTINCT_PAIRS}")
+    tasks = len({audio for audio, _ in repeated})
+    _require(tasks == EXPECTED_TASKS_WITH_A_REPEATED_WORKER,
+             f"{tasks} task(s) with a repeated worker, expected {EXPECTED_TASKS_WITH_A_REPEATED_WORKER}")
+    workers = len({worker for _, worker in repeated})
+    _require(workers == EXPECTED_WORKERS_REPEATING_A_TASK,
+             f"{workers} worker(s) repeating a task, expected {EXPECTED_WORKERS_REPEATING_A_TASK}")
+    largest = max(pairs.values())
+    _require(largest == EXPECTED_MAX_PAIR_COUNT, f"a pair occurs {largest} time(s), expected at most {EXPECTED_MAX_PAIR_COUNT}")
 
 
 # ---------------------------------------------------------------- ground-truth files

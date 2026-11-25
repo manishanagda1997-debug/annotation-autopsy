@@ -136,7 +136,7 @@
     "reference transcriptions are dataset-provided LibriSpeech texts, not expert reviews and not judgements about a worker"
   ],
   "revision": "7a43b79ef02bd91790b9d499136e3b9697e1123d",
-  "revision_note": "Source revision: commit 7a43b79ef02bd91790b9d499136e3b9697e1123d of https://github.com/Toloka/CrowdSpeech, the head of the main branch when the sources were read on 2026-11-24 (committed 2021-11-17, message: Add CITATION.cff). It is the revision of the approved project Pin_File crowdspeech-v1, approved by the owner on 2026-11-25. The name crowdspeech-v1 is the version of that Pin_File and is not a dataset revision. The SHA-256 of each of the ten collected files was computed by this project at capture (label computed_by_download), because GitHub publishes no SHA-256. The Zenodo MD5 checksums are cross-checks only (uncertainty revision-route).",
+  "revision_note": "Source revision: commit 7a43b79ef02bd91790b9d499136e3b9697e1123d of https://github.com/Toloka/CrowdSpeech, the head of the main branch when the sources were read on 2026-11-24 (committed 2021-11-17, message: Add CITATION.cff). It is the revision of the approved project Pin_File crowdspeech-v1, approved on 2026-11-25. The name crowdspeech-v1 is the version of that Pin_File and is not a dataset revision. The SHA-256 of each of the ten collected files was computed by this project at capture (label computed_by_download), because GitHub publishes no SHA-256. The Zenodo MD5 checksums are cross-checks only (uncertainty revision-route).",
   "screenshots": null,
   "strata_forbidden": [],
   "timing": [],
@@ -229,7 +229,7 @@
       "acknowledged": null,
       "id": "tsv-quoting",
       "item": "files",
-      "text": "Closed on 2026-11-25. The shared reader reads a TSV file with CSV quote rules: a cell that begins with a double quote is read as a quoted cell. The owner read the captured files with Python's csv reader under these rules (tab delimiter, UTF-8, newline=''), printing counts only: every crowd record has exactly three fields and every ground-truth record exactly two. 7669 crowd transcriptions hold a line break inside a quoted cell, so the files do use quoting and the physical line counts are higher than the record counts. The record count, not the line count, is therefore the count to compare, and the shared reader needs no change. Line breaks inside a transcription are kept exactly as stored. No source says whether these line breaks were typed by the workers."
+      "text": "Closed on 2026-11-25. The shared reader reads a TSV file with CSV quote rules: a cell that begins with a double quote is read as a quoted cell. The captured files are read with Python's csv reader under these rules (tab delimiter, UTF-8, newline=''), printing counts only: every crowd record has exactly three fields and every ground-truth record exactly two. 7669 crowd transcriptions hold a line break inside a quoted cell, so the files do use quoting and the physical line counts are higher than the record counts. The record count, not the line count, is therefore the count to compare, and the shared reader needs no change. Line breaks inside a transcription are kept exactly as stored. No source says whether these line breaks were typed by the workers."
     },
     {
       "acknowledged": null,
@@ -247,7 +247,7 @@
       "acknowledged": null,
       "id": "technical-difficulty-submissions",
       "item": "transcription",
-      "text": "annotation/interface.json has the output playing (the answers yes and no, and a hotkey that sets error) and the output transcription, shown only after yes. The README lists no playing column. Paper Section 4.3 says a recording was reassigned when a worker reported technical issues, and the FAQ says such tasks were rejected. No source says whether submissions without a transcription are in the files. An empty transcription cell is kept as an empty text and counted by crowdspeech.transcription_links. Read by the owner from the captured files on 2026-11-25, counts only: exactly one transcription, in train-clean, is empty, no worker ID is blank, and every task has exactly seven transcriptions. Whether the empty transcription is a technical-difficulty submission is not documented."
+      "text": "annotation/interface.json has the output playing (the answers yes and no, and a hotkey that sets error) and the output transcription, shown only after yes. The README lists no playing column. Paper Section 4.3 says a recording was reassigned when a worker reported technical issues, and the FAQ says such tasks were rejected. No source says whether submissions without a transcription are in the files. An empty transcription cell is kept as an empty text and counted by crowdspeech.transcription_links. Read from the captured files on 2026-11-25, counts only: exactly one transcription, in train-clean, is empty, no worker ID is blank, and every task has exactly seven transcriptions. Whether the empty transcription is a technical-difficulty submission is not documented."
     },
     {
       "acknowledged": null,
@@ -271,7 +271,7 @@
       "acknowledged": null,
       "id": "captured-file-counts",
       "item": "source_rows",
-      "text": "Counts read by the owner on 2026-11-25 from the captured files of Pin_File crowdspeech-v1 with Python's csv reader (tab delimiter, UTF-8, newline=''), printing counts only. Crowd records: dev-clean 18921, dev-other 20048, test-clean 18340, test-other 20573, train-clean 77000, total 154882. Distinct tasks: 2703, 2864, 2620, 2939 and 11000, total 22126, each with exactly seven transcriptions. Ground-truth records: as many as the tasks of each split. These are project counts of the released files, not author-reported figures, so no author figure is recorded from them. They are consistent with the dataset card's approximate 22K instances and around 155K annotations, which describe the restructured Hugging Face version."
+      "text": "Counts read on 2026-11-25 from the captured files of Pin_File crowdspeech-v1 with Python's csv reader (tab delimiter, UTF-8, newline=''), counts only. Crowd records: dev-clean 18921, dev-other 20048, test-clean 18340, test-other 20573, train-clean 77000, total 154882. Distinct tasks: 2703, 2864, 2620, 2939 and 11000, total 22126, each with exactly seven transcriptions. Ground-truth records: as many as the tasks of each split. Seven transcriptions per task does not always mean seven different workers: there are 154862 distinct pairs of worker and task, 20 tasks have two of their seven transcriptions from the same worker, 6 workers are involved, and no pair occurs more than twice. These are project counts of the released files, not author-reported figures. They are consistent with the dataset card's approximate 22K instances and around 155K annotations of the Hugging Face version."
     },
     {
       "acknowledged": null,
@@ -295,7 +295,7 @@
       "acknowledged": null,
       "id": "reference-join",
       "item": "ground_truth",
-      "text": "No source read says that the first column of a ground-truth file holds the same text as INPUT:audio of the crowd file, that every recorded crowd task has exactly one reference, or that no reference repeats. The README describes the evaluation scripts as taking the ground-truth file and the crowd file together, but the scripts were not read. Checked by the owner on the captured files on 2026-11-25, comparing exact texts within each split and printing counts only: every crowd task has exactly one reference in the same split's ground-truth file, every reference matches exactly one crowd task of that split, and no reference repeats. The join is therefore observed in the data, split by split, and not documented. crowdspeech.reference_links counts it again at every validation, and test_real_crowdspeech.py checks it on the real files."
+      "text": "No source read says that the first column of a ground-truth file holds the same text as INPUT:audio of the crowd file, that every recorded crowd task has exactly one reference, or that no reference repeats. The README describes the evaluation scripts as taking the ground-truth file and the crowd file together, but the scripts were not read. Checked on the captured files on 2026-11-25, comparing exact texts within each split and printing counts only: every crowd task has exactly one reference in the same split's ground-truth file, every reference matches exactly one crowd task of that split, and no reference repeats. The join is therefore observed in the data, split by split, and not documented. crowdspeech.reference_links counts it again at every validation, and test_real_crowdspeech.py checks it on the real files."
     },
     {
       "acknowledged": null,

@@ -274,7 +274,7 @@ def test_record_revision_is_the_revision_of_the_approved_pin_file(record: Datase
     assert record.dataset_id == "crowdspeech" and record.revision == PROPOSED_COMMIT
     note = record.revision_note or ""
     assert note.startswith("Source revision: commit") and "not yet pinned" not in note
-    assert "approved project Pin_File crowdspeech-v1, approved by the owner on 2026-11-25" in note
+    assert "approved project Pin_File crowdspeech-v1, approved on 2026-11-25" in note
     assert "is not a dataset revision" in note and "computed_by_download" in note
     assert "2026-11-24" in note and "cross-checks only" in note
     assert record.release_date.value == "2021-06-08" and "publication_date" in record.release_date.source

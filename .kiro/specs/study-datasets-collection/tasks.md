@@ -965,7 +965,7 @@ Tasks in one wave are independent. The same lists are in the Task Dependency Gra
     - Gates: none
     - Approval: APPROVAL REQUIRED: commit of `results/study_datasets_validation/crowdspeech_validation_evidence.json` and `.md`; where: after a clean full pass and a clean tree
     - _Requirements: 10.1 to 10.15, 20.18, 20.20_
-  - [ ] 12.8 CrowdSpeech S8: plan parameters approval
+  - [x] 12.8 CrowdSpeech S8: plan parameters approval
     - Depends on: 12.6
     - Gates: G13 (this task clears it)
     - Approval: APPROVAL REQUIRED: sample size, strata (task type and label strata only), eligibility, per-group worker counts, volume bounds, seeds of the sampling plan and the split plan; where: before plan files are committed
