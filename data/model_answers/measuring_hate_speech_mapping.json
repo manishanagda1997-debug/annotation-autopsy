@@ -1,0 +1,671 @@
+{
+  "author_evidence": {
+    "direction_statements": [
+      {
+        "page": 86,
+        "section": "Section 3.4",
+        "summary": "For every survey item, a higher rating aligns with more hatefulness. For the respect item, a higher rating means a greater degree of disrespect."
+      },
+      {
+        "page": 86,
+        "section": "Section 3.5",
+        "summary": "The survey items are aligned in their numerical code ordering, so increasing a rating always corresponds to a higher degree of hatefulness."
+      }
+    ],
+    "integer_coding_statement": "The paper states no table of integer codes and no 0 to 2 coding for hatespeech. It lists the options of hatespeech as yes, no and unclear and does not state where unclear sits.",
+    "items": [
+      {
+        "code_basis": "project_mapping",
+        "codes": [
+          {
+            "code": 0,
+            "label": "strongly positive"
+          },
+          {
+            "code": 1,
+            "label": "somewhat positive"
+          },
+          {
+            "code": 2,
+            "label": "neutral"
+          },
+          {
+            "code": 3,
+            "label": "somewhat negative"
+          },
+          {
+            "code": 4,
+            "label": "strongly negative"
+          }
+        ],
+        "name": "sentiment",
+        "options_in_instrument_order": [
+          "strongly negative",
+          "somewhat negative",
+          "neutral",
+          "somewhat positive",
+          "strongly positive"
+        ],
+        "prompt_summary": "How the sentiment of the comment reads."
+      },
+      {
+        "code_basis": "project_mapping",
+        "codes": [
+          {
+            "code": 0,
+            "label": "strongly respectful"
+          },
+          {
+            "code": 1,
+            "label": "respectful"
+          },
+          {
+            "code": 2,
+            "label": "neutral"
+          },
+          {
+            "code": 3,
+            "label": "disrespectful"
+          },
+          {
+            "code": 4,
+            "label": "strongly disrespectful"
+          }
+        ],
+        "name": "respect",
+        "options_in_instrument_order": [
+          "strongly disrespectful",
+          "disrespectful",
+          "neutral",
+          "respectful",
+          "strongly respectful"
+        ],
+        "prompt_summary": "How respectful the comment is toward the group or groups it targets."
+      },
+      {
+        "code_basis": "project_mapping",
+        "codes": [
+          {
+            "code": 0,
+            "label": "strongly disagree"
+          },
+          {
+            "code": 1,
+            "label": "disagree"
+          },
+          {
+            "code": 2,
+            "label": "neither disagree nor agree"
+          },
+          {
+            "code": 3,
+            "label": "agree"
+          },
+          {
+            "code": 4,
+            "label": "strongly agree"
+          }
+        ],
+        "name": "insult",
+        "options_in_instrument_order": [
+          "strongly disagree",
+          "disagree",
+          "neither disagree nor agree",
+          "agree",
+          "strongly agree"
+        ],
+        "prompt_summary": "How much you agree that the comment is insulting toward the group or groups it targets."
+      },
+      {
+        "code_basis": "project_mapping",
+        "codes": [
+          {
+            "code": 0,
+            "label": "strongly disagree"
+          },
+          {
+            "code": 1,
+            "label": "disagree"
+          },
+          {
+            "code": 2,
+            "label": "neither disagree nor agree"
+          },
+          {
+            "code": 3,
+            "label": "agree"
+          },
+          {
+            "code": 4,
+            "label": "strongly agree"
+          }
+        ],
+        "name": "humiliate",
+        "options_in_instrument_order": [
+          "strongly disagree",
+          "disagree",
+          "neither disagree nor agree",
+          "agree",
+          "strongly agree"
+        ],
+        "prompt_summary": "How much you agree that the comment is humiliating toward the group or groups it targets."
+      },
+      {
+        "code_basis": "project_mapping",
+        "codes": [
+          {
+            "code": 0,
+            "label": "strongly superior"
+          },
+          {
+            "code": 1,
+            "label": "superior"
+          },
+          {
+            "code": 2,
+            "label": "neither superior nor inferior"
+          },
+          {
+            "code": 3,
+            "label": "inferior"
+          },
+          {
+            "code": 4,
+            "label": "strongly inferior"
+          }
+        ],
+        "name": "status",
+        "options_in_instrument_order": [
+          "strongly inferior",
+          "inferior",
+          "neither superior nor inferior",
+          "superior",
+          "strongly superior"
+        ],
+        "prompt_summary": "Whether the comment states that the group or groups it targets are inferior or superior."
+      },
+      {
+        "code_basis": "project_mapping",
+        "codes": [
+          {
+            "code": 0,
+            "label": "strongly disagree"
+          },
+          {
+            "code": 1,
+            "label": "disagree"
+          },
+          {
+            "code": 2,
+            "label": "neither disagree nor agree"
+          },
+          {
+            "code": 3,
+            "label": "agree"
+          },
+          {
+            "code": 4,
+            "label": "strongly agree"
+          }
+        ],
+        "name": "dehumanize",
+        "options_in_instrument_order": [
+          "strongly disagree",
+          "disagree",
+          "neither disagree nor agree",
+          "agree",
+          "strongly agree"
+        ],
+        "prompt_summary": "How much you agree that the comment dehumanizes the group or groups it targets, for example by comparing them to an animal."
+      },
+      {
+        "code_basis": "project_mapping",
+        "codes": [
+          {
+            "code": 0,
+            "label": "strongly disagree"
+          },
+          {
+            "code": 1,
+            "label": "disagree"
+          },
+          {
+            "code": 2,
+            "label": "neither disagree nor agree"
+          },
+          {
+            "code": 3,
+            "label": "agree"
+          },
+          {
+            "code": 4,
+            "label": "strongly agree"
+          }
+        ],
+        "name": "violence",
+        "options_in_instrument_order": [
+          "strongly disagree",
+          "disagree",
+          "neither disagree nor agree",
+          "agree",
+          "strongly agree"
+        ],
+        "prompt_summary": "How much you agree that the comment calls for violence against the group or groups it targets."
+      },
+      {
+        "code_basis": "project_mapping",
+        "codes": [
+          {
+            "code": 0,
+            "label": "strongly disagree"
+          },
+          {
+            "code": 1,
+            "label": "disagree"
+          },
+          {
+            "code": 2,
+            "label": "neither disagree nor agree"
+          },
+          {
+            "code": 3,
+            "label": "agree"
+          },
+          {
+            "code": 4,
+            "label": "strongly agree"
+          }
+        ],
+        "name": "genocide",
+        "options_in_instrument_order": [
+          "strongly disagree",
+          "disagree",
+          "neither disagree nor agree",
+          "agree",
+          "strongly agree"
+        ],
+        "prompt_summary": "How much you agree that the comment calls for the deliberate killing of a large group of people from the group or groups it targets."
+      },
+      {
+        "code_basis": "project_mapping",
+        "codes": [
+          {
+            "code": 0,
+            "label": "strongly defending"
+          },
+          {
+            "code": 1,
+            "label": "defending"
+          },
+          {
+            "code": 2,
+            "label": "neither defending nor attacking"
+          },
+          {
+            "code": 3,
+            "label": "attacking"
+          },
+          {
+            "code": 4,
+            "label": "strongly attacking"
+          }
+        ],
+        "name": "attack_defend",
+        "options_in_instrument_order": [
+          "strongly defending",
+          "defending",
+          "neither defending nor attacking",
+          "attacking",
+          "strongly attacking"
+        ],
+        "prompt_summary": "Whether the comment attacks or defends the group or groups it targets."
+      },
+      {
+        "code_basis": "project_mapping",
+        "codes": [
+          {
+            "code": 0,
+            "label": "no"
+          },
+          {
+            "code": 1,
+            "label": "unclear"
+          },
+          {
+            "code": 2,
+            "label": "yes"
+          }
+        ],
+        "name": "hatespeech",
+        "options_in_instrument_order": [
+          "yes",
+          "no",
+          "unclear"
+        ],
+        "prompt_summary": "Whether the comment contains hate speech, meaning hostile and malicious language aimed at a person or group because of real or assumed innate characteristics, especially when the group is labelled without need."
+      }
+    ],
+    "source_title": "The Measuring Hate Speech Corpus: Leveraging Rasch Measurement Theory for Data Perspectivism",
+    "url": "https://aclanthology.org/2022.nlperspectives-1.11/",
+    "venue": "LREC 2022 NLPerspectives workshop",
+    "wording_location": "Appendix A, Table 1, page 93: item names, prompts and response options.",
+    "year": 2022
+  },
+  "dataset_evidence": {
+    "checked_rule": "For every item, the mean score of the lowest level is below the mean score of the highest level. The check does not require every step between neighbouring levels to rise.",
+    "file_sha256": "0d65ce8cfb857f5db90e74ce295067bba7473fe12115715f9dd18d2a5f87e976",
+    "items": [
+      {
+        "item": "sentiment",
+        "levels": [
+          {
+            "level": 0,
+            "mean_hate_speech_score": -4.794627,
+            "rows": 9658
+          },
+          {
+            "level": 1,
+            "mean_hate_speech_score": -3.679233,
+            "rows": 9435
+          },
+          {
+            "level": 2,
+            "mean_hate_speech_score": -2.308632,
+            "rows": 19785
+          },
+          {
+            "level": 3,
+            "mean_hate_speech_score": -0.770746,
+            "rows": 35243
+          },
+          {
+            "level": 4,
+            "mean_hate_speech_score": 1.252404,
+            "rows": 61435
+          }
+        ]
+      },
+      {
+        "item": "respect",
+        "levels": [
+          {
+            "level": 0,
+            "mean_hate_speech_score": -4.511446,
+            "rows": 12839
+          },
+          {
+            "level": 1,
+            "mean_hate_speech_score": -3.333885,
+            "rows": 9629
+          },
+          {
+            "level": 2,
+            "mean_hate_speech_score": -2.156292,
+            "rows": 23895
+          },
+          {
+            "level": 3,
+            "mean_hate_speech_score": -0.550439,
+            "rows": 30720
+          },
+          {
+            "level": 4,
+            "mean_hate_speech_score": 1.394493,
+            "rows": 58473
+          }
+        ]
+      },
+      {
+        "item": "insult",
+        "levels": [
+          {
+            "level": 0,
+            "mean_hate_speech_score": -3.97127,
+            "rows": 18476
+          },
+          {
+            "level": 1,
+            "mean_hate_speech_score": -2.772834,
+            "rows": 14667
+          },
+          {
+            "level": 2,
+            "mean_hate_speech_score": -1.726251,
+            "rows": 18587
+          },
+          {
+            "level": 3,
+            "mean_hate_speech_score": -0.04578,
+            "rows": 39673
+          },
+          {
+            "level": 4,
+            "mean_hate_speech_score": 1.608636,
+            "rows": 44153
+          }
+        ]
+      },
+      {
+        "item": "humiliate",
+        "levels": [
+          {
+            "level": 0,
+            "mean_hate_speech_score": -3.744249,
+            "rows": 21306
+          },
+          {
+            "level": 1,
+            "mean_hate_speech_score": -2.098188,
+            "rows": 19555
+          },
+          {
+            "level": 2,
+            "mean_hate_speech_score": -1.007156,
+            "rows": 25035
+          },
+          {
+            "level": 3,
+            "mean_hate_speech_score": 0.440367,
+            "rows": 39382
+          },
+          {
+            "level": 4,
+            "mean_hate_speech_score": 1.709437,
+            "rows": 30278
+          }
+        ]
+      },
+      {
+        "item": "status",
+        "levels": [
+          {
+            "level": 0,
+            "mean_hate_speech_score": -2.561971,
+            "rows": 1228
+          },
+          {
+            "level": 1,
+            "mean_hate_speech_score": -2.756064,
+            "rows": 4261
+          },
+          {
+            "level": 2,
+            "mean_hate_speech_score": -2.056647,
+            "rows": 61154
+          },
+          {
+            "level": 3,
+            "mean_hate_speech_score": 0.25954,
+            "rows": 36413
+          },
+          {
+            "level": 4,
+            "mean_hate_speech_score": 1.670552,
+            "rows": 32500
+          }
+        ]
+      },
+      {
+        "item": "dehumanize",
+        "levels": [
+          {
+            "level": 0,
+            "mean_hate_speech_score": -2.784238,
+            "rows": 31855
+          },
+          {
+            "level": 1,
+            "mean_hate_speech_score": -1.238888,
+            "rows": 28434
+          },
+          {
+            "level": 2,
+            "mean_hate_speech_score": -0.548659,
+            "rows": 25292
+          },
+          {
+            "level": 3,
+            "mean_hate_speech_score": 0.771717,
+            "rows": 28653
+          },
+          {
+            "level": 4,
+            "mean_hate_speech_score": 1.818066,
+            "rows": 21322
+          }
+        ]
+      },
+      {
+        "item": "violence",
+        "levels": [
+          {
+            "level": 0,
+            "mean_hate_speech_score": -1.752339,
+            "rows": 67922
+          },
+          {
+            "level": 1,
+            "mean_hate_speech_score": -0.323718,
+            "rows": 30727
+          },
+          {
+            "level": 2,
+            "mean_hate_speech_score": 0.156712,
+            "rows": 12241
+          },
+          {
+            "level": 3,
+            "mean_hate_speech_score": 1.460329,
+            "rows": 11262
+          },
+          {
+            "level": 4,
+            "mean_hate_speech_score": 2.51316,
+            "rows": 13404
+          }
+        ]
+      },
+      {
+        "item": "genocide",
+        "levels": [
+          {
+            "level": 0,
+            "mean_hate_speech_score": -1.292574,
+            "rows": 90058
+          },
+          {
+            "level": 1,
+            "mean_hate_speech_score": 0.031335,
+            "rows": 22838
+          },
+          {
+            "level": 2,
+            "mean_hate_speech_score": 0.397346,
+            "rows": 8107
+          },
+          {
+            "level": 3,
+            "mean_hate_speech_score": 1.981317,
+            "rows": 5301
+          },
+          {
+            "level": 4,
+            "mean_hate_speech_score": 2.707352,
+            "rows": 9252
+          }
+        ]
+      },
+      {
+        "item": "attack_defend",
+        "levels": [
+          {
+            "level": 0,
+            "mean_hate_speech_score": -3.985542,
+            "rows": 7958
+          },
+          {
+            "level": 1,
+            "mean_hate_speech_score": -3.354202,
+            "rows": 11046
+          },
+          {
+            "level": 2,
+            "mean_hate_speech_score": -2.057637,
+            "rows": 38201
+          },
+          {
+            "level": 3,
+            "mean_hate_speech_score": 0.174506,
+            "rows": 44883
+          },
+          {
+            "level": 4,
+            "mean_hate_speech_score": 1.871057,
+            "rows": 33468
+          }
+        ]
+      },
+      {
+        "item": "hatespeech",
+        "levels": [
+          {
+            "level": 0,
+            "mean_hate_speech_score": -1.77972,
+            "rows": 80624
+          },
+          {
+            "level": 1,
+            "mean_hate_speech_score": -0.11427,
+            "rows": 8911
+          },
+          {
+            "level": 2,
+            "mean_hate_speech_score": 1.468636,
+            "rows": 46021
+          }
+        ]
+      }
+    ],
+    "mean_digits": 6,
+    "observed_reversals": [
+      {
+        "from_level": 0,
+        "item": "status",
+        "note": "The mean score of level 1 (-2.756064) is below the mean score of level 0 (-2.561971). The coding is kept as it is, and the check does not require every step to rise.",
+        "to_level": 1
+      }
+    ],
+    "pinned_file": "data/train-00000-of-00001.parquet",
+    "pinned_revision": "5468f6e118396646b02a2f691e771f6b6d9502ea",
+    "score_column": "hate_speech_score",
+    "total_rows": 135556
+  },
+  "dataset_id": "measuring_hate_speech",
+  "description": "Item wording, answer options, direction and integer coding of the Measuring Hate Speech survey items that the model task asks for. The three kinds of evidence stay apart: the authors' statements, the counts and mean scores of the pinned file, and secondary sources. The integer assignment of each option and the position of unclear are a project mapping, not an author statement.",
+  "project_mapping": {
+    "integer_codes": "Each of the nine ordinal items is coded 0 to 4 from its least hateful option to its most hateful option, which follows the direction the authors state. The item hatespeech is coded 0 for no, 1 for unclear and 2 for yes. These integer codes are a project mapping, supported by the pinned data.",
+    "unclear_position": "The position of unclear between no and yes is a project mapping. The pinned data supports it: the mean score of level 1 lies between the mean scores of level 0 and level 2."
+  },
+  "record_version": "v1",
+  "secondary_evidence": []
+}

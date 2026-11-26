@@ -139,7 +139,7 @@ No live request, no network use, no key access and no commit happens in any task
   - Depends on: 3.1, 4.1
   - Gates: M1, M4
   - Approval: APPROVAL REQUIRED at 5.4, A5
-  - [ ] 5.1 Templates for DICES-350, GoEmotions and Measuring Hate Speech
+  - [x] 5.1 Templates for DICES-350, GoEmotions and Measuring Hate Speech
     - Depends on: 3.1, 4.1
     - Gates: M1
     - Approval: none
@@ -147,7 +147,7 @@ No live request, no network use, no key access and no commit happens in any task
     - Tested by: `test_builders_simple.py`, `test_render.py`.
     - Done: renders on synthetic fixtures with a stable Prompt_Hash.
     - _Requirements: 4.2, 4.3, 4.5, 4.6_
-  - [ ] 5.2 Template for PrivacyAlign
+  - [x] 5.2 Template for PrivacyAlign
     - Depends on: 3.1, 4.1
     - Gates: M1
     - Approval: none
@@ -155,7 +155,7 @@ No live request, no network use, no key access and no commit happens in any task
     - Tested by: `test_builders_privacyalign.py` (P8): a swapped Case shows the original B action first, the field names `model_a`, `model_b` and `pair_family` never appear, the original A and B identities are kept in the stored record.
     - Done: renders for both orders, no model identity field appears.
     - _Requirements: 4.4, 5.3, 6.8_
-  - [ ] 5.3 Label-leakage tests, boundary scan and key-scan test
+  - [x] 5.3 Label-leakage tests, boundary scan and key-scan test
     - Depends on: 3.1, 5.1, 5.2
     - Gates: M1
     - Approval: none
