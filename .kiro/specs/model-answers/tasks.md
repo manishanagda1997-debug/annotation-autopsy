@@ -68,18 +68,18 @@ No live request, no network use, no key access and no commit happens in any task
 
 ## Tasks
 
-- [ ] 1. Read-only preparation
+- [x] 1. Read-only preparation
   - Depends on: none
   - Gates: none
   - Approval: none
-  - [ ] 1.1 Re-verify the facts of the design against the committed files
+  - [x] 1.1 Re-verify the facts of the design against the committed files
     - Depends on: none
     - Gates: none
     - Approval: none
     - Re-read the facts F2 to F17 of `design.md` against the current committed files and the processed table headers (headers, counts and ID columns only), and report any difference. Check the unverified items U3, U4 and the two items that cannot be settled offline (U1, U2). Do not edit any file under `data/`, any Field_Mapping or any Dataset_Record.
     - Done: every name used by an Allowlist is confirmed, or listed as an open issue.
     - _Requirements: 3.3, 4.3 to 4.6, 7.6_
-  - [ ] 1.2 Write `data/model_answers/scope.md`
+  - [x] 1.2 Write `data/model_answers/scope.md`
     - Depends on: 1.1
     - Gates: none
     - Approval: none
@@ -87,11 +87,11 @@ No live request, no network use, no key access and no commit happens in any task
     - Done: file exists and matches R1.4, R1.5, R1.8, R4.4 and R4.6.
     - _Requirements: 1.1 to 1.5, 1.8_
 
-- [ ] 2. Structure and test-support amendments
+- [x] 2. Structure and test-support amendments
   - Depends on: 1.1
   - Gates: M1
   - Approval: APPROVAL REQUIRED, A1
-  - [ ] 2.1 Gate M1
+  - [x] 2.1 Gate M1
     - Depends on: 1.1
     - Gates: M1 (this task clears it)
     - Approval: APPROVAL REQUIRED: show in chat the exact before and after text of every `structure.md` line of design "Change to `structure.md`", the exact change of each of the five files in design "Existing tests and scans amended at gate M1", the hook area, and open issue I9; edit only after an explicit yes; a requested change means a revised draft and any earlier approval is void
