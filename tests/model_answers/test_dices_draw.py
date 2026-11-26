@@ -55,14 +55,17 @@ def test_exactly_one_hundred_distinct_ids_of_three_hundred_fifty(tmp_path: Path)
     assert record["shortfall"]["count"] == 0
 
 
-def test_the_record_holds_the_listed_fields_and_is_provisional(tmp_path: Path) -> None:
+def test_the_record_holds_the_listed_fields_and_the_approved_seed(tmp_path: Path) -> None:
     _, out = draw(tmp_path, ids350())
     record = json.loads(out.read_text(encoding="utf-8"))
     assert record["seed"] == 20261126 and record["label"] == "model-answers|dices350|safety_rating"
     assert record["source_kind"] == "id_list" and record["source_sha256"] == sorted_ids_sha256(ids350())
     assert record["source_sha256"] == hashlib.sha256("\n".join(sorted(ids350())).encode()).hexdigest()
     assert record["raw_file_sha256"] == RAW_SHA
-    assert record["provisional"] is True
+    assert "provisional" not in record and "provisional_note" not in record
+    assert record["seed_approval"] == {"approved_by": "owner", "approved_on": "2026-11-27", "decision": "O3"}
+    assert record["input_ids_sha256"] == record["source_sha256"] and record["input_id_count"] == 350
+    assert record["context_window_check"]["status"] == "pending" and record["exclusions"]["count"] is None
 
 
 def test_the_draw_is_deterministic_and_byte_identical(tmp_path: Path) -> None:

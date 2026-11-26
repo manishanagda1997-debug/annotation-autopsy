@@ -3,7 +3,7 @@
 Selection uses ``sha256-order-v1`` through ``ingest.study.sampling.order_key``: sort by that key,
 break ties by the exact Case_Key text, take the first k. No function here has a parameter for a
 label, a Rating_Count or any human value. The DICES-350 draw reads one column,
-``conversation_id``, of the operational file and writes one provisional ID-only record.
+``conversation_id``, of the operational file and writes one ID-only record.
 
 ``python -m annotation_autopsy.model_answers.select`` runs the real draw and prints counts only.
 """
@@ -23,7 +23,9 @@ from annotation_autopsy.model_answers.allowlist import REPO_ROOT
 from annotation_autopsy.model_answers.case_inputs import read_columns
 
 METHOD = "sha256-order-v1"
-PROVISIONAL_SEED = 20261126
+APPROVED_SEED = 20261126
+SEED_APPROVAL_DATE = "2026-11-27"
+SEED_APPROVAL_DECISION = "O3"
 MAX_CASES = 100
 SWAPPED = "swapped"
 ORIGINAL = "original"
@@ -37,7 +39,20 @@ DICES_OPERATIONAL_FILE = REPO_ROOT / "data" / "processed" / "dices350_operationa
 DICES_PROVENANCE_FILE = REPO_ROOT / "data" / "raw" / "diverse_safety_adversarial_dialog_350.csv.provenance.json"
 DICES_MANIFEST_FILE = REPO_ROOT / "data" / "model_answers" / "manifests" / DICES_DATASET / DICES_TASK_TYPE / "m1.json"
 
-PROVISIONAL_NOTE = "The seed is provisional until the manifest is generated and verified and the owner approves it at gate M5."
+SAMPLE_DIR = REPO_ROOT / "data" / "samples"
+MANIFEST_DIR = REPO_ROOT / "data" / "model_answers" / "manifests"
+GIT_DIR = REPO_ROOT / ".git"
+PENDING = "pending"
+CONTEXT_CHECK_PENDING_NOTE = (
+    "Window sizes come from prices.json, which arrives at gate M3. The check runs at the M6 dry run. "
+    "No window size is assumed here, so no Case is excluded yet."
+)
+# dataset_id -> (task_type, name of the stratum field used, or None)
+SAMPLED_DATASETS: dict[str, tuple[str, str | None]] = {
+    "goemotions": ("emotion_labels", None),
+    "measuring_hate_speech": ("survey_answers", None),
+    "privacyalign": ("pair_judgement", "pair_family"),
+}
 
 
 class SelectionError(Exception):
@@ -148,9 +163,17 @@ def build_manifest(
     source_sha256: str,
     strata_used: Iterable[str] = (),
     presented_order: Mapping[str, str] | None = None,
-    provisional: bool = False,
+    input_ids: Iterable[str] | None = None,
+    code_commit: str | None = None,
+    seed_approval: Mapping[str, str] | None = None,
+    context_check_pending: bool = False,
 ) -> dict[str, Any]:
-    """The Case_Manifest as a plain dictionary: IDs and counts only, no dataset text (R6.6)."""
+    """The Case_Manifest as a plain dictionary: IDs and counts only, no dataset text (R6.6).
+
+    ``input_ids`` is the full list of input IDs of the selection. Its sorted fingerprint is recorded
+    as ``input_ids_sha256``. With ``context_check_pending`` the exclusion count is null and the
+    check is recorded as pending, because no window size is known yet.
+    """
     manifest: dict[str, Any] = {
         "manifest_version": "m1",
         "dataset_id": selection.dataset_id,
@@ -174,9 +197,17 @@ def build_manifest(
     }
     if presented_order is not None:
         manifest["presented_order"] = {key: presented_order[key] for key in selection.case_keys}
-    if provisional:
-        manifest["provisional"] = True
-        manifest["provisional_note"] = PROVISIONAL_NOTE
+    if input_ids is not None:
+        ids = list(input_ids)
+        manifest["input_id_count"] = len(ids)
+        manifest["input_ids_sha256"] = sorted_ids_sha256(ids)
+    if code_commit is not None:
+        manifest["code_commit"] = code_commit
+    if seed_approval is not None:
+        manifest["seed_approval"] = dict(seed_approval)
+    if context_check_pending:
+        manifest["exclusions"]["count"] = None
+        manifest["context_window_check"] = {"status": PENDING, "until": "M6 dry run", "note": CONTEXT_CHECK_PENDING_NOTE}
     return manifest
 
 
@@ -212,36 +243,139 @@ def read_raw_file_sha256(provenance_path: Path) -> str:
     return value
 
 
-def draw_dices_manifest(ids: Iterable[str], *, raw_file_sha256: str, seed: int = PROVISIONAL_SEED) -> dict[str, Any]:
-    """The provisional DICES-350 record: exactly 100 of the distinct IDs, from the sorted list only."""
+def read_git_commit(git_dir: Path = GIT_DIR) -> str:
+    """The commit hash of HEAD, read from the repository files (no process is started)."""
+    head = (git_dir / "HEAD").read_text(encoding="utf-8").strip()
+    if not head.startswith("ref: "):
+        return _checked_commit(head)
+    ref = head[5:].strip()
+    loose = git_dir / ref
+    if loose.is_file():
+        return _checked_commit(loose.read_text(encoding="utf-8").strip())
+    packed = git_dir / "packed-refs"
+    if packed.is_file():
+        for line in packed.read_text(encoding="utf-8").splitlines():
+            if line.endswith(" " + ref):
+                return _checked_commit(line.split(" ", 1)[0])
+    raise SelectionError(f"the commit of {ref} could not be read")
+
+
+def _checked_commit(value: str) -> str:
+    if len(value) != 40 or any(c not in "0123456789abcdef" for c in value):
+        raise SelectionError("the commit hash is not 40 hexadecimal characters")
+    return value
+
+
+def seed_approval_record() -> dict[str, str]:
+    return {"approved_by": "owner", "approved_on": SEED_APPROVAL_DATE, "decision": SEED_APPROVAL_DECISION}
+
+
+def draw_dices_manifest(
+    ids: Iterable[str], *, raw_file_sha256: str, seed: int = APPROVED_SEED, code_commit: str | None = None
+) -> dict[str, Any]:
+    """The DICES-350 record: exactly 100 of the distinct IDs, from the sorted list only."""
     sorted_ids = sorted(set(ids))
     if len(sorted_ids) < MAX_CASES:
         raise SelectionError(f"{len(sorted_ids)} distinct IDs are fewer than the {MAX_CASES} to draw")
     selection = select_cases(sorted_ids, dataset_id=DICES_DATASET, task_type=DICES_TASK_TYPE, seed=seed)
-    manifest = build_manifest(selection, source_kind="id_list", source_sha256=sorted_ids_sha256(sorted_ids), provisional=True)
+    manifest = build_manifest(
+        selection,
+        source_kind="id_list",
+        source_sha256=sorted_ids_sha256(sorted_ids),
+        input_ids=sorted_ids,
+        code_commit=code_commit,
+        seed_approval=seed_approval_record(),
+        context_check_pending=True,
+    )
     manifest["raw_file_sha256"] = raw_file_sha256
     return manifest
+
+
+def sampled_manifest(
+    dataset_id: str, sample_path: Path, *, seed: int = APPROVED_SEED, code_commit: str | None = None
+) -> dict[str, Any]:
+    """The manifest of GoEmotions, Measuring Hate Speech or PrivacyAlign (development items only)."""
+    task_type, stratum_field = SAMPLED_DATASETS[dataset_id]
+    sample = read_task_sample(sample_path)
+    selection = select_cases(sample.task_ids, dataset_id=dataset_id, task_type=task_type, seed=seed)
+    order = None
+    if stratum_field is not None:
+        order = assign_presented_order({k: sample.strata[k] for k in sample.task_ids}, seed=seed)
+    return build_manifest(
+        selection,
+        source_kind="task_sample",
+        source_sha256=sample.sha256,
+        strata_used=[stratum_field] if stratum_field else [],
+        presented_order=order,
+        input_ids=sample.task_ids,
+        code_commit=code_commit,
+        seed_approval=seed_approval_record(),
+        context_check_pending=True,
+    )
+
+
+def sampled_manifest_path(dataset_id: str, manifest_dir: Path = MANIFEST_DIR) -> Path:
+    return manifest_dir / dataset_id / SAMPLED_DATASETS[dataset_id][0] / "m1.json"
+
+
+def generate_sampled_manifests(
+    sample_dir: Path = SAMPLE_DIR, manifest_dir: Path = MANIFEST_DIR, *, code_commit: str | None = None
+) -> dict[str, dict[str, Any]]:
+    """Write the three sample-based manifests and return them by dataset ID."""
+    result: dict[str, dict[str, Any]] = {}
+    for dataset_id in SAMPLED_DATASETS:
+        sample_path = sample_dir / dataset_id / "sampling-v1" / "task_sample.json"
+        manifest = sampled_manifest(dataset_id, sample_path, code_commit=code_commit)
+        target = sampled_manifest_path(dataset_id, manifest_dir)
+        target.parent.mkdir(parents=True, exist_ok=True)
+        write_bytes_atomic(target, manifest_bytes(manifest))
+        result[dataset_id] = manifest
+    return result
+
+
+def presented_order_counts(manifest: Mapping[str, Any], strata: Mapping[str, str]) -> dict[str, dict[str, int]]:
+    """Counts of swapped and original Cases per stratum of a manifest with a presented order."""
+    counts: dict[str, dict[str, int]] = {}
+    for key, value in manifest["presented_order"].items():
+        per = counts.setdefault(strata[key], {SWAPPED: 0, ORIGINAL: 0})
+        per[value] += 1
+    return dict(sorted(counts.items()))
 
 
 def draw_dices_sample(
     operational_path: Path = DICES_OPERATIONAL_FILE,
     provenance_path: Path = DICES_PROVENANCE_FILE,
     output_path: Path = DICES_MANIFEST_FILE,
-    seed: int = PROVISIONAL_SEED,
+    seed: int = APPROVED_SEED,
+    code_commit: str | None = None,
 ) -> DicesDraw:
-    """Draw 100 conversation IDs and write the one DICES-350 record, replacing a draft of the same name."""
+    """Draw 100 conversation IDs and write the one DICES-350 record, replacing a file of the same name."""
     ids = read_conversation_ids(operational_path)
-    manifest = draw_dices_manifest(ids, raw_file_sha256=read_raw_file_sha256(provenance_path), seed=seed)
+    manifest = draw_dices_manifest(
+        ids, raw_file_sha256=read_raw_file_sha256(provenance_path), seed=seed, code_commit=code_commit
+    )
     output_path.parent.mkdir(parents=True, exist_ok=True)
     write_bytes_atomic(output_path, manifest_bytes(manifest))
     return DicesDraw(len(ids), manifest["selected_count"], output_path)
 
 
 def main() -> int:
-    draw = draw_dices_sample()
+    commit = read_git_commit()
+    draw = draw_dices_sample(code_commit=commit)
+    first = sha256_file(draw.path)
+    draw_dices_sample(code_commit=commit)
+    second = sha256_file(draw.path)
     print(f"distinct conversation IDs read: {draw.distinct_ids}")
     print(f"conversation IDs drawn: {draw.drawn}")
-    return 0
+    print(f"DICES-350 file SHA-256, first run:  {first}")
+    print(f"DICES-350 file SHA-256, second run: {second}")
+    print(f"byte-identical: {first == second}")
+    for dataset_id, manifest in generate_sampled_manifests(code_commit=commit).items():
+        print(f"{dataset_id}: candidates {manifest['candidate_count']}, selected {manifest['selected_count']}, shortfall {manifest['shortfall']['count']}")
+        if "presented_order" in manifest:
+            strata = read_task_sample(SAMPLE_DIR / dataset_id / "sampling-v1" / "task_sample.json").strata
+            print(f"{dataset_id} presented order per stratum: {presented_order_counts(manifest, strata)}")
+    return 0 if first == second else 1
 
 
 if __name__ == "__main__":
