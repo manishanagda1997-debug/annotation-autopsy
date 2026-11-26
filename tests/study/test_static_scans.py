@@ -80,7 +80,7 @@ def importers(folders: tuple[str, ...], *prefixes: str) -> set[str]:
 
 def test_urllib_request_and_error_are_imported_only_in_the_allowed_files() -> None:
     assert importers(("src", "scripts"), "urllib.request", "urllib.error") == {
-        "scripts/fetch_study.py", "scripts/download_dices.py",
+        "scripts/fetch_study.py", "scripts/download_dices.py", "scripts/model_transport.py",
     }
     assert importers(("tests",), "urllib.request", "urllib.error") <= set(scans.URLLIB_TEST_ALLOWED)
     assert "tests/study/test_fetch_study.py" in importers(("tests",), "urllib.request")

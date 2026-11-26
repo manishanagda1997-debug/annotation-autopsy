@@ -1,9 +1,9 @@
-"""Static scan: network access only in the two approved scripts (R15.2).
+"""Static scan: network access only in the three approved scripts (R15.2).
 
 Strict AST scan of ``src/``, ``scripts/`` and ``tests/`` (see ``tests/support/network_scan.py``).
-Only ``scripts/download_dices.py`` (the Stage 1 DICES downloader) and ``scripts/fetch_study.py``
-may import ``urllib.request`` or call ``urlopen``. The planted-violation tests prove the scan
-catches each form.
+Only ``scripts/download_dices.py`` (the Stage 1 DICES downloader), ``scripts/fetch_study.py`` and
+``scripts/model_transport.py`` (the Stage 4 provider transport) may import ``urllib.request`` or
+call ``urlopen``. The planted-violation tests prove the scan catches each form.
 """
 
 from __future__ import annotations
@@ -34,7 +34,7 @@ def bad(source: str, rel: str = "src/annotation_autopsy/planted.py") -> list[str
 # ------------------------------------------------------------------ the real repository
 
 
-def test_src_and_scripts_have_no_network_use_beyond_the_two_approved_scripts() -> None:
+def test_src_and_scripts_have_no_network_use_beyond_the_three_approved_scripts() -> None:
     tree = scan_tree(REPO_ROOT, SRC_SCRIPTS)
     assert tree  # the scan really found files
     problems = [p for rel, found in tree.items() for p in violations(rel, found)]
@@ -56,7 +56,7 @@ def test_allowed_test_list_has_no_unneeded_entry() -> None:
     assert needing == set(NETWORK_IMPORT_ALLOWED_TESTS)
 
 
-def test_only_two_scripts_import_urllib_request() -> None:
+def test_only_three_scripts_import_urllib_request() -> None:
     tree = scan_tree(REPO_ROOT, ("scripts",))
     importers = {
         rel
@@ -64,7 +64,11 @@ def test_only_two_scripts_import_urllib_request() -> None:
         if any(f.kind == "import" and f.name == "urllib.request" for f in found)
     }
     assert importers == set(URLLIB_REQUEST_ALLOWED_FILES)
-    assert {"scripts/download_dices.py", "scripts/fetch_study.py"} == set(URLLIB_REQUEST_ALLOWED_FILES)
+    assert {
+        "scripts/download_dices.py",
+        "scripts/fetch_study.py",
+        "scripts/model_transport.py",
+    } == set(URLLIB_REQUEST_ALLOWED_FILES)
 
 
 def test_no_src_file_calls_urlopen_or_imports_urllib_request() -> None:
@@ -147,7 +151,7 @@ def test_planted_network_command_is_caught(source: str) -> None:
         assert bad(source, rel), (rel, source)
 
 
-def test_urlopen_in_a_non_allowed_file_is_caught_but_allowed_in_the_two_scripts() -> None:
+def test_urlopen_in_a_non_allowed_file_is_caught_but_allowed_in_the_three_scripts() -> None:
     source = "import urllib.request\nurllib.request.urlopen('https://h/')"
     assert bad(source, "src/annotation_autopsy/x.py")
     assert bad(source, "scripts/pin_study.py")
@@ -155,7 +159,7 @@ def test_urlopen_in_a_non_allowed_file_is_caught_but_allowed_in_the_two_scripts(
         assert bad(source, rel) == []
 
 
-def test_other_network_modules_are_not_allowed_even_in_the_two_scripts() -> None:
+def test_other_network_modules_are_not_allowed_even_in_the_three_scripts() -> None:
     for rel in URLLIB_REQUEST_ALLOWED_FILES:
         assert bad("import socket", rel)
         assert bad("import http.client", rel)

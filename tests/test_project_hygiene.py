@@ -97,7 +97,11 @@ def test_no_pyarrow_import() -> None:
 
 
 def test_no_network_client_outside_the_downloader() -> None:
-    downloaders = {REPO_ROOT / "scripts" / "download_dices.py", REPO_ROOT / "scripts" / "fetch_study.py"}
+    downloaders = {
+        REPO_ROOT / "scripts" / "download_dices.py",
+        REPO_ROOT / "scripts" / "fetch_study.py",
+        REPO_ROOT / "scripts" / "model_transport.py",
+    }
     offenders = {
         str(p.relative_to(REPO_ROOT)): sorted(i for i in _imports(p) if i in NETWORK_MODULES or i.split(".")[0] in NETWORK_MODULES - {"urllib.request", "http.client"})
         for r in (REPO_ROOT / "src", REPO_ROOT / "scripts")

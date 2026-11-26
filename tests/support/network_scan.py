@@ -47,7 +47,11 @@ PROCESS_CALLS: frozenset[str] = frozenset({
 PROCESS_PREFIXES: tuple[str, ...] = ("os.exec", "os.spawn", "os.posix_spawn")
 IMPORT_FUNCTIONS: frozenset[str] = frozenset({"import_module", "__import__", "find_spec"})
 
-URLLIB_REQUEST_ALLOWED_FILES: tuple[str, ...] = ("scripts/download_dices.py", "scripts/fetch_study.py")
+URLLIB_REQUEST_ALLOWED_FILES: tuple[str, ...] = (
+    "scripts/download_dices.py",
+    "scripts/fetch_study.py",
+    "scripts/model_transport.py",
+)
 URLLIB_REQUEST_NAMES: frozenset[str] = frozenset({"urllib.request", "urlopen"})
 FETCH_STUDY_IMPORTERS: tuple[str, ...] = ("scripts/pin_study.py", "scripts/download_study.py")
 # Test files that import a network-related module (found by this scan; nothing else is listed).

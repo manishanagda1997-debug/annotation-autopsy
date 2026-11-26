@@ -163,6 +163,43 @@ def test_both_scans_flag_urllib_request_at_any_other_stage_4_path(tmp_path: Path
     assert network_scan.violations(rel, network_scan.scan_file(path)) != []
 
 
+TRANSPORT = "scripts/model_transport.py"
+
+
+@pytest.mark.parametrize("text", ["import urllib.request\n", "import urllib.error\nimport urllib.request\n", "from urllib.request import urlopen\n"])
+def test_both_scans_accept_urllib_at_exactly_the_transport_script(tmp_path: Path, text: str) -> None:
+    path = _plant(tmp_path, TRANSPORT, text)
+    assert TRANSPORT not in {v.module for v in study_scans.scan_network_imports(tmp_path)}
+    assert network_scan.violations(TRANSPORT, network_scan.scan_file(path)) == []
+
+
+@pytest.mark.parametrize("module", ["ssl", "socket", "http.client"])
+def test_ssl_socket_and_http_client_are_still_flagged_at_the_transport_script(tmp_path: Path, module: str) -> None:
+    path = _plant(tmp_path, TRANSPORT, f"import urllib.request\nimport {module}\n")
+    assert TRANSPORT in {v.module for v in study_scans.scan_network_imports(tmp_path)}
+    assert network_scan.violations(TRANSPORT, network_scan.scan_file(path)) != []
+
+
+def test_the_allow_lists_name_the_transport_script_exactly_and_use_no_wildcard_or_folder() -> None:
+    for entries in (study_scans.NETWORK_ALLOWED_FILES, network_scan.URLLIB_REQUEST_ALLOWED_FILES):
+        assert TRANSPORT in entries and entries.count(TRANSPORT) == 1
+        assert all(e.endswith(".py") and "*" not in e and e.startswith("scripts/") and e.count("/") == 1 for e in entries)
+        assert len(entries) == 3
+
+
+def test_the_transport_script_exists_and_is_the_only_stage_4_module_that_imports_urllib_request() -> None:
+    assert (REPO_ROOT / TRANSPORT).is_file()
+    importers = sorted(
+        p.relative_to(REPO_ROOT).as_posix()
+        for folder in ("src", "scripts")
+        for p in (REPO_ROOT / folder).rglob("*.py")
+        if "urllib.request" in _imports(p) and ("model_answers" in p.parts or p.name == "model_transport.py")
+    )
+    assert importers == [TRANSPORT]
+    findings = network_scan.scan_tree(REPO_ROOT, ["scripts"])
+    assert network_scan.violations(TRANSPORT, findings[TRANSPORT]) == []
+
+
 @pytest.mark.parametrize("module", ["ssl", "socket", "http.client"])
 @pytest.mark.parametrize("rel", ["scripts/model_transport_x.py", f"{PACKAGE}/providers/openai_rest.py", "scripts/run_model_answers.py"])
 def test_ssl_socket_and_http_client_are_flagged_at_stage_4_paths(tmp_path: Path, rel: str, module: str) -> None:

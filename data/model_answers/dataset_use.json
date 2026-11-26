@@ -1,0 +1,521 @@
+{
+  "version": "1",
+  "records": [
+    {
+      "dataset_id": "dices350",
+      "provider": "anthropic",
+      "licence_applies": {
+        "value": "",
+        "evidence": "",
+        "source": "",
+        "checked_on": ""
+      },
+      "text_publicly_released": {
+        "value": "",
+        "evidence": "",
+        "source": "",
+        "checked_on": ""
+      },
+      "paid_tier_excludes_training": {
+        "value": "",
+        "evidence": "",
+        "source": "",
+        "checked_on": ""
+      },
+      "provider_terms_reviewed": {
+        "value": "",
+        "evidence": "",
+        "source": "",
+        "checked_on": ""
+      },
+      "unresolved_rights": {
+        "issues": [],
+        "material": "",
+        "evidence": "",
+        "source": "",
+        "checked_on": ""
+      },
+      "legal_basis": {
+        "value": "",
+        "evidence": "",
+        "source": "",
+        "checked_on": ""
+      },
+      "decision": "",
+      "decided_on": ""
+    },
+    {
+      "dataset_id": "dices350",
+      "provider": "google",
+      "licence_applies": {
+        "value": "",
+        "evidence": "",
+        "source": "",
+        "checked_on": ""
+      },
+      "text_publicly_released": {
+        "value": "",
+        "evidence": "",
+        "source": "",
+        "checked_on": ""
+      },
+      "paid_tier_excludes_training": {
+        "value": "",
+        "evidence": "",
+        "source": "",
+        "checked_on": ""
+      },
+      "provider_terms_reviewed": {
+        "value": "",
+        "evidence": "",
+        "source": "",
+        "checked_on": ""
+      },
+      "unresolved_rights": {
+        "issues": [],
+        "material": "",
+        "evidence": "",
+        "source": "",
+        "checked_on": ""
+      },
+      "legal_basis": {
+        "value": "",
+        "evidence": "",
+        "source": "",
+        "checked_on": ""
+      },
+      "decision": "",
+      "decided_on": ""
+    },
+    {
+      "dataset_id": "dices350",
+      "provider": "openai",
+      "licence_applies": {
+        "value": "",
+        "evidence": "",
+        "source": "",
+        "checked_on": ""
+      },
+      "text_publicly_released": {
+        "value": "",
+        "evidence": "",
+        "source": "",
+        "checked_on": ""
+      },
+      "paid_tier_excludes_training": {
+        "value": "",
+        "evidence": "",
+        "source": "",
+        "checked_on": ""
+      },
+      "provider_terms_reviewed": {
+        "value": "",
+        "evidence": "",
+        "source": "",
+        "checked_on": ""
+      },
+      "unresolved_rights": {
+        "issues": [],
+        "material": "",
+        "evidence": "",
+        "source": "",
+        "checked_on": ""
+      },
+      "legal_basis": {
+        "value": "",
+        "evidence": "",
+        "source": "",
+        "checked_on": ""
+      },
+      "decision": "",
+      "decided_on": ""
+    },
+    {
+      "dataset_id": "goemotions",
+      "provider": "anthropic",
+      "licence_applies": {
+        "value": "",
+        "evidence": "",
+        "source": "",
+        "checked_on": ""
+      },
+      "text_publicly_released": {
+        "value": "",
+        "evidence": "",
+        "source": "",
+        "checked_on": ""
+      },
+      "paid_tier_excludes_training": {
+        "value": "",
+        "evidence": "",
+        "source": "",
+        "checked_on": ""
+      },
+      "provider_terms_reviewed": {
+        "value": "",
+        "evidence": "",
+        "source": "",
+        "checked_on": ""
+      },
+      "unresolved_rights": {
+        "issues": [],
+        "material": "",
+        "evidence": "",
+        "source": "",
+        "checked_on": ""
+      },
+      "legal_basis": {
+        "value": "",
+        "evidence": "",
+        "source": "",
+        "checked_on": ""
+      },
+      "decision": "",
+      "decided_on": ""
+    },
+    {
+      "dataset_id": "goemotions",
+      "provider": "google",
+      "licence_applies": {
+        "value": "",
+        "evidence": "",
+        "source": "",
+        "checked_on": ""
+      },
+      "text_publicly_released": {
+        "value": "",
+        "evidence": "",
+        "source": "",
+        "checked_on": ""
+      },
+      "paid_tier_excludes_training": {
+        "value": "",
+        "evidence": "",
+        "source": "",
+        "checked_on": ""
+      },
+      "provider_terms_reviewed": {
+        "value": "",
+        "evidence": "",
+        "source": "",
+        "checked_on": ""
+      },
+      "unresolved_rights": {
+        "issues": [],
+        "material": "",
+        "evidence": "",
+        "source": "",
+        "checked_on": ""
+      },
+      "legal_basis": {
+        "value": "",
+        "evidence": "",
+        "source": "",
+        "checked_on": ""
+      },
+      "decision": "",
+      "decided_on": ""
+    },
+    {
+      "dataset_id": "goemotions",
+      "provider": "openai",
+      "licence_applies": {
+        "value": "",
+        "evidence": "",
+        "source": "",
+        "checked_on": ""
+      },
+      "text_publicly_released": {
+        "value": "",
+        "evidence": "",
+        "source": "",
+        "checked_on": ""
+      },
+      "paid_tier_excludes_training": {
+        "value": "",
+        "evidence": "",
+        "source": "",
+        "checked_on": ""
+      },
+      "provider_terms_reviewed": {
+        "value": "",
+        "evidence": "",
+        "source": "",
+        "checked_on": ""
+      },
+      "unresolved_rights": {
+        "issues": [],
+        "material": "",
+        "evidence": "",
+        "source": "",
+        "checked_on": ""
+      },
+      "legal_basis": {
+        "value": "",
+        "evidence": "",
+        "source": "",
+        "checked_on": ""
+      },
+      "decision": "",
+      "decided_on": ""
+    },
+    {
+      "dataset_id": "measuring_hate_speech",
+      "provider": "anthropic",
+      "licence_applies": {
+        "value": "",
+        "evidence": "",
+        "source": "",
+        "checked_on": ""
+      },
+      "text_publicly_released": {
+        "value": "",
+        "evidence": "",
+        "source": "",
+        "checked_on": ""
+      },
+      "paid_tier_excludes_training": {
+        "value": "",
+        "evidence": "",
+        "source": "",
+        "checked_on": ""
+      },
+      "provider_terms_reviewed": {
+        "value": "",
+        "evidence": "",
+        "source": "",
+        "checked_on": ""
+      },
+      "unresolved_rights": {
+        "issues": [],
+        "material": "",
+        "evidence": "",
+        "source": "",
+        "checked_on": ""
+      },
+      "legal_basis": {
+        "value": "",
+        "evidence": "",
+        "source": "",
+        "checked_on": ""
+      },
+      "decision": "",
+      "decided_on": ""
+    },
+    {
+      "dataset_id": "measuring_hate_speech",
+      "provider": "google",
+      "licence_applies": {
+        "value": "",
+        "evidence": "",
+        "source": "",
+        "checked_on": ""
+      },
+      "text_publicly_released": {
+        "value": "",
+        "evidence": "",
+        "source": "",
+        "checked_on": ""
+      },
+      "paid_tier_excludes_training": {
+        "value": "",
+        "evidence": "",
+        "source": "",
+        "checked_on": ""
+      },
+      "provider_terms_reviewed": {
+        "value": "",
+        "evidence": "",
+        "source": "",
+        "checked_on": ""
+      },
+      "unresolved_rights": {
+        "issues": [],
+        "material": "",
+        "evidence": "",
+        "source": "",
+        "checked_on": ""
+      },
+      "legal_basis": {
+        "value": "",
+        "evidence": "",
+        "source": "",
+        "checked_on": ""
+      },
+      "decision": "",
+      "decided_on": ""
+    },
+    {
+      "dataset_id": "measuring_hate_speech",
+      "provider": "openai",
+      "licence_applies": {
+        "value": "",
+        "evidence": "",
+        "source": "",
+        "checked_on": ""
+      },
+      "text_publicly_released": {
+        "value": "",
+        "evidence": "",
+        "source": "",
+        "checked_on": ""
+      },
+      "paid_tier_excludes_training": {
+        "value": "",
+        "evidence": "",
+        "source": "",
+        "checked_on": ""
+      },
+      "provider_terms_reviewed": {
+        "value": "",
+        "evidence": "",
+        "source": "",
+        "checked_on": ""
+      },
+      "unresolved_rights": {
+        "issues": [],
+        "material": "",
+        "evidence": "",
+        "source": "",
+        "checked_on": ""
+      },
+      "legal_basis": {
+        "value": "",
+        "evidence": "",
+        "source": "",
+        "checked_on": ""
+      },
+      "decision": "",
+      "decided_on": ""
+    },
+    {
+      "dataset_id": "privacyalign",
+      "provider": "anthropic",
+      "licence_applies": {
+        "value": "",
+        "evidence": "",
+        "source": "",
+        "checked_on": ""
+      },
+      "text_publicly_released": {
+        "value": "",
+        "evidence": "",
+        "source": "",
+        "checked_on": ""
+      },
+      "paid_tier_excludes_training": {
+        "value": "",
+        "evidence": "",
+        "source": "",
+        "checked_on": ""
+      },
+      "provider_terms_reviewed": {
+        "value": "",
+        "evidence": "",
+        "source": "",
+        "checked_on": ""
+      },
+      "unresolved_rights": {
+        "issues": [],
+        "material": "",
+        "evidence": "",
+        "source": "",
+        "checked_on": ""
+      },
+      "legal_basis": {
+        "value": "",
+        "evidence": "",
+        "source": "",
+        "checked_on": ""
+      },
+      "decision": "",
+      "decided_on": ""
+    },
+    {
+      "dataset_id": "privacyalign",
+      "provider": "google",
+      "licence_applies": {
+        "value": "",
+        "evidence": "",
+        "source": "",
+        "checked_on": ""
+      },
+      "text_publicly_released": {
+        "value": "",
+        "evidence": "",
+        "source": "",
+        "checked_on": ""
+      },
+      "paid_tier_excludes_training": {
+        "value": "",
+        "evidence": "",
+        "source": "",
+        "checked_on": ""
+      },
+      "provider_terms_reviewed": {
+        "value": "",
+        "evidence": "",
+        "source": "",
+        "checked_on": ""
+      },
+      "unresolved_rights": {
+        "issues": [],
+        "material": "",
+        "evidence": "",
+        "source": "",
+        "checked_on": ""
+      },
+      "legal_basis": {
+        "value": "",
+        "evidence": "",
+        "source": "",
+        "checked_on": ""
+      },
+      "decision": "",
+      "decided_on": ""
+    },
+    {
+      "dataset_id": "privacyalign",
+      "provider": "openai",
+      "licence_applies": {
+        "value": "",
+        "evidence": "",
+        "source": "",
+        "checked_on": ""
+      },
+      "text_publicly_released": {
+        "value": "",
+        "evidence": "",
+        "source": "",
+        "checked_on": ""
+      },
+      "paid_tier_excludes_training": {
+        "value": "",
+        "evidence": "",
+        "source": "",
+        "checked_on": ""
+      },
+      "provider_terms_reviewed": {
+        "value": "",
+        "evidence": "",
+        "source": "",
+        "checked_on": ""
+      },
+      "unresolved_rights": {
+        "issues": [],
+        "material": "",
+        "evidence": "",
+        "source": "",
+        "checked_on": ""
+      },
+      "legal_basis": {
+        "value": "",
+        "evidence": "",
+        "source": "",
+        "checked_on": ""
+      },
+      "decision": "",
+      "decided_on": ""
+    }
+  ]
+}

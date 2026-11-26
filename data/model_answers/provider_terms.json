@@ -1,0 +1,146 @@
+{
+  "version": "1",
+  "providers": [
+    {
+      "provider": "anthropic",
+      "decision": "",
+      "decided_on": "",
+      "access_tier": {
+        "value": "",
+        "evidence": "",
+        "source": "",
+        "checked_on": ""
+      },
+      "paid_tier_terms": {
+        "value": "",
+        "evidence": "",
+        "source": "",
+        "checked_on": ""
+      },
+      "training_on_submitted_data": {
+        "value": "",
+        "evidence": "",
+        "source": "",
+        "checked_on": ""
+      },
+      "retention": {
+        "value": "",
+        "evidence": "",
+        "source": "",
+        "checked_on": ""
+      },
+      "abuse_monitoring": {
+        "value": "",
+        "evidence": "",
+        "source": "",
+        "checked_on": ""
+      },
+      "human_review": {
+        "value": "",
+        "evidence": "",
+        "source": "",
+        "checked_on": ""
+      },
+      "deletion": {
+        "value": "",
+        "evidence": "",
+        "source": "",
+        "checked_on": ""
+      }
+    },
+    {
+      "provider": "google",
+      "decision": "",
+      "decided_on": "",
+      "access_tier": {
+        "value": "",
+        "evidence": "",
+        "source": "",
+        "checked_on": ""
+      },
+      "paid_tier_terms": {
+        "value": "",
+        "evidence": "",
+        "source": "",
+        "checked_on": ""
+      },
+      "training_on_submitted_data": {
+        "value": "",
+        "evidence": "",
+        "source": "",
+        "checked_on": ""
+      },
+      "retention": {
+        "value": "",
+        "evidence": "",
+        "source": "",
+        "checked_on": ""
+      },
+      "abuse_monitoring": {
+        "value": "",
+        "evidence": "",
+        "source": "",
+        "checked_on": ""
+      },
+      "human_review": {
+        "value": "",
+        "evidence": "",
+        "source": "",
+        "checked_on": ""
+      },
+      "deletion": {
+        "value": "",
+        "evidence": "",
+        "source": "",
+        "checked_on": ""
+      }
+    },
+    {
+      "provider": "openai",
+      "decision": "",
+      "decided_on": "",
+      "access_tier": {
+        "value": "",
+        "evidence": "",
+        "source": "",
+        "checked_on": ""
+      },
+      "paid_tier_terms": {
+        "value": "",
+        "evidence": "",
+        "source": "",
+        "checked_on": ""
+      },
+      "training_on_submitted_data": {
+        "value": "",
+        "evidence": "",
+        "source": "",
+        "checked_on": ""
+      },
+      "retention": {
+        "value": "",
+        "evidence": "",
+        "source": "",
+        "checked_on": ""
+      },
+      "abuse_monitoring": {
+        "value": "",
+        "evidence": "",
+        "source": "",
+        "checked_on": ""
+      },
+      "human_review": {
+        "value": "",
+        "evidence": "",
+        "source": "",
+        "checked_on": ""
+      },
+      "deletion": {
+        "value": "",
+        "evidence": "",
+        "source": "",
+        "checked_on": ""
+      }
+    }
+  ]
+}

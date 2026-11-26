@@ -90,7 +90,7 @@ NETWORK_RESTRICTED = (
     "urllib.request", "urllib.error", "urllib3", "http.client", "requests", "httpx", "aiohttp", "socket", "ssl",
 )
 NETWORK_NEVER = ("ssl", "socket", "http.client")
-NETWORK_ALLOWED_FILES = ("scripts/fetch_study.py", "scripts/download_dices.py")
+NETWORK_ALLOWED_FILES = ("scripts/fetch_study.py", "scripts/download_dices.py", "scripts/model_transport.py")
 FETCH_STUDY_IMPORTERS = ("scripts/pin_study.py", "scripts/download_study.py")
 URLLIB_TEST_ALLOWED = ("tests/study/test_fetch_study.py", "tests/test_download.py")
 URLTEXT_FILE = f"{STUDY_PACKAGE}/urltext.py"

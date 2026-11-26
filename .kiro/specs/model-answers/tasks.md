@@ -235,7 +235,7 @@ No live request, no network use, no key access and no commit happens in any task
   - Depends on: 7.1
   - Gates: M1, M2
   - Approval: APPROVAL REQUIRED at 8.2, A2
-  - [ ] 8.1 Provider terms file template
+  - [x] 8.1 Provider terms file template
     - Depends on: 3.1
     - Gates: M1
     - Approval: none
@@ -249,7 +249,7 @@ No live request, no network use, no key access and no commit happens in any task
     - Approval: APPROVAL REQUIRED: owner fills the provider terms and decides each of the 12 dataset and provider combinations in `dataset_use.json`: licence applies to the actual text and permits reuse, processing and disclosure (with source), text publicly released by the authors, paid-tier terms exclude training, retention, abuse-monitoring, human-review and deletion terms recorded, unresolved rights recorded (including Reddit users and other social media posters), documented legal basis or permission where needed, evidence, date checked, explicit approval or refusal; an unresolved material rights issue blocks approval without a documented legal basis or permission; stop
     - Done: `approvals/M2.json` holds the file hash.
     - _Requirements: 3.1 to 3.3_
-  - [ ] 8.3 Scrub, error classes, retry policy, adapters, Fake_Provider and the transport script
+  - [x] 8.3 Scrub, error classes, retry policy, adapters, Fake_Provider and the transport script
     - Depends on: 3.1, 4.1
     - Gates: M1
     - Approval: none
