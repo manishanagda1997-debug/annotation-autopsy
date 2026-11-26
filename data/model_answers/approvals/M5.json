@@ -1,0 +1,10 @@
+{
+  "approved_on": "2026-11-27",
+  "artefact_sha256": {
+    "data/model_answers/manifests/dices350/safety_rating/m1.json": "7cf24f2cea5143b42c7418d85fb64152249e984bc4136957b9dec615832d2792",
+    "data/model_answers/manifests/goemotions/emotion_labels/m1.json": "e61d92704876bc94a47e30ba0818477c1e55bdb5f76d408b932c96175560cd47",
+    "data/model_answers/manifests/measuring_hate_speech/survey_answers/m1.json": "c71bb2b841491aa47a912863cc0caf925f976af0c46d0c3697946ffba547eddb",
+    "data/model_answers/manifests/privacyalign/pair_judgement/m1.json": "b4a19c3e8ee040d32fc0ab200b93448729e268e5d1ab339a1059866ab9ab7ecb"
+  },
+  "gate": "M5"
+}

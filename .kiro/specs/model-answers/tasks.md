@@ -172,7 +172,7 @@ No live request, no network use, no key access and no commit happens in any task
     - Done: owner has approved, or sent changes.
     - _Requirements: 4.3, 7.6, 11.1, 11.2_
 
-- [ ] 6. Case selection and manifests
+- [x] 6. Case selection and manifests
   - Depends on: 3.1
   - Gates: M1, M5
   - Approval: APPROVAL REQUIRED at 6.2, A6
@@ -190,7 +190,7 @@ No live request, no network use, no key access and no commit happens in any task
     - Tested by: `test_presented_order_assignment.py` (P8): balance per stratum for odd and even sizes, determinism, same result for every provider, no human value is an input.
     - Done: tests pass.
     - _Requirements: 6.1 to 6.8_
-  - [ ] 6.2 Manifests and approval gate M5
+  - [x] 6.2 Manifests and approval gate M5
     - Depends on: 1.1, 6.1, 7.2
     - Gates: M5 (this task clears it)
     - Approval: APPROVAL REQUIRED: the four manifests (IDs only), counts, shortfalls, exclusions, the DICES-350 draw with its seed, the PrivacyAlign Presented_Order counts per stratum, and open issue I4; stop. Generate the manifests only after the owner has approved the plan seed.

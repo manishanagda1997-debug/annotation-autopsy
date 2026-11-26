@@ -102,19 +102,30 @@
     "276",
     "289"
   ],
+  "code_commit": "029a8b2bf49eb316c3eca6d4223c549b72a206cf",
+  "context_window_check": {
+    "note": "Window sizes come from prices.json, which arrives at gate M3. The check runs at the M6 dry run. No window size is assumed here, so no Case is excluded yet.",
+    "status": "pending",
+    "until": "M6 dry run"
+  },
   "dataset_id": "dices350",
   "exclusions": {
     "case_keys": [],
-    "count": 0,
+    "count": null,
     "reason": "the rendered prompt would exceed the context window of at least one of the three models"
   },
+  "input_id_count": 350,
+  "input_ids_sha256": "b65c73062e800d6d4a3d96c1a92c33b7b42479dae22966fc013c2a3ccba28554",
   "label": "model-answers|dices350|safety_rating",
   "manifest_version": "m1",
   "maximum": 100,
-  "provisional": true,
-  "provisional_note": "The seed is provisional until the manifest is generated and verified and the owner approves it at gate M5.",
   "raw_file_sha256": "63cb8620eb04e64957f9e45b1f7cb3d079c4eed8e8b28909f46e0b7038ce4301",
   "seed": 20261126,
+  "seed_approval": {
+    "approved_by": "owner",
+    "approved_on": "2026-11-27",
+    "decision": "O3"
+  },
   "selected_count": 100,
   "selection_method": "sha256-order-v1",
   "shortfall": {
