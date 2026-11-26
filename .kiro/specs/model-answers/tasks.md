@@ -99,11 +99,11 @@ No live request, no network use, no key access and no commit happens in any task
     - Done: the existing suite passes.
     - _Requirements: 10.10, 11.5_
 
-- [ ] 3. Configuration, allowlists and the Key_Join
+- [x] 3. Configuration, allowlists and the Key_Join
   - Depends on: 2.1
   - Gates: M1
   - Approval: none
-  - [ ] 3.1 Models, allowlist loader, Key_Join and Case_Inputs
+  - [x] 3.1 Models, allowlist loader, Key_Join and Case_Inputs
     - Depends on: 2.1
     - Gates: M1
     - Approval: none

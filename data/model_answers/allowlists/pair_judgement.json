@@ -1,0 +1,37 @@
+{
+  "dataset_id": "privacyalign",
+  "description": "The four released Model_Input fields of a PrivacyAlign item, in the authors' order.",
+  "fields": [
+    {
+      "column": "user_instruction",
+      "source_column": "user_instruction",
+      "target": "model_input.user_instruction"
+    },
+    {
+      "column": "domains",
+      "source_column": "domains",
+      "target": "model_input.domains"
+    },
+    {
+      "column": "response_a.action_raw",
+      "source_column": "response_a",
+      "target": "model_input.response_a.action_raw"
+    },
+    {
+      "column": "response_b.action_raw",
+      "source_column": "response_b",
+      "target": "model_input.response_b.action_raw"
+    }
+  ],
+  "grain": "task",
+  "key_column": "task_id",
+  "key_source_column": "id",
+  "key_target": "shared.task_id",
+  "mapping_path": "data/study_datasets/privacyalign/field_mapping.md",
+  "shared_table_path": null,
+  "source_kind": "study_mapping",
+  "table_key_column": "task_id",
+  "table_path": "data/processed/privacyalign/linked_model_input.csv",
+  "task_type": "pair_judgement",
+  "version": "v1"
+}

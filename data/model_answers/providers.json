@@ -1,0 +1,16 @@
+{
+  "providers": [
+    {
+      "key_env": "ANTHROPIC_API_KEY",
+      "provider": "anthropic"
+    },
+    {
+      "key_env": "GOOGLE_API_KEY",
+      "provider": "google"
+    },
+    {
+      "key_env": "OPENAI_API_KEY",
+      "provider": "openai"
+    }
+  ]
+}

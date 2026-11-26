@@ -1,0 +1,22 @@
+{
+  "dataset_id": "measuring_hate_speech",
+  "description": "The comment text of a Measuring Hate Speech comment. The task ID comes from the Shared_Table key join.",
+  "fields": [
+    {
+      "column": "text",
+      "source_column": "text",
+      "target": "model_input.text"
+    }
+  ],
+  "grain": "record",
+  "key_column": "task_id",
+  "key_source_column": "comment_id",
+  "key_target": "shared.task_id",
+  "mapping_path": "data/study_datasets/measuring_hate_speech/field_mapping.md",
+  "shared_table_path": "data/processed/measuring_hate_speech/shared_table.csv",
+  "source_kind": "study_mapping",
+  "table_key_column": "original_record_id",
+  "table_path": "data/processed/measuring_hate_speech/linked_model_input.csv",
+  "task_type": "survey_answers",
+  "version": "v1"
+}

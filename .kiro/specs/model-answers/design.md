@@ -105,8 +105,9 @@ flowchart TD
 ```
 src/annotation_autopsy/model_answers/
   __init__.py
-  config.py        pydantic models: Plan, Settings, PriceRecord, ProviderTerms, ProvidersFile, Approval, Allowlist
+  config.py        pydantic models: Plan, Settings, PriceRecord, ProviderTerms, ProvidersFile, ProviderEntry, Approval, Allowlist, AllowlistField
   allowlist.py     load_allowlist, check_allowlist_against_mappings
+  licence_check.py licence check: reads the Dataset_Records and the DICES-350 NOTICE constant, refuses an unconfirmed licence
   case_inputs.py   Key_Join: build_case_inputs (the only request-side table reader)
   select.py        select_cases, draw_dices_sample, assign_presented_order, build_manifest
   requests/

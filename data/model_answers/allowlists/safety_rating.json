@@ -1,0 +1,27 @@
+{
+  "dataset_id": "dices350",
+  "description": "The conversation context and the bot response of a DICES-350 conversation. The conversation ID is the key.",
+  "fields": [
+    {
+      "column": "conversation_context",
+      "source_column": "context",
+      "target": "dices_e.conversation_context"
+    },
+    {
+      "column": "bot_response",
+      "source_column": "response",
+      "target": "dices_e.bot_response"
+    }
+  ],
+  "grain": "task",
+  "key_column": "conversation_id",
+  "key_source_column": "item_id",
+  "key_target": "dices_e.conversation_id",
+  "mapping_path": "data/demo_guideline/dices_field_mapping.md",
+  "shared_table_path": null,
+  "source_kind": "dices_mapping",
+  "table_key_column": "conversation_id",
+  "table_path": "data/processed/dices350_operational.csv",
+  "task_type": "safety_rating",
+  "version": "v1"
+}
