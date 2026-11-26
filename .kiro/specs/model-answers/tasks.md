@@ -201,7 +201,7 @@ No live request, no network use, no key access and no commit happens in any task
   - Depends on: 5.1
   - Gates: M1, M6
   - Approval: APPROVAL REQUIRED at 7.4, A7
-  - [ ] 7.1 Token estimate and cost, ledger, buckets and `may_send`
+  - [x] 7.1 Token estimate and cost, ledger, buckets and `may_send`
     - Depends on: 3.1
     - Gates: M1
     - Approval: none
@@ -212,7 +212,7 @@ No live request, no network use, no key access and no commit happens in any task
     - Tested by: `test_ledger.py` (P9, P11): property test over price, token, bucket and ledger sequences; interrupted-write case; corrupt line stops the run; a timeout stays reserved until a correction; a retry draws on the contingency bucket; a bucket never lends.
     - Done: neither bucket nor the total is exceeded in any generated sequence.
     - _Requirements: 9.1 to 9.3, 9.5 to 9.7_
-  - [ ] 7.2 Dry-run report and context-window exclusion
+  - [x] 7.2 Dry-run report and context-window exclusion
     - Depends on: 5.1, 5.2, 6.1, 7.1
     - Gates: M1
     - Approval: none
@@ -223,7 +223,7 @@ No live request, no network use, no key access and no commit happens in any task
     - Tested by: `test_select_context.py`.
     - Done: exclusions are counted and listed.
     - _Requirements: 6.4, 9.3_
-  - [ ] 7.3 Checkpoint: run the full suite.
+  - [x] 7.3 Checkpoint: run the full suite.
   - [ ] 7.4 Approval gate M6
     - Depends on: 5.4, 6.2, 7.2, 9.4
     - Gates: M6 (this task clears it)
@@ -296,8 +296,8 @@ No live request, no network use, no key access and no commit happens in any task
     - Depends on: 9.2
     - Gates: none
     - Approval: none
-    - Report per model: schema-valid rate, exact-value compliance, refusals, returned model ID and any exposed version, usage, cost, and whether reasoning tokens counted against the output limit (U5).
-    - Done: report is written, no dataset text, no ranking.
+    - Report per model: schema-valid rate, exact-value compliance, refusals, returned model ID and any exposed version, usage, cost, and whether reasoning tokens counted against the output limit (U5). For every request the report compares the estimated input tokens of `estimate_tokens` with the provider-reported input tokens; if any reported count is above its estimate, the estimate factor is raised until every request is covered, and the new factor is recorded before gate M6.
+    - Done: report is written, no dataset text, no ranking, and no reported input count is above its estimate under the recorded factor.
     - _Requirements: 2.3 to 2.5_
   - [ ] 9.4 Approval gate M3R
     - Depends on: 9.3
