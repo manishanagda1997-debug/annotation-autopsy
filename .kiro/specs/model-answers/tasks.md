@@ -296,7 +296,7 @@ No live request, no network use, no key access and no commit happens in any task
     - Depends on: 9.2
     - Gates: none
     - Approval: none
-    - Report per model: schema-valid rate, exact-value compliance, refusals, returned model ID and any exposed version, usage, cost, and whether reasoning tokens counted against the output limit (U5). For every request the report compares the estimated input tokens of `estimate_tokens` with the provider-reported input tokens; if any reported count is above its estimate, the estimate factor is raised until every request is covered, and the new factor is recorded before gate M6.
+    - Report per model: schema-valid rate, exact-value compliance, refusals, returned model ID and any exposed version, usage, cost, and whether reasoning tokens counted against the output limit (U5). For every request the report compares the estimated input tokens of `estimate_tokens` with the provider-reported input tokens; the report keeps every raw reported count. The estimate factor is set separately for each provider and model ID: if any reported count of that model is above its estimate, its factor is raised until every request of that model is covered, and each factor is recorded before gate M6.
     - Done: report is written, no dataset text, no ranking, and no reported input count is above its estimate under the recorded factor.
     - _Requirements: 2.3 to 2.5_
   - [ ] 9.4 Approval gate M3R
