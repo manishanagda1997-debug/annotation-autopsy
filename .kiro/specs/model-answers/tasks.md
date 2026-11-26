@@ -176,7 +176,7 @@ No live request, no network use, no key access and no commit happens in any task
   - Depends on: 3.1
   - Gates: M1, M5
   - Approval: APPROVAL REQUIRED at 6.2, A6
-  - [ ] 6.1 Selector, DICES-350 draw and presented-order assignment
+  - [x] 6.1 Selector, DICES-350 draw and presented-order assignment
     - Depends on: 3.1
     - Gates: M1
     - Approval: none
