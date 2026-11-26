@@ -31,10 +31,10 @@ Every fact below comes from a committed file or from a local processed table (co
 | F15 | `data/demo_guideline/dices_field_mapping.md` lists the 19 rating fields of Q2 to Q6 by name, source and rule, and holds no question wording. | `dices_field_mapping.md`, section A |
 | F16 | JudgmentBench: the Scope_Decision excludes `base/tasks.csv` and `base/rubric_items.csv` ("Redistribution permission is not established. The file derives from BigLaw Bench material ... without a public licence") and all PDF documents ("use in Stage 4 not decided"). Only the 30 task IDs of the Task_Sample and the human files are collected. | `data/study_datasets/judgmentbench/scope_decision.json`; Field_Mapping row `rubric_item_id` |
 | F17 | Licence status. GoEmotions (`goemotions-raw-csv`, CC-BY-4.0), Measuring Hate Speech (`mhs-hf-repository`, CC-BY-4.0, with the note that this is not complete rights clearance for the platform comments) and PrivacyAlign (`privacyalign-data`, Apache-2.0) are `confirmed`. | `data/study_datasets/<id>/dataset_record.json`, `licence_entries` |
-| F18 | Existing static checks that bear on this feature. `tests/support/study_scans.py`: `NETWORK_ALLOWED_FILES` allows `urllib.request` only in `scripts/fetch_study.py` and `scripts/download_dices.py`; `NETWORK_NEVER` bans `ssl`, `socket` and `http.client` everywhere in `src/` and `scripts/`; `AI_LIBRARIES` bans `openai`, `anthropic`, `google.genai` and others; `scan_env_and_keys` flags a string literal that looks like a key variable name (for example one ending in `_API_KEY`), the file name `.env`, a `dotenv` import and key-like text in `src/` and `scripts/`. `tests/support/network_scan.py`: `URLLIB_REQUEST_ALLOWED_FILES` lists the same two scripts. `tests/test_project_hygiene.py::test_no_network_client_outside_the_downloader` lists the same two downloaders. `tests/study/test_no_network_outside_fetch.py` has tests named for "the two approved scripts". | the four files named |
+| F18 | Existing static checks that bear on this feature. `tests/support/study_scans.py`: `NETWORK_ALLOWED_FILES` allows `urllib.request` only in `scripts/fetch_study.py`, `scripts/download_dices.py` and, after gate M1, `scripts/model_transport.py`; `NETWORK_NEVER` bans `ssl`, `socket` and `http.client` everywhere in `src/` and `scripts/`; `AI_LIBRARIES` bans `openai`, `anthropic`, `google.genai` and others; `scan_env_and_keys` flags a string literal that looks like a key variable name (for example one ending in `_API_KEY`), the file name `.env`, a `dotenv` import and key-like text in `src/` and `scripts/`. `tests/support/network_scan.py`: `URLLIB_REQUEST_ALLOWED_FILES` lists the same scripts. `tests/test_project_hygiene.py::test_no_network_client_outside_the_downloader` lists the same downloaders. `tests/study/test_no_network_outside_fetch.py` has tests named for the approved scripts and asserts the exact set of importers. `tests/study/test_static_scans.py::test_urllib_request_and_error_are_imported_only_in_the_allowed_files` asserts the same exact set. Five files hold an allow-list entry or an exact-set assertion. | the five files named |
 | F19 | `requirements.txt` pins pandas, pytest, hypothesis, pydantic, Flask, Jinja2, Werkzeug and pyarrow. No HTTP or provider package is pinned, so the stdlib choice of O4 needs no dependency change. | `requirements.txt` |
 | F20 | Existing code that the feature may import without changing it: `ingest.study.sampling.order_key` (the `sha256-order-v1` key), `ingest.study.tables.write_table` and `read_table` (Missing_Value-safe CSV), `ingest.study.docs` (Dataset_Record models). | the modules named |
-| F21 | The file-save hook maps source areas to tests. A new package falls under "any other path", so a save of a `model_answers` module runs only the hygiene test and the one top-level test named after the file, if any. | `.kiro/hooks/fast-tests-on-save.json`, `scripts/hook_tests.py` docstring |
+| F21 | The file-save hook maps source areas to tests. Before gate M1 a new package falls under "any other path", so a save of a `model_answers` module runs only the hygiene test and the one top-level test named after the file, if any. Gate M1 adds a `model_answers` area. | `.kiro/hooks/fast-tests-on-save.json`, `scripts/hook_tests.py` docstring |
 
 ### Unverified items (not guessed)
 
@@ -141,32 +141,34 @@ tests/model_answers/
 
 `data/processed/` is already git-ignored (`.gitignore`), so the Run_Folder and the Stage 4 tables need no `.gitignore` edit. The new package, `data/model_answers/`, `results/model_answers/` and `tests/model_answers/` need the `structure.md` change below.
 
-### Proposed change to `structure.md` (gate M1, not applied)
+### Change to `structure.md` (gate M1)
 
-The structure rules list each package, data folder and results folder, so four new paths need entries. The exact before and after text is shown to the owner at task 2.1 and applied only after an explicit yes. The proposed additions are:
+The structure rules list each package, data folder and results folder, so four new paths need entries. The owner approves the exact before and after text at gate M1. The approved additions are:
 
-| Line of `structure.md` | Proposed addition |
+| Line of `structure.md` | Addition |
 |---|---|
 | `scripts/` description (after the study-dataset scripts) | `, and the Stage 4 scripts run_model_answers.py, compare_model_answers.py and model_transport.py` |
 | `src/annotation_autopsy/` list, after `simulation/` | `├── model_answers/   Stage 4: case selection, allowlists and prompt building, provider adapters, budget ledger, run records, comparison with human evidence; makes no network call itself` |
-| `data/` list, after `demo_samples/` | `├── model_answers/   committed Stage 4 files: scope note, plan, prompts, schemas, allowlists, manifests (IDs only), prices, provider terms, approvals and the budget ledger` |
-| `data/processed/` description | `, and model_runs/<run_id>/ (Stage 4 prompts, raw responses and run records)` |
+| `data/` list, after `samples/` | `├── model_answers/   committed Stage 4 files: scope note, plan, prompts, schemas, allowlists, manifests (IDs only), prices, provider terms, dataset-use decisions, approvals and the budget ledger` |
+| `data/processed/` description | `, and model_runs/<run_id>/ Stage 4 prompts, responses and run records (gitignored)` |
+| committed-folders paragraph | `data/model_answers/` joins the committed `data/` folders and `results/model_answers/` joins the committed `results/` folders that must not be listed in `.gitignore` |
 | `results/` list | `│   ├── model_answers/  committed Stage 4 metric tables and report, counts and summary values only` |
 | `tests/` list | `│   ├── model_answers/  Stage 4 tests (fake providers only)` |
 
-Justification: without these lines the new folders break the "check new paths against structure.md" rule. The `data/processed/model_runs/` entry is optional because `data/processed/` is already described as working outputs. The existing `structure.md` does not list `tests/study/` either; that drift is not part of this change.
+Justification: without these lines the new folders break the "check new paths against structure.md" rule. The `data/processed/model_runs/` entry adds no ignore line, because `data/processed/` is already in `.gitignore`. The existing `structure.md` does not list `tests/study/` either; that drift is not part of this change.
 
-### Existing tests and scans that the feature needs amended (gate M1, not applied)
+### Existing tests and scans amended at gate M1
 
 | File | Current content (F18) | Needed change |
 |---|---|---|
 | `tests/support/study_scans.py` | `NETWORK_ALLOWED_FILES = ("scripts/fetch_study.py", "scripts/download_dices.py")` | add `scripts/model_transport.py` |
 | `tests/support/network_scan.py` | `URLLIB_REQUEST_ALLOWED_FILES = ("scripts/download_dices.py", "scripts/fetch_study.py")` | add `scripts/model_transport.py` |
 | `tests/test_project_hygiene.py` | `test_no_network_client_outside_the_downloader`: `downloaders = {download_dices.py, fetch_study.py}` | add `model_transport.py` |
-| `tests/study/test_no_network_outside_fetch.py` | tests named for "the two approved scripts" (`test_only_two_scripts_import_urllib_request` and related) | change the expected set to three scripts, keeping `ssl`, `socket` and `http.client` banned in all of them |
-| `scripts/hook_tests.py` and `.kiro/hooks/fast-tests-on-save.json` | no `model_answers` area | optional: add an area that runs `tests/model_answers` on save |
+| `tests/study/test_no_network_outside_fetch.py` | docstring and four test names say "two"; line 67 asserts the exact set of two scripts | docstring and names say "three"; the exact set has three scripts, keeping `ssl`, `socket` and `http.client` banned in all of them |
+| `tests/study/test_static_scans.py` | `test_urllib_request_and_error_are_imported_only_in_the_allowed_files` asserts the importer set of `urllib.request` and `urllib.error` in `src` and `scripts` is the two scripts | the set has `scripts/model_transport.py` too |
+| `scripts/hook_tests.py`, `.kiro/hooks/fast-tests-on-save.json` and `tests/test_hook_tests_script.py` | no `model_answers` area | a `model_answers` area: a save under `src/annotation_autopsy/model_answers/`, `tests/model_answers/`, or of `scripts/run_model_answers.py`, `scripts/compare_model_answers.py` or `scripts/model_transport.py` runs `tests/model_answers/` plus `tests/test_project_hygiene.py`, and runs only the hygiene test while `tests/model_answers/` holds no test file; hook tests cover each path, an unrelated path and the empty folder |
 
-No key-name exemption is requested (D16). The AI-library scan stays unchanged because no SDK is used.
+Every allow-list entry is the exact path `scripts/model_transport.py`, with no folder entry and no wildcard. `scan_env_and_keys` is not edited, no key-name exemption is made (D16), no `.gitignore` line is added, and the AI-library scan stays unchanged because no SDK is used. Two exact-set tests (`test_only_three_scripts_import_urllib_request` and `test_urllib_request_and_error_are_imported_only_in_the_allowed_files`) compare the allow-list with the files that really import `urllib.request`. Gate M1 approves the five allow-list edits, and task 8.3 applies them in the same change that creates `scripts/model_transport.py`, so the suite passes at every commit and no path is trusted before its file exists. The `structure.md` change and the hook area apply at gate M1.
 
 ## Allowlists and schemas
 
@@ -311,7 +313,7 @@ All tests run offline with Fake_Providers and Fake_Transports. Unit tests cover 
 | O1 | JudgmentBench is excluded from Stage 4. Its stage 3 collection stays unchanged. | Introduction, R1.5, `scope.md` | F16. The reason (rubric definitions and legal PDFs not collected) is written in the scope. Gate M8 and every JudgmentBench task are withdrawn. |
 | O2 | PrivacyAlign models receive exactly what the annotators see, with the original A and B identities kept. | R4.4, D12, F3, F4 | Verified against the record and mapping: the committed Model_Input is four fields and is a strict subset of what the annotators see (story, data subject and data recipient are not released). The memories and trajectory of the earlier draft were never seen by the annotators and are removed. Reports describe the input as a text input built from the four released fields. See I2 and I3. |
 | O3 | DICES-350 gets a deterministic sample of exactly 100 of 350 conversation IDs, fixed seed, no label, committed ID-only manifest, no stage 1 file touched. | R6.7, D6, P6 | F14. `m1.json` is the one and only DICES-350 sampling record. Seed 20261126 is provisional until the manifest is generated and verified, then approved at M5. |
-| O4 | Standard-library HTTPS, timeouts, controlled retries with a fixed maximum, rate-limit and error handling, response validation, token, cost and request-ID recording, fake-provider tests, keys never logged or stored. | R10, R3.6, R3.7, D2, D11, D16 | F18: needs one allow-list entry in four test or scan files (gate M1) and no key-name exemption. |
+| O4 | Standard-library HTTPS, timeouts, controlled retries with a fixed maximum, rate-limit and error handling, response validation, token, cost and request-ID recording, fake-provider tests, keys never logged or stored. | R10, R3.6, R3.7, D2, D11, D16 | F18: needs the exact-path allow-list entry `scripts/model_transport.py` in five test or scan files (gate M1) and no key-name exemption. |
 | O5 | Measuring Hate Speech asks for the eight target groups only, mapped from the real schema. The 57 subgroups are outside the model task. | R4.6, F10 | F12: the published description gives 42 subgroups, the committed file holds 57 subgroup columns, the task uses the 8 groups only and nothing is claimed about the 57. |
 | O6 | Table columns confirmed from the study spec and extended. | "Stage 4 tables", R7.6, D13, P16 | F2: the study columns lack most required fields, so Stage 4 adds columns in new files and does not edit the study tables. |
 | O7 | A 25 percent contingency inside the 10 US dollar hard cap, all spending counted, output limits set before the first real request. | R9, D10 | Planned_Budget 8.00, Contingency_Reserve 2.00. Output limits approved at M3. |

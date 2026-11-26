@@ -4,6 +4,9 @@ Usage: python scripts/hook_tests.py [saved file path]
 
 The hook passes the saved file as JSON on standard input (key ``file_path``); a path argument is used
 instead when given. Runs tests/test_project_hygiene.py plus the tests for the area of the saved file:
+- model_answers area (src/annotation_autopsy/model_answers/, tests/model_answers/,
+  scripts/run_model_answers.py, scripts/compare_model_answers.py, scripts/model_transport.py):
+  tests/model_answers; while that folder holds no test_*.py file yet, only the hygiene test runs
 - app area (src/annotation_autopsy/app/, src/annotation_autopsy/report/, tests/app/, tests/dossier/,
   the app test helpers in tests/support/, tests/test_build_demo_samples_script.py,
   scripts/build_demo_samples.py, scripts/run_app.py):
@@ -64,6 +67,15 @@ APP_FILES = frozenset(
         "tests/support/page_corpus.py",
     }
 )
+MODEL_ANSWERS_TESTS = "tests/model_answers"
+MODEL_ANSWERS_PREFIXES = ("src/annotation_autopsy/model_answers/", "tests/model_answers/")
+MODEL_ANSWERS_FILES = frozenset(
+    {
+        "scripts/run_model_answers.py",
+        "scripts/compare_model_answers.py",
+        "scripts/model_transport.py",
+    }
+)
 STUDY_PREFIXES = ("src/annotation_autopsy/ingest/study/", "tests/study/", "tests/fixtures/study_", "tests/support/study_")
 PYTEST_OPTIONS = ("-m", "not real_data", "--hypothesis-profile=hook", "-q", "-p", "no:cacheprovider")
 
@@ -85,6 +97,8 @@ def relative_path(raw: str, root: Path = REPO_ROOT) -> str | None:
 def area_of(rel: str | None) -> str:
     if rel is None:
         return "other"
+    if rel in MODEL_ANSWERS_FILES or rel.startswith(MODEL_ANSWERS_PREFIXES):
+        return "model_answers"
     if rel in APP_FILES or rel.startswith(APP_PREFIXES):
         return "app"
     if rel.startswith(STUDY_PREFIXES):
@@ -120,10 +134,18 @@ def other_area_tests(rel: str | None, root: Path = REPO_ROOT) -> tuple[str, ...]
     return found if len(found) == 1 and not ambiguous else top_level_tests(root)
 
 
+def model_answers_tests(root: Path = REPO_ROOT) -> tuple[str, ...]:
+    """The Stage 4 test folder, or nothing while it holds no test file (pytest fails on a missing folder)."""
+    folder = root / MODEL_ANSWERS_TESTS
+    return (MODEL_ANSWERS_TESTS,) if folder.is_dir() and any(folder.rglob("test_*.py")) else ()
+
+
 def test_targets(area: str, root: Path = REPO_ROOT, rel: str | None = None) -> tuple[str, ...]:
     """Hygiene first, then the area's tests, without duplicates."""
-    if area == "app":
-        extra: tuple[str, ...] = APP_TESTS
+    if area == "model_answers":
+        extra: tuple[str, ...] = model_answers_tests(root)
+    elif area == "app":
+        extra = APP_TESTS
     elif area == "study":
         extra = ()
     else:

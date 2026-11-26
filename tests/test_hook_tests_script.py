@@ -19,6 +19,18 @@ import hook_tests as ht
         ("tests/dossier/test_rules_c1_c5.py", "app"),
         ("tests/support/web_tools.py", "app"),
         ("tests/test_build_demo_samples_script.py", "app"),
+        ("src/annotation_autopsy/model_answers/config.py", "model_answers"),
+        ("src/annotation_autopsy/model_answers/providers/openai_rest.py", "model_answers"),
+        ("tests/model_answers/test_boundaries.py", "model_answers"),
+        ("scripts/run_model_answers.py", "model_answers"),
+        ("scripts/compare_model_answers.py", "model_answers"),
+        ("scripts/model_transport.py", "model_answers"),
+        ("src/annotation_autopsy/model_answers_other/x.py", "other"),
+        ("tests/model_answers_other/test_x.py", "other"),
+        ("scripts/model_transport_x.py", "other"),
+        ("scripts/sub/model_transport.py", "other"),
+        ("scripts/run_app.py", "app"),
+        ("scripts/fetch_study.py", "other"),
         ("src/annotation_autopsy/ingest/study/loader.py", "study"),
         ("tests/study/test_goemotions.py", "study"),
         ("tests/fixtures/study_goemotions.py", "study"),
@@ -53,6 +65,46 @@ def test_hygiene_always_runs_first_and_only_once() -> None:
     assert ht.test_targets("study") == (ht.HYGIENE,)
     other = ht.test_targets("other")
     assert all(t.startswith("tests/test_") for t in other) and "tests/test_cohorts.py" in other
+
+
+def test_model_answers_area_runs_its_folder_and_hygiene_once(tmp_path: Path) -> None:
+    root = fake_repo(tmp_path, [], ["tests/model_answers/test_a.py", "tests/model_answers/sub/test_b.py"])
+    for rel in ("src/annotation_autopsy/model_answers/config.py", "scripts/model_transport.py", "tests/model_answers/test_a.py"):
+        assert ht.test_targets("model_answers", root, rel) == (ht.HYGIENE, "tests/model_answers")
+
+
+def test_model_answers_area_runs_hygiene_only_while_the_folder_has_no_test_files(tmp_path: Path) -> None:
+    missing = fake_repo(tmp_path / "missing", [], ["tests/test_project_hygiene.py"])
+    assert ht.test_targets("model_answers", missing, "scripts/model_transport.py") == (ht.HYGIENE,)
+    empty = fake_repo(tmp_path / "empty", [], ["tests/model_answers/__init__.py", "tests/model_answers/conftest.py"])
+    assert (empty / "tests" / "model_answers").is_dir()
+    assert ht.test_targets("model_answers", empty, "tests/model_answers/conftest.py") == (ht.HYGIENE,)
+
+
+def test_the_other_areas_are_unchanged_by_the_model_answers_area(tmp_path: Path) -> None:
+    root = fake_repo(tmp_path, ["src/pkg/cohorts.py"], ["tests/test_cohorts.py", "tests/model_answers/test_a.py"])
+    assert ht.test_targets("other", root, "src/pkg/cohorts.py") == (ht.HYGIENE, "tests/test_cohorts.py")
+    assert ht.test_targets("app") == (ht.HYGIENE, "tests/app", "tests/dossier", "tests/test_build_demo_samples_script.py")
+    assert ht.test_targets("study") == (ht.HYGIENE,)
+    assert ht.ignored_options("model_answers") == ()
+
+
+def test_main_runs_the_model_answers_area_without_ignores(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+    seen: list[list[str]] = []
+
+    class Done:
+        returncode = 0
+
+    root = fake_repo(tmp_path / "repo", [], ["tests/model_answers/test_a.py"])
+    monkeypatch.setattr(ht, "REPO_ROOT", root)
+    monkeypatch.setattr(ht, "lock_path", lambda root=root: tmp_path / "hook.lock")
+    monkeypatch.setattr(ht.subprocess, "run", lambda cmd, **k: seen.append(cmd) or Done())
+    assert ht.main(["scripts/model_transport.py"]) == 0
+    assert seen[0][3:5] == [ht.HYGIENE, "tests/model_answers"] and not [a for a in seen[0] if a.startswith("--ignore=")]
+    seen.clear()
+    (root / "tests" / "model_answers" / "test_a.py").unlink()
+    assert ht.main(["scripts/model_transport.py"]) == 0
+    assert seen[0][3] == ht.HYGIENE and "tests/model_answers" not in seen[0]
 
 
 def fake_repo(tmp_path: Path, modules: list[str], tests: list[str]) -> Path:
