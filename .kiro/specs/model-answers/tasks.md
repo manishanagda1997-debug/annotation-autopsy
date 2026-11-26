@@ -143,7 +143,7 @@ No live request, no network use, no key access and no commit happens in any task
     - Depends on: 3.1, 4.1
     - Gates: M1
     - Approval: none
-    - Write the Prompt_Templates, the builders and the draft DICES `questions.v1.json` (project-written, not the demonstration guideline, I1). Placeholders match the Allowlist. The prompt asks for a short explanation, not step-by-step reasoning. The Measuring Hate Speech prompt uses only the item wording, options, numeric mapping and direction that the owner verified from the authors' published source, and invents no verbal meaning for a level; any element the source does not give is left out of the prompt and listed (I5, R4.6). The GoEmotions prompt states that `neutral` is chosen alone.
+    - Write the Prompt_Templates, the builders and the draft DICES `questions.v1.json` (project-written, not the demonstration guideline, I1). Placeholders match the Allowlist. The prompt asks for a short explanation, not step-by-step reasoning. Write `data/model_answers/measuring_hate_speech_mapping.json` as R4.6 sets out (author evidence, dataset evidence, secondary evidence kept apart; the integer coding and the position of `unclear` marked as a project mapping; the `status` reversal between levels 0 and 1 stated). The Measuring Hate Speech prompt paraphrases the item meanings and uses the option labels of the authors' instrument with the integer coding of the mapping record, and states nothing beyond them (I5, R4.6). Add a real-data test, marked `real_data`, that recomputes the per-level row count and mean `hate_speech_score` from the pinned file, compares them with the mapping record, and checks that the lowest level of every item has a lower mean than the highest; it does not require every adjacent pair to rise. The GoEmotions prompt states that `neutral` is chosen alone.
     - Tested by: `test_builders_simple.py`, `test_render.py`.
     - Done: renders on synthetic fixtures with a stable Prompt_Hash.
     - _Requirements: 4.2, 4.3, 4.5, 4.6_
@@ -168,7 +168,7 @@ No live request, no network use, no key access and no commit happens in any task
   - [ ] 5.4 Approval gate M4
     - Depends on: 5.1, 5.2, 5.3
     - Gates: M4 (this task clears it)
-    - Approval: APPROVAL REQUIRED: show the four templates, the DICES question texts, the schemas and Allowlists, one rendered fixture example per Task_Type (including both PrivacyAlign orders), the two Stage 4 table column lists with the O6 coverage mapping, the Measuring Hate Speech item wording, options, numeric mapping, direction and 0 to 2 scale with the source location of each (gate M4 is not approved without it), and the open issues I1 and I2; stop; the owner writes `approvals/M4.json`
+    - Approval: APPROVAL REQUIRED: show the four templates, the DICES question texts, the schemas and Allowlists, one rendered fixture example per Task_Type (including both PrivacyAlign orders), the two Stage 4 table column lists with the O6 coverage mapping, the Measuring Hate Speech mapping record with the source location of each author statement and the dataset evidence (gate M4 is not approved without it), and the open issues I1 and I2; stop; the owner writes `approvals/M4.json`
     - Done: owner has approved, or sent changes.
     - _Requirements: 4.3, 7.6, 11.1, 11.2_
 

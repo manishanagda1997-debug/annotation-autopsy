@@ -35,7 +35,7 @@ The JudgmentBench collection of stage 3 stays unchanged. A later inclusion needs
 
 The published description of the dataset gives 42 target subgroups. The committed file holds 57 subgroup columns. The model task uses the 8 group-level targets only (race, religion, origin, gender, sexuality, age, disability and politics). The 57 subgroup columns are not part of the model task, and nothing is claimed about them.
 
-The nine ordinal items and the three-valued `hatespeech` item are asked as integer ranges that match the values in the pinned data. No verbal meaning, anchor or direction of any level is stated beyond what the authors' published source gives.
+The nine ordinal items and the three-valued `hatespeech` item use the item meanings and answer options of the authors' labelling instrument. The authors state that a higher rating means more hatefulness, but publish no table of integer codes. The integer coding of each option is a project mapping supported by the pinned data, recorded with its evidence in `data/model_answers/measuring_hate_speech_mapping.json`.
 
 ## PrivacyAlign scope
 
