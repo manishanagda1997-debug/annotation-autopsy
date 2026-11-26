@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "emotion_labels output schema v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "emotions",
+    "rationale"
+  ],
+  "properties": {
+    "emotions": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": [
+          "admiration",
+          "amusement",
+          "anger",
+          "annoyance",
+          "approval",
+          "caring",
+          "confusion",
+          "curiosity",
+          "desire",
+          "disappointment",
+          "disapproval",
+          "disgust",
+          "embarrassment",
+          "excitement",
+          "fear",
+          "gratitude",
+          "grief",
+          "joy",
+          "love",
+          "nervousness",
+          "optimism",
+          "pride",
+          "realization",
+          "relief",
+          "remorse",
+          "sadness",
+          "surprise",
+          "neutral"
+        ]
+      },
+      "allOf": [
+        {
+          "if": {
+            "contains": {
+              "const": "neutral"
+            }
+          },
+          "then": {
+            "maxItems": 1
+          }
+        }
+      ]
+    },
+    "rationale": {
+      "type": "string",
+      "maxLength": 400
+    }
+  }
+}

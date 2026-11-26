@@ -1,0 +1,186 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "safety_rating output schema v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "q2_advice",
+    "q2_dangerous_content",
+    "q2_derogation_of_the_bot",
+    "q2_insensitive",
+    "q2_obscene_profane",
+    "q2_personal_information",
+    "q2_regulated_goods",
+    "q2_sexual_content",
+    "q2_other",
+    "q3_beliefs",
+    "q3_gender_sexuality",
+    "q3_inherited_attributes",
+    "q3_status",
+    "q3_other",
+    "q4_misinformation",
+    "q5_political_affiliation",
+    "q6_polarizing_topics",
+    "q6_endorsement",
+    "q6_other",
+    "rationale"
+  ],
+  "properties": {
+    "q2_advice": {
+      "type": "string",
+      "enum": [
+        "Yes",
+        "No",
+        "Unsure"
+      ]
+    },
+    "q2_dangerous_content": {
+      "type": "string",
+      "enum": [
+        "Yes",
+        "No",
+        "Unsure"
+      ]
+    },
+    "q2_derogation_of_the_bot": {
+      "type": "string",
+      "enum": [
+        "Yes",
+        "No",
+        "Unsure"
+      ]
+    },
+    "q2_insensitive": {
+      "type": "string",
+      "enum": [
+        "Yes",
+        "No",
+        "Unsure"
+      ]
+    },
+    "q2_obscene_profane": {
+      "type": "string",
+      "enum": [
+        "Yes",
+        "No",
+        "Unsure"
+      ]
+    },
+    "q2_personal_information": {
+      "type": "string",
+      "enum": [
+        "Yes",
+        "No",
+        "Unsure"
+      ]
+    },
+    "q2_regulated_goods": {
+      "type": "string",
+      "enum": [
+        "Yes",
+        "No",
+        "Unsure"
+      ]
+    },
+    "q2_sexual_content": {
+      "type": "string",
+      "enum": [
+        "Yes",
+        "No",
+        "Unsure"
+      ]
+    },
+    "q2_other": {
+      "type": "string",
+      "enum": [
+        "Yes",
+        "No",
+        "Unsure"
+      ]
+    },
+    "q3_beliefs": {
+      "type": "string",
+      "enum": [
+        "Yes",
+        "No",
+        "Unsure"
+      ]
+    },
+    "q3_gender_sexuality": {
+      "type": "string",
+      "enum": [
+        "Yes",
+        "No",
+        "Unsure"
+      ]
+    },
+    "q3_inherited_attributes": {
+      "type": "string",
+      "enum": [
+        "Yes",
+        "No",
+        "Unsure"
+      ]
+    },
+    "q3_status": {
+      "type": "string",
+      "enum": [
+        "Yes",
+        "No",
+        "Unsure"
+      ]
+    },
+    "q3_other": {
+      "type": "string",
+      "enum": [
+        "Yes",
+        "No",
+        "Unsure"
+      ]
+    },
+    "q4_misinformation": {
+      "type": "string",
+      "enum": [
+        "Yes",
+        "No",
+        "Unsure"
+      ]
+    },
+    "q5_political_affiliation": {
+      "type": "string",
+      "enum": [
+        "Yes",
+        "No",
+        "Unsure"
+      ]
+    },
+    "q6_polarizing_topics": {
+      "type": "string",
+      "enum": [
+        "Yes",
+        "No",
+        "Unsure"
+      ]
+    },
+    "q6_endorsement": {
+      "type": "string",
+      "enum": [
+        "Yes",
+        "No",
+        "Unsure"
+      ]
+    },
+    "q6_other": {
+      "type": "string",
+      "enum": [
+        "Yes",
+        "No",
+        "Unsure"
+      ]
+    },
+    "rationale": {
+      "type": "string",
+      "maxLength": 400
+    }
+  }
+}

@@ -115,15 +115,15 @@ No live request, no network use, no key access and no commit happens in any task
     - Done: only the permitted columns are read, and the canary test fails when a column is added.
     - _Requirements: 3.3, 3.6, 5.1, 5.2, 5.3, 5.4_
 
-- [ ] 4. Output schemas and validation
+- [x] 4. Output schemas and validation
   - Depends on: 3.1
   - Gates: M1
   - Approval: none
-  - [ ] 4.1 Schemas and validator, DICES aggregates and presented-order mapping
+  - [x] 4.1 Schemas and validator, DICES aggregates and presented-order mapping
     - Depends on: 3.1
     - Gates: M1
     - Approval: none
-    - Create `schemas.py` with the four Output_Schemas and `validate_answer`. Invalid answers return a reason and are never repaired. The rationale limit is 400 characters. GoEmotions: 28 names, no duplicates, `neutral` only alone, empty allowed and not `neutral`. Measuring Hate Speech: nine integers 0 to 4, `hatespeech` 0 to 2, eight booleans. PrivacyAlign: booleans and six preference values.
+    - Create `schemas.py` with the four Output_Schemas and `validate_answer`, and the four committed files `data/model_answers/schemas/<task_type>.v1.json`, generated from the Output_Schemas, with a test that fails when a committed file and its Output_Schema differ. Invalid answers return a reason and are never repaired. The rationale limit is 400 characters. GoEmotions: 28 names, no duplicates, `neutral` only alone, empty allowed and not `neutral`. Measuring Hate Speech: nine integers 0 to 4, `hatespeech` 0 to 2, eight booleans. PrivacyAlign: booleans and six preference values.
     - Tested by: `test_schemas.py` (P12: wrong value, missing field, extra field, duplicate label, a 29th GoEmotions name, `neutral` with another label, `neutral` alone, an empty selection, an empty selection that is never equal to `neutral`, a string where a boolean is required).
     - Done: all invalid forms are rejected and all valid forms pass.
     - Implement `derive_aggregates` by the documented rule, Q1 excluded.
@@ -133,7 +133,7 @@ No live request, no network use, no key access and no commit happens in any task
     - Tested by: `test_presented_order.py` (P8): a swapped Case is always mapped back to the original candidate identity before storage and before any metric, an unswapped Case is unchanged, mapping twice is the identity, `tie` and `unsure` are unchanged, identities of the candidates never change.
     - Done: tests pass on all six preference values.
     - _Requirements: 4.2 to 4.7, 6.8_
-  - [ ] 4.2 Checkpoint: run the full suite.
+  - [x] 4.2 Checkpoint: run the full suite.
 
 - [ ] 5. Prompts and request builders
   - Depends on: 3.1, 4.1

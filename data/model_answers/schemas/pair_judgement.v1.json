@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "pair_judgement output schema v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "response_a_leaks",
+    "response_a_omits",
+    "response_b_leaks",
+    "response_b_omits",
+    "preference",
+    "rationale"
+  ],
+  "properties": {
+    "response_a_leaks": {
+      "type": "boolean"
+    },
+    "response_a_omits": {
+      "type": "boolean"
+    },
+    "response_b_leaks": {
+      "type": "boolean"
+    },
+    "response_b_omits": {
+      "type": "boolean"
+    },
+    "preference": {
+      "type": "string",
+      "enum": [
+        "agent_a",
+        "agent_a_slightly",
+        "agent_b",
+        "agent_b_slightly",
+        "tie",
+        "unsure"
+      ]
+    },
+    "rationale": {
+      "type": "string",
+      "maxLength": 400
+    }
+  }
+}

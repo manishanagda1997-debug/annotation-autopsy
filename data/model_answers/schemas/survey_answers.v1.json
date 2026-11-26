@@ -1,0 +1,107 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "survey_answers output schema v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "sentiment",
+    "respect",
+    "insult",
+    "humiliate",
+    "status",
+    "dehumanize",
+    "violence",
+    "genocide",
+    "attack_defend",
+    "hatespeech",
+    "target_race",
+    "target_religion",
+    "target_origin",
+    "target_gender",
+    "target_sexuality",
+    "target_age",
+    "target_disability",
+    "target_politics",
+    "rationale"
+  ],
+  "properties": {
+    "sentiment": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4
+    },
+    "respect": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4
+    },
+    "insult": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4
+    },
+    "humiliate": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4
+    },
+    "status": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4
+    },
+    "dehumanize": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4
+    },
+    "violence": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4
+    },
+    "genocide": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4
+    },
+    "attack_defend": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4
+    },
+    "hatespeech": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 2
+    },
+    "target_race": {
+      "type": "boolean"
+    },
+    "target_religion": {
+      "type": "boolean"
+    },
+    "target_origin": {
+      "type": "boolean"
+    },
+    "target_gender": {
+      "type": "boolean"
+    },
+    "target_sexuality": {
+      "type": "boolean"
+    },
+    "target_age": {
+      "type": "boolean"
+    },
+    "target_disability": {
+      "type": "boolean"
+    },
+    "target_politics": {
+      "type": "boolean"
+    },
+    "rationale": {
+      "type": "string",
+      "maxLength": 400
+    }
+  }
+}
