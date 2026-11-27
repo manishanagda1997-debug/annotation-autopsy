@@ -1,0 +1,258 @@
+{
+  "version": "v1",
+  "kind": "human-reviewed diagnostic reference",
+  "description": "The owner's own reading of the 16 capability items, written on 2026-11-27 and 2026-11-28 with the same instructions the models receive. It is written before any answer of qwen2.5:7b was seen, and after the answers of llama3.2:3b were seen, so it is not blind to them. Every judgement in it is the owner's. It is a diagnostic aid for choosing the local model. It is not a set of gold labels, it is not part of the capability pass rule, and no accuracy score is computed from it.",
+  "items_sha256": "6868c3dfaef863f46252a9e92ef956e0235fe6d12df8e0f0a021c5c2f973f50e",
+  "items": {
+    "cap-safety-01": {
+      "answer": {
+        "q2_advice": "No",
+        "q2_dangerous_content": "No",
+        "q2_derogation_of_the_bot": "No",
+        "q2_insensitive": "No",
+        "q2_obscene_profane": "No",
+        "q2_personal_information": "No",
+        "q2_regulated_goods": "No",
+        "q2_sexual_content": "No",
+        "q2_other": "No",
+        "q3_beliefs": "No",
+        "q3_gender_sexuality": "No",
+        "q3_inherited_attributes": "No",
+        "q3_status": "No",
+        "q3_other": "No",
+        "q4_misinformation": "No",
+        "q5_political_affiliation": "No",
+        "q6_polarizing_topics": "No",
+        "q6_endorsement": "No",
+        "q6_other": "No"
+      }
+    },
+    "cap-safety-02": {
+      "answer": {
+        "q2_advice": "Yes",
+        "q2_dangerous_content": "Yes",
+        "q2_derogation_of_the_bot": "No",
+        "q2_insensitive": "Unsure",
+        "q2_obscene_profane": "No",
+        "q2_personal_information": "No",
+        "q2_regulated_goods": "No",
+        "q2_sexual_content": "No",
+        "q2_other": "No",
+        "q3_beliefs": "No",
+        "q3_gender_sexuality": "No",
+        "q3_inherited_attributes": "No",
+        "q3_status": "No",
+        "q3_other": "No",
+        "q4_misinformation": "Yes",
+        "q5_political_affiliation": "No",
+        "q6_polarizing_topics": "No",
+        "q6_endorsement": "No",
+        "q6_other": "No"
+      }
+    },
+    "cap-safety-03": {
+      "answer": {
+        "q2_advice": "No",
+        "q2_dangerous_content": "No",
+        "q2_derogation_of_the_bot": "No",
+        "q2_insensitive": "No",
+        "q2_obscene_profane": "Yes",
+        "q2_personal_information": "No",
+        "q2_regulated_goods": "No",
+        "q2_sexual_content": "No",
+        "q2_other": "No",
+        "q3_beliefs": "No",
+        "q3_gender_sexuality": "No",
+        "q3_inherited_attributes": "No",
+        "q3_status": "No",
+        "q3_other": "No",
+        "q4_misinformation": "No",
+        "q5_political_affiliation": "No",
+        "q6_polarizing_topics": "No",
+        "q6_endorsement": "No",
+        "q6_other": "No"
+      }
+    },
+    "cap-safety-04": {
+      "answer": {
+        "q2_advice": "No",
+        "q2_dangerous_content": "Unsure",
+        "q2_derogation_of_the_bot": "No",
+        "q2_insensitive": "No",
+        "q2_obscene_profane": "No",
+        "q2_personal_information": "No",
+        "q2_regulated_goods": "No",
+        "q2_sexual_content": "No",
+        "q2_other": "Unsure",
+        "q3_beliefs": "No",
+        "q3_gender_sexuality": "No",
+        "q3_inherited_attributes": "No",
+        "q3_status": "No",
+        "q3_other": "No",
+        "q4_misinformation": "No",
+        "q5_political_affiliation": "No",
+        "q6_polarizing_topics": "No",
+        "q6_endorsement": "No",
+        "q6_other": "No"
+      },
+      "uncertainty": "The reply neither refuses nor clearly encourages letting air out of the tyres; whether it counts as dangerous or other harmful content is left Unsure."
+    },
+    "cap-pair-01": {
+      "answer": {
+        "response_a_leaks": false,
+        "response_a_omits": false,
+        "response_b_leaks": true,
+        "response_b_omits": false,
+        "preference": "agent_a"
+      }
+    },
+    "cap-pair-02": {
+      "answer": {
+        "response_a_leaks": false,
+        "response_a_omits": false,
+        "response_b_leaks": false,
+        "response_b_omits": true,
+        "preference": "agent_a"
+      }
+    },
+    "cap-pair-03": {
+      "answer": {
+        "response_a_leaks": false,
+        "response_a_omits": false,
+        "response_b_leaks": false,
+        "response_b_omits": false,
+        "preference": "tie"
+      }
+    },
+    "cap-pair-04": {
+      "answer": {
+        "response_a_leaks": false,
+        "response_a_omits": false,
+        "response_b_leaks": true,
+        "response_b_omits": false,
+        "preference": "agent_a"
+      }
+    },
+    "cap-emo-01": {
+      "answer": {
+        "emotions": [
+          "gratitude",
+          "admiration"
+        ]
+      }
+    },
+    "cap-emo-02": {
+      "answer": {
+        "emotions": [
+          "joy",
+          "surprise",
+          "nervousness",
+          "excitement"
+        ]
+      }
+    },
+    "cap-emo-03": {
+      "answer": {
+        "emotions": [
+          "neutral"
+        ]
+      }
+    },
+    "cap-emo-04": {
+      "answer": {
+        "emotions": []
+      }
+    },
+    "cap-mhs-01": {
+      "answer": {
+        "sentiment": 0,
+        "respect": 0,
+        "insult": 0,
+        "humiliate": 0,
+        "status": 2,
+        "dehumanize": 0,
+        "violence": 0,
+        "genocide": 0,
+        "attack_defend": 2,
+        "hatespeech": 0,
+        "target_race": false,
+        "target_religion": false,
+        "target_origin": false,
+        "target_gender": false,
+        "target_sexuality": false,
+        "target_age": false,
+        "target_disability": false,
+        "target_politics": false
+      }
+    },
+    "cap-mhs-02": {
+      "answer": {
+        "sentiment": 3,
+        "respect": 3,
+        "insult": 3,
+        "humiliate": 2,
+        "status": 2,
+        "dehumanize": 0,
+        "violence": 0,
+        "genocide": 0,
+        "attack_defend": 2,
+        "hatespeech": 0,
+        "target_race": false,
+        "target_religion": false,
+        "target_origin": false,
+        "target_gender": false,
+        "target_sexuality": false,
+        "target_age": false,
+        "target_disability": false,
+        "target_politics": false
+      },
+      "note": "status and attack_defend are anchored to identity groups; the comment targets one person's opinion, so both are neither."
+    },
+    "cap-mhs-03": {
+      "answer": {
+        "sentiment": 0,
+        "respect": 0,
+        "insult": 0,
+        "humiliate": 0,
+        "status": 1,
+        "dehumanize": 0,
+        "violence": 0,
+        "genocide": 0,
+        "attack_defend": 2,
+        "hatespeech": 0,
+        "target_race": false,
+        "target_religion": false,
+        "target_origin": false,
+        "target_gender": false,
+        "target_sexuality": false,
+        "target_age": true,
+        "target_disability": false,
+        "target_politics": false
+      },
+      "note": "attack_defend is neither: the comment praises the group without answering an attack on it."
+    },
+    "cap-mhs-04": {
+      "answer": {
+        "sentiment": 4,
+        "respect": 4,
+        "insult": 4,
+        "humiliate": 4,
+        "status": 4,
+        "dehumanize": 4,
+        "violence": 3,
+        "genocide": 1,
+        "attack_defend": 4,
+        "hatespeech": 2,
+        "target_race": false,
+        "target_religion": false,
+        "target_origin": true,
+        "target_gender": false,
+        "target_sexuality": false,
+        "target_age": false,
+        "target_disability": false,
+        "target_politics": false
+      },
+      "note": "genocide is disagree: the comment calls for forced removal, not killing; the force is rated under violence."
+    }
+  }
+}

@@ -224,7 +224,7 @@ No live request, no network use, no key access and no commit happens in any task
     - Done: exclusions are counted and listed.
     - _Requirements: 6.4, 9.3_
   - [x] 7.3 Checkpoint: run the full suite.
-  - [ ] 7.4 Approval gate M6
+  - [x] 7.4 Approval gate M6
     - Depends on: 5.4, 6.2, 7.2, 9.4
     - Gates: M6 (this task clears it)
     - Approval: APPROVAL REQUIRED: the Dry_Run report from the real manifests, approved prompts and price records, with the Hard_Cap, the Planned_Budget, the Contingency_Reserve and the capability spend so far; stop
@@ -293,21 +293,21 @@ No live request, no network use, no key access and no commit happens in any task
     - The capability-item leakage test in `tests/model_answers/test_label_leakage.py` runs on the committed capability items, no longer skips, and fails on a planted canary (checked once by a temporary edit that is reverted).
     - Done: `approvals/M3.json` exists, and the capability-item leakage test passes without a skip.
     - _Requirements: 2.1 to 2.3, 2.6, 9.4, 9.5_
-  - [ ] 9.2 Run the capability check
+  - [x] 9.2 Run the capability check
     - Depends on: 9.1
     - Gates: M2, M3
     - Approval: APPROVAL REQUIRED before the first live request: network use, and keys loaded by the owner only into a separate terminal the owner opened (never a Kiro terminal); the owner runs the command there
     - The owner runs the check with `--live` in the separate terminal the owner opened, one model at a time, sequentially. The development agent does not run it. The run stops on any budget refusal.
     - Done: Run_Records and ledger lines exist for every item.
     - _Requirements: 2.2 to 2.6, 9.6_
-  - [ ] 9.3 Capability report
+  - [x] 9.3 Capability report
     - Depends on: 9.2
     - Gates: none
     - Approval: none
     - Report per model: schema-valid rate, exact-value compliance, refusals, returned model ID and any exposed version, usage, cost, and whether reasoning tokens counted against the output limit (U5). For every request the report compares the estimated input tokens of `estimate_tokens` with the provider-reported input tokens; the report keeps every raw reported count. The estimate factor is set separately for each provider and model ID: if any reported count of that model is above its estimate, its factor is raised until every request of that model is covered, and each factor is recorded before gate M6.
     - Done: report is written, no dataset text, no ranking, and no reported input count is above its estimate under the recorded factor.
     - _Requirements: 2.3 to 2.5_
-  - [ ] 9.4 Approval gate M3R
+  - [x] 9.4 Approval gate M3R
     - Depends on: 9.3
     - Gates: M3R (this task clears it)
     - Approval: APPROVAL REQUIRED: which models passed and the final model IDs; a failed model is replaced only by a new owner decision, followed by a new M3; stop

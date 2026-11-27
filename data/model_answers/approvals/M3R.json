@@ -1,0 +1,9 @@
+{
+  "approved_on": "2026-11-28",
+  "artefact_sha256": {
+    "data/model_answers/capability/summaries/ollama_local-capability-qwen2.5_7b-001.json": "0240242199d722ec08f0fb8b6c582688c9d27d4752d64bb7a62a54cd280cf27a",
+    "data/model_answers/local_model_approved.json": "b1a640a103db3c15eb8ad0f18b7411cb999cf2c48184d6866cdef5eee98cb774",
+    "results/model_answers/capability_report.md": "73c968f79b747b786fa0ec1892752d6d7ad43728e64d4bd6b9e1e5f77989049f"
+  },
+  "gate": "M3R"
+}

@@ -1,0 +1,7 @@
+{
+  "approved_on": "2026-11-28",
+  "artefact_sha256": {
+    "data/model_answers/manifests/dices350/safety_rating/m1.json": "7cf24f2cea5143b42c7418d85fb64152249e984bc4136957b9dec615832d2792"
+  },
+  "gate": "M7"
+}
