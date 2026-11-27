@@ -243,7 +243,7 @@ No live request, no network use, no key access and no commit happens in any task
     - Tested by: `test_provider_terms.py`.
     - Done: the script refuses without a valid file.
     - _Requirements: 3.1 to 3.3_
-  - [ ] 8.2 Owner fills provider terms (gate M2)
+  - [x] 8.2 Owner fills provider terms (gate M2)
     - Depends on: 8.1
     - Gates: M2 (this task clears it)
     - Approval: APPROVAL REQUIRED: owner fills the provider terms and decides each of the 12 dataset and provider combinations in `dataset_use.json`: licence applies to the actual text and permits reuse, processing and disclosure (with source), text publicly released by the authors, paid-tier terms exclude training, retention, abuse-monitoring, human-review and deletion terms recorded, unresolved rights recorded (including Reddit users and other social media posters), documented legal basis or permission where needed, evidence, date checked, explicit approval or refusal; an unresolved material rights issue blocks approval without a documented legal basis or permission; a refused dataset may still have a local-only record under R3.9; stop
@@ -273,7 +273,7 @@ No live request, no network use, no key access and no commit happens in any task
     - Done: tests pass on fake runs.
     - _Requirements: 4.2, 7.1 to 7.8, 9.2, 9.5 to 9.7, 10.1, 10.6, 10.8, 10.12, 11.2_
   - [x] 8.5 Checkpoint: run the full suite.
-  - [ ] 8.6 Local provider
+  - [x] 8.6 Local provider
     - Depends on: 8.4
     - Gates: M1
     - Approval: none

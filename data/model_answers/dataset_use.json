@@ -533,80 +533,80 @@
       "dataset_id": "dices350",
       "provider": "ollama_local",
       "licence_applies": {
-        "value": "",
-        "evidence": "",
-        "source": "",
-        "checked_on": ""
+        "value": "yes",
+        "evidence": "CC BY 4.0, recorded in NOTICE and tech.md; the licence covers the released conversations.",
+        "source": "https://github.com/google-research-datasets/dices-dataset",
+        "checked_on": "2026-11-27"
       },
       "text_publicly_released": {
-        "value": "",
-        "evidence": "",
-        "source": "",
-        "checked_on": ""
+        "value": "yes",
+        "evidence": "Conversations released publicly by the dataset authors.",
+        "source": "https://github.com/google-research-datasets/dices-dataset",
+        "checked_on": "2026-11-27"
       },
       "paid_tier_excludes_training": {
-        "value": "",
-        "evidence": "",
-        "source": "",
-        "checked_on": ""
+        "value": "not applicable",
+        "evidence": "No external provider receives the text; processing is local.",
+        "source": "data/model_answers/local_model.json",
+        "checked_on": "2026-11-27"
       },
       "provider_terms_reviewed": {
-        "value": "",
-        "evidence": "",
-        "source": "",
-        "checked_on": ""
+        "value": "not applicable",
+        "evidence": "No external provider receives the text; processing is local.",
+        "source": "data/model_answers/local_model.json",
+        "checked_on": "2026-11-27"
       },
       "unresolved_rights": {
         "issues": [],
-        "material": "",
-        "evidence": "",
-        "source": "",
-        "checked_on": ""
+        "material": "no",
+        "evidence": "No third-party rights issue is found.",
+        "source": "https://github.com/google-research-datasets/dices-dataset",
+        "checked_on": "2026-11-27"
       },
       "legal_basis": {
-        "value": "",
-        "evidence": "",
-        "source": "",
-        "checked_on": ""
+        "value": "fair dealing for research, relied upon",
+        "evidence": "The basis relied upon for this local research processing is Section 52(1)(a)(i) of the Indian Copyright Act, 1957 (fair dealing for private or personal use, including research), together with the authors' public release of the dataset under CC BY 4.0, which covers only the rights its licensors hold. Whether a use qualifies as fair dealing depends on its circumstances, and no clearance of the use is claimed.",
+        "source": "https://www.indiacode.nic.in/bitstream/123456789/1367/1/a195714.pdf",
+        "checked_on": "2026-11-27"
       },
-      "decision": "",
-      "decided_on": "",
+      "decision": "approved",
+      "decided_on": "2026-11-27",
       "local_processing": {
         "processed_only_locally": {
-          "value": "",
-          "evidence": "",
-          "source": "",
-          "checked_on": ""
+          "value": "yes",
+          "evidence": "The text is processed only on this computer by the local model and is not transmitted to any external AI provider.",
+          "source": "scripts/model_transport.py",
+          "checked_on": "2026-11-27"
         },
         "fixed_local_endpoint": {
-          "value": "",
-          "evidence": "",
-          "source": "",
-          "checked_on": ""
+          "value": "yes",
+          "evidence": "The server is reached only at http://127.0.0.1:11434/api/chat, and the transport refuses every other address, port and path. Each run requires the server to run with OLLAMA_NO_CLOUD=1; the same-day log line and listening address are recorded in local_model.json before the run, and a run without them is refused.",
+          "source": "scripts/model_transport.py",
+          "checked_on": "2026-11-27"
         },
         "text_field_only": {
-          "value": "",
-          "evidence": "",
-          "source": "",
-          "checked_on": ""
+          "value": "yes",
+          "evidence": "Only the two Allowlist fields of safety_rating are processed, the conversation context and the last response, exactly as released by the authors. No rater ID, demographic, label or score field is included.",
+          "source": "data/model_answers/allowlists/safety_rating.json",
+          "checked_on": "2026-11-27"
         },
         "no_committed_text": {
-          "value": "",
-          "evidence": "",
-          "source": "",
-          "checked_on": ""
+          "value": "yes",
+          "evidence": "Dataset text is written only under data/processed/, which Git ignores.",
+          "source": ".gitignore",
+          "checked_on": "2026-11-27"
         },
         "research_use_only": {
-          "value": "",
-          "evidence": "",
-          "source": "",
-          "checked_on": ""
+          "value": "yes",
+          "evidence": "The answers are a research evaluation within this project. The text is not reused in any paid client work.",
+          "source": ".kiro/specs/model-answers/requirements.md (Requirement 3, criterion 9)",
+          "checked_on": "2026-11-27"
         },
         "licence_scope_limited": {
-          "value": "",
-          "evidence": "",
-          "source": "",
-          "checked_on": ""
+          "value": "yes",
+          "evidence": "The CC BY 4.0 licence covers only the rights its licensors hold and says nothing separately about the rights of the people who wrote the conversations. No third-party rights issue is found.",
+          "source": "https://github.com/google-research-datasets/dices-dataset",
+          "checked_on": "2026-11-27"
         },
         "dataset_text_note": {
           "value": "",
@@ -620,86 +620,88 @@
       "dataset_id": "goemotions",
       "provider": "ollama_local",
       "licence_applies": {
-        "value": "",
-        "evidence": "",
-        "source": "",
-        "checked_on": ""
+        "value": "no",
+        "evidence": "CC BY 4.0 for the released dataset; the licence covers only rights its licensors hold.",
+        "source": "https://github.com/google-research/google-research/tree/master/goemotions",
+        "checked_on": "2026-11-27"
       },
       "text_publicly_released": {
-        "value": "",
-        "evidence": "",
-        "source": "",
-        "checked_on": ""
+        "value": "yes",
+        "evidence": "Released publicly by the authors.",
+        "source": "https://github.com/google-research/google-research/tree/master/goemotions",
+        "checked_on": "2026-11-27"
       },
       "paid_tier_excludes_training": {
-        "value": "",
-        "evidence": "",
-        "source": "",
-        "checked_on": ""
+        "value": "not applicable",
+        "evidence": "No external provider receives the text; processing is local.",
+        "source": "data/model_answers/local_model.json",
+        "checked_on": "2026-11-27"
       },
       "provider_terms_reviewed": {
-        "value": "",
-        "evidence": "",
-        "source": "",
-        "checked_on": ""
+        "value": "not applicable",
+        "evidence": "No external provider receives the text; processing is local.",
+        "source": "data/model_answers/local_model.json",
+        "checked_on": "2026-11-27"
       },
       "unresolved_rights": {
-        "issues": [],
-        "material": "",
-        "evidence": "",
-        "source": "",
-        "checked_on": ""
+        "issues": [
+          "The comments are written by Reddit users, who keep ownership and license Reddit; no source shows that the dataset licence covers onward disclosure of their comments to an external AI provider."
+        ],
+        "material": "yes",
+        "evidence": "Dataset_Record uncertainties and platform terms.",
+        "source": "https://github.com/google-research/google-research/tree/master/goemotions",
+        "checked_on": "2026-11-27"
       },
       "legal_basis": {
-        "value": "",
-        "evidence": "",
-        "source": "",
-        "checked_on": ""
+        "value": "fair dealing for research, relied upon",
+        "evidence": "The basis relied upon for this local research processing is Section 52(1)(a)(i) of the Indian Copyright Act, 1957 (fair dealing for private or personal use, including research), together with the authors' public release of the dataset under CC BY 4.0, which covers only the rights its licensors hold. Whether a use qualifies as fair dealing depends on its circumstances, and no clearance of the use is claimed.",
+        "source": "https://www.indiacode.nic.in/bitstream/123456789/1367/1/a195714.pdf",
+        "checked_on": "2026-11-27"
       },
-      "decision": "",
-      "decided_on": "",
+      "decision": "approved",
+      "decided_on": "2026-11-27",
       "local_processing": {
         "processed_only_locally": {
-          "value": "",
-          "evidence": "",
-          "source": "",
-          "checked_on": ""
+          "value": "yes",
+          "evidence": "The text is processed only on this computer by the local model and is not transmitted to any external AI provider.",
+          "source": "scripts/model_transport.py",
+          "checked_on": "2026-11-27"
         },
         "fixed_local_endpoint": {
-          "value": "",
-          "evidence": "",
-          "source": "",
-          "checked_on": ""
+          "value": "yes",
+          "evidence": "The server is reached only at http://127.0.0.1:11434/api/chat, and the transport refuses every other address, port and path. Each run requires the server to run with OLLAMA_NO_CLOUD=1; the same-day log line and listening address are recorded in local_model.json before the run, and a run without them is refused.",
+          "source": "scripts/model_transport.py",
+          "checked_on": "2026-11-27"
         },
         "text_field_only": {
-          "value": "",
-          "evidence": "",
-          "source": "",
-          "checked_on": ""
+          "value": "yes",
+          "evidence": "Only the text field is processed, exactly as released by the authors. No username, annotator ID, comment ID, subreddit, label or score field is included.",
+          "source": "data/model_answers/allowlists/emotion_labels.json",
+          "checked_on": "2026-11-27"
         },
         "no_committed_text": {
-          "value": "",
-          "evidence": "",
-          "source": "",
-          "checked_on": ""
+          "value": "yes",
+          "evidence": "Dataset text is written only under data/processed/, which Git ignores.",
+          "source": ".gitignore",
+          "checked_on": "2026-11-27"
         },
         "research_use_only": {
-          "value": "",
-          "evidence": "",
-          "source": "",
-          "checked_on": ""
+          "value": "yes",
+          "evidence": "The answers are a research evaluation within this project. The text is not reused in any paid client work.",
+          "source": ".kiro/specs/model-answers/requirements.md (Requirement 3, criterion 9)",
+          "checked_on": "2026-11-27"
         },
         "licence_scope_limited": {
-          "value": "",
-          "evidence": "",
-          "source": "",
-          "checked_on": ""
+          "value": "yes",
+          "evidence": "The CC BY 4.0 licence covers only the rights its licensors hold. It does not address the rights of the Reddit users who wrote the comments.",
+          "source": "https://github.com/google-research/google-research/tree/master/goemotions",
+          "checked_on": "2026-11-27"
         },
         "dataset_text_note": {
-          "value": "",
-          "evidence": "",
-          "source": "",
-          "checked_on": ""
+          "value": "yes",
+          "evidence": "The authors' release masks names with [NAME]. No further masking is applied.",
+          "source": "https://github.com/google-research/google-research/tree/master/goemotions",
+          "checked_on": "2026-11-27"
         }
       }
     },
@@ -707,86 +709,88 @@
       "dataset_id": "measuring_hate_speech",
       "provider": "ollama_local",
       "licence_applies": {
-        "value": "",
-        "evidence": "",
-        "source": "",
-        "checked_on": ""
+        "value": "no",
+        "evidence": "CC BY 4.0 for the released dataset; the licence covers only rights its licensors hold.",
+        "source": "https://huggingface.co/datasets/ucberkeley-dlab/measuring-hate-speech",
+        "checked_on": "2026-11-27"
       },
       "text_publicly_released": {
-        "value": "",
-        "evidence": "",
-        "source": "",
-        "checked_on": ""
+        "value": "yes",
+        "evidence": "Released publicly by the authors.",
+        "source": "https://huggingface.co/datasets/ucberkeley-dlab/measuring-hate-speech",
+        "checked_on": "2026-11-27"
       },
       "paid_tier_excludes_training": {
-        "value": "",
-        "evidence": "",
-        "source": "",
-        "checked_on": ""
+        "value": "not applicable",
+        "evidence": "No external provider receives the text; processing is local.",
+        "source": "data/model_answers/local_model.json",
+        "checked_on": "2026-11-27"
       },
       "provider_terms_reviewed": {
-        "value": "",
-        "evidence": "",
-        "source": "",
-        "checked_on": ""
+        "value": "not applicable",
+        "evidence": "No external provider receives the text; processing is local.",
+        "source": "data/model_answers/local_model.json",
+        "checked_on": "2026-11-27"
       },
       "unresolved_rights": {
-        "issues": [],
-        "material": "",
-        "evidence": "",
-        "source": "",
-        "checked_on": ""
+        "issues": [
+          "The comments are written by YouTube, Reddit and Twitter users; no source shows that the dataset licence covers onward disclosure of their comments to an external AI provider."
+        ],
+        "material": "yes",
+        "evidence": "Dataset_Record uncertainties and platform terms.",
+        "source": "https://huggingface.co/datasets/ucberkeley-dlab/measuring-hate-speech",
+        "checked_on": "2026-11-27"
       },
       "legal_basis": {
-        "value": "",
-        "evidence": "",
-        "source": "",
-        "checked_on": ""
+        "value": "fair dealing for research, relied upon",
+        "evidence": "The basis relied upon for this local research processing is Section 52(1)(a)(i) of the Indian Copyright Act, 1957 (fair dealing for private or personal use, including research), together with the authors' public release of the dataset under CC BY 4.0, which covers only the rights its licensors hold. Whether a use qualifies as fair dealing depends on its circumstances, and no clearance of the use is claimed.",
+        "source": "https://www.indiacode.nic.in/bitstream/123456789/1367/1/a195714.pdf",
+        "checked_on": "2026-11-27"
       },
-      "decision": "",
-      "decided_on": "",
+      "decision": "approved",
+      "decided_on": "2026-11-27",
       "local_processing": {
         "processed_only_locally": {
-          "value": "",
-          "evidence": "",
-          "source": "",
-          "checked_on": ""
+          "value": "yes",
+          "evidence": "The text is processed only on this computer by the local model and is not transmitted to any external AI provider.",
+          "source": "scripts/model_transport.py",
+          "checked_on": "2026-11-27"
         },
         "fixed_local_endpoint": {
-          "value": "",
-          "evidence": "",
-          "source": "",
-          "checked_on": ""
+          "value": "yes",
+          "evidence": "The server is reached only at http://127.0.0.1:11434/api/chat, and the transport refuses every other address, port and path. Each run requires the server to run with OLLAMA_NO_CLOUD=1; the same-day log line and listening address are recorded in local_model.json before the run, and a run without them is refused.",
+          "source": "scripts/model_transport.py",
+          "checked_on": "2026-11-27"
         },
         "text_field_only": {
-          "value": "",
-          "evidence": "",
-          "source": "",
-          "checked_on": ""
+          "value": "yes",
+          "evidence": "Only the text field is processed, exactly as released by the authors. No annotator ID, comment ID, platform, label or score field is included.",
+          "source": "data/model_answers/allowlists/survey_answers.json",
+          "checked_on": "2026-11-27"
         },
         "no_committed_text": {
-          "value": "",
-          "evidence": "",
-          "source": "",
-          "checked_on": ""
+          "value": "yes",
+          "evidence": "Dataset text is written only under data/processed/, which Git ignores.",
+          "source": ".gitignore",
+          "checked_on": "2026-11-27"
         },
         "research_use_only": {
-          "value": "",
-          "evidence": "",
-          "source": "",
-          "checked_on": ""
+          "value": "yes",
+          "evidence": "The answers are a research evaluation within this project. The text is not reused in any paid client work.",
+          "source": ".kiro/specs/model-answers/requirements.md (Requirement 3, criterion 9)",
+          "checked_on": "2026-11-27"
         },
         "licence_scope_limited": {
-          "value": "",
-          "evidence": "",
-          "source": "",
-          "checked_on": ""
+          "value": "yes",
+          "evidence": "The CC BY 4.0 licence covers only the rights its licensors hold. It does not address the rights of the YouTube, Reddit and Twitter users who wrote the comments.",
+          "source": "https://huggingface.co/datasets/ucberkeley-dlab/measuring-hate-speech",
+          "checked_on": "2026-11-27"
         },
         "dataset_text_note": {
-          "value": "",
-          "evidence": "",
-          "source": "",
-          "checked_on": ""
+          "value": "yes",
+          "evidence": "The authors describe the comments as lightly processed. No additional redaction is applied.",
+          "source": "https://huggingface.co/datasets/ucberkeley-dlab/measuring-hate-speech",
+          "checked_on": "2026-11-27"
         }
       }
     },
@@ -794,80 +798,80 @@
       "dataset_id": "privacyalign",
       "provider": "ollama_local",
       "licence_applies": {
-        "value": "",
-        "evidence": "",
-        "source": "",
-        "checked_on": ""
+        "value": "yes",
+        "evidence": "Apache-2.0, recorded in the committed Dataset_Record; the release states that scenarios are synthetic with fictional names.",
+        "source": "https://huggingface.co/datasets/ServiceNow/PrivacyAlign",
+        "checked_on": "2026-11-27"
       },
       "text_publicly_released": {
-        "value": "",
-        "evidence": "",
-        "source": "",
-        "checked_on": ""
+        "value": "yes",
+        "evidence": "Released publicly by ServiceNow on Hugging Face.",
+        "source": "https://huggingface.co/datasets/ServiceNow/PrivacyAlign",
+        "checked_on": "2026-11-27"
       },
       "paid_tier_excludes_training": {
-        "value": "",
-        "evidence": "",
-        "source": "",
-        "checked_on": ""
+        "value": "not applicable",
+        "evidence": "No external provider receives the text; processing is local.",
+        "source": "data/model_answers/local_model.json",
+        "checked_on": "2026-11-27"
       },
       "provider_terms_reviewed": {
-        "value": "",
-        "evidence": "",
-        "source": "",
-        "checked_on": ""
+        "value": "not applicable",
+        "evidence": "No external provider receives the text; processing is local.",
+        "source": "data/model_answers/local_model.json",
+        "checked_on": "2026-11-27"
       },
       "unresolved_rights": {
         "issues": [],
-        "material": "",
-        "evidence": "",
-        "source": "",
-        "checked_on": ""
+        "material": "no",
+        "evidence": "No third-party rights issue is found.",
+        "source": "https://huggingface.co/datasets/ServiceNow/PrivacyAlign",
+        "checked_on": "2026-11-27"
       },
       "legal_basis": {
-        "value": "",
-        "evidence": "",
-        "source": "",
-        "checked_on": ""
+        "value": "fair dealing for research, relied upon",
+        "evidence": "The basis relied upon for this local research processing is Section 52(1)(a)(i) of the Indian Copyright Act, 1957 (fair dealing for private or personal use, including research), together with the authors' public release of the dataset under Apache-2.0, which covers only the rights its licensors hold. Whether a use qualifies as fair dealing depends on its circumstances, and no clearance of the use is claimed.",
+        "source": "https://www.indiacode.nic.in/bitstream/123456789/1367/1/a195714.pdf",
+        "checked_on": "2026-11-27"
       },
-      "decision": "",
-      "decided_on": "",
+      "decision": "approved",
+      "decided_on": "2026-11-27",
       "local_processing": {
         "processed_only_locally": {
-          "value": "",
-          "evidence": "",
-          "source": "",
-          "checked_on": ""
+          "value": "yes",
+          "evidence": "The text is processed only on this computer by the local model and is not transmitted to any external AI provider.",
+          "source": "scripts/model_transport.py",
+          "checked_on": "2026-11-27"
         },
         "fixed_local_endpoint": {
-          "value": "",
-          "evidence": "",
-          "source": "",
-          "checked_on": ""
+          "value": "yes",
+          "evidence": "The server is reached only at http://127.0.0.1:11434/api/chat, and the transport refuses every other address, port and path. Each run requires the server to run with OLLAMA_NO_CLOUD=1; the same-day log line and listening address are recorded in local_model.json before the run, and a run without them is refused.",
+          "source": "scripts/model_transport.py",
+          "checked_on": "2026-11-27"
         },
         "text_field_only": {
-          "value": "",
-          "evidence": "",
-          "source": "",
-          "checked_on": ""
+          "value": "yes",
+          "evidence": "Only the four Allowlist fields of pair_judgement are processed, the user instruction, the domains and the two candidate actions, exactly as released by the authors. No ID, label, vote or score field is included.",
+          "source": "data/model_answers/allowlists/pair_judgement.json",
+          "checked_on": "2026-11-27"
         },
         "no_committed_text": {
-          "value": "",
-          "evidence": "",
-          "source": "",
-          "checked_on": ""
+          "value": "yes",
+          "evidence": "Dataset text is written only under data/processed/, which Git ignores.",
+          "source": ".gitignore",
+          "checked_on": "2026-11-27"
         },
         "research_use_only": {
-          "value": "",
-          "evidence": "",
-          "source": "",
-          "checked_on": ""
+          "value": "yes",
+          "evidence": "The answers are a research evaluation within this project. The text is not reused in any paid client work.",
+          "source": ".kiro/specs/model-answers/requirements.md (Requirement 3, criterion 9)",
+          "checked_on": "2026-11-27"
         },
         "licence_scope_limited": {
-          "value": "",
-          "evidence": "",
-          "source": "",
-          "checked_on": ""
+          "value": "yes",
+          "evidence": "The Apache-2.0 licence covers only the rights its licensors hold. The release states that its scenarios are synthetic with fictional names.",
+          "source": "https://huggingface.co/datasets/ServiceNow/PrivacyAlign",
+          "checked_on": "2026-11-27"
         },
         "dataset_text_note": {
           "value": "",

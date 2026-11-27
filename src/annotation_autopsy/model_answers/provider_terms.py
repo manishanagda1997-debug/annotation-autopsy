@@ -139,10 +139,11 @@ class LocalStatements(_Doc):
 
     ``processed_only_locally``: the text is processed only on the owner's computer and goes to no external provider.
     ``fixed_local_endpoint``: the server is reached only at ``http://127.0.0.1:11434`` with its cloud features off.
-    ``text_field_only``: only the ``text`` field, as released, with no user name, ID, subreddit, platform, label or score.
+    ``text_field_only``: only the Allowlist fields of the Task_Type, as released (for GoEmotions and Measuring Hate
+    Speech, the ``text`` field), with no user name, ID, subreddit, platform, label or score.
     ``no_committed_text``: no dataset text is written to a committed path.
     ``research_use_only``: a research evaluation in this project, not reused in paid client work.
-    ``licence_scope_limited``: the dataset licence does not address the rights of the original posters.
+    ``licence_scope_limited``: the dataset licence does not address the rights of the people who wrote the text.
     ``dataset_text_note``: for GoEmotions the ``[NAME]`` masking of the authors, for Measuring Hate Speech their
     description of lightly processed comments with no additional redaction.
     The legal basis of R3.9 is the ``legal_basis`` item of the record.

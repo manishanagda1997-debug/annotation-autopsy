@@ -533,18 +533,23 @@ def test_a_missing_plan_num_ctx_is_refused(tmp_path: Path) -> None:
     assert lm.num_ctx_reasons(_local_root(tmp_path), None) == ["the plan has no num_ctx"]
 
 
-def test_the_committed_templates_are_valid_and_are_refused_until_the_owner_fills_them() -> None:
+def test_the_committed_records_are_valid_and_a_live_run_is_refused_until_the_session_is_recorded() -> None:
     raw = (REPO_ROOT / lm.LOCAL_MODEL_PATH).read_bytes()
     approved_raw = (REPO_ROOT / lm.LOCAL_APPROVED_PATH).read_bytes()
     for data in (raw, approved_raw):
         assert not data.startswith(b"\xef\xbb\xbf") and data.endswith(b"\n") and b"\r" not in data
     record = lm.load_local_model(REPO_ROOT / lm.LOCAL_MODEL_PATH)
     approved = lm.load_approved_model(REPO_ROOT / lm.LOCAL_APPROVED_PATH)
-    assert record == lm.template() and raw.decode("utf-8") == lm.template_text(lm.template())
-    assert approved == lm.approved_template() and approved_raw.decode("utf-8") == lm.template_text(lm.approved_template())
-    assert record.session.recorded_on == "" and record.digest == "" and approved.digest == "" and approved.documented_context_tokens is None
-    assert (record.model_tag, approved.model_tag) == ("llama3.2:3b", "llama3.2:3b")
-    assert lm.local_model_reasons(REPO_ROOT, ls.MODEL, ls.TODAY) != []
+    assert raw.decode("utf-8") == lm.template_text(record)
+    assert approved_raw.decode("utf-8") == lm.template_text(approved)
+    assert approved.model_tag == "llama3.2:3b"
+    assert len(approved.digest) == 64 and all(c in "0123456789abcdef" for c in approved.digest)
+    assert approved.documented_context_tokens and approved.parameter_size and approved.quantisation
+    model = (record.model_tag, record.digest, record.parameter_size, record.quantisation)
+    assert model == (approved.model_tag, approved.digest, approved.parameter_size, approved.quantisation)
+    assert record.session == lm.Session() and record.num_ctx is None and record.processor_allocation == ""
+    assert lm.local_model_reasons(REPO_ROOT, approved.model_tag, ls.TODAY) != []
+
 
 # ---------------------------------------------------------------- local dataset_use.json records
 
@@ -558,20 +563,24 @@ def _records(tmp_path: Path, edit: Callable[[dict[str, Any]], None] | None = Non
     return pt.local_dataset_use_reasons(pt.load_dataset_use(path), dataset)
 
 
-def test_the_committed_file_holds_four_local_records_with_every_decision_empty() -> None:
+def test_the_committed_file_holds_four_approved_local_records() -> None:
     use = pt.load_dataset_use(REPO_ROOT / pt.DATASET_USE_PATH)
     local = [r for r in use.records if r.provider == LOCAL_PROVIDER]
     assert [(r.dataset_id, r.provider) for r in local] == list(pt.LOCAL_COMBINATIONS) and len(local) == 4
     for record in local:
-        assert (record.decision, record.decided_on) == ("", "")
-        assert record.local_processing == pt.LocalStatements()
-        assert record.legal_basis == pt.Finding() and record.unresolved_rights == pt.RightsIssues()
+        assert (record.decision, record.decided_on) == ("approved", "2026-11-27")
+        assert pt.local_dataset_use_reasons(use, record.dataset_id) == []
+        assert pt.LOCAL_BASIS_TEXT in record.legal_basis.evidence
     assert len([r for r in use.records if r.provider != LOCAL_PROVIDER]) == 12
 
 
-def test_the_four_local_records_are_never_approved_in_the_committed_file() -> None:
+def test_the_four_local_records_are_approved_under_the_recorded_gate_m2() -> None:
     for dataset_id, _ in pt.LOCAL_COMBINATIONS:
-        assert pt.local_refusal_reasons(dataset_id, REPO_ROOT) != []
+        assert pt.local_refusal_reasons(dataset_id, REPO_ROOT) == []
+
+
+def test_a_local_approval_still_needs_the_same_day_session_record() -> None:
+    assert lm.local_model_reasons(REPO_ROOT, "llama3.2:3b", ls.TODAY) != []
 
 
 def test_the_twelve_external_combinations_are_unchanged() -> None:

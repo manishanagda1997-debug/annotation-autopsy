@@ -1,0 +1,8 @@
+{
+  "approved_on": "2026-11-27",
+  "artefact_sha256": {
+    "data/model_answers/dataset_use.json": "d58e9470c1551318e7da592525b78150acc15c60ef93b050ba885295d4bef883",
+    "data/model_answers/provider_terms.json": "841847e2746cba6f45c6c0b1257ec5a7278952b341a93b8a281a1a9d71046027"
+  },
+  "gate": "M2"
+}

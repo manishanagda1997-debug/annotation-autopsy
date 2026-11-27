@@ -108,14 +108,35 @@ def test_the_committed_files_are_the_templates_with_a_valid_shape() -> None:
     assert [(r.dataset_id, r.provider) for r in use.records] == [*pt.COMBINATIONS, *pt.LOCAL_COMBINATIONS]
 
 
-@pytest.mark.skipif((REPO_ROOT / pt.APPROVAL_PATH).exists(), reason="gate M2 has been recorded by the owner")
-def test_every_committed_combination_is_refused_until_gate_m2_is_recorded() -> None:
+EXTERNAL_APPROVED = {
+    ("dices350", "openai"),
+    ("dices350", "anthropic"),
+    ("privacyalign", "openai"),
+    ("privacyalign", "anthropic"),
+}
+
+
+def test_the_recorded_gate_m2_allows_exactly_the_approved_external_combinations() -> None:
+    assert pt.approval_reasons(REPO_ROOT) == []
     for dataset_id, provider in pt.COMBINATIONS:
         reasons = pt.refusal_reasons(dataset_id, provider, REPO_ROOT)
-        assert reasons, (dataset_id, provider)
-        assert any("M2" in r for r in reasons)
-        with pytest.raises(pt.CombinationRefused):
-            pt.require_combination_approved(dataset_id, provider, REPO_ROOT, licence_check=lambda *_: None)
+        if (dataset_id, provider) in EXTERNAL_APPROVED:
+            assert reasons == [], (dataset_id, provider)
+        else:
+            assert reasons, (dataset_id, provider)
+            with pytest.raises(pt.CombinationRefused):
+                pt.require_combination_approved(dataset_id, provider, REPO_ROOT, licence_check=lambda *_: None)
+
+
+def test_a_changed_terms_file_after_gate_m2_refuses_every_combination(tmp_path: Path) -> None:
+    root = tmp_path
+    for rel in (pt.TERMS_PATH, pt.DATASET_USE_PATH, pt.APPROVAL_PATH):
+        (root / rel).parent.mkdir(parents=True, exist_ok=True)
+        (root / rel).write_bytes((REPO_ROOT / rel).read_bytes())
+    assert pt.approval_reasons(root) == []
+    (root / pt.DATASET_USE_PATH).write_bytes((REPO_ROOT / pt.DATASET_USE_PATH).read_bytes() + b"\n")
+    assert any("fingerprint" in r for r in pt.refusal_reasons("dices350", "openai", root))
+    assert any("fingerprint" in r for r in pt.local_refusal_reasons("goemotions", root))
 
 
 def test_template_text_is_stable_and_has_no_byte_order_mark() -> None:

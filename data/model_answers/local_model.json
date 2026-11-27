@@ -6,16 +6,16 @@
     "listening_address": ""
   },
   "model_tag": "llama3.2:3b",
-  "digest": "",
-  "parameter_size": "",
-  "quantisation": "",
-  "ollama_version": "",
+  "digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+  "parameter_size": "3.2B",
+  "quantisation": "Q4_K_M",
+  "ollama_version": "0.40.18",
   "num_ctx": null,
   "processor_allocation": "",
   "hardware": "16 GB RAM, Intel UHD integrated graphics, CPU inference",
   "licence": {
     "name": "Llama 3.2 Community License and its Acceptable Use Policy",
-    "source": "",
-    "checked_on": ""
+    "source": "https://github.com/meta-llama/llama-models/blob/main/models/llama3_2/LICENSE and https://www.llama.com/llama3_2/use-policy",
+    "checked_on": "2026-11-27"
   }
 }
