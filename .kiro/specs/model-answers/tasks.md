@@ -261,7 +261,7 @@ No live request, no network use, no key access and no commit happens in any task
     - Apply the five allow-list edits of design "Existing tests and scans amended at gate M1" in the same change that creates `scripts/model_transport.py`, under the M1 approval.
     - Done: adapters map a constructed response into the Run_Record fields, the five allow-list edits and `scripts/model_transport.py` land in the same change, and the scans accept `scripts/model_transport.py`.
     - _Requirements: 2.5, 3.6, 3.7, 7.2, 10.2 to 10.7, 10.9_
-  - [ ] 8.4 Run script, gate check, storage and tables
+  - [x] 8.4 Run script, gate check, storage and tables
     - Depends on: 3.1, 5.1, 5.2, 7.1, 8.1, 8.3
     - Gates: M1
     - Approval: none
@@ -272,7 +272,7 @@ No live request, no network use, no key access and no commit happens in any task
     - Tested by: `test_storage.py` (P14 to P16, P20, P22: every explanation row links to exactly one evaluation row by `evaluation_id`, and no evaluation row has two): no dataset text in committed paths, no Worker_Key in model rows, the study leading columns match, every O6 item maps to a column, a field named `client_observed_elapsed_ms`, the Loader's `model_evaluation.csv` is never touched, reasoning content is not copied into a table.
     - Done: tests pass on fake runs.
     - _Requirements: 4.2, 7.1 to 7.8, 9.2, 9.5 to 9.7, 10.1, 10.6, 10.8, 10.12, 11.2_
-  - [ ] 8.5 Checkpoint: run the full suite.
+  - [x] 8.5 Checkpoint: run the full suite.
 
 - [ ] 9. Capability check
   - Depends on: 8.4, 5.1
