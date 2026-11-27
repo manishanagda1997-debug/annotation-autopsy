@@ -286,7 +286,7 @@ No live request, no network use, no key access and no commit happens in any task
   - Depends on: 8.4, 5.1
   - Gates: M1, M2, M3, M3R
   - Approval: APPROVAL REQUIRED at 9.1 and 9.4
-  - [ ] 9.1 Capability plan and gate M3
+  - [x] 9.1 Capability plan and gate M3
     - Depends on: 5.4, 8.2
     - Gates: M3 (this task clears it)
     - Approval: APPROVAL REQUIRED: candidate model IDs, `prices.json` (owner fills from each pricing page with URL and date), `plan.json` Settings with the maximum output tokens per provider and Task_Type (set before the first request, R9.5), retry limits, at least three constructed items per Task_Type including one with offensive language, the pass thresholds, and the maximum cost of the check against the Planned_Budget; stop
