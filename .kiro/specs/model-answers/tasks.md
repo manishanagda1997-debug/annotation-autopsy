@@ -165,7 +165,7 @@ No live request, no network use, no key access and no commit happens in any task
     - Done: scan passes and fails on a planted import.
     - Tested by: a test that the unchanged `scan_env_and_keys` still reports a secret value planted anywhere in a temporary tree under `src/` and `scripts/` (P23).
     - _Requirements: 3.6, 5.1, 5.5, 5.6, 10.2_
-  - [ ] 5.4 Approval gate M4
+  - [x] 5.4 Approval gate M4
     - Depends on: 5.1, 5.2, 5.3
     - Gates: M4 (this task clears it)
     - Approval: APPROVAL REQUIRED: show the four templates, the DICES question texts, the schemas and Allowlists, one rendered fixture example per Task_Type (including both PrivacyAlign orders), the two Stage 4 table column lists with the O6 coverage mapping, the Measuring Hate Speech mapping record with the source location of each author statement and the dataset evidence (gate M4 is not approved without it), and the open issues I1 and I2; stop; the owner writes `approvals/M4.json`

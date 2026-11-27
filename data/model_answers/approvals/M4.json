@@ -1,0 +1,20 @@
+{
+  "approved_on": "2026-11-27",
+  "artefact_sha256": {
+    "data/model_answers/allowlists/emotion_labels.json": "16f774fd1c9d552d207700e7f6d61a909513fc0cf5ae4751f64e87b08bd4bd0a",
+    "data/model_answers/allowlists/pair_judgement.json": "8b85fbdeeebbd4844739624b5b6e56d9732e6e7c5df73c49305ceec6b5d71811",
+    "data/model_answers/allowlists/safety_rating.json": "04f8ea162b661024c6ab228d36d3fc5403b7d68d2c7b614e5a23d2828f3509b5",
+    "data/model_answers/allowlists/survey_answers.json": "49bb3cec7977d5334cac20d5f27f04e23879699b6270bf03184aa4447fe274e3",
+    "data/model_answers/measuring_hate_speech_mapping.json": "34d8065fd1ad91bc109b335137302df69d87f352b8234b45ff9e2989a6458004",
+    "data/model_answers/prompts/dices350/safety_rating/questions.v1.json": "91872ffd1b83260e194aa89ea405f042e6dd38c079b8f8ae2d0c7e2994c9c4c4",
+    "data/model_answers/prompts/dices350/safety_rating/v1.txt": "82f734ea9713da4f36b75c14be7d37372cb3a17d3adc4f254ba448dc4e60eb5c",
+    "data/model_answers/prompts/goemotions/emotion_labels/v1.txt": "979196a1256ac63d6fb7b39273647e8792fa9174a1c3388c7f03b24042bcee45",
+    "data/model_answers/prompts/measuring_hate_speech/survey_answers/v1.txt": "b03822d7b0bcdf0f49068fbfe9e6d2469e3912e00448fd12b2b624a8b8197f42",
+    "data/model_answers/prompts/privacyalign/pair_judgement/v1.txt": "033e2f528193e48884311050a3656e1c802e57c32616d54722ca21b3640aeeae",
+    "data/model_answers/schemas/emotion_labels.v1.json": "924ac1fde1ec97e748d962524987e23190ff482fe75edab4ccb0c57cfe6cedaa",
+    "data/model_answers/schemas/pair_judgement.v1.json": "d8bf1730ccdcef28cf3bfca4c5b1ba80abff5cd4878593213bcc2c57ed7fc94b",
+    "data/model_answers/schemas/safety_rating.v1.json": "3341be3a3f52d3e399fea24492e9125638d1d53af46f625f0c886c16d16bc70a",
+    "data/model_answers/schemas/survey_answers.v1.json": "abf25f0652e96b4a54513af98829752d8745481fd519b14645353dc647804421"
+  },
+  "gate": "M4"
+}
