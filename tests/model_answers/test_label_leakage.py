@@ -3,17 +3,21 @@
 A synthetic fixture holds a unique canary in every Forbidden_Field of every dataset, next to the
 Allowlist columns. The committed Allowlists, the Key_Join, the builders, the templates and the renderer
 run on it. No Rendered_Prompt may contain a canary, and the allowed text must be present, so the check
-is not vacuous. A Capability_Check item file, when one exists, is scanned for the same canaries.
+is not vacuous. A Capability_Check item file, when one exists, is scanned for the same canaries, in two parts that never skip: the committed file holds none, and a canary planted
+in a temporary copy is reported by the same check.
 """
 
 from __future__ import annotations
 
+import hashlib
+import json
 from collections.abc import Iterator
 from pathlib import Path
 
 import pytest
 
 from annotation_autopsy.model_answers.allowlist import REPO_ROOT, load_allowlists
+from annotation_autopsy.model_answers.capability import load_items
 from annotation_autopsy.model_answers.case_inputs import CaseInput, build_case_inputs
 from annotation_autopsy.model_answers.requests.builders import (
     PayloadError,
@@ -143,8 +147,54 @@ def test_no_allowlist_column_is_a_forbidden_name(task_type: str) -> None:
     assert columns & forbidden == set()
 
 
-def test_capability_items_hold_no_canary_when_the_file_exists(canary_root: tuple[Path, list[str]]) -> None:
+def scan_capability_items(path: Path, canaries: list[str]) -> list[str]:
+    """The canaries that occur anywhere in a capability item file. Both parts of the leakage test use this one check."""
+    return find_canaries(path.read_text(encoding="utf-8"), canaries)
+
+
+def test_the_committed_capability_items_hold_no_canary(canary_root: tuple[Path, list[str]]) -> None:
+    """Part one: the committed item file is clean. There is no skip: the file must exist."""
     _, canaries = canary_root
-    if not CAPABILITY_ITEMS.is_file():
-        pytest.skip("no capability item file exists yet")
-    assert find_canaries(CAPABILITY_ITEMS.read_text(encoding="utf-8"), canaries) == []
+    assert CAPABILITY_ITEMS.is_file()
+    assert scan_capability_items(CAPABILITY_ITEMS, canaries) == []
+
+
+def test_a_canary_planted_in_a_copy_of_the_capability_items_is_reported(canary_root: tuple[Path, list[str]], tmp_path: Path) -> None:
+    """Part two: the same check reports a canary planted in a temporary copy. The committed file is never touched."""
+    _, canaries = canary_root
+    before = hashlib.sha256(CAPABILITY_ITEMS.read_bytes()).hexdigest()
+    document = json.loads(CAPABILITY_ITEMS.read_text(encoding="utf-8"))
+    document["items"][5]["fields"]["user_instruction"] += " " + canaries[11]
+    document["items"][9]["covers"] += " " + canaries[200]
+    copy = tmp_path / "items.json"
+    copy.write_text(json.dumps(document, ensure_ascii=False), encoding="utf-8")
+    assert scan_capability_items(copy, canaries) == [canaries[11], canaries[200]]
+    assert hashlib.sha256(CAPABILITY_ITEMS.read_bytes()).hexdigest() == before
+    assert scan_capability_items(CAPABILITY_ITEMS, canaries) == []
+
+
+def test_no_rendered_capability_prompt_contains_a_canary_or_item_metadata(canary_root: tuple[Path, list[str]]) -> None:
+    """The item fields go through the same builders and templates as a dataset Case, and nothing but the fields reaches them."""
+    _, canaries = canary_root
+    items = load_items(REPO_ROOT, ALLOWLISTS)
+    assert len(items.items) == 16
+    for item in items.items:
+        allowlist = ALLOWLISTS[item.task_type]
+        case = CaseInput(item.item_id, dict(item.fields))
+        if item.task_type == "pair_judgement":
+            payloads = [build_pair_judgement(allowlist, case, order) for order in ("original", "swapped")]
+        else:
+            builder = {"safety_rating": build_safety_rating, "emotion_labels": build_emotion_labels, "survey_answers": build_survey_answers}[item.task_type]
+            payloads = [builder(allowlist, case)]
+        for payload in payloads:
+            text = _all_text(render_prompt(load_template(allowlist), payload, allowlist))
+            assert find_canaries(text, canaries) == []
+            assert item.item_id not in text and item.covers not in text
+
+
+def test_a_capability_item_with_a_field_outside_the_allowlist_is_never_built(canary_root: tuple[Path, list[str]]) -> None:
+    _, canaries = canary_root
+    item = load_items(REPO_ROOT, ALLOWLISTS).of("emotion_labels")[0]
+    leaky = CaseInput(item.item_id, {**item.fields, "covers": canaries[3]})
+    with pytest.raises(PayloadError, match="not on the Allowlist"):
+        build_emotion_labels(ALLOWLISTS["emotion_labels"], leaky)

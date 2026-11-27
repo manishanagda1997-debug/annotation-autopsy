@@ -9,7 +9,7 @@ import pytest
 
 from annotation_autopsy.model_answers.cache import KEY_PARTS, RECEIVED_STATUSES, CacheKey, find_reusable, key_from_record
 
-KEY = CacheKey("openai", "model-a", "v1", "p" * 64, "c" * 64, "s" * 64, "v1")
+KEY = CacheKey("dataset", "openai", "model-a", "v1", "p" * 64, "c" * 64, "s" * 64, "v1")
 
 
 def _record(key: CacheKey = KEY, *, status: str = "ok", case_key: str = "k1") -> dict[str, Any]:
@@ -20,9 +20,17 @@ def _always(_: Any) -> bool:
     return True
 
 
-def test_the_key_has_the_seven_parts_of_the_requirement() -> None:
-    assert KEY_PARTS == ("provider", "model_id", "template_version", "prompt_sha256", "case_input_sha256", "settings_sha256", "schema_version")
+def test_the_key_has_the_seven_parts_of_the_requirement_and_the_run_type() -> None:
+    assert KEY_PARTS == ("run_type", "provider", "model_id", "template_version", "prompt_sha256", "case_input_sha256", "settings_sha256", "schema_version")
     assert set(KEY.as_dict()) == set(KEY_PARTS)
+
+
+def test_the_same_inputs_under_the_two_run_types_never_share_a_key() -> None:
+    capability = replace(KEY, run_type="capability")
+    assert capability.sha256() != KEY.sha256()
+    assert find_reusable([_record(KEY)], capability, "k1", _always) is None
+    assert find_reusable([_record(capability)], KEY, "k1", _always) is None
+    assert find_reusable([_record(capability)], capability, "k1", _always) is not None
 
 
 def test_an_identical_key_is_reused() -> None:

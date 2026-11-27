@@ -26,8 +26,10 @@ from annotation_autopsy.ingest.study.tables import (
     Cell,
     write_table,
 )
+from annotation_autopsy.model_answers.config import RUN_TYPE_CAPABILITY, RUN_TYPE_DATASET, RUN_TYPES
 
 RUNS_DIR: Final[str] = "data/processed/model_runs"
+CAPABILITY_RUNS_DIR: Final[str] = "data/processed/model_capability_runs"
 RECORDS_FILE: Final[str] = "run_records.jsonl"
 PROMPTS_FOLDER: Final[str] = "rendered_prompts"
 RESPONSES_FOLDER: Final[str] = "raw_responses"
@@ -37,7 +39,7 @@ RECORD_VERSION: Final[str] = "run-record-v1"
 STATUSES: Final[tuple[str, ...]] = ("ok", "invalid", "refused", "error", "skipped_budget")
 
 RECORD_FIELDS: Final[tuple[str, ...]] = (
-    "record_version", "run_id", "dataset_id", "task_type", "case_key", "attempt", "retry_reason",
+    "record_version", "run_id", "run_type", "dataset_id", "task_type", "case_key", "attempt", "retry_reason",
     "provider", "requested_model_id", "returned_model_id", "provider_model_version", "api_version",
     "requested_at_utc", "settings", "settings_sha256", "template_version", "prompt_sha256",
     "rendered_prompt_sha256", "rendered_prompt_file", "schema_version", "case_input_sha256", "cache_key",
@@ -74,12 +76,19 @@ class RecordError(Exception):
 # ---------------------------------------------------------------- paths
 
 
-def run_folder(root: Path, run_id: str) -> Path:
-    return root / RUNS_DIR / run_id
+def runs_dir(run_type: str = RUN_TYPE_DATASET) -> str:
+    """The folder that holds the Run_Folders of a run type. Capability runs have their own folder."""
+    if run_type not in RUN_TYPES:
+        raise RecordError(f"unknown run type {run_type!r}")
+    return CAPABILITY_RUNS_DIR if run_type == RUN_TYPE_CAPABILITY else RUNS_DIR
 
 
-def records_path(root: Path, run_id: str) -> Path:
-    return run_folder(root, run_id) / RECORDS_FILE
+def run_folder(root: Path, run_id: str, run_type: str = RUN_TYPE_DATASET) -> Path:
+    return root / runs_dir(run_type) / run_id
+
+
+def records_path(root: Path, run_id: str, run_type: str = RUN_TYPE_DATASET) -> Path:
+    return run_folder(root, run_id, run_type) / RECORDS_FILE
 
 
 def source_file_text(run_id: str) -> str:
@@ -124,12 +133,15 @@ def rendered_prompt_text(system: str, user: str, schema: str) -> str:
 def new_record(**values: Any) -> dict[str, Any]:
     """A Run_Record with exactly the fields of ``RECORD_FIELDS``. A missing or unknown field is refused."""
     values.setdefault("record_version", RECORD_VERSION)
+    values.setdefault("run_type", RUN_TYPE_DATASET)
     missing = [name for name in RECORD_FIELDS if name not in values]
     extra = sorted(set(values) - set(RECORD_FIELDS))
     if missing or extra:
         raise RecordError(f"a Run_Record needs exactly its fields (missing {missing}, unexpected {extra})")
     if values["status"] not in STATUSES:
         raise RecordError(f"unknown status {values['status']!r}")
+    if values["run_type"] not in RUN_TYPES:
+        raise RecordError(f"unknown run type {values['run_type']!r}")
     return {name: values[name] for name in RECORD_FIELDS}
 
 
@@ -179,7 +191,7 @@ def collect_dataset_records(root: Path, dataset_id: str) -> list[dict[str, Any]]
     found: list[tuple[str, str, int, dict[str, Any]]] = []
     for folder in run_folders(root):
         for index, record in enumerate(read_records(folder / RECORDS_FILE)):
-            if record["dataset_id"] == dataset_id:
+            if record["dataset_id"] == dataset_id and record["run_type"] == RUN_TYPE_DATASET:
                 found.append((record["provider"], record["run_id"], index, record))
     return [record for *_, record in sorted(found, key=lambda item: item[:3])]
 

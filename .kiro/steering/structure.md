@@ -36,7 +36,9 @@ annotation-autopsy/
 │   ├── processed/       working outputs: operational CSV, research-only demographics files,
 │   │                    processed/<dataset_id>/ tables, full validation reports, split and
 │   │                    sample files of a dataset whose worker IDs may not be committed, and
-│   │                    model_runs/<run_id>/ Stage 4 prompts, responses and run records (gitignored)
+│   │                    model_runs/<run_id>/ Stage 4 prompts, responses and run records, and
+│   │                    model_capability_runs/<run_id>/ the same for Capability_Check runs, kept
+│   │                    apart from the dataset runs (both gitignored)
 │   │   └── decisions/   human decision files written by the app (gitignored)
 │   ├── cohorts/         committed cohort file dices350_cohorts.json and the worker split files
 │   │                    (the DICES split and one split per study dataset)
@@ -46,7 +48,9 @@ annotation-autopsy/
 │   │                    sample, counts files and the final comparison sample
 │   ├── model_answers/   committed Stage 4 files: scope note, plan, prompts, schemas, allowlists,
 │   │                    manifests (IDs only), prices, provider terms, dataset-use decisions,
-│   │                    approvals and the budget ledger
+│   │                    approvals and the budget ledger; capability/ holds the committed
+│   │                    Capability_Check items (items.json) and capability/summaries/ the
+│   │                    run summaries of that check (no model text)
 │   ├── simulated/
 │   │   ├── plans/       committed simulation plans and the video test plan
 │   │   └── generated/   generated simulated records and ground-truth tables (gitignored)

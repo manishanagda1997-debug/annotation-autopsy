@@ -1,7 +1,7 @@
 """The cache key of a stored response (Requirement 7, criterion 7).
 
-A stored response is reused without a new request only when the key is identical in all seven parts:
-the provider, the exact requested model ID, the Prompt_Template version, the Prompt_Hash, the SHA-256 of
+A stored response is reused without a new request only when the key is identical in all eight parts:
+the run type (dataset or capability, so the two never share a key), the provider, the exact requested model ID, the Prompt_Template version, the Prompt_Hash, the SHA-256 of
 the Case_Input, the Settings_Hash and the Output_Schema version. A response is never reused when any one
 part differs. Only a response that was received (a valid, invalid or refused answer) can be reused. A
 failed attempt holds no response.
@@ -17,6 +17,7 @@ from typing import Any, Final
 
 RECEIVED_STATUSES: Final[frozenset[str]] = frozenset({"ok", "invalid", "refused"})
 KEY_PARTS: Final[tuple[str, ...]] = (
+    "run_type",
     "provider",
     "model_id",
     "template_version",
@@ -29,6 +30,7 @@ KEY_PARTS: Final[tuple[str, ...]] = (
 
 @dataclass(frozen=True)
 class CacheKey:
+    run_type: str
     provider: str
     model_id: str
     template_version: str

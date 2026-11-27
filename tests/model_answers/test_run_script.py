@@ -266,7 +266,7 @@ def test_a_stored_prompt_response_and_case_input_stay_in_the_run_folder(root: Pa
     assert "Fictional comment k1" in (folder / "case_inputs.jsonl").read_text(encoding="utf-8")
     record = records(root)[0]
     assert (folder / record["raw_response_file"]).is_file() and record["rendered_prompt_sha256"] == record["prompt_sha256"]
-    assert record["cache_key"]["model_id"] == rs.MODEL and len(record["cache_key"]) == 7
+    assert record["cache_key"]["model_id"] == rs.MODEL and len(record["cache_key"]) == 8
 
 
 def test_the_attempt_is_sent_with_the_key_in_the_header_only(root: Path) -> None:

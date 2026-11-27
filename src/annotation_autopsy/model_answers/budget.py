@@ -22,6 +22,8 @@ from annotation_autopsy.model_answers.config import (
     CONTINGENCY_RESERVE_USD,
     HARD_CAP_USD,
     PLANNED_BUDGET_USD,
+    RUN_TYPE_DATASET,
+    RUN_TYPES,
     PriceRecord,
 )
 
@@ -49,7 +51,7 @@ ESTIMATE_METHOD: Final[dict[str, object]] = {
 
 _ROUND_DIGITS: Final[int] = 9
 _LEDGER_FIELDS: Final[frozenset[str]] = frozenset(
-    {"seq", "kind", "bucket", "run_id", "case_key", "attempt", "provider", "at_utc"}
+    {"seq", "kind", "bucket", "run_id", "run_type", "case_key", "attempt", "provider", "at_utc"}
 )
 
 
@@ -112,6 +114,7 @@ class AttemptState:
     provider: str
     charged_usd: float
     unresolved: bool
+    run_type: str = RUN_TYPE_DATASET
 
 
 @dataclass(frozen=True)
@@ -178,6 +181,8 @@ def _check_line(line: dict[str, Any], expected_seq: int) -> None:
         raise LedgerError(f"line {expected_seq}: seq is not consecutive")
     if line["bucket"] not in BUCKETS:
         raise LedgerError(f"line {expected_seq}: unknown bucket")
+    if line["run_type"] not in RUN_TYPES:
+        raise LedgerError(f"line {expected_seq}: unknown run type")
     for name in ("run_id", "case_key", "provider", "at_utc"):
         if not isinstance(line[name], str) or not line[name]:
             raise LedgerError(f"line {expected_seq}: {name} must be text")
@@ -193,14 +198,14 @@ def _fold(lines: Iterable[dict[str, Any]]) -> dict[AttemptKey, AttemptState]:
         if line["kind"] == "reserve":
             if key in states:
                 raise LedgerError(f"line {line['seq']}: the attempt already has a reservation")
-            states[key] = AttemptState(key, line["bucket"], line["provider"], float(line["max_cost_usd"]), True)
+            states[key] = AttemptState(key, line["bucket"], line["provider"], float(line["max_cost_usd"]), True, line["run_type"])
             continue
         earlier = states.get(key)
         if earlier is None:
             raise LedgerError(f"line {line['seq']}: {line['kind']} without a reservation")
-        if earlier.bucket != line["bucket"] or earlier.provider != line["provider"]:
-            raise LedgerError(f"line {line['seq']}: bucket or provider differs from the reservation")
-        states[key] = AttemptState(key, earlier.bucket, earlier.provider, float(line["cost_usd"]), False)
+        if earlier.bucket != line["bucket"] or earlier.provider != line["provider"] or earlier.run_type != line["run_type"]:
+            raise LedgerError(f"line {line['seq']}: bucket, provider or run type differs from the reservation")
+        states[key] = AttemptState(key, earlier.bucket, earlier.provider, float(line["cost_usd"]), False, earlier.run_type)
     return states
 
 
@@ -251,13 +256,16 @@ class Ledger:
     def may_send(self, bucket: Bucket, cost: float) -> Decision:
         return may_send(self.usage(), bucket, cost)
 
-    def _append(self, kind: Kind, bucket: Bucket, key: AttemptKey, provider: str, amount: float) -> dict[str, Any]:
+    def _append(
+        self, kind: Kind, bucket: Bucket, key: AttemptKey, provider: str, amount: float, run_type: str = RUN_TYPE_DATASET
+    ) -> dict[str, Any]:
         lines = self.read_lines()
         line: dict[str, Any] = {
             "seq": len(lines) + 1,
             "kind": kind,
             "bucket": bucket,
             "run_id": key.run_id,
+            "run_type": run_type,
             "case_key": key.case_key,
             "attempt": key.attempt,
             "provider": provider,
@@ -274,12 +282,17 @@ class Ledger:
             os.fsync(handle.fileno())
         return line
 
-    def reserve(self, bucket: Bucket, key: AttemptKey, provider: str, cost: float) -> dict[str, Any]:
-        """Check ``may_send`` and record the reservation before the attempt. Raises ``BudgetRefused`` if refused."""
+    def reserve(
+        self, bucket: Bucket, key: AttemptKey, provider: str, cost: float, run_type: str = RUN_TYPE_DATASET
+    ) -> dict[str, Any]:
+        """Check ``may_send`` and record the reservation before the attempt. Raises ``BudgetRefused`` if refused.
+
+        ``run_type`` is written on the line. Every later line of the attempt carries the type of its reservation.
+        """
         decision = self.may_send(bucket, cost)
         if not decision.allowed:
             raise BudgetRefused(decision.reason)
-        return self._append("reserve", bucket, key, provider, cost)
+        return self._append("reserve", bucket, key, provider, cost, run_type)
 
     def record_actual(self, key: AttemptKey, cost: float) -> dict[str, Any]:
         """Record the known cost after the attempt."""
@@ -297,4 +310,4 @@ class Ledger:
         state = self.states().get(key)
         if state is None:
             raise LedgerError("the attempt has no reservation")
-        return self._append(kind, state.bucket, key, state.provider, _number(cost, "cost"))
+        return self._append(kind, state.bucket, key, state.provider, _number(cost, "cost"), state.run_type)

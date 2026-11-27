@@ -851,9 +851,9 @@ def test_one_oversized_case_does_not_stop_the_run_or_count_as_a_provider_failure
 
 
 def test_the_m3_gate_for_the_local_provider_lists_the_approved_model_file(tmp_path: Path) -> None:
-    assert gates.required_artefacts("M3", ls.DATASET, ls.TASK, ls.PROVIDER) == (gates.PLAN_PATH, gates.PRICES_PATH, lm.LOCAL_APPROVED_PATH)
-    assert gates.required_artefacts("M3", ls.DATASET, ls.TASK) == (gates.PLAN_PATH, gates.PRICES_PATH)
-    assert gates.required_artefacts("M3", ls.DATASET, ls.TASK, "openai") == (gates.PLAN_PATH, gates.PRICES_PATH)
+    assert gates.required_artefacts("M3", ls.DATASET, ls.TASK, ls.PROVIDER) == (gates.PLAN_PATH, gates.PRICES_PATH, gates.CAPABILITY_ITEMS_PATH, lm.LOCAL_APPROVED_PATH)
+    assert gates.required_artefacts("M3", ls.DATASET, ls.TASK) == (gates.PLAN_PATH, gates.PRICES_PATH, gates.CAPABILITY_ITEMS_PATH)
+    assert gates.required_artefacts("M3", ls.DATASET, ls.TASK, "openai") == (gates.PLAN_PATH, gates.PRICES_PATH, gates.CAPABILITY_ITEMS_PATH)
     root = ls.build_local_root(tmp_path)
     assert gates.check_live_gates(root, ls.DATASET, ls.TASK, ls.PROVIDER).ok
 

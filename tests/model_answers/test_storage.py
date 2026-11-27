@@ -46,7 +46,7 @@ def tables(root: Path) -> tuple[tuple[str, ...], list[tuple[Any, ...]], tuple[st
 def _synthetic(provider: str, run: str, case: str, attempt: int = 1, status: str = "ok", **changes: Any) -> dict[str, Any]:
     base: dict[str, Any] = dict.fromkeys(rec.RECORD_FIELDS)
     base.update(
-        record_version=rec.RECORD_VERSION, run_id=run, dataset_id=DATASET, task_type=TASK, case_key=case, attempt=attempt,
+        record_version=rec.RECORD_VERSION, run_type="dataset", run_id=run, dataset_id=DATASET, task_type=TASK, case_key=case, attempt=attempt,
         provider=provider, requested_model_id="m", status=status, usage_missing=False, refusal=False, cost_usd=0.5,
         omitted_settings=[], schema_keywords_removed=[], settings={}, cache_key={}, validation_outcome="valid", validation_reason="",
         answer_original={"emotions": [], "rationale": "r"} if status == "ok" else None, rationale="r" if status == "ok" else None,

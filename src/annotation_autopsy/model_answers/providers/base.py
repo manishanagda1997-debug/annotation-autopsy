@@ -19,6 +19,7 @@ from dataclasses import dataclass, field
 from enum import StrEnum
 from typing import Any, ClassVar, Final, Literal, Protocol
 
+from annotation_autopsy.model_answers.budget import estimate_tokens
 from annotation_autopsy.model_answers.config import Settings
 
 REMOVED: Final[str] = "[removed]"
@@ -208,6 +209,12 @@ class CallSpec:
     schema: Mapping[str, Any]
     settings: Settings
     max_response_bytes: int = DEFAULT_MAX_RESPONSE_BYTES
+
+
+def estimated_request_tokens(call: CallSpec) -> int:
+    """Conservative estimate of a whole request: system, user and schema text, plus the output limit of the Settings."""
+    text = "\n".join((call.system, call.user, json.dumps(call.schema, ensure_ascii=False, sort_keys=True)))
+    return estimate_tokens(text) + call.settings.max_output_tokens
 
 
 @dataclass(frozen=True)

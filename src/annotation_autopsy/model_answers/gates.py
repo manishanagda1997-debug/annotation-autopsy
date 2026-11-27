@@ -14,6 +14,7 @@ This module only reads. It never creates an approval file (Requirement 11, crite
 from __future__ import annotations
 
 import hashlib
+from collections.abc import Mapping
 from dataclasses import dataclass, field
 from pathlib import Path, PurePosixPath
 from typing import Final
@@ -38,6 +39,8 @@ MANIFEST_DIR: Final[str] = f"{MODEL_ANSWERS_DIR}/manifests"
 TEMPLATE_VERSION: Final[str] = "v1"
 MANIFEST_FILE: Final[str] = "m1.json"
 LIVE_GATES: Final[tuple[str, ...]] = ("M2", "M3", "M3R", "M4", "M5", "M6", "M7")
+CAPABILITY_ITEMS_PATH: Final[str] = f"{MODEL_ANSWERS_DIR}/capability/items.json"
+CAPABILITY_GATES: Final[tuple[str, ...]] = ("M2", "M3", "M4")
 LOCAL_APPROVED_PATH: Final[str] = f"{MODEL_ANSWERS_DIR}/local_model_approved.json"
 TERMS_FILES: Final[tuple[str, ...]] = (f"{MODEL_ANSWERS_DIR}/provider_terms.json", f"{MODEL_ANSWERS_DIR}/dataset_use.json")
 
@@ -67,7 +70,7 @@ def required_artefacts(gate: str, dataset_id: str, task_type: str, provider: str
     if gate == "M2":
         return TERMS_FILES
     if gate == "M3":
-        return (PLAN_PATH, PRICES_PATH, *((LOCAL_APPROVED_PATH,) if provider == LOCAL_PROVIDER else ()))
+        return (PLAN_PATH, PRICES_PATH, CAPABILITY_ITEMS_PATH, *((LOCAL_APPROVED_PATH,) if provider == LOCAL_PROVIDER else ()))
     if gate == "M4":
         extra = {"safety_rating": (QUESTIONS_PATH,), "survey_answers": (MAPPING_RECORD_PATH,)}.get(task_type, ())
         return (
@@ -126,6 +129,20 @@ def check_gate(root: Path, gate: str, required: tuple[str, ...] = ()) -> GatePro
         return GateProblems(missing=[message])
     problems = _hash_problems(root, gate, approval)
     problems.missing += [f"gate {gate}: {rel} is not listed in approvals/{gate}.json" for rel in required if rel not in approval.artefact_sha256]
+    return problems
+
+
+def check_capability_gates(root: Path, datasets: Mapping[str, str], provider: str | None = None) -> GateProblems:
+    """The gates of a live Capability_Check: M2, M3 and M4 (Requirement 2). M5 and M6 are not needed, because the items
+    are no manifest Cases and the check has no API cost for the local model. ``datasets`` maps each Task_Type to the
+    dataset whose templates, schema and Allowlist the check uses, so M4 must list the prompt set of every Task_Type."""
+    problems = GateProblems()
+    problems.extend(check_gate(root, "M2", required_artefacts("M2", "", "")))
+    problems.extend(check_gate(root, "M3", required_artefacts("M3", "", "", provider)))
+    m4: list[str] = []
+    for task_type, dataset_id in sorted(datasets.items()):
+        m4 += [rel for rel in required_artefacts("M4", dataset_id, task_type) if rel not in m4]
+    problems.extend(check_gate(root, "M4", tuple(m4)))
     return problems
 
 

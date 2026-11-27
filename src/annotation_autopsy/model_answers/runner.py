@@ -37,7 +37,7 @@ from annotation_autopsy.model_answers.budget import (
 )
 from annotation_autopsy.model_answers.cache import CacheKey, find_reusable
 from annotation_autopsy.model_answers.case_inputs import CaseInput, CaseInputs
-from annotation_autopsy.model_answers.config import LOCAL_PROVIDER, Allowlist, Plan, PriceRecord, Settings
+from annotation_autopsy.model_answers.config import LOCAL_PROVIDER, RUN_TYPE_DATASET, Allowlist, Plan, PriceRecord, Settings
 from annotation_autopsy.model_answers.context_window import load_prices, price_for, prompt_text
 from annotation_autopsy.model_answers.dry_run import run_dry_run
 from annotation_autopsy.model_answers.gates import PLAN_PATH, PRICES_PATH, manifest_path
@@ -116,6 +116,11 @@ class RunSetup:
     manifest: Mapping[str, Any]
     manifest_sha256: str
     statics: Mapping[str, str]
+    run_type: str = RUN_TYPE_DATASET
+
+    @property
+    def folder(self) -> Path:
+        return run_folder(self.root, self.run_id, self.run_type)
 
     @property
     def case_keys(self) -> tuple[str, ...]:
@@ -190,6 +195,7 @@ def render_case(setup: RunSetup, case_input: CaseInput) -> RenderedPrompt:
 
 def cache_key_for(setup: RunSetup, case_input: CaseInput, rendered: RenderedPrompt) -> CacheKey:
     return CacheKey(
+        run_type=setup.run_type,
         provider=setup.provider,
         model_id=setup.model_id,
         template_version=setup.template.version,
@@ -272,6 +278,7 @@ class Engine:
         *,
         new_attempt_cases: Collection[str] = (),
         only_cases: Collection[str] | None = None,
+        counters: RunCounters | None = None,
         clock: RunClock = time.monotonic,
         sleep: Sleep = time.sleep,
         now: Now = utc_now,
@@ -285,14 +292,19 @@ class Engine:
         self._new_attempt_cases = frozenset(new_attempt_cases)
         self._only = None if only_cases is None else frozenset(only_cases)
         self._clock, self._sleep, self._now = clock, sleep, now
-        self._folder = run_folder(setup.root, setup.run_id)
-        self._records_file = records_path(setup.root, setup.run_id)
+        self._folder = setup.folder
+        self._records_file = records_path(setup.root, setup.run_id, setup.run_type)
         self.records: list[dict[str, Any]] = read_records(self._records_file)
-        self._counters = RunCounters()
+        self._counters = counters or RunCounters()
         self.tally = RunTally()
 
     def __repr__(self) -> str:
         return f"Engine(run_id={self.setup.run_id!r})"
+
+    @property
+    def counters(self) -> RunCounters:
+        """The retry counters of the run. A capability run carries them from one Task_Type to the next."""
+        return self._counters
 
     # -- planning
 
@@ -413,7 +425,7 @@ class Engine:
         self, bucket: Bucket, attempt_key: AttemptKey, cost: float, case_input: CaseInput, rendered: RenderedPrompt, key: CacheKey, reason: str | None
     ) -> None:
         try:
-            self._ledger.reserve(bucket, attempt_key, self.setup.provider, cost)
+            self._ledger.reserve(bucket, attempt_key, self.setup.provider, cost, self.setup.run_type)
         except BudgetRefused as refusal:
             skipped = self._skipped_record(case_input, rendered, key, attempt_key.attempt, reason, bucket, str(refusal))
             self._write(skipped)
@@ -449,7 +461,7 @@ class Engine:
     def _base(self, case_input: CaseInput, rendered: RenderedPrompt, key: CacheKey, attempt: int, reason: str | None, bucket: Bucket) -> dict[str, Any]:
         setup = self.setup
         return {
-            "run_id": setup.run_id, "dataset_id": setup.dataset_id, "task_type": setup.task_type, "case_key": case_input.case_key,
+            "run_id": setup.run_id, "run_type": setup.run_type, "dataset_id": setup.dataset_id, "task_type": setup.task_type, "case_key": case_input.case_key,
             "attempt": attempt, "retry_reason": reason, "provider": setup.provider, "requested_model_id": setup.model_id,
             "settings": setup.settings.model_dump(exclude_none=True), "settings_sha256": setup.settings_sha256, "template_version": setup.template.version,
             "prompt_sha256": rendered.prompt_sha256, "rendered_prompt_sha256": rendered.prompt_sha256, "schema_version": SCHEMA_VERSION,
@@ -537,8 +549,22 @@ def _check_local_settings(provider: str, settings: Settings, price: PriceRecord)
         raise SetupError("the price record of the local provider must be zero")
 
 
-def load_setup(root: Path, provider: str, dataset_id: str, model_id: str, allowlist: Allowlist) -> RunSetup:
-    """Load the plan, the price, the manifest and the template of one run. No dataset table is read."""
+def assemble_setup(
+    root: Path,
+    provider: str,
+    dataset_id: str,
+    model_id: str,
+    allowlist: Allowlist,
+    manifest: Mapping[str, Any],
+    manifest_sha256: str,
+    run_id: str,
+    run_type: str = RUN_TYPE_DATASET,
+) -> RunSetup:
+    """Load the plan, the price and the template, and join them with a checked manifest. No dataset table is read.
+
+    A capability run passes its own manifest of item IDs and the SHA-256 of the item file. Everything else, the
+    Settings, the price, the template and the static slots, comes from the same files as for a dataset run.
+    """
     task_type = allowlist.task_type
     try:
         plan = read_document(root / PLAN_PATH, Plan)
@@ -547,13 +573,23 @@ def load_setup(root: Path, provider: str, dataset_id: str, model_id: str, allowl
             raise SetupError(f"the plan has no Settings, and so no approved output limit, for {provider} and {task_type}")
         price = price_for(load_prices(root / PRICES_PATH), provider, model_id)  # type: ignore[arg-type]
         _check_local_settings(provider, settings, price)
-        manifest, manifest_sha256 = load_manifest(root, dataset_id, task_type)
         template = load_template(allowlist, "v1", root)
         statics = static_slots(task_type, root)
     except (ValueError, OSError, BudgetError) as error:
         raise SetupError(str(error)) from error
-    run_id = run_id_for(root, provider, dataset_id, task_type)
-    return RunSetup(root, provider, dataset_id, task_type, model_id, run_id, plan, settings, price, allowlist, template, manifest, manifest_sha256, statics)
+    return RunSetup(
+        root, provider, dataset_id, task_type, model_id, run_id, plan, settings, price, allowlist, template, manifest, manifest_sha256, statics, run_type
+    )
+
+
+def load_setup(root: Path, provider: str, dataset_id: str, model_id: str, allowlist: Allowlist) -> RunSetup:
+    """Load the plan, the price, the manifest and the template of one dataset run. No dataset table is read."""
+    try:
+        manifest, manifest_sha256 = load_manifest(root, dataset_id, allowlist.task_type)
+    except (ValueError, OSError) as error:
+        raise SetupError(str(error)) from error
+    run_id = run_id_for(root, provider, dataset_id, allowlist.task_type)
+    return assemble_setup(root, provider, dataset_id, model_id, allowlist, manifest, manifest_sha256, run_id)
 
 
 @dataclass(frozen=True)

@@ -22,6 +22,12 @@ ProviderName = Literal["anthropic", "google", "openai", "ollama_local"]
 TaskType = Literal["safety_rating", "pair_judgement", "emotion_labels", "survey_answers"]
 GateName = Literal["M2", "M3", "M3R", "M4", "M5", "M6", "M7"]
 
+# The kind of a run. Every Run_Record and every ledger line names it. A capability run uses the constructed items of
+# the Capability_Check and never enters a Stage 4 table, a dataset count, an aggregate or a comparison.
+RUN_TYPE_DATASET = "dataset"
+RUN_TYPE_CAPABILITY = "capability"
+RUN_TYPES: tuple[str, ...] = (RUN_TYPE_DATASET, RUN_TYPE_CAPABILITY)
+
 HARD_CAP_USD: float = 10.0
 PLANNED_BUDGET_USD: float = 8.0
 CONTINGENCY_RESERVE_USD: float = 2.0

@@ -81,7 +81,7 @@ def test_every_required_artefact_must_be_listed(tmp_path: Path) -> None:
 
 
 def test_required_artefacts_of_each_gate() -> None:
-    assert gates.required_artefacts("M3", "goemotions", "emotion_labels") == (gates.PLAN_PATH, gates.PRICES_PATH)
+    assert gates.required_artefacts("M3", "goemotions", "emotion_labels") == (gates.PLAN_PATH, gates.PRICES_PATH, gates.CAPABILITY_ITEMS_PATH)
     assert gates.required_artefacts("M5", "goemotions", "emotion_labels") == (
         "data/model_answers/manifests/goemotions/emotion_labels/m1.json",
     )

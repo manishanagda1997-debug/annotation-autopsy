@@ -21,10 +21,22 @@ also needs ``local_model.json`` to hold a session recorded today, with the cloud
 address, a model tag and digest equal to the approved file, ``--model-id`` equal to the approved tag, and a plan
 ``num_ctx`` that is not above the approved context length and equals the ``num_ctx`` of the session record.
 
+Capability mode (``--capability``, Requirement 2) runs the 16 constructed items of
+``data/model_answers/capability/items.json`` through the same Allowlists, builders, templates, schemas, validation, adapters,
+retry policy and ledger as a dataset Case. The run type is ``capability`` on every Run_Record and every ledger line. The Run_Folder
+is ``data/processed/model_capability_runs/<run_id>``, no Stage 4 table and no dataset summary is written, and the summary
+``data/model_answers/capability/summaries/<run_id>.json`` names the result a 16-item structured-output capability check. It
+gives, per item, whether the first received answer was schema-valid, whether every categorical value is an exact allowed
+value and whether the model refused. The model passes only if every item passes. There is no correctness score. A live
+capability run needs the gates M2, M3 and M4 (M3 must list the item file) and, for a local provider, the session record of
+today. It needs neither M5 nor M6, because the items are no manifest Cases. It takes no ``--dataset-id``, no ``--case-key`` and
+no ``--new-attempt``. Without ``--live`` it is a dry run that sends nothing.
+
 Command line
 ------------
 ``--provider NAME``     required, a provider of the registry
-``--dataset-id ID``     required
+``--dataset-id ID``     required for a dataset run, not allowed with ``--capability``
+``--capability``        run the Capability_Check instead of a dataset
 ``--model-id ID``       required, the exact model ID; it needs a price record in ``prices.json``
 ``--live``              send requests (default: dry run; ``--dry-run`` says it explicitly)
 ``--new-attempt``       send a new attempt for the Cases named by ``--case-key`` that already have an attempt
@@ -55,21 +67,32 @@ if _SRC not in sys.path:
 from annotation_autopsy.ingest.study.docs import DocumentError, read_document  # noqa: E402
 from annotation_autopsy.model_answers.allowlist import AllowlistError, load_allowlists  # noqa: E402
 from annotation_autopsy.model_answers.budget import PLANNED_BUDGET_USD, BudgetError, Ledger, LedgerError  # noqa: E402
+from annotation_autopsy.model_answers.capability import (  # noqa: E402
+    CapabilityError,
+    CapabilityPlan,
+    load_items,
+    plan_num_ctx,
+    prepare_capability,
+    run_capability,
+)
 from annotation_autopsy.model_answers.case_inputs import CaseInputError, CaseInputs, build_case_inputs, write_case_inputs  # noqa: E402
 from annotation_autopsy.model_answers.config import Allowlist, ProvidersFile  # noqa: E402
 from annotation_autopsy.model_answers.gates import (  # noqa: E402
     LEDGER_PATH,
     PROVIDERS_PATH,
     GateProblems,
+    check_capability_gates,
     check_gate,
     check_live_gates,
     required_artefacts,
 )
+from annotation_autopsy.model_answers.limits import request_tokens  # noqa: E402
 from annotation_autopsy.model_answers.local_model import LocalModelRefused, require_local_model  # noqa: E402
 from annotation_autopsy.model_answers.provider_terms import (  # noqa: E402
     CombinationRefused,
     require_combination_approved,
     require_local_combination_approved,
+    require_terms_approved,
 )
 from annotation_autopsy.model_answers.providers.base import Provider, Transport, scrub  # noqa: E402
 from annotation_autopsy.model_answers.providers.registry import ProviderRegistry, UnknownProvider, default_registry  # noqa: E402
@@ -129,7 +152,8 @@ def _real_transport() -> Transport:
 def _parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="run_model_answers.py", description=__doc__.split("\n")[0], allow_abbrev=False)
     parser.add_argument("--provider", required=True)
-    parser.add_argument("--dataset-id", required=True)
+    parser.add_argument("--dataset-id")
+    parser.add_argument("--capability", action="store_true")
     parser.add_argument("--model-id", required=True)
     parser.add_argument("--live", action="store_true")
     parser.add_argument("--dry-run", action="store_true")
@@ -142,6 +166,10 @@ def _parser() -> argparse.ArgumentParser:
 def _check_arguments(args: argparse.Namespace) -> None:
     if args.live and args.dry_run:
         raise Stop(EXIT_INVALID, "--live and --dry-run exclude each other")
+    if args.capability and (args.dataset_id or args.case_key or args.new_attempt):
+        raise Stop(EXIT_INVALID, "--capability takes no --dataset-id, no --case-key and no --new-attempt")
+    if not args.capability and not args.dataset_id:
+        raise Stop(EXIT_INVALID, "--dataset-id is required for a dataset run")
     if args.new_attempt and not args.case_key:
         raise Stop(EXIT_INVALID, "--new-attempt needs at least one --case-key, so no Case is repeated by accident")
     if args.new_attempt and not args.live:
@@ -289,8 +317,110 @@ def _live(args: argparse.Namespace, setup: RunSetup, provider: Provider, case_in
     return STOP_CODES.get(tally.stop_reason or "", EXIT_OK)
 
 
+# ---------------------------------------------------------------- capability mode
+
+
+def _check_capability_gates(args: argparse.Namespace, datasets: Mapping[str, str], *, local: bool) -> None:
+    """Gates M2, M3 and M4 for ``--live`` (M2 alone for a dry run). No dataset text is involved, so no combination is checked.
+    An external provider needs its approved terms in both modes (Requirement 3, criterion 1)."""
+    root: Path = args.root
+    if args.live:
+        _raise_for(check_capability_gates(root, datasets, args.provider if local else None))
+    else:
+        _raise_for(check_gate(root, "M2", required_artefacts("M2", "", "")))
+    if local:
+        return
+    try:
+        require_terms_approved(args.provider, root)
+    except CombinationRefused as refusal:
+        raise Stop(EXIT_REFUSED, "; ".join(refusal.reasons)) from None
+
+
+def _prepare_capability(args: argparse.Namespace) -> CapabilityPlan:
+    try:
+        allowlists = load_allowlists(args.root)
+        items = load_items(args.root, allowlists)
+        return prepare_capability(args.root, args.provider, args.model_id, allowlists, items)
+    except AllowlistError as error:
+        raise Stop(EXIT_INVALID, f"an Allowlist is invalid: {error}") from None
+    except (CapabilityError, SetupError) as error:
+        raise Stop(EXIT_INVALID, str(error)) from None
+
+
+def _capability_dry_run(plan: CapabilityPlan, ledger: Ledger) -> int:
+    """Render every item, estimate tokens and cost, and check the request size against num_ctx. Sends nothing."""
+    spent = ledger.usage()
+    requests = tokens = 0
+    cost = 0.0
+    largest = 0
+    for setup in plan.setups:
+        cases = plan.inputs[setup.task_type]
+        report = dry_run_report(setup, cases)
+        requests += report["totals"]["planned_requests"]
+        tokens += report["totals"]["estimated_input_tokens"]
+        cost += report["totals"]["max_cost_usd"]
+        for case in cases.cases:
+            largest = max(largest, request_tokens(setup.allowlist, case, setup.presented_order(case.case_key), setup.settings.max_output_tokens, setup.root))
+    num_ctx = plan_num_ctx(plan)
+    projected = spent.planned_usd + cost
+    print(f"DRY RUN of the {plan.items.check_name}: no request is sent and no key is read")
+    print(f"run_id: {plan.run_id}; run type: capability; items: {len(plan.items.items)}")
+    print(f"planned requests: {requests}; estimated input tokens: {tokens}")
+    print(f"largest estimated request (input plus output limit), tokens: {largest}; num_ctx: {num_ctx}")
+    print(f"projected maximum cost of first attempts, US dollars: {cost:.6f}")
+    print(f"planned bucket already spent or reserved, US dollars: {spent.planned_usd:.6f}")
+    print(f"within the Planned_Budget of {PLANNED_BUDGET_USD:.2f}: {projected <= PLANNED_BUDGET_USD}")
+    if num_ctx is not None and largest > num_ctx:
+        raise Stop(EXIT_INVALID, f"an item request of an estimated {largest} tokens is more than num_ctx {num_ctx}")
+    return EXIT_OK if projected <= PLANNED_BUDGET_USD else EXIT_BUDGET
+
+
+def _capability_live(plan: CapabilityPlan, provider: Provider, ledger: Ledger, deps: Dependencies, key: str) -> int:
+    transport = deps.transport if deps.transport is not None else _real_transport()
+    outcome = run_capability(plan, provider, transport, key, ledger, clock=deps.clock, sleep=deps.sleep, now=deps.now)
+    summary, tally = outcome.summary, outcome.tally
+    counts = summary["counts"]
+    lines = [
+        f"LIVE capability run {plan.run_id} (run type capability)",
+        f"{summary['check_name']}: {summary['result']}; items passed {counts['items_passed']} of {counts['items']}",
+        f"schema-valid first answers: {counts['first_attempt_schema_valid']}; exact categorical values: {counts['categorical_values_exact']}; refusals: {counts['refusals']}",
+        f"first attempts: {tally.first_attempts}; retries: {tally.retries}; reused without a request: {tally.reused}; skipped (already attempted): {tally.skipped_existing}",
+        "statuses: " + ", ".join(f"{k}={v}" for k, v in sorted(tally.statuses.items())),
+        f"stopped: {tally.stop_reason} ({tally.stop_message})" if tally.stop_reason else "stopped: no",
+        f"summary: {outcome.summary_file.relative_to(plan.setups[0].root).as_posix()}",
+    ]
+    print(scrub("\n".join(lines), [key]))
+    return STOP_CODES.get(tally.stop_reason or "", EXIT_OK)
+
+
+def _run_capability(args: argparse.Namespace, deps: Dependencies, secrets: list[str]) -> int:
+    provider, key_variable = _provider_and_key_name(args.root, deps.registry, args.provider)
+    local = key_variable is None
+    try:
+        datasets = {a.task_type: a.dataset_id for a in load_allowlists(args.root).values()}
+    except AllowlistError as error:
+        raise Stop(EXIT_INVALID, f"an Allowlist is invalid: {error}") from None
+    _check_capability_gates(args, datasets, local=local)
+    if local and args.live:
+        _check_local_model(args, deps.now()[:10])
+    key = _read_key(deps.variables, key_variable) if args.live and key_variable is not None else ""
+    secrets.append(key)
+    plan = _prepare_capability(args)
+    if local and args.live:
+        try:
+            _check_local_model(args, deps.now()[:10], plan_num_ctx(plan))
+        except CapabilityError as error:
+            raise Stop(EXIT_INVALID, str(error)) from None
+    ledger = Ledger(args.root / LEDGER_PATH)
+    if not args.live:
+        return _capability_dry_run(plan, ledger)
+    return _capability_live(plan, provider, ledger, deps, key)
+
+
 def _run(args: argparse.Namespace, deps: Dependencies, secrets: list[str]) -> int:
     _check_arguments(args)
+    if args.capability:
+        return _run_capability(args, deps, secrets)
     provider, key_variable = _provider_and_key_name(args.root, deps.registry, args.provider)
     allowlist = _allowlist(args.root, args.dataset_id)
     _check_gates(args, allowlist.task_type, deps.licence_check, local=key_variable is None)

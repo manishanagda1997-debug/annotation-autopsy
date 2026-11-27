@@ -23,7 +23,6 @@ import re
 from collections.abc import Mapping
 from typing import Any, Final
 
-from annotation_autopsy.model_answers.budget import estimate_tokens
 from annotation_autopsy.model_answers.providers.base import (
     LOCAL_ENDPOINT,
     BuiltRequest,
@@ -37,6 +36,7 @@ from annotation_autopsy.model_answers.providers.base import (
     Usage,
     check_common_settings,
     count_field,
+    estimated_request_tokens,
     json_bytes,
     local_error,
     malformed,
@@ -54,8 +54,7 @@ _MODEL_TAG = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._:/-]{0,127}$")
 
 def estimated_total_tokens(call: CallSpec) -> int:
     """Conservative estimate of the whole request: system, user and Output_Schema text, plus the output limit."""
-    text = "\n".join((call.system, call.user, json.dumps(call.schema, ensure_ascii=False, sort_keys=True)))
-    return estimate_tokens(text) + call.settings.max_output_tokens
+    return estimated_request_tokens(call)
 
 
 def _num_ctx(call: CallSpec) -> int:

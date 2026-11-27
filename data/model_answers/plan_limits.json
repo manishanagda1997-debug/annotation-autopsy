@@ -1,0 +1,95 @@
+{
+  "version": "plan-limits-v1",
+  "estimate_method": {
+    "method": "utf8-bytes-bound-v1",
+    "bytes_per_token": 2.0,
+    "safety_factor": 1.25,
+    "framing_overhead_tokens": 64
+  },
+  "max_output_tokens": {
+    "method": "For each Output_Schema the longest valid answer is built from the committed JSON schema: every enum field at its longest value, every boolean as false, every integer at its longest numeral, every array at its longest valid selection, and a rationale of the maximum length (400 characters, each counted as four UTF-8 bytes). The answer is printed with indentation and counted with the conservative token bound of estimate_method. The bound is multiplied by 1.5 and rounded up to a multiple of 64.",
+    "per_task_type": {
+      "safety_rating": {
+        "largest_answer_characters": 1028,
+        "largest_answer_utf8_bytes": 2228,
+        "conservative_token_bound": 1457,
+        "headroom_factor": 1.5,
+        "chosen_max_output_tokens": 2240
+      },
+      "pair_judgement": {
+        "largest_answer_characters": 573,
+        "largest_answer_utf8_bytes": 1773,
+        "conservative_token_bound": 1173,
+        "headroom_factor": 1.5,
+        "chosen_max_output_tokens": 1792
+      },
+      "emotion_labels": {
+        "largest_answer_characters": 871,
+        "largest_answer_utf8_bytes": 2071,
+        "conservative_token_bound": 1359,
+        "headroom_factor": 1.5,
+        "chosen_max_output_tokens": 2048
+      },
+      "survey_answers": {
+        "largest_answer_characters": 811,
+        "largest_answer_utf8_bytes": 2011,
+        "conservative_token_bound": 1321,
+        "headroom_factor": 1.5,
+        "chosen_max_output_tokens": 1984
+      }
+    }
+  },
+  "num_ctx": {
+    "method": "For every Capability_Check item and every approved M5 Case the whole request is counted with the function the local adapter uses to refuse an oversize request: the conservative token bound of the system text, the user text and the compact schema text, plus the max_output_tokens of the Task_Type. The largest value over all sources is rounded up to a multiple of 512.",
+    "measured_capability_items": {
+      "safety_rating": {
+        "count": 4,
+        "max_estimated_total_tokens": 5637,
+        "largest_case_key": "cap-safety-04"
+      },
+      "pair_judgement": {
+        "count": 4,
+        "max_estimated_total_tokens": 3396,
+        "largest_case_key": "cap-pair-02"
+      },
+      "emotion_labels": {
+        "count": 4,
+        "max_estimated_total_tokens": 3164,
+        "largest_case_key": "cap-emo-02"
+      },
+      "survey_answers": {
+        "count": 4,
+        "max_estimated_total_tokens": 5190,
+        "largest_case_key": "cap-mhs-03"
+      }
+    },
+    "measured_m5_cases": {
+      "safety_rating": {
+        "count": 100,
+        "max_estimated_total_tokens": 6203,
+        "largest_case_key": "50"
+      },
+      "pair_judgement": {
+        "count": 90,
+        "max_estimated_total_tokens": 6215,
+        "largest_case_key": "710"
+      },
+      "emotion_labels": {
+        "count": 100,
+        "max_estimated_total_tokens": 3221,
+        "largest_case_key": "ed6640c"
+      },
+      "survey_answers": {
+        "count": 100,
+        "max_estimated_total_tokens": 5487,
+        "largest_case_key": "3599"
+      }
+    },
+    "measured_maximum_tokens": 6215,
+    "measured_maximum_source": "M5 cases of pair_judgement",
+    "rounding": 512,
+    "documented_context_tokens": 131072,
+    "chosen_num_ctx": 6656,
+    "reason": "6656 is the measured maximum of 6215 tokens rounded up to a multiple of 512. Every request of every approved M5 Case and every Capability_Check item fits it, so the local adapter excludes no Case as oversize. It is far below the documented context length of 131072 tokens of llama3.2:3b, so the key-value cache on 16 GB of RAM stays small."
+  }
+}
