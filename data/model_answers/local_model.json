@@ -1,17 +1,17 @@
 {
   "version": "1",
   "session": {
-    "recorded_on": "",
-    "cloud_disabled_log_line": "",
-    "listening_address": ""
+    "recorded_on": "2026-11-27",
+    "cloud_disabled_log_line": "time=2026-11-27T19:36:20.729+05:30 level=INFO source=routes.go:2486 msg=\"Ollama cloud disabled: true\"",
+    "listening_address": "time=2026-11-27T19:36:20.802+05:30 level=INFO source=routes.go:2546 msg=\"Listening on 127.0.0.1:11434 (version 0.40.18)\""
   },
   "model_tag": "llama3.2:3b",
   "digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
   "parameter_size": "3.2B",
   "quantisation": "Q4_K_M",
   "ollama_version": "0.40.18",
-  "num_ctx": null,
-  "processor_allocation": "",
+  "num_ctx": 6656,
+  "processor_allocation": "100% CPU (ollama ps, 2026-11-27)",
   "hardware": "16 GB RAM, Intel UHD integrated graphics, CPU inference",
   "licence": {
     "name": "Llama 3.2 Community License and its Acceptable Use Policy",
