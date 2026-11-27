@@ -105,7 +105,7 @@ def test_the_committed_files_are_the_templates_with_a_valid_shape() -> None:
     terms = pt.load_terms(root / "provider_terms.json")
     use = pt.load_dataset_use(root / "dataset_use.json")
     assert [r.provider for r in terms.providers] == list(pt.PROVIDERS)
-    assert [(r.dataset_id, r.provider) for r in use.records] == list(pt.COMBINATIONS)
+    assert [(r.dataset_id, r.provider) for r in use.records] == [*pt.COMBINATIONS, *pt.LOCAL_COMBINATIONS]
 
 
 @pytest.mark.skipif((REPO_ROOT / pt.APPROVAL_PATH).exists(), reason="gate M2 has been recorded by the owner")

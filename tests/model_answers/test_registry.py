@@ -22,10 +22,10 @@ ENGINE_FILES = (
 )
 
 
-def test_the_default_registry_holds_the_three_adapters_under_their_names() -> None:
+def test_the_default_registry_holds_the_four_adapters_under_their_names() -> None:
     registry = default_registry()
-    assert registry.names == ("anthropic", "google", "openai")
-    assert [registry.get(n).name for n in registry.names] == ["anthropic", "google", "openai"]
+    assert registry.names == ("anthropic", "google", "ollama_local", "openai")
+    assert [registry.get(n).name for n in registry.names] == ["anthropic", "google", "ollama_local", "openai"]
 
 
 def test_an_unknown_provider_is_refused() -> None:
@@ -35,8 +35,8 @@ def test_an_unknown_provider_is_refused() -> None:
 
 def test_a_further_provider_is_added_to_the_registry_alone() -> None:
     extended = default_registry().with_provider("further", FakeProvider())
-    assert extended.names == ("anthropic", "further", "google", "openai")
-    assert default_registry().names == ("anthropic", "google", "openai")  # the original is unchanged
+    assert extended.names == ("anthropic", "further", "google", "ollama_local", "openai")
+    assert default_registry().names == ("anthropic", "google", "ollama_local", "openai")  # the original is unchanged
     assert isinstance(extended.get("further"), FakeProvider)
 
 
@@ -54,7 +54,7 @@ def test_the_run_engine_and_the_script_name_no_provider(rel: str) -> None:
 
 
 def test_only_the_registry_module_imports_the_concrete_adapters() -> None:
-    adapters = ("openai_rest", "google_rest", "anthropic_rest")
+    adapters = ("openai_rest", "google_rest", "anthropic_rest", "ollama_rest")
     importers = sorted(
         p.relative_to(REPO_ROOT).as_posix()
         for folder in ("src", "scripts")

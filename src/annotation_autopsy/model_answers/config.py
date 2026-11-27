@@ -17,7 +17,8 @@ Text = Annotated[str, StringConstraints(min_length=1)]
 Sha256Hex = Annotated[str, StringConstraints(pattern=r"^[0-9a-f]{64}$")]
 DateText = Annotated[str, StringConstraints(pattern=r"^\d{4}-\d{2}-\d{2}$")]
 
-ProviderName = Literal["anthropic", "google", "openai"]
+LOCAL_PROVIDER = "ollama_local"
+ProviderName = Literal["anthropic", "google", "openai", "ollama_local"]
 TaskType = Literal["safety_rating", "pair_judgement", "emotion_labels", "survey_answers"]
 GateName = Literal["M2", "M3", "M3R", "M4", "M5", "M6", "M7"]
 
@@ -43,6 +44,8 @@ class Settings(_Doc):
     connect_timeout_s: Annotated[float, Field(gt=0)]
     read_timeout_s: Annotated[float, Field(gt=0)]
     max_attempts: Annotated[int, Field(ge=1)]
+    # Only the local provider sets it (Requirement 13, criterion 6). Every other provider leaves it out.
+    num_ctx: Annotated[int, Field(gt=0)] | None = None
 
 
 class Plan(_Doc):
@@ -107,6 +110,13 @@ class ProviderEntry(_Doc):
     def _name_only(cls, value: str) -> str:
         if not _ENV_NAME.fullmatch(value) or value.startswith(_KEY_VALUE_PREFIXES):
             raise ValueError("key_env must be an environment variable name in capitals, never a key value")
+        return value
+
+    @field_validator("provider")
+    @classmethod
+    def _no_local_key(cls, value: str) -> str:
+        if value == LOCAL_PROVIDER:
+            raise ValueError("the local provider needs no key and has no entry here")
         return value
 
 

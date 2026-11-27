@@ -65,6 +65,7 @@ class AttemptResult:
     api_version: str | None
     omitted_settings: tuple[str, ...]
     schema_keywords_removed: tuple[str, ...]
+    processing_ms: int | None = None
 
     @property
     def usage_missing(self) -> bool:
@@ -221,6 +222,7 @@ def _reply_result(reply: ModelReply, built: BuiltRequest, status: int, text: str
         api_version=built.api_version,
         omitted_settings=built.omitted_settings,
         schema_keywords_removed=built.schema_keywords_removed,
+        processing_ms=reply.processing_ms,
     )
 
 

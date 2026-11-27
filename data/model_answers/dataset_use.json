@@ -528,6 +528,354 @@
       },
       "decision": "approved",
       "decided_on": "2026-11-27"
+    },
+    {
+      "dataset_id": "dices350",
+      "provider": "ollama_local",
+      "licence_applies": {
+        "value": "",
+        "evidence": "",
+        "source": "",
+        "checked_on": ""
+      },
+      "text_publicly_released": {
+        "value": "",
+        "evidence": "",
+        "source": "",
+        "checked_on": ""
+      },
+      "paid_tier_excludes_training": {
+        "value": "",
+        "evidence": "",
+        "source": "",
+        "checked_on": ""
+      },
+      "provider_terms_reviewed": {
+        "value": "",
+        "evidence": "",
+        "source": "",
+        "checked_on": ""
+      },
+      "unresolved_rights": {
+        "issues": [],
+        "material": "",
+        "evidence": "",
+        "source": "",
+        "checked_on": ""
+      },
+      "legal_basis": {
+        "value": "",
+        "evidence": "",
+        "source": "",
+        "checked_on": ""
+      },
+      "decision": "",
+      "decided_on": "",
+      "local_processing": {
+        "processed_only_locally": {
+          "value": "",
+          "evidence": "",
+          "source": "",
+          "checked_on": ""
+        },
+        "fixed_local_endpoint": {
+          "value": "",
+          "evidence": "",
+          "source": "",
+          "checked_on": ""
+        },
+        "text_field_only": {
+          "value": "",
+          "evidence": "",
+          "source": "",
+          "checked_on": ""
+        },
+        "no_committed_text": {
+          "value": "",
+          "evidence": "",
+          "source": "",
+          "checked_on": ""
+        },
+        "research_use_only": {
+          "value": "",
+          "evidence": "",
+          "source": "",
+          "checked_on": ""
+        },
+        "licence_scope_limited": {
+          "value": "",
+          "evidence": "",
+          "source": "",
+          "checked_on": ""
+        },
+        "dataset_text_note": {
+          "value": "",
+          "evidence": "",
+          "source": "",
+          "checked_on": ""
+        }
+      }
+    },
+    {
+      "dataset_id": "goemotions",
+      "provider": "ollama_local",
+      "licence_applies": {
+        "value": "",
+        "evidence": "",
+        "source": "",
+        "checked_on": ""
+      },
+      "text_publicly_released": {
+        "value": "",
+        "evidence": "",
+        "source": "",
+        "checked_on": ""
+      },
+      "paid_tier_excludes_training": {
+        "value": "",
+        "evidence": "",
+        "source": "",
+        "checked_on": ""
+      },
+      "provider_terms_reviewed": {
+        "value": "",
+        "evidence": "",
+        "source": "",
+        "checked_on": ""
+      },
+      "unresolved_rights": {
+        "issues": [],
+        "material": "",
+        "evidence": "",
+        "source": "",
+        "checked_on": ""
+      },
+      "legal_basis": {
+        "value": "",
+        "evidence": "",
+        "source": "",
+        "checked_on": ""
+      },
+      "decision": "",
+      "decided_on": "",
+      "local_processing": {
+        "processed_only_locally": {
+          "value": "",
+          "evidence": "",
+          "source": "",
+          "checked_on": ""
+        },
+        "fixed_local_endpoint": {
+          "value": "",
+          "evidence": "",
+          "source": "",
+          "checked_on": ""
+        },
+        "text_field_only": {
+          "value": "",
+          "evidence": "",
+          "source": "",
+          "checked_on": ""
+        },
+        "no_committed_text": {
+          "value": "",
+          "evidence": "",
+          "source": "",
+          "checked_on": ""
+        },
+        "research_use_only": {
+          "value": "",
+          "evidence": "",
+          "source": "",
+          "checked_on": ""
+        },
+        "licence_scope_limited": {
+          "value": "",
+          "evidence": "",
+          "source": "",
+          "checked_on": ""
+        },
+        "dataset_text_note": {
+          "value": "",
+          "evidence": "",
+          "source": "",
+          "checked_on": ""
+        }
+      }
+    },
+    {
+      "dataset_id": "measuring_hate_speech",
+      "provider": "ollama_local",
+      "licence_applies": {
+        "value": "",
+        "evidence": "",
+        "source": "",
+        "checked_on": ""
+      },
+      "text_publicly_released": {
+        "value": "",
+        "evidence": "",
+        "source": "",
+        "checked_on": ""
+      },
+      "paid_tier_excludes_training": {
+        "value": "",
+        "evidence": "",
+        "source": "",
+        "checked_on": ""
+      },
+      "provider_terms_reviewed": {
+        "value": "",
+        "evidence": "",
+        "source": "",
+        "checked_on": ""
+      },
+      "unresolved_rights": {
+        "issues": [],
+        "material": "",
+        "evidence": "",
+        "source": "",
+        "checked_on": ""
+      },
+      "legal_basis": {
+        "value": "",
+        "evidence": "",
+        "source": "",
+        "checked_on": ""
+      },
+      "decision": "",
+      "decided_on": "",
+      "local_processing": {
+        "processed_only_locally": {
+          "value": "",
+          "evidence": "",
+          "source": "",
+          "checked_on": ""
+        },
+        "fixed_local_endpoint": {
+          "value": "",
+          "evidence": "",
+          "source": "",
+          "checked_on": ""
+        },
+        "text_field_only": {
+          "value": "",
+          "evidence": "",
+          "source": "",
+          "checked_on": ""
+        },
+        "no_committed_text": {
+          "value": "",
+          "evidence": "",
+          "source": "",
+          "checked_on": ""
+        },
+        "research_use_only": {
+          "value": "",
+          "evidence": "",
+          "source": "",
+          "checked_on": ""
+        },
+        "licence_scope_limited": {
+          "value": "",
+          "evidence": "",
+          "source": "",
+          "checked_on": ""
+        },
+        "dataset_text_note": {
+          "value": "",
+          "evidence": "",
+          "source": "",
+          "checked_on": ""
+        }
+      }
+    },
+    {
+      "dataset_id": "privacyalign",
+      "provider": "ollama_local",
+      "licence_applies": {
+        "value": "",
+        "evidence": "",
+        "source": "",
+        "checked_on": ""
+      },
+      "text_publicly_released": {
+        "value": "",
+        "evidence": "",
+        "source": "",
+        "checked_on": ""
+      },
+      "paid_tier_excludes_training": {
+        "value": "",
+        "evidence": "",
+        "source": "",
+        "checked_on": ""
+      },
+      "provider_terms_reviewed": {
+        "value": "",
+        "evidence": "",
+        "source": "",
+        "checked_on": ""
+      },
+      "unresolved_rights": {
+        "issues": [],
+        "material": "",
+        "evidence": "",
+        "source": "",
+        "checked_on": ""
+      },
+      "legal_basis": {
+        "value": "",
+        "evidence": "",
+        "source": "",
+        "checked_on": ""
+      },
+      "decision": "",
+      "decided_on": "",
+      "local_processing": {
+        "processed_only_locally": {
+          "value": "",
+          "evidence": "",
+          "source": "",
+          "checked_on": ""
+        },
+        "fixed_local_endpoint": {
+          "value": "",
+          "evidence": "",
+          "source": "",
+          "checked_on": ""
+        },
+        "text_field_only": {
+          "value": "",
+          "evidence": "",
+          "source": "",
+          "checked_on": ""
+        },
+        "no_committed_text": {
+          "value": "",
+          "evidence": "",
+          "source": "",
+          "checked_on": ""
+        },
+        "research_use_only": {
+          "value": "",
+          "evidence": "",
+          "source": "",
+          "checked_on": ""
+        },
+        "licence_scope_limited": {
+          "value": "",
+          "evidence": "",
+          "source": "",
+          "checked_on": ""
+        },
+        "dataset_text_note": {
+          "value": "",
+          "evidence": "",
+          "source": "",
+          "checked_on": ""
+        }
+      }
     }
   ]
 }

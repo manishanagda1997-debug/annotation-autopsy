@@ -5,8 +5,12 @@ key: the key arrives inside the request headers, which this module never prints,
 
 Rules, each covered by ``tests/model_answers/test_transport_script.py`` with the call site replaced:
 
-- Only ``https`` URLs. The default HTTPS handler is built without a context, so the default context verifies
-  the certificate and the host name.
+- Only ``https`` URLs, with one exception (Requirement 13): the exact local endpoint ``LOCAL_ENDPOINT`` may use plain
+  HTTP. It is accepted by comparing the whole URL, so another host, address (``localhost``, ``0.0.0.0``, another
+  loopback address), port, path, user information, query string or fragment is refused. It gets its own opener
+  (``build_local_opener``) with an empty proxy table, so every proxy is bypassed, and no redirect is followed.
+  The default HTTPS handler is built without a context, so the default context verifies the certificate and the
+  host name.
 - The opener holds exactly five handlers: HTTPS, ``ProxyHandler``, a redirect handler that follows nothing,
   ``HTTPDefaultErrorHandler`` and ``HTTPErrorProcessor``. A redirect is therefore never followed, to the same
   host or to another host, and no header is ever copied to a new target.
@@ -16,8 +20,8 @@ Rules, each covered by ``tests/model_answers/test_transport_script.py`` with the
   ``content-length``, is an ``oversize`` failure and no part of it is returned.
 - An HTTP error status is a response, not an exception: the adapter classifies it. A timeout, a failed
   connection or an oversize body is a ``TransportFailure`` whose text holds a class name and no URL, header or key.
-- ``_open`` is the single call that opens a connection. It has no branching and is exercised only by the live
-  Capability_Check. The module imports no ``ssl``, ``socket`` or ``http.client``.
+- ``_open`` and ``_open_local`` are the two calls that open a connection. Each has no branching and is exercised only
+  by a live run. The module imports no ``ssl``, ``socket`` or ``http.client``.
 """
 
 from __future__ import annotations
@@ -26,14 +30,19 @@ import sys
 import urllib.error
 import urllib.request
 from pathlib import Path
-from typing import Any
+from typing import Any, Callable
 
 _SRC = str(Path(__file__).resolve().parents[1] / "src")
 if _SRC not in sys.path:
     sys.path.insert(0, _SRC)
-from annotation_autopsy.model_answers.providers.base import HttpRequest, HttpResponse, TransportFailure  # noqa: E402
+from annotation_autopsy.model_answers.providers.base import (  # noqa: E402
+    LOCAL_ENDPOINT,
+    HttpRequest,
+    HttpResponse,
+    TransportFailure,
+)
 
-__all__ = ["HTTPError", "URLError", "build_opener", "send"]
+__all__ = ["HTTPError", "URLError", "build_local_opener", "build_opener", "send"]
 
 HTTPS_PREFIX = "https://"
 # Re-exported so that the tests can raise the two errors without importing urllib themselves.
@@ -65,9 +74,50 @@ def build_opener(*, https_handler: urllib.request.BaseHandler | None = None) -> 
     return opener
 
 
+def build_local_opener() -> urllib.request.OpenerDirector:
+    """The opener of the one local endpoint: plain HTTP, no proxy of any kind, and no redirect followed.
+
+    ``ProxyHandler({})`` holds an empty proxy table, so the proxy variables of the environment and the system
+    settings are never consulted. An empty ``ProxyHandler`` has no ``*_open`` method, so the opener does not keep
+    it, and no proxy can act on the request. There is no HTTPS handler and no other handler.
+    """
+    opener = urllib.request.OpenerDirector()
+    handlers = (
+        urllib.request.HTTPHandler(),
+        urllib.request.ProxyHandler({}),
+        _NoRedirect(),
+        urllib.request.HTTPDefaultErrorHandler(),
+        urllib.request.HTTPErrorProcessor(),
+    )
+    for handler in handlers:
+        opener.add_handler(handler)
+    return opener
+
+
 def _open(request: urllib.request.Request, timeout: float) -> Any:
     """The one call that opens a connection (no branching)."""
     return build_opener().open(request, timeout=timeout)
+
+
+def _open_local(request: urllib.request.Request, timeout: float) -> Any:
+    """The one call that opens a connection to the local endpoint (no branching)."""
+    return build_local_opener().open(request, timeout=timeout)
+
+
+def _choose_opener(request: HttpRequest) -> Callable[[urllib.request.Request, float], Any]:
+    """The connection call for ``request``, or ``ValueError`` when the URL is not allowed.
+
+    The one local endpoint is accepted by exact comparison with ``LOCAL_ENDPOINT``, so any other host, address,
+    port, path, user information, query string, fragment or spelling is refused. A request to it may not carry an
+    authorisation header. Every other URL must be ``https``.
+    """
+    if request.url == LOCAL_ENDPOINT:
+        if any(name.lower() == "authorization" for name, _ in request.headers):
+            raise ValueError("a request to the local endpoint carries no authorization header")
+        return _open_local
+    if request.url.startswith(HTTPS_PREFIX):
+        return _open
+    raise ValueError("only https URLs, and the one local endpoint, are allowed")
 
 
 def _failure_for(reason: object) -> TransportFailure:
@@ -99,12 +149,11 @@ def _read(response: Any, status: int, limit: int) -> HttpResponse:
 
 def send(request: HttpRequest) -> HttpResponse:
     """Send one request and return the response. Never follows a redirect, never retries, never logs."""
-    if not request.url.startswith(HTTPS_PREFIX):
-        raise ValueError("only https URLs are allowed")
+    opener = _choose_opener(request)
     prepared = urllib.request.Request(request.url, data=request.body, headers=dict(request.headers), method=request.method)
     timeout = max(request.connect_timeout_s, request.read_timeout_s)
     try:
-        response = _open(prepared, timeout)
+        response = opener(prepared, timeout)
     except HTTPError as error:
         return _read(error, error.code, request.max_response_bytes)
     except URLError as error:

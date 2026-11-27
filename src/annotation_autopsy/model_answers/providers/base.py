@@ -26,6 +26,9 @@ DEFAULT_MAX_RESPONSE_BYTES: Final[int] = 1_000_000
 SAFE_TEXT_LIMIT: Final[int] = 500
 STRUCTURED_MODE: Final[str] = "json_schema"
 PROVIDER_DEFAULT: Final[str] = "provider_default"
+# The one plain-HTTP endpoint of the whole feature (Requirement 13, criteria 2 and 3). It is a constant. No
+# environment variable, plan field or option changes it, and the transport accepts it by exact comparison.
+LOCAL_ENDPOINT: Final[str] = "http://127.0.0.1:11434/api/chat"
 
 
 class ErrorClass(StrEnum):
@@ -243,6 +246,7 @@ class ModelReply:
     request_id: str | None
     finish_reason: str | None
     usage: Usage
+    processing_ms: int | None = None
 
 
 @dataclass(frozen=True)

@@ -1,0 +1,21 @@
+{
+  "version": "1",
+  "session": {
+    "recorded_on": "",
+    "cloud_disabled_log_line": "",
+    "listening_address": ""
+  },
+  "model_tag": "llama3.2:3b",
+  "digest": "",
+  "parameter_size": "",
+  "quantisation": "",
+  "ollama_version": "",
+  "num_ctx": null,
+  "processor_allocation": "",
+  "hardware": "16 GB RAM, Intel UHD integrated graphics, CPU inference",
+  "licence": {
+    "name": "Llama 3.2 Community License and its Acceptable Use Policy",
+    "source": "",
+    "checked_on": ""
+  }
+}

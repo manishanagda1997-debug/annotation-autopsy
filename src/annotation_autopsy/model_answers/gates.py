@@ -21,7 +21,7 @@ from typing import Final
 from pydantic import ValidationError
 
 from annotation_autopsy.model_answers.allowlist import ALLOWLIST_DIR
-from annotation_autopsy.model_answers.config import Approval
+from annotation_autopsy.model_answers.config import LOCAL_PROVIDER, Approval
 from annotation_autopsy.model_answers.mhs_mapping import MAPPING_RECORD_PATH
 from annotation_autopsy.model_answers.questions import QUESTIONS_PATH
 from annotation_autopsy.model_answers.requests.render import PROMPT_DIR
@@ -38,6 +38,7 @@ MANIFEST_DIR: Final[str] = f"{MODEL_ANSWERS_DIR}/manifests"
 TEMPLATE_VERSION: Final[str] = "v1"
 MANIFEST_FILE: Final[str] = "m1.json"
 LIVE_GATES: Final[tuple[str, ...]] = ("M2", "M3", "M3R", "M4", "M5", "M6", "M7")
+LOCAL_APPROVED_PATH: Final[str] = f"{MODEL_ANSWERS_DIR}/local_model_approved.json"
 TERMS_FILES: Final[tuple[str, ...]] = (f"{MODEL_ANSWERS_DIR}/provider_terms.json", f"{MODEL_ANSWERS_DIR}/dataset_use.json")
 
 
@@ -61,12 +62,12 @@ def manifest_path(dataset_id: str, task_type: str) -> str:
     return f"{MANIFEST_DIR}/{dataset_id}/{task_type}/{MANIFEST_FILE}"
 
 
-def required_artefacts(gate: str, dataset_id: str, task_type: str) -> tuple[str, ...]:
-    """The artefacts a gate file must list for the run of one dataset and Task_Type."""
+def required_artefacts(gate: str, dataset_id: str, task_type: str, provider: str | None = None) -> tuple[str, ...]:
+    """The artefacts a gate file must list for the run of one dataset and Task_Type (and, for M3, the provider)."""
     if gate == "M2":
         return TERMS_FILES
     if gate == "M3":
-        return (PLAN_PATH, PRICES_PATH)
+        return (PLAN_PATH, PRICES_PATH, *((LOCAL_APPROVED_PATH,) if provider == LOCAL_PROVIDER else ()))
     if gate == "M4":
         extra = {"safety_rating": (QUESTIONS_PATH,), "survey_answers": (MAPPING_RECORD_PATH,)}.get(task_type, ())
         return (
@@ -128,9 +129,9 @@ def check_gate(root: Path, gate: str, required: tuple[str, ...] = ()) -> GatePro
     return problems
 
 
-def check_live_gates(root: Path, dataset_id: str, task_type: str) -> GateProblems:
+def check_live_gates(root: Path, dataset_id: str, task_type: str, provider: str | None = None) -> GateProblems:
     """Every gate of ``LIVE_GATES`` for one dataset and Task_Type, including the M5 manifest fingerprint."""
     problems = GateProblems()
     for gate in LIVE_GATES:
-        problems.extend(check_gate(root, gate, required_artefacts(gate, dataset_id, task_type)))
+        problems.extend(check_gate(root, gate, required_artefacts(gate, dataset_id, task_type, provider)))
     return problems

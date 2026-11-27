@@ -14,6 +14,13 @@ The script works only through the ``Provider`` protocol and a registry of provid
 It reads a key only from the environment variable that ``providers.json`` names for the provider, and never
 prints it. It never opens an environment file.
 
+A provider that reports ``local = True`` (Requirement 13) has no entry in ``providers.json`` and needs no key: the
+script does not look at the environment for it. Its dataset approval is the local-only record of
+``dataset_use.json`` (Requirement 3, criterion 9). Gate M3 must list ``local_model_approved.json`` for it. ``--live``
+also needs ``local_model.json`` to hold a session recorded today, with the cloud-disabled log line and the listening
+address, a model tag and digest equal to the approved file, ``--model-id`` equal to the approved tag, and a plan
+``num_ctx`` that is not above the approved context length and equals the ``num_ctx`` of the session record.
+
 Command line
 ------------
 ``--provider NAME``     required, a provider of the registry
@@ -58,7 +65,12 @@ from annotation_autopsy.model_answers.gates import (  # noqa: E402
     check_live_gates,
     required_artefacts,
 )
-from annotation_autopsy.model_answers.provider_terms import CombinationRefused, require_combination_approved  # noqa: E402
+from annotation_autopsy.model_answers.local_model import LocalModelRefused, require_local_model  # noqa: E402
+from annotation_autopsy.model_answers.provider_terms import (  # noqa: E402
+    CombinationRefused,
+    require_combination_approved,
+    require_local_combination_approved,
+)
 from annotation_autopsy.model_answers.providers.base import Provider, Transport, scrub  # noqa: E402
 from annotation_autopsy.model_answers.providers.registry import ProviderRegistry, UnknownProvider, default_registry  # noqa: E402
 from annotation_autopsy.model_answers.records import RecordError, run_folder  # noqa: E402
@@ -139,11 +151,18 @@ def _check_arguments(args: argparse.Namespace) -> None:
 # ---------------------------------------------------------------- checks before anything is read or sent
 
 
-def _provider_and_key_name(root: Path, registry: ProviderRegistry, name: str) -> tuple[Provider, str]:
+def _is_local(provider: Provider) -> bool:
+    """True for a provider that runs on this computer only. It has no key and no entry in ``providers.json``."""
+    return getattr(provider, "local", False) is True
+
+
+def _provider_and_key_name(root: Path, registry: ProviderRegistry, name: str) -> tuple[Provider, str | None]:
     try:
         provider = registry.get(name)
     except UnknownProvider:
         raise Stop(EXIT_INVALID, f"provider {name!r} is not in the registry") from None
+    if _is_local(provider):
+        return provider, None
     try:
         entries = read_document(root / PROVIDERS_PATH, ProvidersFile).providers
     except DocumentError as error:
@@ -171,16 +190,27 @@ def _raise_for(problems: GateProblems) -> None:
         raise Stop(EXIT_REFUSED, "; ".join(problems.missing))
 
 
-def _check_gates(args: argparse.Namespace, task_type: str, licence_check: LicenceCheck | None) -> None:
+def _check_gates(args: argparse.Namespace, task_type: str, licence_check: LicenceCheck | None, *, local: bool = False) -> None:
     """Gate M2 and the combination in both modes. Every other gate as well for ``--live``. Reads no dataset text."""
     root: Path = args.root
     if args.live:
-        _raise_for(check_live_gates(root, args.dataset_id, task_type))
+        _raise_for(check_live_gates(root, args.dataset_id, task_type, args.provider if local else None))
     else:
         _raise_for(check_gate(root, "M2", required_artefacts("M2", args.dataset_id, task_type)))
     try:
-        require_combination_approved(args.dataset_id, args.provider, root, licence_check=licence_check)
+        if local:
+            require_local_combination_approved(args.dataset_id, root, licence_check=licence_check)
+        else:
+            require_combination_approved(args.dataset_id, args.provider, root, licence_check=licence_check)
     except CombinationRefused as refusal:
+        raise Stop(EXIT_REFUSED, "; ".join(refusal.reasons)) from None
+
+
+def _check_local_model(args: argparse.Namespace, today: str, num_ctx: int | None = None) -> None:
+    """A live local run needs today's record of the server session and the approved model (R13.4, R13.5)."""
+    try:
+        require_local_model(args.root, args.model_id, today, num_ctx)
+    except LocalModelRefused as refusal:
         raise Stop(EXIT_REFUSED, "; ".join(refusal.reasons)) from None
 
 
@@ -235,6 +265,7 @@ def _print_result(tally: RunTally, secrets: Sequence[str], files: RunFiles, root
     lines = [
         f"first attempts: {tally.first_attempts}; new attempts: {tally.repeat_attempts}; retries: {tally.retries}",
         f"reused without a request: {tally.reused}; skipped (already attempted): {tally.skipped_existing}; without a Case_Input: {tally.without_input}",
+        f"excluded as too long for num_ctx (not sent, not cut): {tally.excluded}",
         "statuses: " + ", ".join(f"{k}={v}" for k, v in sorted(tally.statuses.items())),
         f"stopped: {tally.stop_reason} ({tally.stop_message})" if tally.stop_reason else "stopped: no",
         f"summary: {files.summary.relative_to(root).as_posix()}",
@@ -262,10 +293,14 @@ def _run(args: argparse.Namespace, deps: Dependencies, secrets: list[str]) -> in
     _check_arguments(args)
     provider, key_variable = _provider_and_key_name(args.root, deps.registry, args.provider)
     allowlist = _allowlist(args.root, args.dataset_id)
-    _check_gates(args, allowlist.task_type, deps.licence_check)
-    key = _read_key(deps.variables, key_variable) if args.live else ""
+    _check_gates(args, allowlist.task_type, deps.licence_check, local=key_variable is None)
+    if key_variable is None and args.live:
+        _check_local_model(args, deps.now()[:10])
+    key = _read_key(deps.variables, key_variable) if args.live and key_variable is not None else ""
     secrets.append(key)
     setup = _load(args, allowlist)
+    if key_variable is None and args.live:
+        _check_local_model(args, deps.now()[:10], setup.settings.num_ctx)
     ledger = Ledger(args.root / LEDGER_PATH)
     case_inputs = _case_inputs(setup)
     if not args.live:

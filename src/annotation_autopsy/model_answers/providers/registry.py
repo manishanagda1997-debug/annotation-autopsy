@@ -12,6 +12,7 @@ from collections.abc import Mapping
 from annotation_autopsy.model_answers.providers.anthropic_rest import AnthropicAdapter
 from annotation_autopsy.model_answers.providers.base import Provider
 from annotation_autopsy.model_answers.providers.google_rest import GoogleAdapter
+from annotation_autopsy.model_answers.providers.ollama_rest import OllamaAdapter
 from annotation_autopsy.model_answers.providers.openai_rest import OpenAIAdapter
 
 
@@ -41,6 +42,6 @@ class ProviderRegistry:
 
 
 def default_registry() -> ProviderRegistry:
-    """The three real adapters, each under the name it reports."""
-    adapters: tuple[Provider, ...] = (AnthropicAdapter(), GoogleAdapter(), OpenAIAdapter())
+    """The three external adapters and the local adapter, each under the name it reports."""
+    adapters: tuple[Provider, ...] = (AnthropicAdapter(), GoogleAdapter(), OllamaAdapter(), OpenAIAdapter())
     return ProviderRegistry({adapter.name: adapter for adapter in adapters})

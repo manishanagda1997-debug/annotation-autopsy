@@ -37,12 +37,12 @@ from annotation_autopsy.model_answers.budget import (
 )
 from annotation_autopsy.model_answers.cache import CacheKey, find_reusable
 from annotation_autopsy.model_answers.case_inputs import CaseInput, CaseInputs
-from annotation_autopsy.model_answers.config import Allowlist, Plan, PriceRecord, Settings
+from annotation_autopsy.model_answers.config import LOCAL_PROVIDER, Allowlist, Plan, PriceRecord, Settings
 from annotation_autopsy.model_answers.context_window import load_prices, price_for, prompt_text
 from annotation_autopsy.model_answers.dry_run import run_dry_run
 from annotation_autopsy.model_answers.gates import PLAN_PATH, PRICES_PATH, manifest_path
 from annotation_autopsy.model_answers.providers.attempt import AttemptResult, run_attempt, settled_cost
-from annotation_autopsy.model_answers.providers.base import CallSpec, Provider, Transport, scrub, scrub_object
+from annotation_autopsy.model_answers.providers.base import CallSpec, ErrorClass, Provider, Transport, scrub, scrub_object
 from annotation_autopsy.model_answers.records import (
     PROMPTS_FOLDER,
     RESPONSES_FOLDER,
@@ -127,7 +127,7 @@ class RunSetup:
 
     @property
     def settings_sha256(self) -> str:
-        return sha256_text(canonical_json(self.settings.model_dump()))
+        return sha256_text(canonical_json(self.settings.model_dump(exclude_none=True)))
 
     @property
     def price_sha256(self) -> str:
@@ -249,6 +249,7 @@ class RunTally:
     reused: int = 0
     skipped_existing: int = 0
     without_input: int = 0
+    excluded: int = 0
     stop_reason: str | None = None
     stop_message: str = ""
     statuses: dict[str, int] = field(default_factory=dict)
@@ -355,6 +356,11 @@ class Engine:
                 self.tally.retries += 1
             result, record = self._attempt(case_input, rendered, key, attempt, reason)
             self.tally.count_status(record["status"])
+            if result.error_class is ErrorClass.OVERSIZE and not result.request_sent:
+                # An exclusion (R13.6): the request was too large for num_ctx, was not sent and was never cut.
+                # It is no provider failure, so it neither retries nor counts toward the consecutive errors.
+                self.tally.excluded += 1
+                return
             decision = next_action(
                 self.setup.policy,
                 self._counters,
@@ -445,7 +451,7 @@ class Engine:
         return {
             "run_id": setup.run_id, "dataset_id": setup.dataset_id, "task_type": setup.task_type, "case_key": case_input.case_key,
             "attempt": attempt, "retry_reason": reason, "provider": setup.provider, "requested_model_id": setup.model_id,
-            "settings": setup.settings.model_dump(), "settings_sha256": setup.settings_sha256, "template_version": setup.template.version,
+            "settings": setup.settings.model_dump(exclude_none=True), "settings_sha256": setup.settings_sha256, "template_version": setup.template.version,
             "prompt_sha256": rendered.prompt_sha256, "rendered_prompt_sha256": rendered.prompt_sha256, "schema_version": SCHEMA_VERSION,
             "case_input_sha256": case_input.sha256, "cache_key": key.as_dict(), "cache_key_sha256": key.sha256(),
             "presented_order": setup.presented_order(case_input.case_key), "price_record_sha256": setup.price_sha256, "ledger_bucket": bucket,
@@ -519,6 +525,18 @@ def load_manifest(root: Path, dataset_id: str, task_type: str) -> tuple[dict[str
     return manifest, hashlib.sha256(data).hexdigest()
 
 
+def _check_local_settings(provider: str, settings: Settings, price: PriceRecord) -> None:
+    """The local provider needs ``num_ctx`` and a zero price (API charge 0). No other provider may set ``num_ctx``."""
+    if provider != LOCAL_PROVIDER:
+        if settings.num_ctx is not None:
+            raise SetupError(f"num_ctx is a Setting of the local provider only, not of {provider}")
+        return
+    if settings.num_ctx is None:
+        raise SetupError("the Settings of the local provider need num_ctx")
+    if price.input_usd_per_million_tokens != 0 or price.output_usd_per_million_tokens != 0:
+        raise SetupError("the price record of the local provider must be zero")
+
+
 def load_setup(root: Path, provider: str, dataset_id: str, model_id: str, allowlist: Allowlist) -> RunSetup:
     """Load the plan, the price, the manifest and the template of one run. No dataset table is read."""
     task_type = allowlist.task_type
@@ -528,6 +546,7 @@ def load_setup(root: Path, provider: str, dataset_id: str, model_id: str, allowl
         if settings is None:
             raise SetupError(f"the plan has no Settings, and so no approved output limit, for {provider} and {task_type}")
         price = price_for(load_prices(root / PRICES_PATH), provider, model_id)  # type: ignore[arg-type]
+        _check_local_settings(provider, settings, price)
         manifest, manifest_sha256 = load_manifest(root, dataset_id, task_type)
         template = load_template(allowlist, "v1", root)
         statics = static_slots(task_type, root)
