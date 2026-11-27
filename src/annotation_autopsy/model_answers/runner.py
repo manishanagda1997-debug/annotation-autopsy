@@ -41,6 +41,7 @@ from annotation_autopsy.model_answers.config import LOCAL_PROVIDER, RUN_TYPE_DAT
 from annotation_autopsy.model_answers.context_window import load_prices, price_for, prompt_text
 from annotation_autopsy.model_answers.dry_run import run_dry_run
 from annotation_autopsy.model_answers.gates import PLAN_PATH, PRICES_PATH, manifest_path
+from annotation_autopsy.model_answers.local_model import LOCAL_APPROVED_PATH, load_approved_model
 from annotation_autopsy.model_answers.providers.attempt import AttemptResult, run_attempt, settled_cost
 from annotation_autopsy.model_answers.providers.base import CallSpec, ErrorClass, Provider, Transport, scrub, scrub_object
 from annotation_autopsy.model_answers.records import (
@@ -117,6 +118,9 @@ class RunSetup:
     manifest_sha256: str
     statics: Mapping[str, str]
     run_type: str = RUN_TYPE_DATASET
+    # The approved digest of the local model (empty for an external provider). It joins the model ID in the cache key,
+    # so a different build under the same tag never reuses a stored answer.
+    model_digest: str = ""
 
     @property
     def folder(self) -> Path:
@@ -197,7 +201,7 @@ def cache_key_for(setup: RunSetup, case_input: CaseInput, rendered: RenderedProm
     return CacheKey(
         run_type=setup.run_type,
         provider=setup.provider,
-        model_id=setup.model_id,
+        model_id=f"{setup.model_id}@{setup.model_digest}" if setup.model_digest else setup.model_id,
         template_version=setup.template.version,
         prompt_sha256=rendered.prompt_sha256,
         case_input_sha256=case_input.sha256,
@@ -549,6 +553,14 @@ def _check_local_settings(provider: str, settings: Settings, price: PriceRecord)
         raise SetupError("the price record of the local provider must be zero")
 
 
+def _approved_digest(root: Path) -> str:
+    """The digest of the approved local model. A missing or empty record leaves no digest; the live gates refuse that run."""
+    path = root / LOCAL_APPROVED_PATH
+    if not path.is_file():
+        return ""
+    return load_approved_model(path).digest
+
+
 def assemble_setup(
     root: Path,
     provider: str,
@@ -573,12 +585,13 @@ def assemble_setup(
             raise SetupError(f"the plan has no Settings, and so no approved output limit, for {provider} and {task_type}")
         price = price_for(load_prices(root / PRICES_PATH), provider, model_id)  # type: ignore[arg-type]
         _check_local_settings(provider, settings, price)
+        digest = _approved_digest(root) if provider == LOCAL_PROVIDER else ""
         template = load_template(allowlist, "v1", root)
         statics = static_slots(task_type, root)
     except (ValueError, OSError, BudgetError) as error:
         raise SetupError(str(error)) from error
     return RunSetup(
-        root, provider, dataset_id, task_type, model_id, run_id, plan, settings, price, allowlist, template, manifest, manifest_sha256, statics, run_type
+        root, provider, dataset_id, task_type, model_id, run_id, plan, settings, price, allowlist, template, manifest, manifest_sha256, statics, run_type, digest
     )
 
 

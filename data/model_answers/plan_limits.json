@@ -88,8 +88,8 @@
     "measured_maximum_tokens": 6215,
     "measured_maximum_source": "M5 cases of pair_judgement",
     "rounding": 512,
-    "documented_context_tokens": 131072,
+    "documented_context_tokens": 32768,
     "chosen_num_ctx": 6656,
-    "reason": "6656 is the measured maximum of 6215 tokens rounded up to a multiple of 512. Every request of every approved M5 Case and every Capability_Check item fits it, so the local adapter excludes no Case as oversize. It is far below the documented context length of 131072 tokens of llama3.2:3b, so the key-value cache on 16 GB of RAM stays small."
+    "reason": "6656 is the measured maximum of 6215 tokens rounded up to a multiple of 512. Every request of every approved M5 Case and every Capability_Check item fits it, so the local adapter excludes no Case as oversize. It is far below the documented context length of 32768 tokens of qwen2.5:7b, so the key-value cache on 16 GB of RAM stays small."
   }
 }

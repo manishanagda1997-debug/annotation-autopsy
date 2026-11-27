@@ -2,11 +2,11 @@
   "prices": [
     {
       "provider": "ollama_local",
-      "model_id": "llama3.2:3b",
+      "model_id": "qwen2.5:7b",
       "input_usd_per_million_tokens": 0.0,
       "output_usd_per_million_tokens": 0.0,
-      "context_window_tokens": 131072,
-      "source_url": "https://ollama.com/library/llama3.2",
+      "context_window_tokens": 32768,
+      "source_url": "https://ollama.com/library/qwen2.5",
       "checked_on": "2026-11-27"
     }
   ]

@@ -1,8 +1,8 @@
 {
   "version": "1",
-  "model_tag": "llama3.2:3b",
-  "digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
-  "parameter_size": "3.2B",
+  "model_tag": "qwen2.5:7b",
+  "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+  "parameter_size": "7.6B",
   "quantisation": "Q4_K_M",
-  "documented_context_tokens": 131072
+  "documented_context_tokens": 32768
 }

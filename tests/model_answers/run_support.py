@@ -32,7 +32,7 @@ DATASET = {"emotion_labels": "goemotions", "pair_judgement": "privacyalign", "sa
 CASES = {"goemotions": ["k1", "k2"], "privacyalign": ["t1", "t2"], "dices350": ["c1", "c2"], "measuring_hate_speech": ["k1", "k2"]}
 COPIED: tuple[str, ...] = (
     "data/model_answers/allowlists",
-    "data/model_answers/capability",
+    "data/model_answers/capability/items.json",  # the items only: the committed run summaries stay out of test roots
     "data/model_answers/prompts",
     "data/model_answers/schemas",
     "data/model_answers/providers.json",

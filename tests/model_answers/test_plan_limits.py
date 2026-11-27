@@ -67,15 +67,17 @@ def test_the_settings_of_every_task_type_are_the_agreed_ones() -> None:
 def test_the_price_record_of_the_local_model() -> None:
     (price,) = load_prices(REPO_ROOT / PRICES_PATH)
     assert isinstance(price, PriceRecord)
-    assert (price.provider, price.model_id) == (LOCAL_PROVIDER, "llama3.2:3b")
+    assert (price.provider, price.model_id) == (LOCAL_PROVIDER, "qwen2.5:7b")
     assert price.input_usd_per_million_tokens == 0 and price.output_usd_per_million_tokens == 0
-    assert price.context_window_tokens == 131072 and price.source_url == "https://ollama.com/library/llama3.2"
+    assert price.context_window_tokens == 32768 and price.source_url == "https://ollama.com/library/qwen2.5"
     assert price.checked_on == "2026-11-27"
 
 
 def test_the_approved_local_model_is_the_priced_one() -> None:
     approved = load_approved_model(REPO_ROOT / "data/model_answers/local_model_approved.json")
-    assert approved.model_tag == "llama3.2:3b"
+    (price,) = load_prices(REPO_ROOT / PRICES_PATH)
+    assert approved.model_tag == price.model_id == "qwen2.5:7b"
+    assert approved.documented_context_tokens == price.context_window_tokens
 
 
 # ---------------------------------------------------------------- max_output_tokens
@@ -132,8 +134,8 @@ def test_num_ctx_is_the_rounded_maximum_of_every_recorded_source_and_matches_the
     biggest = max(s["max_estimated_total_tokens"] for s in sources)
     assert NUM_CTX_RECORD["measured_maximum_tokens"] == biggest
     chosen = NUM_CTX_RECORD["chosen_num_ctx"]
-    assert chosen == lim.choose_num_ctx(biggest) == math.ceil(biggest / lim.NUM_CTX_ROUNDING) * lim.NUM_CTX_ROUNDING
-    assert biggest <= chosen <= NUM_CTX_RECORD["documented_context_tokens"] == lim.DOCUMENTED_CONTEXT_TOKENS == 131072
+    assert chosen == lim.choose_num_ctx(biggest, NUM_CTX_RECORD["documented_context_tokens"]) == math.ceil(biggest / lim.NUM_CTX_ROUNDING) * lim.NUM_CTX_ROUNDING
+    assert biggest <= chosen <= NUM_CTX_RECORD["documented_context_tokens"] == lim.approved_model().documented_context_tokens
     assert all(s.num_ctx == chosen for s in LOCAL_SETTINGS.values())
     assert str(chosen) in NUM_CTX_RECORD["reason"] and NUM_CTX_RECORD["reason"].strip()
 

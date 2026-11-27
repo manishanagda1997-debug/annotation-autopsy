@@ -27,6 +27,7 @@ from annotation_autopsy.model_answers.capability import load_items
 from annotation_autopsy.model_answers.case_inputs import CaseInput, build_case_inputs
 from annotation_autopsy.model_answers.config import Allowlist, Settings
 from annotation_autopsy.model_answers.providers.base import STRUCTURED_MODE, CallSpec, estimated_request_tokens
+from annotation_autopsy.model_answers.local_model import LOCAL_APPROVED_PATH, ApprovedModel, load_approved_model
 from annotation_autopsy.model_answers.requests.render import load_template, render_prompt, static_slots
 from annotation_autopsy.model_answers.runner import build_payload, load_manifest
 from annotation_autopsy.model_answers.schemas import json_schema, validate_answer
@@ -36,7 +37,6 @@ LIMITS_VERSION: Final[str] = "plan-limits-v1"
 HEADROOM_FACTOR: Final[float] = 1.5
 OUTPUT_ROUNDING: Final[int] = 64
 NUM_CTX_ROUNDING: Final[int] = 512
-DOCUMENTED_CONTEXT_TOKENS: Final[int] = 131072
 # A rationale of the maximum length is counted as characters that need four UTF-8 bytes each, the worst case of any script.
 RATIONALE_FILL: Final[str] = "\U0001d11e"
 
@@ -181,11 +181,19 @@ def measure_m5(root: Path, allowlists: Mapping[str, Allowlist], outputs: Mapping
     return found
 
 
-def choose_num_ctx(max_tokens: int) -> int:
+def approved_model(root: Path = REPO_ROOT) -> ApprovedModel:
+    """The approved local model, whose documented context length bounds num_ctx."""
+    model = load_approved_model(root / LOCAL_APPROVED_PATH)
+    if not model.documented_context_tokens:
+        raise LimitsError("the approved local model record has no documented context length")
+    return model
+
+
+def choose_num_ctx(max_tokens: int, documented_context_tokens: int) -> int:
     """The measured maximum rounded up to a multiple of 512. It must not exceed the documented context length."""
     chosen = round_up(max_tokens, NUM_CTX_ROUNDING)
-    if chosen > DOCUMENTED_CONTEXT_TOKENS:
-        raise LimitsError(f"num_ctx {chosen} would exceed the documented context length {DOCUMENTED_CONTEXT_TOKENS}")
+    if chosen > documented_context_tokens:
+        raise LimitsError(f"num_ctx {chosen} would exceed the documented context length {documented_context_tokens}")
     return chosen
 
 
@@ -202,7 +210,9 @@ def limits_document(root: Path = REPO_ROOT, items_measured: Mapping[str, SourceM
     labelled = [(f"capability items of {t}", items[t]) for t in TASK_TYPES] + [(f"M5 cases of {t}", m5[t]) for t in TASK_TYPES]
     source, top = max(labelled, key=lambda pair: (pair[1].max_tokens, pair[0]))
     biggest = top.max_tokens
-    chosen = choose_num_ctx(biggest)
+    model = approved_model(root)
+    documented = model.documented_context_tokens or 0
+    chosen = choose_num_ctx(biggest, documented)
     return {
         "version": LIMITS_VERSION,
         "estimate_method": dict(ESTIMATE_METHOD),
@@ -228,12 +238,12 @@ def limits_document(root: Path = REPO_ROOT, items_measured: Mapping[str, SourceM
             "measured_maximum_tokens": biggest,
             "measured_maximum_source": source,
             "rounding": NUM_CTX_ROUNDING,
-            "documented_context_tokens": DOCUMENTED_CONTEXT_TOKENS,
+            "documented_context_tokens": documented,
             "chosen_num_ctx": chosen,
             "reason": (
                 f"{chosen} is the measured maximum of {biggest} tokens rounded up to a multiple of {NUM_CTX_ROUNDING}. "
                 "Every request of every approved M5 Case and every Capability_Check item fits it, so the local adapter excludes no Case "
-                f"as oversize. It is far below the documented context length of {DOCUMENTED_CONTEXT_TOKENS} tokens of llama3.2:3b, "
+                f"as oversize. It is far below the documented context length of {documented} tokens of {model.model_tag}, "
                 "so the key-value cache on 16 GB of RAM stays small."
             ),
         },

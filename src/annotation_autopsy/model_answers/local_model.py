@@ -87,14 +87,14 @@ class LocalModelRefused(Exception):
 def template() -> LocalModelRecord:
     """The committed template: the model tag and the hardware named by the spec, every other value empty."""
     return LocalModelRecord(
-        model_tag="llama3.2:3b",
+        model_tag="qwen2.5:7b",
         hardware="16 GB RAM, Intel UHD integrated graphics, CPU inference",
-        licence=ModelLicence(name="Llama 3.2 Community License and its Acceptable Use Policy"),
+        licence=ModelLicence(name="Apache License 2.0"),
     )
 
 
 def approved_template() -> ApprovedModel:
-    return ApprovedModel(model_tag="llama3.2:3b")
+    return ApprovedModel(model_tag="qwen2.5:7b")
 
 
 def template_text(record: BaseModel) -> str:

@@ -2,10 +2,10 @@
   "approved_on": "2026-11-27",
   "artefact_sha256": {
     "data/model_answers/capability/items.json": "6868c3dfaef863f46252a9e92ef956e0235fe6d12df8e0f0a021c5c2f973f50e",
-    "data/model_answers/local_model_approved.json": "1edc4dc4fea29e97ba85e4ebf43ea491384f4b1afa1ecb8d072e56455708ece8",
+    "data/model_answers/local_model_approved.json": "b1a640a103db3c15eb8ad0f18b7411cb999cf2c48184d6866cdef5eee98cb774",
     "data/model_answers/plan.json": "d4660a2e3c778797b6ffad40927026b933772c5fce979fb6484612deee73fc91",
-    "data/model_answers/plan_limits.json": "1d6f6f286956736c7c39587cca0179863636ae27e519bb656dfcd70c06e4eebd",
-    "data/model_answers/prices.json": "d5872bb8a03d99e5b72870c4290917a0ef3ed2d6ea7de3f81a0fb946662c6bc6"
+    "data/model_answers/plan_limits.json": "cd35649ac173305f266b72a39ae0f426f5bf91515bdeb07da6b779aeeb809faa",
+    "data/model_answers/prices.json": "2d7deb37bc6799cebf993575b472c1adbbc96e886e8ab41a2b839ba786edbb74"
   },
   "gate": "M3"
 }

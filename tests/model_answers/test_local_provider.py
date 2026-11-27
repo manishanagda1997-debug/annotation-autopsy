@@ -533,7 +533,7 @@ def test_a_missing_plan_num_ctx_is_refused(tmp_path: Path) -> None:
     assert lm.num_ctx_reasons(_local_root(tmp_path), None) == ["the plan has no num_ctx"]
 
 
-def test_the_committed_records_are_valid_and_a_live_run_is_refused_until_the_session_is_recorded() -> None:
+def test_the_committed_records_are_valid_and_describe_the_approved_model() -> None:
     raw = (REPO_ROOT / lm.LOCAL_MODEL_PATH).read_bytes()
     approved_raw = (REPO_ROOT / lm.LOCAL_APPROVED_PATH).read_bytes()
     for data in (raw, approved_raw):
@@ -542,13 +542,13 @@ def test_the_committed_records_are_valid_and_a_live_run_is_refused_until_the_ses
     approved = lm.load_approved_model(REPO_ROOT / lm.LOCAL_APPROVED_PATH)
     assert raw.decode("utf-8") == lm.template_text(record)
     assert approved_raw.decode("utf-8") == lm.template_text(approved)
-    assert approved.model_tag == "llama3.2:3b"
+    assert approved.model_tag == "qwen2.5:7b"
     assert len(approved.digest) == 64 and all(c in "0123456789abcdef" for c in approved.digest)
     assert approved.documented_context_tokens and approved.parameter_size and approved.quantisation
     model = (record.model_tag, record.digest, record.parameter_size, record.quantisation)
     assert model == (approved.model_tag, approved.digest, approved.parameter_size, approved.quantisation)
-    assert record.session == lm.Session() and record.num_ctx is None and record.processor_allocation == ""
-    assert lm.local_model_reasons(REPO_ROOT, approved.model_tag, ls.TODAY) != []
+    assert record.num_ctx in (None, json.loads((REPO_ROOT / "data/model_answers/plan_limits.json").read_text(encoding="utf-8"))["num_ctx"]["chosen_num_ctx"])
+    assert lm.local_model_reasons(REPO_ROOT, approved.model_tag, "2000-01-02") != []  # a session record is valid on its own date only
 
 
 # ---------------------------------------------------------------- local dataset_use.json records
@@ -580,7 +580,7 @@ def test_the_four_local_records_are_approved_under_the_recorded_gate_m2() -> Non
 
 
 def test_a_local_approval_still_needs_the_same_day_session_record() -> None:
-    assert lm.local_model_reasons(REPO_ROOT, "llama3.2:3b", ls.TODAY) != []
+    assert lm.local_model_reasons(REPO_ROOT, "qwen2.5:7b", "2000-01-02") != []
 
 
 def test_the_twelve_external_combinations_are_unchanged() -> None:

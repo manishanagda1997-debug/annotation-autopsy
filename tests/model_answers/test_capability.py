@@ -565,3 +565,43 @@ def test_a_capability_answer_and_a_dataset_answer_never_share_a_cache_key(tmp_pa
     assert find_reusable(as_dataset, dataset_key, case.case_key, always) is not None
     assert find_reusable(as_dataset, capability_key, case.case_key, always) is None
     assert all(r["cache_key"]["run_type"] == "capability" for r in stored)
+
+
+# ---------------------------------------------------------------- the approved local digest is a part of the cache key
+
+
+def test_a_different_local_model_build_under_the_same_tag_never_shares_a_cache_key(tmp_path: Path) -> None:
+    from dataclasses import replace
+
+    from annotation_autopsy.model_answers.cache import find_reusable
+    from annotation_autopsy.model_answers.runner import cache_key_for, render_case
+
+    root = local_root(tmp_path)
+    assert run_cap(root, FakeTransport(local_steps(answers_for_all_items())), "--live") == 0
+    stored = cap_records(root)
+    plan = cap.prepare_capability(root, ls.PROVIDER, ls.MODEL, load_allowlists(root), cap.load_items(root, load_allowlists(root)))
+    setup = plan.setups[2]
+    case = plan.inputs[setup.task_type].cases[0]
+    assert setup.model_digest == ls.DIGEST
+    key = cache_key_for(setup, case, render_case(setup, case))
+    assert key.model_id == f"{ls.MODEL}@{ls.DIGEST}"
+    other_build = replace(setup, model_digest=ls.DIGEST[:-1] + "9")  # the same tag, another build
+    other_key = cache_key_for(other_build, case, render_case(other_build, case))
+    assert key.sha256() != other_key.sha256()
+    other_model = replace(setup, model_id="another-model:7b")
+    assert cache_key_for(other_model, case, render_case(other_model, case)).sha256() != key.sha256()
+    always = lambda _: True  # noqa: E731
+    assert find_reusable(stored, key, case.case_key, always) is not None
+    assert find_reusable(stored, other_key, case.case_key, always) is None
+
+
+def test_an_external_provider_keeps_the_plain_model_id_in_the_cache_key(tmp_path: Path) -> None:
+    from dataclasses import replace
+
+    from annotation_autopsy.model_answers.runner import cache_key_for, render_case
+
+    root = local_root(tmp_path)
+    plan = cap.prepare_capability(root, ls.PROVIDER, ls.MODEL, load_allowlists(root), cap.load_items(root, load_allowlists(root)))
+    setup = replace(plan.setups[2], model_digest="")
+    case = plan.inputs[setup.task_type].cases[0]
+    assert cache_key_for(setup, case, render_case(setup, case)).model_id == ls.MODEL
