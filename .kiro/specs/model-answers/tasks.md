@@ -273,6 +273,14 @@ No live request, no network use, no key access and no commit happens in any task
     - Done: tests pass on fake runs.
     - _Requirements: 4.2, 7.1 to 7.8, 9.2, 9.5 to 9.7, 10.1, 10.6, 10.8, 10.12, 11.2_
   - [x] 8.5 Checkpoint: run the full suite.
+  - [ ] 8.6 Local provider
+    - Depends on: 8.4
+    - Gates: M1
+    - Approval: none
+    - Implement the `ollama_local` adapter for `/api/chat` (`format` with the JSON schema, `stream` false, `options.num_ctx`, `options.temperature`), the registry entry, the fixed endpoint constant, the plain-HTTP exception in `scripts/model_transport.py` limited to that exact endpoint with proxies bypassed, the `local_model.json` structure and its refusal check, the four local `dataset_use.json` records (decisions empty), and the `num_ctx` oversize refusal.
+    - Tested by: `test_local_provider.py` (constructed `/api/chat` bodies, usage from `prompt_eval_count` and `eval_count`, refusal of every non-permitted URL form and of a redirect, proxy settings ignored, oversize refusal, missing or stale `local_model.json` refusal, a local answer never labelled as an external provider). Fake transport only; no download and no live run.
+    - Done: the run script runs a fake local provider end to end, and every refused form is refused.
+    - _Requirements: 13.1 to 13.9, 3.9_
 
 - [ ] 9. Capability check
   - Depends on: 8.4, 5.1

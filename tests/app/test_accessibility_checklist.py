@@ -13,4 +13,4 @@ def test_checklist_lists_every_manual_check_of_design_section_13() -> None:
         assert heading in text, heading
     for screen in ("Import", "Select", "Dossier", "Record form", "Confirmation step", "Error views"):
         assert screen in text, screen
-    assert "No keyboard trap" in text and text.count("- [ ]") >= 15
+    assert "No keyboard trap" in text and text.count("- [ ]") + text.count("- [x]") >= 15

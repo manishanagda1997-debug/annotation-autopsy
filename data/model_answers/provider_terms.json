@@ -3,49 +3,49 @@
   "providers": [
     {
       "provider": "anthropic",
-      "decision": "",
-      "decided_on": "",
+      "decision": "approved",
+      "decided_on": "2026-11-27",
       "access_tier": {
-        "value": "",
-        "evidence": "",
-        "source": "",
-        "checked_on": ""
+        "value": "paid",
+        "evidence": "Commercial API account billed per token.",
+        "source": "https://www.anthropic.com/legal/commercial-terms",
+        "checked_on": "2026-11-27"
       },
       "paid_tier_terms": {
-        "value": "",
-        "evidence": "",
-        "source": "",
-        "checked_on": ""
+        "value": "Anthropic Commercial Terms of Service",
+        "evidence": "Section B, Customer Content.",
+        "source": "https://www.anthropic.com/legal/commercial-terms",
+        "checked_on": "2026-11-27"
       },
       "training_on_submitted_data": {
-        "value": "",
-        "evidence": "",
-        "source": "",
-        "checked_on": ""
+        "value": "no",
+        "evidence": "Anthropic may not train models on Customer Content from Services.",
+        "source": "https://www.anthropic.com/legal/commercial-terms",
+        "checked_on": "2026-11-27"
       },
       "retention": {
-        "value": "",
-        "evidence": "",
-        "source": "",
-        "checked_on": ""
+        "value": "30 days; up to 2 years if flagged",
+        "evidence": "Inputs and outputs are deleted within 30 days; flagged Usage Policy violations are kept up to 2 years and classification scores up to 7 years.",
+        "source": "https://privacy.claude.com/en/articles/7996866",
+        "checked_on": "2026-11-27"
       },
       "abuse_monitoring": {
-        "value": "",
-        "evidence": "",
-        "source": "",
-        "checked_on": ""
+        "value": "yes",
+        "evidence": "Automated trust and safety classifiers can flag content.",
+        "source": "https://privacy.claude.com/en/articles/7996866",
+        "checked_on": "2026-11-27"
       },
       "human_review": {
-        "value": "",
-        "evidence": "",
-        "source": "",
-        "checked_on": ""
+        "value": "unspecified",
+        "evidence": "Automated flagging is documented; the pages do not state that every flagged item receives human review.",
+        "source": "https://privacy.claude.com/en/articles/7996866",
+        "checked_on": "2026-11-27"
       },
       "deletion": {
-        "value": "",
-        "evidence": "",
-        "source": "",
-        "checked_on": ""
+        "value": "within 30 days unless flagged or legally required",
+        "evidence": "Automatic deletion within 30 days, with the stated exceptions.",
+        "source": "https://privacy.claude.com/en/articles/7996866",
+        "checked_on": "2026-11-27"
       }
     },
     {
@@ -54,92 +54,92 @@
       "decided_on": "",
       "access_tier": {
         "value": "",
-        "evidence": "",
-        "source": "",
-        "checked_on": ""
+        "evidence": "Paid only through a Cloud Project with an active billing account; the owner verifies billing on the project that issues the key before approval.",
+        "source": "https://ai.google.dev/terms",
+        "checked_on": "2026-11-27"
       },
       "paid_tier_terms": {
-        "value": "",
-        "evidence": "",
-        "source": "",
-        "checked_on": ""
+        "value": "Gemini API Additional Terms of Service, effective 23 March 2026, Paid Services",
+        "evidence": "Section How Google Uses Your Data, Paid Services.",
+        "source": "https://ai.google.dev/terms",
+        "checked_on": "2026-11-27"
       },
       "training_on_submitted_data": {
-        "value": "",
-        "evidence": "",
-        "source": "",
-        "checked_on": ""
+        "value": "no",
+        "evidence": "Paid Services: prompts and responses are not used to improve products.",
+        "source": "https://ai.google.dev/terms",
+        "checked_on": "2026-11-27"
       },
       "retention": {
-        "value": "",
-        "evidence": "",
-        "source": "",
-        "checked_on": ""
+        "value": "limited period, duration not stated",
+        "evidence": "Prompts and responses are logged for a limited period solely to detect Prohibited Use Policy violations and for required legal or regulatory disclosures.",
+        "source": "https://ai.google.dev/terms",
+        "checked_on": "2026-11-27"
       },
       "abuse_monitoring": {
-        "value": "",
-        "evidence": "",
-        "source": "",
-        "checked_on": ""
+        "value": "yes",
+        "evidence": "Logging for Prohibited Use Policy violations.",
+        "source": "https://ai.google.dev/terms",
+        "checked_on": "2026-11-27"
       },
       "human_review": {
-        "value": "",
-        "evidence": "",
-        "source": "",
-        "checked_on": ""
+        "value": "unspecified",
+        "evidence": "The Paid Services section does not state whether human review takes place.",
+        "source": "https://ai.google.dev/terms",
+        "checked_on": "2026-11-27"
       },
       "deletion": {
-        "value": "",
-        "evidence": "",
-        "source": "",
-        "checked_on": ""
+        "value": "after the limited period, duration not stated",
+        "evidence": "No exact period is published.",
+        "source": "https://ai.google.dev/terms",
+        "checked_on": "2026-11-27"
       }
     },
     {
       "provider": "openai",
-      "decision": "",
-      "decided_on": "",
+      "decision": "approved",
+      "decided_on": "2026-11-27",
       "access_tier": {
-        "value": "",
-        "evidence": "",
-        "source": "",
-        "checked_on": ""
+        "value": "paid",
+        "evidence": "Paid API organisation billed per token.",
+        "source": "https://developers.openai.com/api/docs/guides/your-data",
+        "checked_on": "2026-11-27"
       },
       "paid_tier_terms": {
-        "value": "",
-        "evidence": "",
-        "source": "",
-        "checked_on": ""
+        "value": "OpenAI API platform terms and data controls",
+        "evidence": "API data controls page, per-endpoint table.",
+        "source": "https://developers.openai.com/api/docs/guides/your-data",
+        "checked_on": "2026-11-27"
       },
       "training_on_submitted_data": {
-        "value": "",
-        "evidence": "",
-        "source": "",
-        "checked_on": ""
+        "value": "no",
+        "evidence": "API inputs and outputs are not used for training or improving models by default.",
+        "source": "https://openai.com/business-data/",
+        "checked_on": "2026-11-27"
       },
       "retention": {
-        "value": "",
-        "evidence": "",
-        "source": "",
-        "checked_on": ""
+        "value": "up to 30 days",
+        "evidence": "Abuse-monitoring logs are kept up to 30 days, longer when required by law or reasonably necessary to protect the services or third parties from harm. Requests set store to false.",
+        "source": "https://developers.openai.com/api/docs/guides/your-data",
+        "checked_on": "2026-11-27"
       },
       "abuse_monitoring": {
-        "value": "",
-        "evidence": "",
-        "source": "",
-        "checked_on": ""
+        "value": "yes",
+        "evidence": "Abuse-monitoring logs are generated for all API feature usage.",
+        "source": "https://developers.openai.com/api/docs/guides/your-data",
+        "checked_on": "2026-11-27"
       },
       "human_review": {
-        "value": "",
-        "evidence": "",
-        "source": "",
-        "checked_on": ""
+        "value": "possible",
+        "evidence": "Authorised staff and contractors can access stored API data for support, legal compliance and abuse investigation.",
+        "source": "https://developers.openai.com/api/docs/guides/your-data",
+        "checked_on": "2026-11-27"
       },
       "deletion": {
-        "value": "",
-        "evidence": "",
-        "source": "",
-        "checked_on": ""
+        "value": "after retention period",
+        "evidence": "Removed after the retention period unless longer retention is required.",
+        "source": "https://developers.openai.com/api/docs/guides/your-data",
+        "checked_on": "2026-11-27"
       }
     }
   ]
