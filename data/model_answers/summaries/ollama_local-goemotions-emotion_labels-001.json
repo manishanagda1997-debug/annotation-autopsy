@@ -1,0 +1,32 @@
+{
+  "attempts": 100,
+  "cases_in_manifest": 100,
+  "cases_reused_without_request": 0,
+  "cases_without_case_input": 0,
+  "client_observed_elapsed_ms": {
+    "count": 100,
+    "max": 37756.0,
+    "median": 15254.0,
+    "min": 11642.0,
+    "p90": 17419.0
+  },
+  "cost_usd_total": 0.0,
+  "error_class_counts": {},
+  "input_tokens_total": 20499,
+  "manifest_sha256": "e61d92704876bc94a47e30ba0818477c1e55bdb5f76d408b932c96175560cd47",
+  "manifest_version": "m1",
+  "output_tokens_total": 4143,
+  "prompt_sha256_list_sha256": "ad9e0a7fbe30c2c23592aa3595f14edc6fd24777b3bd1303ce65cef60abb3b97",
+  "raw_response_sha256_list_sha256": "1a26034a529024d52fced71487e52237436de497e64100881d499c829b4c80d0",
+  "reasoning_tokens_total": 0,
+  "run_id": "ollama_local-goemotions-emotion_labels-001",
+  "settings_sha256_values": [
+    "2354bdad14dbeb269f26c4da8a68f8c93eada59a6f3e3005ca294878bdf35638"
+  ],
+  "status_counts": {
+    "ok": 100
+  },
+  "summary_version": "run-summary-v1",
+  "template_version": "v1",
+  "usage_missing_count": 0
+}
