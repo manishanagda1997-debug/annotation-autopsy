@@ -12,6 +12,8 @@ from annotation_autopsy.model_answers.records import read_records, records_path
 
 SUMMARIES_DIR: Final[str] = "data/model_answers/summaries"
 MANIFEST: Final[str] = "data/model_answers/manifests/{dataset}/{task}/m1.json"
+# The error classes of a limit stop (R10.15). Written as text, so this module needs no provider import.
+LIMIT_STOP_CLASSES: Final[frozenset[str]] = frozenset({"quota", "unclassified_429", "rate_limit_paused"})
 
 
 @dataclass(frozen=True)
@@ -39,8 +41,9 @@ def load_run(root: Path, run_id: str, dataset_id: str, task_type: str, case_keys
     """Check that the run is stored and whole, then let the final attempt of every Case decide it.
 
     Every record must name ``run_id``, ``dataset_id`` and ``task_type``, one provider, one model and one template
-    version, and a Case of the manifest. Valid answers are kept; every other outcome is only counted. A manifest Case
-    with no record stays missing.
+    version, and a Case of the manifest. Valid answers are kept; every other outcome is only counted. A Case whose final
+    attempt is a limit stop is counted as ``stopped_by_provider_limit``, apart from a model failure. A manifest Case with no record
+    stays missing.
     """
     if not (root / SUMMARIES_DIR / f"{run_id}.json").is_file():
         raise StoredRunMissing(f"run {run_id} has no stored summary")
@@ -78,11 +81,27 @@ def load_run(root: Path, run_id: str, dataset_id: str, task_type: str, case_keys
             "valid_answer": len(valid),
             "schema_invalid_answer": sum(1 for r in last.values() if r["validation_outcome"] == "invalid"),
             "refusal": sum(1 for r in last.values() if r["validation_outcome"] == "refused"),
-            "no_answer_received": sum(1 for r in last.values() if r["validation_outcome"] not in ("valid", "invalid", "refused")),
+            "no_answer_received": sum(
+                1 for r in last.values() if r["validation_outcome"] not in ("valid", "invalid", "refused") and r["error_class"] not in LIMIT_STOP_CLASSES
+            ),
+            "stopped_by_provider_limit": sum(
+                1 for r in last.values() if r["validation_outcome"] not in ("valid", "invalid", "refused") and r["error_class"] in LIMIT_STOP_CLASSES
+            ),
             "no_recorded_attempt": sum(1 for k in case_keys if k not in last),
         },
         status_counts=dict(sorted(Counter(r["status"] for r in last.values()).items())),
     )
+
+
+def matched_cases(*runs: RunAnswers) -> frozenset[str]:
+    """The Cases with a valid answer in every given run. A model-to-model comparison uses only these, so a difference
+    in which Cases each model answered is never read as a difference in model behaviour."""
+    if not runs:
+        return frozenset()
+    shared = set(runs[0].valid)
+    for run in runs[1:]:
+        shared &= set(run.valid)
+    return frozenset(shared)
 
 
 def load_manifest(root: Path, dataset_id: str, task_type: str) -> tuple[dict[str, Any], str]:

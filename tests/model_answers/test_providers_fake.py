@@ -150,7 +150,7 @@ def test_a_refusal_is_recorded_with_its_text_and_cost_is_known() -> None:
         (fake.http_error(404), ErrorClass.BAD_REQUEST, None),
         (fake.http_error(429), ErrorClass.RATE_LIMIT, None),
         (fake.http_error(429, retry_after="12"), ErrorClass.RATE_LIMIT, 12.0),
-        (fake.http_error(429, quota=True), ErrorClass.BAD_REQUEST, None),
+        (fake.http_error(429, quota=True), ErrorClass.QUOTA, None),
         (fake.http_error(500), ErrorClass.SERVER, None),
         (fake.http_error(503, retry_after="3"), ErrorClass.SERVER, 3.0),
         (fake.timeout_failure(), ErrorClass.TIMEOUT, None),

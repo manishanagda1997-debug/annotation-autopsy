@@ -24,14 +24,17 @@ def _finding(value: str = "yes") -> dict[str, str]:
     return {"value": value, "evidence": "text of the terms", "source": URL, "checked_on": DAY}
 
 
-def _terms_record(provider: str, *, tier: str = "paid", training: str = "no", decision: str = "approved") -> dict[str, Any]:
+def _terms_record(
+    provider: str, *, tier: str = "paid", training: str = "no", improvement: str = "no", decision: str = "approved"
+) -> dict[str, Any]:
     return {
         "provider": provider,
         "decision": decision,
         "decided_on": DAY if decision else "",
         "access_tier": _finding(tier),
-        "paid_tier_terms": _finding("paid terms"),
-        "training_on_submitted_data": _finding(training),
+        "tier_terms": _finding("terms of the tier"),
+        "model_training_use": _finding(training),
+        "product_improvement_use": _finding(improvement),
         "retention": _finding("30 days"),
         "abuse_monitoring": _finding("yes"),
         "human_review": _finding("limited"),
@@ -45,7 +48,7 @@ def _use_record(dataset_id: str, provider: str, *, decision: str = "approved") -
         "provider": provider,
         "licence_applies": _finding(),
         "text_publicly_released": _finding(),
-        "paid_tier_excludes_training": _finding(),
+        "terms_exclude_data_use": _finding(),
         "provider_terms_reviewed": _finding(),
         "unresolved_rights": {"issues": [], "material": "no", "evidence": "none found", "source": URL, "checked_on": DAY},
         "legal_basis": {"value": "", "evidence": "", "source": "", "checked_on": ""},
@@ -78,10 +81,10 @@ def _tree(tmp_path: Path, *, terms: list[dict[str, Any]] | None = None, use: lis
 # ---------------------------------------------------------------- the templates
 
 
-def test_there_are_twelve_combinations_in_a_fixed_order() -> None:
-    assert len(pt.COMBINATIONS) == 12 == len(set(pt.COMBINATIONS))
+def test_there_are_sixteen_combinations_in_a_fixed_order() -> None:
+    assert len(pt.COMBINATIONS) == 16 == len(set(pt.COMBINATIONS))
     assert {d for d, _ in pt.COMBINATIONS} == {"dices350", "goemotions", "measuring_hate_speech", "privacyalign"}
-    assert {p for _, p in pt.COMBINATIONS} == {"anthropic", "google", "openai"}
+    assert {p for _, p in pt.COMBINATIONS} == {"anthropic", "google", "groq", "openai"}
 
 
 def test_the_empty_templates_hold_one_record_per_combination_and_no_decision() -> None:
@@ -109,10 +112,7 @@ def test_the_committed_files_are_the_templates_with_a_valid_shape() -> None:
 
 
 EXTERNAL_APPROVED = {
-    ("dices350", "openai"),
-    ("dices350", "anthropic"),
-    ("privacyalign", "openai"),
-    ("privacyalign", "anthropic"),
+    (dataset_id, provider) for dataset_id in ("dices350", "privacyalign") for provider in ("anthropic", "google", "groq", "openai")
 }
 
 
@@ -214,7 +214,7 @@ def test_a_duplicate_combination_record_refuses(tmp_path: Path) -> None:
 
 
 def test_a_missing_provider_record_refuses(tmp_path: Path) -> None:
-    root = _tree(tmp_path, terms=[_terms_record(p) for p in ("anthropic", "google")])
+    root = _tree(tmp_path, terms=[_terms_record(p) for p in ("anthropic", "google", "groq")])
     assert any("0 records for openai" in r for r in pt.refusal_reasons("dices350", "openai", root))
     assert pt.refusal_reasons("dices350", "google", root) == []
 
@@ -295,7 +295,7 @@ def test_an_unstated_rights_review_refuses(tmp_path: Path) -> None:
 
 
 def test_unapproved_provider_terms_refuse_every_dataset_of_that_provider(tmp_path: Path) -> None:
-    terms = [_terms_record("anthropic"), _terms_record("google"), _terms_record("openai", decision="")]
+    terms = [_terms_record("anthropic"), _terms_record("google"), _terms_record("groq"), _terms_record("openai", decision="")]
     root = _tree(tmp_path, terms=terms)
     for dataset_id in pt.DATASET_IDS:
         assert any("decision is not approved" in r for r in pt.refusal_reasons(dataset_id, "openai", root))
@@ -303,33 +303,142 @@ def test_unapproved_provider_terms_refuse_every_dataset_of_that_provider(tmp_pat
 
 
 def test_terms_that_do_not_exclude_training_refuse(tmp_path: Path) -> None:
-    terms = [_terms_record("anthropic", training="yes"), _terms_record("google"), _terms_record("openai")]
+    terms = [_terms_record("anthropic", training="yes"), _terms_record("google"), _terms_record("groq"), _terms_record("openai")]
     root = _tree(tmp_path, terms=terms)
     assert any("training" in r for r in pt.refusal_reasons("dices350", "anthropic", root))
 
 
-def test_google_must_state_the_paid_tier(tmp_path: Path) -> None:
-    terms = [_terms_record("anthropic"), _terms_record("google", tier="free"), _terms_record("openai", tier="free")]
+@pytest.mark.parametrize("provider", ["anthropic", "groq", "openai"])
+@pytest.mark.parametrize(("training", "improvement"), [("yes", "no"), ("not_specified", "no"), ("no", "yes")])
+def test_only_google_unpaid_may_allow_training_or_product_improvement(tmp_path: Path, provider: str, training: str, improvement: str) -> None:
+    terms = [_terms_record(p, training=training, improvement=improvement) if p == provider else _terms_record(p) for p in pt.PROVIDERS]
     root = _tree(tmp_path, terms=terms)
-    assert any("paid tier" in r for r in pt.refusal_reasons("dices350", "google", root))
+    for dataset_id in ("dices350", "privacyalign"):
+        assert pt.refusal_reasons(dataset_id, provider, root)
+
+
+def test_a_data_use_value_outside_yes_no_not_specified_refuses(tmp_path: Path) -> None:
+    terms = [_terms_record(p, improvement="maybe") if p == "groq" else _terms_record(p) for p in pt.PROVIDERS]
+    root = _tree(tmp_path, terms=terms)
+    assert any("yes, no or not_specified" in r for r in pt.refusal_reasons("dices350", "groq", root))
+
+
+def test_google_must_state_the_paid_or_the_unpaid_tier(tmp_path: Path) -> None:
+    terms = [_terms_record("anthropic"), _terms_record("google", tier="free"), _terms_record("groq", tier="free plan"), _terms_record("openai", tier="free")]
+    root = _tree(tmp_path, terms=terms)
+    assert any("neither the paid nor the unpaid tier" in r for r in pt.refusal_reasons("dices350", "google", root))
     assert pt.refusal_reasons("dices350", "openai", root) == []
+    assert pt.refusal_reasons("dices350", "groq", root) == []
     with pytest.raises(pt.CombinationRefused):
         pt.require_terms_approved("google", root)
     pt.require_terms_approved("openai", root)
+
+
+# ---------------------------------------------------------------- Google on the unpaid tier (R3.2)
+
+
+def _unpaid_tree(tmp_path: Path, *, use: list[dict[str, Any]] | None = None) -> Path:
+    """Google on the unpaid tier: product improvement yes, model training not specified; matching dataset-use records."""
+    terms = [
+        _terms_record(p, tier="unpaid", training="not_specified", improvement="yes") if p == "google" else _terms_record(p)
+        for p in pt.PROVIDERS
+    ]
+    if use is None:
+        use = []
+        for d, p in pt.COMBINATIONS:
+            record = _use_record(d, p)
+            if p == "google":
+                record["terms_exclude_data_use"] = _finding("no")
+                record["legal_basis"] = _finding("dataset licence")
+            use.append(record)
+    return _tree(tmp_path, terms=terms, use=use)
+
+
+def test_google_unpaid_is_accepted_for_dices_and_privacyalign_with_the_licence_as_basis(tmp_path: Path) -> None:
+    root = _unpaid_tree(tmp_path)
+    for dataset_id in pt.UNPAID_TIER_DATASETS:
+        assert pt.refusal_reasons(dataset_id, "google", root) == []
+
+
+@pytest.mark.parametrize("dataset_id", ["goemotions", "measuring_hate_speech"])
+def test_google_unpaid_is_refused_for_the_other_datasets_even_with_an_approved_record(tmp_path: Path, dataset_id: str) -> None:
+    root = _unpaid_tree(tmp_path)
+    reasons = pt.refusal_reasons(dataset_id, "google", root)
+    assert any("allowed only for" in r for r in reasons)
+    with pytest.raises(pt.CombinationRefused):
+        pt.require_combination_approved(dataset_id, "google", root, licence_check=lambda *_: None)
+
+
+def test_google_unpaid_needs_the_record_to_say_the_terms_do_not_exclude_data_use(tmp_path: Path) -> None:
+    use = []
+    for d, p in pt.COMBINATIONS:
+        record = _use_record(d, p)
+        if p == "google":
+            record["legal_basis"] = _finding("dataset licence")
+        use.append(record)
+    root = _unpaid_tree(tmp_path, use=use)
+    assert any("must be no for the Google unpaid tier" in r for r in pt.refusal_reasons("dices350", "google", root))
+
+
+def test_google_unpaid_needs_a_complete_legal_basis(tmp_path: Path) -> None:
+    use = []
+    for d, p in pt.COMBINATIONS:
+        record = _use_record(d, p)
+        if p == "google":
+            record["terms_exclude_data_use"] = _finding("no")
+        use.append(record)
+    root = _unpaid_tree(tmp_path, use=use)
+    assert any("complete legal basis" in r for r in pt.refusal_reasons("privacyalign", "google", root))
+
+
+def test_google_paid_still_needs_terms_that_exclude_data_use(tmp_path: Path) -> None:
+    use = []
+    for d, p in pt.COMBINATIONS:
+        record = _use_record(d, p)
+        if p == "google":
+            record["terms_exclude_data_use"] = _finding("no")
+        use.append(record)
+    root = _tree(tmp_path, use=use)
+    assert any("terms_exclude_data_use is not yes" in r for r in pt.refusal_reasons("dices350", "google", root))
+
+
+def test_product_improvement_is_a_separate_item_from_model_training() -> None:
+    assert "model_training_use" in pt.TERMS_ITEMS and "product_improvement_use" in pt.TERMS_ITEMS
+    record = pt.ProviderTermsRecord.model_validate(_terms_record("google", tier="unpaid", training="not_specified", improvement="yes"))
+    assert record.model_training_use.value == "not_specified" and record.product_improvement_use.value == "yes"
+
+
+def test_evidence_pending_from_the_owner_blocks_approval(tmp_path: Path) -> None:
+    record = _terms_record("groq")
+    record["retention"]["evidence"] = "Data Controls setting: ZDR_SETTING_PENDING"
+    root = _tree(tmp_path, terms=[record if p == "groq" else _terms_record(p) for p in pt.PROVIDERS])
+    assert any("waits for the owner's own evidence" in r for r in pt.refusal_reasons("dices350", "groq", root))
+
+
+def test_the_committed_groq_terms_record_human_review_as_not_specified() -> None:
+    terms = pt.load_terms(REPO_ROOT / pt.TERMS_PATH)
+    groq = next(r for r in terms.providers if r.provider == "groq")
+    assert groq.human_review.value == "not_specified"
+    assert groq.model_training_use.value == "no" and groq.product_improvement_use.value == "no"
+    assert "30 days" in groq.retention.evidence and "United States" in groq.retention.evidence
+    google = next(r for r in terms.providers if r.provider == "google")
+    assert google.access_tier.value == "unpaid"
+    assert google.product_improvement_use.value == "yes" and google.model_training_use.value == "not_specified"
+    assert google.retention.value == "not specified in these terms" and google.deletion.value == "not specified in these terms"
 
 
 @pytest.mark.parametrize("name", pt.TERMS_ITEMS)
 def test_an_incomplete_terms_item_refuses(tmp_path: Path, name: str) -> None:
     record = _terms_record("openai")
     record[name]["source"] = ""
-    root = _tree(tmp_path, terms=[_terms_record("anthropic"), _terms_record("google"), record])
+    root = _tree(tmp_path, terms=[_terms_record("anthropic"), _terms_record("google"), _terms_record("groq"), record])
     assert any(f"item {name} is not complete" in r for r in pt.refusal_reasons("dices350", "openai", root))
 
 
 def test_a_terms_source_must_be_an_https_url(tmp_path: Path) -> None:
     record = _terms_record("openai")
     record["retention"]["source"] = "http://example.invalid/terms"
-    root = _tree(tmp_path, terms=[_terms_record("anthropic"), _terms_record("google"), record])
+    root = _tree(tmp_path, terms=[_terms_record("anthropic"), _terms_record("google"), _terms_record("groq"), record])
     assert any("not an https URL" in r for r in pt.refusal_reasons("dices350", "openai", root))
 
 
@@ -351,7 +460,7 @@ def test_missing_files_refuse(tmp_path: Path) -> None:
 
 
 def test_an_unknown_combination_is_refused() -> None:
-    assert pt.refusal_reasons("judgmentbench", "openai", REPO_ROOT)[0].endswith("is not one of the twelve combinations")
+    assert pt.refusal_reasons("judgmentbench", "openai", REPO_ROOT)[0].endswith("is not one of the sixteen combinations")
     assert pt.refusal_reasons("dices350", "someone", REPO_ROOT)
 
 

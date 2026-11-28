@@ -136,4 +136,34 @@ def test_final_outcomes_are_counted_by_what_happened(tmp_path: Path) -> None:
     other = "ollama_local-goemotions-emotion_labels-004"
     _write_run(root, other, validation_outcome="refused", status="refused", answer_original=None)
     run = load_run(root, other, "goemotions", "emotion_labels", ["k1", "k2", "k3"])
-    assert run.outcome_counts == {"valid_answer": 1, "schema_invalid_answer": 0, "refusal": 1, "no_answer_received": 0, "no_recorded_attempt": 1}
+    assert run.outcome_counts == {
+        "valid_answer": 1, "schema_invalid_answer": 0, "refusal": 1, "no_answer_received": 0, "stopped_by_provider_limit": 0, "no_recorded_attempt": 1,
+    }
+
+
+@pytest.mark.parametrize(
+    ("number", "error_class", "counted"),
+    [("005", "quota", "stopped_by_provider_limit"), ("006", "unclassified_429", "stopped_by_provider_limit"),
+     ("007", "rate_limit_paused", "stopped_by_provider_limit"), ("008", "timeout", "no_answer_received")],
+)
+def test_a_case_whose_final_attempt_is_a_limit_stop_is_counted_apart_from_model_failures(tmp_path: Path, number: str, error_class: str, counted: str) -> None:
+    from annotation_autopsy.model_answers.compare.answers import load_run
+
+    root = _root(tmp_path)
+    run_id = f"ollama_local-goemotions-emotion_labels-{number}"
+    _write_run(root, run_id, validation_outcome="not_validated", status="error", error_class=error_class, answer_original=None)
+    counts = load_run(root, run_id, "goemotions", "emotion_labels", ["k1", "k2", "k3"]).outcome_counts
+    assert counts[counted] == 1 and counts["valid_answer"] == 1
+    assert counts["stopped_by_provider_limit" if counted == "no_answer_received" else "no_answer_received"] == 0
+
+
+def test_model_to_model_comparisons_use_only_the_cases_both_models_answered(tmp_path: Path) -> None:
+    from annotation_autopsy.model_answers.compare.answers import load_run, matched_cases
+
+    root = _root(tmp_path)
+    other = "ollama_local-goemotions-emotion_labels-009"
+    _write_run(root, other, validation_outcome="invalid", status="invalid", answer_original=None)
+    first = load_run(root, RUN, "goemotions", "emotion_labels", ["k1", "k2", "k3"])
+    second = load_run(root, other, "goemotions", "emotion_labels", ["k1", "k2", "k3"])
+    assert matched_cases(first, second) == frozenset({"k1"})
+    assert matched_cases(first) == frozenset(first.valid) and matched_cases() == frozenset()

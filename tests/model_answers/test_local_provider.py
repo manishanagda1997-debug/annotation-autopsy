@@ -46,7 +46,7 @@ from tests.model_answers import local_support as ls
 from tests.model_answers import run_support as rs
 from tests.model_answers.provider_support import make_call, make_settings
 
-EXTERNAL = ("anthropic", "google", "openai")
+EXTERNAL = ("anthropic", "google", "groq", "openai")
 
 
 @pytest.fixture(autouse=True)
@@ -249,7 +249,7 @@ def test_the_registry_holds_the_local_adapter_under_its_own_name() -> None:
     adapter = registry.get(LOCAL_PROVIDER)
     assert adapter.name == LOCAL_PROVIDER == "ollama_local" and getattr(adapter, "local", False) is True
     assert LOCAL_PROVIDER not in EXTERNAL
-    assert [getattr(registry.get(n), "local", False) for n in EXTERNAL] == [False, False, False]
+    assert [getattr(registry.get(n), "local", False) for n in EXTERNAL] == [False, False, False, False]
 
 
 def test_the_local_provider_has_no_entry_in_providers_json_and_cannot_be_given_one() -> None:
@@ -571,7 +571,7 @@ def test_the_committed_file_holds_four_approved_local_records() -> None:
         assert (record.decision, record.decided_on) == ("approved", "2026-11-27")
         assert pt.local_dataset_use_reasons(use, record.dataset_id) == []
         assert pt.LOCAL_BASIS_TEXT in record.legal_basis.evidence
-    assert len([r for r in use.records if r.provider != LOCAL_PROVIDER]) == 12
+    assert len([r for r in use.records if r.provider != LOCAL_PROVIDER]) == 16
 
 
 def test_the_four_local_records_are_approved_under_the_recorded_gate_m2() -> None:
@@ -583,9 +583,9 @@ def test_a_local_approval_still_needs_the_same_day_session_record() -> None:
     assert lm.local_model_reasons(REPO_ROOT, "qwen2.5:7b", "2000-01-02") != []
 
 
-def test_the_twelve_external_combinations_are_unchanged() -> None:
-    assert len(pt.COMBINATIONS) == 12 and all(p != LOCAL_PROVIDER for _, p in pt.COMBINATIONS)
-    assert pt.refusal_reasons("goemotions", LOCAL_PROVIDER, REPO_ROOT)[0].endswith("is not one of the twelve combinations")
+def test_the_sixteen_external_combinations_hold_no_local_provider() -> None:
+    assert len(pt.COMBINATIONS) == 16 and all(p != LOCAL_PROVIDER for _, p in pt.COMBINATIONS)
+    assert pt.refusal_reasons("goemotions", LOCAL_PROVIDER, REPO_ROOT)[0].endswith("is not one of the sixteen combinations")
 
 
 @pytest.mark.parametrize("dataset", pt.DATASET_IDS)

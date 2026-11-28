@@ -18,11 +18,19 @@ Facts from the provider documentation, read on 2026-11-27 (see the task report f
   are billed as output and are counted apart from the candidate tokens, so ``output_tokens`` is their sum.
 * The body has ``modelVersion`` (the only model identifier returned) and ``responseId``. No request ID header is
   documented, so ``responseId`` is used as the request ID.
-* A 429 ``RESOURCE_EXHAUSTED`` cannot be told apart from a daily quota by code, so it is a rate limit.
+* A 429 ``RESOURCE_EXHAUSTED`` has the same code for a per-minute limit and a daily quota. The error ``details``
+  carry a ``google.rpc.QuotaFailure`` whose violations name the quota (``quotaId``, for example
+  ``GenerateRequestsPerMinutePerProjectPerModel-FreeTier``) and a ``google.rpc.RetryInfo`` with ``retryDelay``.
+  A 429 is an exhausted quota when a violation names a per-day quota, a rate limit when every violation names a
+  per-minute quota and a retry delay is given, and ``unclassified_429`` otherwise, including a 429 with no readable
+  details (fail closed).
+* The model may be used on the unpaid tier (Requirement 3, criterion 2). The key's Cloud Project then has no
+  active billing account, and the unpaid terms apply.
 """
 
 from __future__ import annotations
 
+import re
 import urllib.parse
 from collections.abc import Mapping
 from typing import Any, Final
@@ -63,6 +71,11 @@ BLOCKING_FINISH: Final[frozenset[str]] = frozenset(
     }
 )
 CUT_OFF_FINISH: Final[frozenset[str]] = frozenset({"STOP", "MAX_TOKENS", "CONTINUATION"})
+QUOTA_FAILURE_TYPE: Final[str] = "type.googleapis.com/google.rpc.QuotaFailure"
+RETRY_INFO_TYPE: Final[str] = "type.googleapis.com/google.rpc.RetryInfo"
+PER_MINUTE: Final[str] = "PerMinute"
+PER_DAY: Final[str] = "PerDay"
+_DELAY = re.compile(r"^(\d+(?:\.\d+)?)s$")
 
 
 class GoogleAdapter:
@@ -94,11 +107,17 @@ class GoogleAdapter:
         http = HttpRequest(url, json_bytes(body), headers, settings.connect_timeout_s, settings.read_timeout_s, call.max_response_bytes)
         return BuiltRequest(http, API_VERSION, (), removed)
 
-    def error_hints(self, body: Mapping[str, Any] | None) -> ErrorHints:
+    def error_hints(self, body: Mapping[str, Any] | None, headers: Headers = ()) -> ErrorHints:
         error = body.get("error") if body else None
         if not isinstance(error, Mapping):
-            return ErrorHints()
-        return ErrorHints(False, text_or_none(error.get("status")))
+            return ErrorHints(unclassified_429=True)
+        quota_ids, delay = _quota_details(error.get("details"))
+        status = text_or_none(error.get("status"))
+        if any(PER_DAY in q for q in quota_ids):
+            return ErrorHints(quota_exhausted=True, message=status)
+        if quota_ids and all(PER_MINUTE in q for q in quota_ids) and delay is not None:
+            return ErrorHints(message=status, retry_after_s=delay)
+        return ErrorHints(message=status, unclassified_429=True)
 
     def parse_body(self, body: Mapping[str, Any], headers: Headers) -> ModelReply:
         usage = _usage(mapping_or_none(body.get("usageMetadata"), "usageMetadata"))
@@ -150,3 +169,22 @@ def _usage(meta: Mapping[str, Any] | None) -> Usage:
     total_in = None if prompt is None else prompt + (tool_prompt or 0)
     total_out = None if candidates is None else candidates + (thoughts or 0)
     return Usage(total_in, total_out, thoughts)
+
+
+def _quota_details(details: object) -> tuple[list[str], float | None]:
+    """The quota IDs of every violation and the retry delay in seconds, read from the error details."""
+    quota_ids: list[str] = []
+    delay: float | None = None
+    if not isinstance(details, list):
+        return quota_ids, delay
+    for item in details:
+        if not isinstance(item, Mapping):
+            continue
+        if item.get("@type") == QUOTA_FAILURE_TYPE and isinstance(item.get("violations"), list):
+            for violation in item["violations"]:
+                quota_id = violation.get("quotaId") if isinstance(violation, Mapping) else None
+                quota_ids.append(quota_id if isinstance(quota_id, str) else "")
+        elif item.get("@type") == RETRY_INFO_TYPE and isinstance(item.get("retryDelay"), str):
+            match = _DELAY.fullmatch(item["retryDelay"].strip())
+            delay = float(match.group(1)) if match else None
+    return quota_ids, delay

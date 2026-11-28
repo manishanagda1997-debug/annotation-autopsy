@@ -52,7 +52,7 @@ class FakeProvider:
         )
         return BuiltRequest(http, FAKE_VERSION, (), ())
 
-    def error_hints(self, body: Mapping[str, Any] | None) -> ErrorHints:
+    def error_hints(self, body: Mapping[str, Any] | None, headers: Headers = ()) -> ErrorHints:
         error = body.get("error") if body else None
         if not isinstance(error, Mapping):
             return ErrorHints()

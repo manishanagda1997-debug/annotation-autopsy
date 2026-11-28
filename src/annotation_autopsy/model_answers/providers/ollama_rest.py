@@ -96,7 +96,7 @@ class OllamaAdapter:
         http = HttpRequest(ENDPOINT, json_bytes(body), headers, settings.connect_timeout_s, settings.read_timeout_s, call.max_response_bytes)
         return BuiltRequest(http, API_VERSION, (), ())
 
-    def error_hints(self, body: Mapping[str, Any] | None) -> ErrorHints:
+    def error_hints(self, body: Mapping[str, Any] | None, headers: Headers = ()) -> ErrorHints:
         error = body.get("error") if body else None
         if isinstance(error, Mapping):
             return ErrorHints(False, text_or_none(error.get("message")))

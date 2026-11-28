@@ -44,12 +44,20 @@ class ErrorClass(StrEnum):
     REFUSAL = "refusal"
     MALFORMED = "malformed"
     OVERSIZE = "oversize"
+    # The three limit stops (Requirement 10, criterion 15). Each stops the run at once and leaves the Case open for a
+    # resume. ``quota``: a confirmed exhausted quota (daily, monthly, billing or credit). ``unclassified_429``: a 429
+    # that documented fields cannot classify (fail closed). ``rate_limit_paused``: a confirmed per-minute limit whose
+    # stated wait is above the cap of the plan, so the run pauses instead of retrying early.
+    QUOTA = "quota"
+    UNCLASSIFIED_429 = "unclassified_429"
+    RATE_LIMIT_PAUSED = "rate_limit_paused"
 
 
 RETRYABLE: Final[frozenset[ErrorClass]] = frozenset(
     {ErrorClass.TIMEOUT, ErrorClass.NETWORK, ErrorClass.RATE_LIMIT, ErrorClass.SERVER}
 )
 STOPS_PROVIDER: Final[frozenset[ErrorClass]] = frozenset({ErrorClass.AUTH, ErrorClass.BAD_REQUEST})
+LIMIT_STOPS: Final[frozenset[ErrorClass]] = frozenset({ErrorClass.QUOTA, ErrorClass.UNCLASSIFIED_429, ErrorClass.RATE_LIMIT_PAUSED})
 
 
 # ---------------------------------------------------------------- scrub
@@ -258,10 +266,20 @@ class ModelReply:
 
 @dataclass(frozen=True)
 class ErrorHints:
-    """What an adapter reads from an error body: whether the failure is an exhausted quota, not a rate limit."""
+    """What an adapter reads from an error response.
+
+    ``quota_exhausted``: the error confirms an exhausted quota (daily, monthly, billing or credit).
+    ``unclassified_429``: a 429 that documented fields cannot classify as a per-minute limit or an exhausted quota.
+    ``retry_after_s``: a wait the provider states in the body, used when no ``Retry-After`` header is sent.
+    ``model_output_failed``: the provider rejected the model's own output (for example a failed schema check), which
+    is a model failure, not a fault of the request.
+    """
 
     quota_exhausted: bool = False
     message: str | None = None
+    retry_after_s: float | None = None
+    model_output_failed: bool = False
+    unclassified_429: bool = False
 
 
 class Transport(Protocol):
@@ -279,7 +297,7 @@ class Provider(Protocol):
 
     def parse_body(self, body: Mapping[str, Any], headers: Headers) -> ModelReply: ...
 
-    def error_hints(self, body: Mapping[str, Any] | None) -> ErrorHints: ...
+    def error_hints(self, body: Mapping[str, Any] | None, headers: Headers = ()) -> ErrorHints: ...
 
 
 # ---------------------------------------------------------------- shared helpers for adapters

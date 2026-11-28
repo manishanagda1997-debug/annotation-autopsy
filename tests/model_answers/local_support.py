@@ -96,7 +96,7 @@ def local_use_record(dataset_id: str, decision: str = "approved") -> dict[str, A
         "provider": PROVIDER,
         "licence_applies": local_finding(),
         "text_publicly_released": local_finding(),
-        "paid_tier_excludes_training": local_finding(),
+        "terms_exclude_data_use": local_finding(),
         "provider_terms_reviewed": local_finding(),
         "unresolved_rights": {"issues": ["rights of the original posters"], "material": "yes", "evidence": "not addressed by the licence", "source": rs.URL, "checked_on": rs.DAY},
         "legal_basis": local_finding("fair dealing for private use and research", BASIS),
@@ -107,7 +107,7 @@ def local_use_record(dataset_id: str, decision: str = "approved") -> dict[str, A
 
 
 def write_local_use(root: Path, *, replace: Callable[[list[dict[str, Any]]], list[dict[str, Any]]] | None = None) -> None:
-    """Rewrite ``dataset_use.json``: the twelve external records and the four local ones. ``replace`` edits the local list."""
+    """Rewrite ``dataset_use.json``: the sixteen external records and the four local ones. ``replace`` edits the local list."""
     path = root / pt.DATASET_USE_PATH
     document = json.loads(path.read_text(encoding="utf-8"))
     local = [local_use_record(d) for d in pt.DATASET_IDS]

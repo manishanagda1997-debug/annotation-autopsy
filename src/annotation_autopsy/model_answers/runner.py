@@ -10,6 +10,11 @@ send, validate, map the presented order back, write the raw response and the Run
 line. A crash between two steps loses at most one attempt and leaves a reservation in place. The run stops at
 the first budget refusal (R9.7) and at the retry limits (R10.6). A failed attempt of unknown billing stays
 reserved at its maximum cost until the owner corrects it.
+
+A limit stop (R10.15) ends the run at once. Its attempt is kept as a Run_Record with error class ``quota``,
+``unclassified_429`` or ``rate_limit_paused``, which is the audit record of the stop. A Case whose every attempt is a
+limit stop has no model answer and stays open: a later invocation sends it again under the next attempt number. Requests of a provider with a pacing entry in the
+plan wait for the per-minute limits first (R10.14).
 """
 
 from __future__ import annotations
@@ -18,7 +23,7 @@ import hashlib
 import json
 import time
 from collections.abc import Callable, Collection, Mapping
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any, Final
@@ -50,8 +55,18 @@ from annotation_autopsy.model_answers.context_window import load_prices, price_f
 from annotation_autopsy.model_answers.dry_run import run_dry_run
 from annotation_autopsy.model_answers.gates import PLAN_PATH, PRICES_PATH, manifest_path
 from annotation_autopsy.model_answers.local_model import LOCAL_APPROVED_PATH, load_approved_model
+from annotation_autopsy.model_answers.pacing import Pacer
 from annotation_autopsy.model_answers.providers.attempt import AttemptResult, run_attempt, settled_cost
-from annotation_autopsy.model_answers.providers.base import CallSpec, ErrorClass, Provider, Transport, scrub, scrub_object
+from annotation_autopsy.model_answers.providers.base import (
+    CallSpec,
+    LIMIT_STOPS,
+    ErrorClass,
+    Provider,
+    Transport,
+    estimated_request_tokens,
+    scrub,
+    scrub_object,
+)
 from annotation_autopsy.model_answers.records import (
     PROMPTS_FOLDER,
     RESPONSES_FOLDER,
@@ -87,6 +102,8 @@ from annotation_autopsy.model_answers.run_summary import build_run_summary, writ
 from annotation_autopsy.model_answers.schemas import SCHEMA_VERSION, json_schema, map_presented_to_original, validate_answer
 
 NEW_ATTEMPT_REASON: Final[str] = "new_attempt"
+AFTER_LIMIT_REASON: Final[str] = "after_limit_stop"
+LIMIT_STOP_CLASSES: Final[frozenset[str]] = frozenset(c.value for c in LIMIT_STOPS)
 RunClock = Callable[[], float]
 Now = Callable[[], str]
 Sleep = Callable[[float], None]
@@ -97,7 +114,7 @@ def utc_now() -> str:
 
 
 class RunStop(Exception):
-    """The run stops. ``reason`` is ``budget``, ``retry_limit``, ``provider_stopped`` or ``ledger``."""
+    """The run stops. ``reason`` is ``budget``, ``retry_limit``, ``provider_stopped``, ``limit_stop`` or ``ledger``."""
 
     def __init__(self, reason: str, message: str) -> None:
         self.reason = reason
@@ -265,6 +282,7 @@ class RunTally:
     repeat_attempts: int = 0
     retries: int = 0
     reused: int = 0
+    resumed_after_limit_stop: int = 0
     skipped_existing: int = 0
     without_input: int = 0
     excluded: int = 0
@@ -294,6 +312,7 @@ class Engine:
         clock: RunClock = time.monotonic,
         sleep: Sleep = time.sleep,
         now: Now = utc_now,
+        pacer: Pacer | None = None,
     ) -> None:
         self.setup = setup
         self._provider = provider
@@ -308,6 +327,8 @@ class Engine:
         self._records_file = records_path(setup.root, setup.run_id, setup.run_type)
         self.records: list[dict[str, Any]] = read_records(self._records_file)
         self._counters = counters or RunCounters()
+        limits = setup.plan.pacing.get(setup.provider)  # type: ignore[call-overload]
+        self.pacer = pacer if pacer is not None else (Pacer(limits, clock, sleep) if limits is not None else None)
         self.tally = RunTally()
 
     def __repr__(self) -> str:
@@ -363,9 +384,23 @@ class Engine:
             self.tally.reused += 1
             return
         if prior_attempts and not repeat:
+            if self._only_limit_stops(case_key):
+                self.tally.resumed_after_limit_stop += 1
+                self._attempts(case_input, rendered, key, prior_attempts + 1, AFTER_LIMIT_REASON)
+                return
             self.tally.skipped_existing += 1
             return
         self._attempts(case_input, rendered, key, prior_attempts + 1, NEW_ATTEMPT_REASON if prior_attempts else None)
+
+    def _only_limit_stops(self, case_key: str) -> bool:
+        """True when the Case has attempts and every recorded one is a limit stop, so it has no model answer yet.
+
+        A ledger reservation with no Run_Record (a crash mid-attempt) keeps the Case closed, as before.
+        """
+        mine = [r for r in self.records if r["case_key"] == case_key]
+        recorded = {r["attempt"] for r in mine}
+        reserved = {k.attempt for k in self._ledger.states() if k.run_id == self.setup.run_id and k.case_key == case_key}
+        return bool(mine) and reserved <= recorded and all(r["error_class"] in LIMIT_STOP_CLASSES for r in mine)
 
     # -- attempts of one Case
 
@@ -374,12 +409,17 @@ class Engine:
         while True:
             if attempt == 1:
                 self.tally.first_attempts += 1
-            elif reason == NEW_ATTEMPT_REASON:
+            elif reason in (NEW_ATTEMPT_REASON, AFTER_LIMIT_REASON):
                 self.tally.repeat_attempts += 1
             else:
                 self.tally.retries += 1
             result, record = self._attempt(case_input, rendered, key, attempt, reason)
             self.tally.count_status(record["status"])
+            if result.error_class in LIMIT_STOPS:
+                raise RunStop(
+                    "limit_stop",
+                    f"limit stop ({result.error_class.value}) at Case {case_input.case_key}, attempt {attempt}: {result.safe_message}; the Case stays open for a resume",
+                )
             if result.error_class is ErrorClass.OVERSIZE and not result.request_sent:
                 # An exclusion (R13.6): the request was too large for num_ctx, was not sent and was never cut.
                 # It is no provider failure, so it neither retries nor counts toward the consecutive errors.
@@ -399,6 +439,8 @@ class Engine:
                 raise RunStop("provider_stopped", decision.reason)
             if decision.action == "stop_run":
                 raise RunStop("retry_limit", decision.reason)
+            if decision.action == "stop_limit":
+                raise RunStop("limit_stop", decision.reason)
             if decision.action != "retry":
                 return
             self._sleep(decision.wait_s)
@@ -415,9 +457,15 @@ class Engine:
         self._reserve(bucket, attempt_key, cost, case_input, rendered, key, reason)
         slug = attempt_slug(case_input.case_key, attempt)
         prompt_file = write_text_file(self._folder, f"{PROMPTS_FOLDER}/{slug}.json", rendered_prompt_text(rendered.system, rendered.user, rendered.schema))
+        call = self._call(rendered)
+        if self.pacer is not None:
+            self.pacer.wait_before(estimated_request_tokens(call))
         started_at = self._now()
         started = self._clock()
-        result = run_attempt(self._provider, self._transport, self._call(rendered), self._api_key)
+        result = run_attempt(self._provider, self._transport, call, self._api_key)
+        if self.pacer is not None and result.request_sent:
+            self.pacer.reconcile(result.usage.input_tokens, result.usage.output_tokens)
+        result = self._paused_class(result)
         elapsed = round((self._clock() - started) * 1000) if result.request_sent else None
         raw_file, raw_sha = self._store_response(result, slug)
         interpretation = interpret_result(setup.task_type, result, setup.presented_order(case_input.case_key))
@@ -428,6 +476,16 @@ class Engine:
         self._write(record)
         self._settle(attempt_key, result, cost)
         return result, record
+
+    def _paused_class(self, result: AttemptResult) -> AttemptResult:
+        """A confirmed rate limit whose stated wait is above the cap is recorded as ``rate_limit_paused``: it is never retried early."""
+        if result.error_class is ErrorClass.RATE_LIMIT and self.setup.policy.is_limit_stop(result.error_class, result.retry_after_s):
+            note = (
+                f"cause rate_limit; stop reason retry_after_exceeds_cap: the stated wait of {result.retry_after_s:g} s "
+                f"is above the cap of the plan; {result.safe_message}"
+            )
+            return replace(result, error_class=ErrorClass.RATE_LIMIT_PAUSED, safe_message=note)
+        return result
 
     def _call(self, rendered: RenderedPrompt) -> CallSpec:
         setup = self.setup

@@ -228,7 +228,7 @@ def _key_names() -> list[str]:
 
 def test_no_source_file_contains_a_key_variable_name_or_the_env_file_name() -> None:
     names = _key_names()
-    assert len(names) == 3
+    assert len(names) == 4
     for folder in ("src", "scripts"):
         for path in (REPO_ROOT / folder).rglob("*.py"):
             text = path.read_text(encoding="utf-8")

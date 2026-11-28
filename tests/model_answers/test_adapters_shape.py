@@ -1,4 +1,4 @@
-"""The three pure adapters, on constructed bodies written from the providers' published shapes.
+"""The four pure external adapters, on constructed bodies written from the providers' published shapes.
 
 Each body follows the response and error shapes read from the provider documentation on 2026-11-27 (see the
 module docstrings of the adapters for the pages). No test makes a request: ``run_attempt`` receives a
@@ -13,7 +13,7 @@ from typing import Any
 
 import pytest
 
-from annotation_autopsy.model_answers.providers import anthropic_rest, fake, google_rest, openai_rest
+from annotation_autopsy.model_answers.providers import anthropic_rest, fake, google_rest, groq_rest, openai_rest
 from annotation_autopsy.model_answers.providers.attempt import AttemptResult, interpret_response, run_attempt, settled_cost
 from annotation_autopsy.model_answers.providers.base import (
     CallSpec,
@@ -31,6 +31,7 @@ ADAPTERS: dict[str, Provider] = {
     "openai": openai_rest.OpenAIAdapter(),
     "anthropic": anthropic_rest.AnthropicAdapter(),
     "google": google_rest.GoogleAdapter(),
+    "groq": groq_rest.GroqAdapter(),
 }
 ANSWER = json.dumps(VALID_ANSWERS["emotion_labels"])
 JSON_TYPE = (("content-type", "application/json; charset=utf-8"),)
@@ -70,6 +71,8 @@ def test_the_limits_of_the_settings_travel_with_the_request(name: str) -> None:
 @pytest.mark.parametrize("name", sorted(ADAPTERS))
 @pytest.mark.parametrize("model_id", ["", "a/b", "a b", "a?x=1", "../x", "m" * 200, "-m"])
 def test_a_model_id_that_could_change_the_url_is_refused_before_sending(name: str, model_id: str) -> None:
+    if name == "groq" and model_id == "a/b":
+        pytest.skip("Groq names open models owner/name in the body; see the Groq test of model IDs")
     result = _run(name, fake.success_response("{}"), make_call(model_id=model_id))
     assert result.error_class is ErrorClass.BAD_REQUEST and result.billing == "not_sent"
 
@@ -105,6 +108,8 @@ def _sent_schema(name: str, task_type: str) -> tuple[dict[str, Any], tuple[str, 
         return body["text"]["format"]["schema"], built.schema_keywords_removed
     if name == "anthropic":
         return body["output_config"]["format"]["schema"], built.schema_keywords_removed
+    if name == "groq":
+        return body["response_format"]["json_schema"]["schema"], built.schema_keywords_removed
     return body["generationConfig"]["responseFormat"]["text"]["schema"], built.schema_keywords_removed
 
 
@@ -136,6 +141,9 @@ def _all_keywords(node: Any) -> set[str]:
         ("google", "emotion_labels", ("$schema", "allOf", "maxLength", "uniqueItems")),
         ("google", "survey_answers", ("$schema", "maxLength")),
         ("google", "safety_rating", ("$schema", "maxLength")),
+        ("groq", "emotion_labels", ("$schema", "allOf", "maxLength", "title", "uniqueItems")),
+        ("groq", "survey_answers", ("$schema", "maxLength", "title")),
+        ("groq", "pair_judgement", ("$schema", "maxLength", "title")),
     ],
 )
 def test_each_provider_drops_exactly_the_keywords_it_does_not_support(name: str, task_type: str, removed: tuple[str, ...]) -> None:
@@ -282,9 +290,9 @@ def test_openai_without_usage_keeps_the_maximum_cost_and_without_reasoning_detai
         (400, {"error": {"message": "bad", "type": "invalid_request_error", "param": "service_tier"}}, (), ErrorClass.BAD_REQUEST, None),
         (429, {"error": {"message": "Rate limit reached", "type": "requests", "code": "rate_limit_exceeded"}}, (("retry-after", "4"),), ErrorClass.RATE_LIMIT, 4.0),
         (429, {"error": {"message": "slow", "type": "rate_limit_error", "code": "slow_down"}}, (), ErrorClass.RATE_LIMIT, None),
-        (429, {"error": {"message": "credit", "type": "insufficient_quota", "code": "credit_balance_exhausted"}}, (), ErrorClass.BAD_REQUEST, None),
-        (429, {"error": {"message": "spend", "type": "x", "code": "project_spend_limit_exceeded"}}, (), ErrorClass.BAD_REQUEST, None),
-        (429, {"error": {"message": "spend", "type": "insufficient_quota", "code": None}}, (), ErrorClass.BAD_REQUEST, None),
+        (429, {"error": {"message": "credit", "type": "insufficient_quota", "code": "credit_balance_exhausted"}}, (), ErrorClass.QUOTA, None),
+        (429, {"error": {"message": "spend", "type": "x", "code": "project_spend_limit_exceeded"}}, (), ErrorClass.QUOTA, None),
+        (429, {"error": {"message": "spend", "type": "insufficient_quota", "code": None}}, (), ErrorClass.QUOTA, None),
         (500, {"error": {"message": "The server had an error"}}, (), ErrorClass.SERVER, None),
         (503, {"error": {"type": "service_unavailable_error", "code": "server_is_overloaded"}}, (("retry-after", "2"),), ErrorClass.SERVER, 2.0),
     ],
@@ -390,7 +398,7 @@ def _anthropic_error(kind: str, message: str = "m", details: dict[str, Any] | No
         (404, _anthropic_error("not_found_error"), (), ErrorClass.BAD_REQUEST, None, False),
         (413, _anthropic_error("request_too_large"), (), ErrorClass.BAD_REQUEST, None, False),
         (429, _anthropic_error("rate_limit_error"), (("retry-after", "9"),), ErrorClass.RATE_LIMIT, 9.0, False),
-        (429, _anthropic_error("rate_limit_error", details={"error_code": "enforced_spend_limit_reached"}), (), ErrorClass.BAD_REQUEST, None, False),
+        (429, _anthropic_error("rate_limit_error", details={"error_code": "enforced_spend_limit_reached"}), (), ErrorClass.QUOTA, None, False),
         (429, _anthropic_error("rate_limit_error", details={"error_code": "some_new_code"}), (), ErrorClass.RATE_LIMIT, None, False),
         (500, _anthropic_error("api_error"), (("x-should-retry", "false"),), ErrorClass.SERVER, None, True),
         (500, _anthropic_error("api_error"), (("x-should-retry", "true"),), ErrorClass.SERVER, None, False),
@@ -503,7 +511,7 @@ def _google_error(code: int, status: str, message: str = "m") -> dict[str, Any]:
         (402, _google_error(402, "RESOURCE_EXHAUSTED"), ErrorClass.BAD_REQUEST),
         (403, _google_error(403, "PERMISSION_DENIED"), ErrorClass.AUTH),
         (404, _google_error(404, "NOT_FOUND"), ErrorClass.BAD_REQUEST),
-        (429, _google_error(429, "RESOURCE_EXHAUSTED"), ErrorClass.RATE_LIMIT),
+        (429, _google_error(429, "RESOURCE_EXHAUSTED"), ErrorClass.UNCLASSIFIED_429),
         (499, _google_error(499, "CANCELLED"), ErrorClass.BAD_REQUEST),
         (500, _google_error(500, "INTERNAL"), ErrorClass.SERVER),
         (503, _google_error(503, "UNAVAILABLE"), ErrorClass.SERVER),
@@ -515,7 +523,187 @@ def test_google_error_responses_are_classified(status: int, body: dict[str, Any]
     assert result.error_class is expected and result.billing == "unknown" and result.http_status == status
 
 
-# ================================================================ no secret in any error text, all three
+def _google_quota(*quota_ids: str, delay: str | None = "17s") -> dict[str, Any]:
+    details: list[dict[str, Any]] = [
+        {"@type": "type.googleapis.com/google.rpc.QuotaFailure", "violations": [{"quotaMetric": "m", "quotaId": q} for q in quota_ids]}
+    ]
+    if delay is not None:
+        details.append({"@type": "type.googleapis.com/google.rpc.RetryInfo", "retryDelay": delay})
+    return {"error": {"code": 429, "message": "m", "status": "RESOURCE_EXHAUSTED", "details": details}}
+
+
+def test_a_google_per_minute_429_is_a_rate_limit_with_the_stated_delay() -> None:
+    result = _run("google", _response(_google_quota("GenerateRequestsPerMinutePerProjectPerModel-FreeTier"), 429))
+    assert result.error_class is ErrorClass.RATE_LIMIT and result.retry_after_s == 17.0
+
+
+@pytest.mark.parametrize(
+    "body",
+    [
+        _google_quota("GenerateRequestsPerDayPerProjectPerModel-FreeTier"),
+        _google_quota("GenerateRequestsPerMinutePerProjectPerModel-FreeTier", "GenerateRequestsPerDayPerProjectPerModel-FreeTier"),
+        _google_quota("GenerateRequestsPerDayPerProjectPerModel-FreeTier", delay=None),
+    ],
+)
+def test_a_google_429_naming_a_per_day_quota_is_an_exhausted_quota(body: dict[str, Any]) -> None:
+    assert _run("google", _response(body, 429)).error_class is ErrorClass.QUOTA
+
+
+@pytest.mark.parametrize(
+    "body",
+    [
+        _google_quota("GenerateRequestsPerMinutePerProjectPerModel-FreeTier", delay=None),
+        _google_quota("GenerateRequestsPerMinutePerProjectPerModel-FreeTier", delay="soon"),
+        _google_quota("SomeOtherQuota"),
+        _google_quota(),
+        {"error": {"code": 429, "status": "RESOURCE_EXHAUSTED"}},
+        {"unexpected": True},
+    ],
+)
+def test_every_other_google_429_is_unclassified_and_never_called_a_quota(body: dict[str, Any]) -> None:
+    assert _run("google", _response(body, 429)).error_class is ErrorClass.UNCLASSIFIED_429
+
+
+# ================================================================ Groq
+
+
+def _groq_ok(**changes: Any) -> dict[str, Any]:
+    body: dict[str, Any] = {
+        "id": "chatcmpl-1",
+        "object": "chat.completion",
+        "model": "openai/gpt-oss-120b",
+        "system_fingerprint": "fp_1",
+        "choices": [{"index": 0, "message": {"role": "assistant", "content": ANSWER}, "finish_reason": "stop"}],
+        "usage": {"prompt_tokens": 11, "completion_tokens": 22, "completion_tokens_details": {"reasoning_tokens": 7}},
+    }
+    body.update(changes)
+    return body
+
+
+def test_groq_request_has_the_strict_json_schema_and_the_pinned_reasoning_setting() -> None:
+    body = _body("groq", make_call(model_id="openai/gpt-oss-120b", reasoning_setting="medium"))
+    assert body["model"] == "openai/gpt-oss-120b"
+    assert [m["role"] for m in body["messages"]] == ["system", "user"]
+    assert body["response_format"]["type"] == "json_schema"
+    assert body["response_format"]["json_schema"]["strict"] is True
+    assert body["reasoning_effort"] == "medium" and body["include_reasoning"] is False
+    assert "max_completion_tokens" in body and "max_tokens" not in body
+    assert "reasoning_effort" not in _body("groq", make_call(model_id="openai/gpt-oss-120b"))
+
+
+@pytest.mark.parametrize("task_type", ["safety_rating", "pair_judgement", "emotion_labels", "survey_answers"])
+def test_groq_strict_schemas_require_every_field_and_close_every_object(task_type: str) -> None:
+    sent, _ = _sent_schema("groq", task_type)
+
+    def objects(node: Any) -> list[dict[str, Any]]:
+        found: list[dict[str, Any]] = []
+        if isinstance(node, dict):
+            if node.get("type") == "object":
+                found.append(node)
+            for value in node.values():
+                found += objects(value)
+        elif isinstance(node, list):
+            for value in node:
+                found += objects(value)
+        return found
+
+    for obj in objects(sent):
+        assert obj["additionalProperties"] is False
+        assert sorted(obj["required"]) == sorted(obj["properties"])
+        assert all("null" not in json.dumps(sub.get("type")) for sub in obj["properties"].values())
+
+
+@pytest.mark.parametrize("model_id", ["openai/gpt-oss-120b", "gpt-oss-120b"])
+def test_groq_accepts_an_owner_prefixed_model_id(model_id: str) -> None:
+    assert _body("groq", make_call(model_id=model_id))["model"] == model_id
+
+
+@pytest.mark.parametrize("model_id", ["a/b/c", "../x", "/x", "a/", "a b/c"])
+def test_groq_refuses_a_model_id_with_more_than_an_owner_and_a_name(model_id: str) -> None:
+    assert _run("groq", fake.success_response("{}"), make_call(model_id=model_id)).billing == "not_sent"
+
+
+def test_groq_answer_usage_and_request_id_are_read() -> None:
+    result = _run("groq", _response(_groq_ok(), headers=(("x-request-id", "req_g1"),)))
+    assert result.outcome == "answered" and result.answer_text == ANSWER
+    assert result.usage == Usage(11, 22, 7) and result.request_id == "req_g1"
+    assert result.returned_model_id == "openai/gpt-oss-120b" and result.provider_model_version == "fp_1"
+
+
+def test_groq_refusal_and_content_filter_are_refusals() -> None:
+    refused = _run("groq", _response(_groq_ok(choices=[{"message": {"role": "assistant", "content": None, "refusal": "no"}, "finish_reason": "stop"}])))
+    assert refused.outcome == "refused" and refused.refusal_text == "no"
+    filtered = _run("groq", _response(_groq_ok(choices=[{"message": {"role": "assistant", "content": ""}, "finish_reason": "content_filter"}])))
+    assert filtered.outcome == "refused"
+
+
+@pytest.mark.parametrize("changes", [{"choices": []}, {"choices": None}, {"choices": [{"message": {"content": ""}}]}, {"usage": {"prompt_tokens": -1}}])
+def test_groq_malformed_bodies_are_malformed(changes: dict[str, Any]) -> None:
+    assert _run("groq", _response(_groq_ok(**changes))).error_class is ErrorClass.MALFORMED
+
+
+def test_groq_a_generated_answer_that_failed_validation_is_a_model_failure() -> None:
+    body = {"error": {"message": "Failed to generate JSON", "type": "invalid_request_error", "code": "json_validate_failed", "failed_generation": '{"emotions": 3}'}}
+    assert _run("groq", _response(body, 400)).error_class is ErrorClass.MALFORMED
+
+
+@pytest.mark.parametrize(
+    "error",
+    [
+        {"message": "response_format.json_schema: invalid schema", "type": "invalid_request_error", "code": "invalid_value"},
+        {"message": "json_schema is not supported", "type": "invalid_request_error", "param": "response_format"},
+        {"message": "Failed to generate JSON", "type": "invalid_request_error", "code": "json_validate_failed"},
+        {"message": "Failed to generate JSON", "type": "invalid_request_error", "code": "json_validate_failed", "failed_generation": ""},
+        {"message": "Failed to generate JSON", "type": "invalid_request_error", "code": "json_validate_failed", "failed_generation": "   "},
+        {"message": "Failed to generate JSON", "type": "invalid_request_error", "code": "json_validate_failed", "failed_generation": None},
+        {"message": "Failed to generate JSON", "type": "invalid_request_error", "code": "json_validate_failed", "failed_generation": {"x": 1}},
+    ],
+)
+def test_groq_a_rejected_request_schema_is_a_request_failure_not_a_model_failure(error: dict[str, Any]) -> None:
+    result = _run("groq", _response({"error": error}, 400))
+    assert result.error_class is ErrorClass.BAD_REQUEST and result.outcome == "error"
+
+
+_LIMIT = {"error": {"message": "Rate limit reached", "type": "tokens", "code": "rate_limit_exceeded"}}
+
+
+@pytest.mark.parametrize("wait", ["7", "420"])
+def test_a_groq_429_with_the_per_minute_token_allowance_used_up_is_a_rate_limit_whatever_the_wait(wait: str) -> None:
+    headers = (("retry-after", wait), ("x-ratelimit-remaining-tokens", "0"), ("x-ratelimit-remaining-requests", "880"))
+    result = _run("groq", _response(_LIMIT, 429, headers))
+    assert result.error_class is ErrorClass.RATE_LIMIT and result.retry_after_s == float(wait)
+
+
+@pytest.mark.parametrize(
+    "headers",
+    [
+        (("retry-after", "7"), ("x-ratelimit-remaining-tokens", "0"), ("x-ratelimit-remaining-requests", "0")),
+        (("retry-after", "3000"), ("x-ratelimit-remaining-tokens", "500"), ("x-ratelimit-remaining-requests", "0")),
+    ],
+)
+def test_a_groq_429_with_no_requests_left_for_the_day_is_an_exhausted_quota(headers: tuple[tuple[str, str], ...]) -> None:
+    assert _run("groq", _response(_LIMIT, 429, headers)).error_class is ErrorClass.QUOTA
+
+
+@pytest.mark.parametrize(
+    "headers",
+    [
+        (("retry-after", "7"), ("x-ratelimit-remaining-tokens", "120"), ("x-ratelimit-remaining-requests", "880")),
+        (("x-ratelimit-remaining-tokens", "0"), ("x-ratelimit-remaining-requests", "880")),
+        (("retry-after", "7"),),
+        (),
+    ],
+)
+def test_every_other_groq_429_is_unclassified_and_never_called_a_quota(headers: tuple[tuple[str, str], ...]) -> None:
+    assert _run("groq", _response(_LIMIT, 429, headers)).error_class is ErrorClass.UNCLASSIFIED_429
+
+
+def test_groq_usage_counts_reasoning_tokens_once() -> None:
+    usage = _run("groq", _response(_groq_ok())).usage
+    assert (usage.input_tokens, usage.output_tokens, usage.reasoning_tokens) == (11, 22, 7)  # 22 already holds the 7
+
+
+# ================================================================ no secret in any error text, all four
 
 
 @pytest.mark.parametrize("name", sorted(ADAPTERS))

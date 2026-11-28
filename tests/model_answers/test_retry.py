@@ -11,7 +11,7 @@ import pytest
 from hypothesis import given
 from hypothesis import strategies as st
 
-from annotation_autopsy.model_answers.providers.base import RETRYABLE, ErrorClass
+from annotation_autopsy.model_answers.providers.base import LIMIT_STOPS, RETRYABLE, ErrorClass
 from annotation_autopsy.model_answers.retry import (
     RetryPolicy,
     RunCounters,
@@ -42,8 +42,28 @@ def test_every_http_status_has_one_class(status: int, expected: ErrorClass) -> N
     assert classify_error(status=status).error_class is expected
 
 
-def test_a_quota_429_is_a_bad_request_and_not_a_rate_limit() -> None:
-    assert classify_error(status=429, quota_exhausted=True).error_class is ErrorClass.BAD_REQUEST
+def test_a_429_is_a_quota_an_unclassified_429_or_a_rate_limit_as_the_adapter_confirms() -> None:
+    assert classify_error(status=429, quota_exhausted=True).error_class is ErrorClass.QUOTA
+    assert classify_error(status=429, unclassified_429=True).error_class is ErrorClass.UNCLASSIFIED_429
+    assert classify_error(status=429).error_class is ErrorClass.RATE_LIMIT
+    assert classify_error(status=500, unclassified_429=True).error_class is ErrorClass.SERVER
+
+
+def test_a_wait_stated_in_the_body_is_used_when_no_header_is_sent() -> None:
+    assert classify_error(status=429, body_retry_after_s=12.0).retry_after_s == 12.0
+    assert classify_error(status=429, headers={"retry-after": "3"}, body_retry_after_s=12.0).retry_after_s == 3.0
+
+
+def test_a_rejected_model_output_is_malformed_not_a_bad_request() -> None:
+    assert classify_error(status=400, model_output_failed=True).error_class is ErrorClass.MALFORMED
+    assert classify_error(status=400).error_class is ErrorClass.BAD_REQUEST
+
+
+@pytest.mark.parametrize("error_class", [ErrorClass.QUOTA, ErrorClass.UNCLASSIFIED_429, ErrorClass.RATE_LIMIT_PAUSED])
+def test_a_limit_stop_stops_the_run_and_leaves_the_counters_unchanged(error_class: ErrorClass) -> None:
+    counters = RunCounters(retries_used=1, consecutive_errors=1)
+    decision = next_action(POLICY, counters, attempt=1, outcome="error", error_class=error_class)
+    assert decision.action == "stop_limit" and decision.counters == counters and decision.wait_s == 0.0
 
 
 @pytest.mark.parametrize("kind", ["timeout", "network", "oversize"])
@@ -67,9 +87,9 @@ def test_a_success_status_and_an_unknown_failure_kind_are_refused() -> None:
         classify_error(failure="auth")
 
 
-def test_the_classes_cover_the_nine_of_requirement_10() -> None:
+def test_the_classes_cover_the_twelve_of_requirement_10() -> None:
     assert {c.value for c in ErrorClass} == {
-        "auth", "bad_request", "rate_limit", "server", "timeout", "network", "refusal", "malformed", "oversize",
+        "auth", "bad_request", "rate_limit", "quota", "unclassified_429", "rate_limit_paused", "server", "timeout", "network", "refusal", "malformed", "oversize",
     }
     assert {c.value for c in RETRYABLE} == {"timeout", "network", "rate_limit", "server"}
 
@@ -178,11 +198,13 @@ def test_retry_after_is_honoured_up_to_the_cap() -> None:
     assert short.wait_s == 1.0  # the fixed backoff is the floor
 
 
-def test_retry_after_at_the_cap_is_allowed_and_above_it_stops_the_run() -> None:
+def test_retry_after_at_the_cap_is_allowed_and_above_it_pauses_without_an_early_retry() -> None:
     at_cap = next_action(POLICY, RunCounters(), attempt=1, outcome="error", error_class=ErrorClass.RATE_LIMIT, retry_after_s=30.0)
     assert at_cap.action == "retry" and at_cap.wait_s == 30.0
     above = next_action(POLICY, RunCounters(), attempt=1, outcome="error", error_class=ErrorClass.RATE_LIMIT, retry_after_s=30.01)
-    assert above.action == "stop_run" and "cap" in above.reason
+    assert above.action == "stop_limit" and "cap" in above.reason and above.wait_s == 0.0
+    assert POLICY.is_limit_stop(ErrorClass.RATE_LIMIT, 30.01) and not POLICY.is_limit_stop(ErrorClass.RATE_LIMIT, 30.0)
+    assert not POLICY.is_limit_stop(ErrorClass.SERVER, 99.0)
 
 
 def test_the_backoff_schedule_is_fixed_by_attempt_number() -> None:
@@ -224,6 +246,10 @@ def test_a_run_never_exceeds_its_limits_and_never_retries_an_answer(
     consecutive = 0
     for (outcome, error_class), retry_after in steps:
         decision = next_action(policy, counters, attempt=attempt, outcome=outcome, error_class=error_class, retry_after_s=retry_after)  # type: ignore[arg-type]
+        if decision.action == "stop_limit":
+            assert error_class in LIMIT_STOPS or (error_class is ErrorClass.RATE_LIMIT and retry_after is not None and retry_after > 30.0)
+            assert decision.counters == counters
+            break
         counters = decision.counters
         consecutive = 0 if outcome != "error" else consecutive + 1
         if outcome != "error":

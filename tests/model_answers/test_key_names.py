@@ -18,7 +18,7 @@ def _providers() -> ProvidersFile:
 
 def test_providers_file_holds_names_only() -> None:
     providers = _providers()
-    assert sorted(p.provider for p in providers.providers) == ["anthropic", "google", "openai"]
+    assert sorted(p.provider for p in providers.providers) == ["anthropic", "google", "groq", "openai"]
     data = json.loads(PROVIDERS_PATH.read_text(encoding="utf-8"))
     assert set(data) == {"providers"}
     assert all(set(entry) == {"provider", "key_env"} for entry in data["providers"])

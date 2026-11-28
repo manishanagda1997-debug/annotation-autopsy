@@ -18,7 +18,7 @@ Sha256Hex = Annotated[str, StringConstraints(pattern=r"^[0-9a-f]{64}$")]
 DateText = Annotated[str, StringConstraints(pattern=r"^\d{4}-\d{2}-\d{2}$")]
 
 LOCAL_PROVIDER = "ollama_local"
-ProviderName = Literal["anthropic", "google", "openai", "ollama_local"]
+ProviderName = Literal["anthropic", "google", "groq", "openai", "ollama_local"]
 TaskType = Literal["safety_rating", "pair_judgement", "emotion_labels", "survey_answers"]
 GateName = Literal["M2", "M3", "M3R", "M4", "M5", "M6", "M7"]
 
@@ -38,10 +38,13 @@ TEMPLATE_VERSIONS: dict[str, str] = {
     "survey_answers": "v3",
 }
 PLANNED_BUDGET_USD: float = 8.0
+# Providers whose plan relies on published per-minute limits (the Google unpaid tier and the Groq free plan). A plan
+# that sets their Settings without a pacing entry is refused (Requirement 10, criterion 14).
+PACED_PROVIDERS: tuple[str, ...] = ("google", "groq")
 CONTINGENCY_RESERVE_USD: float = 2.0
 
 _ENV_NAME = re.compile(r"^[A-Z][A-Z0-9_]{2,63}$")
-_KEY_VALUE_PREFIXES: tuple[str, ...] = ("sk-", "AIza", "sk_")
+_KEY_VALUE_PREFIXES: tuple[str, ...] = ("sk-", "AIza", "sk_", "gsk_")
 
 
 class _Doc(BaseModel):
@@ -62,6 +65,18 @@ class Settings(_Doc):
     num_ctx: Annotated[int, Field(gt=0)] | None = None
 
 
+class Pacing(_Doc):
+    """Request pacing for one provider, sized to its published per-minute limits (Requirement 10, criterion 14).
+
+    Before each request the run waits until the requests and the tokens of the last 60 seconds, plus the
+    estimate of the next request, stay within these limits. The estimate of a sent request is replaced by the
+    usage the provider reports, once it is known.
+    """
+
+    requests_per_minute: Annotated[int, Field(gt=0)]
+    tokens_per_minute: Annotated[int, Field(gt=0)]
+
+
 class Plan(_Doc):
     """The plan: seed, cost limits, retry limits and the Settings per provider and Task_Type."""
 
@@ -76,6 +91,8 @@ class Plan(_Doc):
     backoff_seconds: Annotated[list[Annotated[float, Field(ge=0)]], Field(min_length=1)]
     retry_after_cap_seconds: Annotated[float, Field(ge=0)]
     settings: dict[ProviderName, dict[TaskType, Settings]]
+    # Required for every provider of ``PACED_PROVIDERS`` that has Settings (Requirement 10, criterion 14).
+    pacing: dict[ProviderName, Pacing] = {}
 
     @model_validator(mode="after")
     def _budget_rules(self) -> Plan:
@@ -85,6 +102,9 @@ class Plan(_Doc):
             raise ValueError("contingency reserve must be 25 percent of the planned budget")
         if self.hard_cap_usd > HARD_CAP_USD:
             raise ValueError(f"hard cap must not exceed {HARD_CAP_USD} US dollars")
+        unpaced = sorted(p for p in self.settings if p in PACED_PROVIDERS and p not in self.pacing)
+        if unpaced:
+            raise ValueError(f"the plan sets {', '.join(unpaced)} without a pacing entry; their published per-minute limits need one")
         return self
 
 

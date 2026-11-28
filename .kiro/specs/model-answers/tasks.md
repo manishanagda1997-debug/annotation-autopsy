@@ -391,6 +391,25 @@ No live request, no network use, no key access and no commit happens in any task
     - Done: owner commits or approves the commit.
     - _Requirements: 7.4, 11.5_
 
+- [ ] 13. Free providers: Gemini on the unpaid tier and Groq
+  - Depends on: 8.3, 10.2
+  - Gates: M2, M3, M3R, M6, M7
+  - Approval: APPROVAL REQUIRED at 13.2 and at each later gate
+  - [ ] 13.1 Unpaid tier, Groq adapter, quota stops and pacing
+    - Depends on: 8.3
+    - Gates: none
+    - Approval: none
+    - Allow the Google unpaid tier for DICES-350 and PrivacyAlign only (R3.2); split the terms item into `model_training_use` and `product_improvement_use` and rename the dataset-use item to `terms_exclude_data_use` (R3.1, R3.8); add the `groq` provider (OpenAI-compatible Chat Completions, strict JSON schema, pinned `reasoning_effort`, reasoning text kept out of the response); add the limit-stop classes `quota`, `unclassified_429` and `rate_limit_paused`, the limit stop and the resume of limit-stopped Cases (R10.5, R10.6, R10.15); add token-aware pacing from the plan, required for Google and Groq (R10.14); count limit-stopped Cases apart in the comparison and give the matched Cases of two runs (R12.1, R12.5); fill the draft records of `provider_terms.json`, `dataset_use.json` and `providers.json`.
+    - Tested by: `test_provider_terms.py`, `test_adapters_shape.py`, `test_retry.py`, `test_run_script.py`, `test_pacing.py`, `test_outbound_payload.py`, `test_compare_script.py`, `test_registry.py`, `test_key_names.py`, `test_local_provider.py`, `test_boundaries.py`.
+    - Done: the full suite passes apart from the tests that read the recorded gate M2, which pass once 13.2 is done.
+    - _Requirements: 3.1, 3.2, 3.8, 10.5, 10.6, 10.14, 10.15, 12.1, 12.5_
+  - [ ] 13.2 Owner records the Groq Data Controls setting and re-approves gate M2
+    - Depends on: 13.1
+    - Gates: M2 (this task clears it again)
+    - Approval: APPROVAL REQUIRED: owner reads the changed `provider_terms.json` and `dataset_use.json`, replaces the Data Controls placeholder with the setting seen in the Groq console and its date, and records `approvals/M2.json` with the new hashes
+    - Done: the tests that read the recorded gate M2 pass.
+    - _Requirements: 3.1, 3.2, 3.8, 11.2_
+
 ## Dependency waves
 
 | Wave | Tasks |
@@ -410,3 +429,4 @@ No live request, no network use, no key access and no commit happens in any task
 | 12 | 11.1 |
 | 13 | 11.2, 11.3, 11.4 (in order, each after owner review) |
 | 14 | 12.1, 12.2, 12.3 |
+| 15 | 13.1, then 13.2 |

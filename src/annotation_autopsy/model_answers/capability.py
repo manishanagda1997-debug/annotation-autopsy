@@ -34,6 +34,7 @@ from annotation_autopsy.model_answers.budget import Ledger
 from annotation_autopsy.model_answers.case_inputs import CaseInput, CaseInputs
 from annotation_autopsy.model_answers.config import RUN_TYPE_CAPABILITY, Allowlist, TaskType
 from annotation_autopsy.model_answers.gates import CAPABILITY_ITEMS_PATH
+from annotation_autopsy.model_answers.pacing import Pacer
 from annotation_autopsy.model_answers.providers.base import Provider, Transport
 from annotation_autopsy.model_answers.records import CAPABILITY_RUNS_DIR, read_records, records_path
 from annotation_autopsy.model_answers.retry import RunCounters
@@ -370,12 +371,18 @@ def run_capability(
 ) -> CapabilityOutcome:
     """Run the items Task_Type by Task_Type, one request at a time. The first stop ends the run.
 
-    The retry counters of the run are carried from one Task_Type to the next, so the limits are limits of the run.
+    The retry counters and the pacing window of the run are carried from one Task_Type to the next, so the limits are
+    limits of the run.
     """
     total = RunTally()
     counters = RunCounters()
+    limits = plan.setups[0].plan.pacing.get(plan.setups[0].provider)  # type: ignore[call-overload]
+    pacer = Pacer(limits, clock, sleep) if limits is not None else None
     for setup in plan.setups:
-        engine = Engine(setup, provider, transport, api_key, ledger, plan.inputs[setup.task_type], counters=counters, clock=clock, sleep=sleep, now=now)
+        engine = Engine(
+            setup, provider, transport, api_key, ledger, plan.inputs[setup.task_type],
+            counters=counters, clock=clock, sleep=sleep, now=now, pacer=pacer,
+        )
         part = engine.run()
         counters = engine.counters
         _add(total, part)

@@ -11,8 +11,13 @@ This module never fills a decision, never reads the web and makes no network cal
 A combination may receive dataset text only when ``refusal_reasons`` returns an empty list. Each of these
 alone gives a refusal: a missing or unreadable file, a file whose hash differs from ``approvals/M2.json``
 (the fingerprint), a missing provider record, a missing combination record, an empty or ``refused``
-decision, incomplete evidence, terms that are not approved or do not exclude training, and a Google
-record that does not state the paid tier (R3.2).
+decision, incomplete evidence, terms that are not approved or that allow model training or product improvement,
+and a Google record that states neither the paid nor the unpaid tier (R3.2).
+
+The one exception is Google on the unpaid tier (R3.2). Its terms allow Google to use submitted content and responses to
+improve and develop its products, and human review. It is accepted only for DICES-350 and PrivacyAlign, whose licences
+permit reuse of the text by anyone, and only when the dataset-use record states that the terms do not exclude this use
+and gives the licence as the legal basis. The unpaid tier is refused for every other dataset, whatever its record says.
 """
 
 from __future__ import annotations
@@ -30,12 +35,20 @@ from annotation_autopsy.model_answers.allowlist import REPO_ROOT
 from annotation_autopsy.model_answers.config import LOCAL_PROVIDER, Approval, ProviderName
 
 DATASET_IDS: Final[tuple[str, ...]] = ("dices350", "goemotions", "measuring_hate_speech", "privacyalign")
-PROVIDERS: Final[tuple[str, ...]] = ("anthropic", "google", "openai")
+PROVIDERS: Final[tuple[str, ...]] = ("anthropic", "google", "groq", "openai")
 COMBINATIONS: Final[tuple[tuple[str, str], ...]] = tuple((d, p) for d in DATASET_IDS for p in PROVIDERS)
 # The four local-only combinations (R3.9). They are separate from the twelve external ones.
 LOCAL_COMBINATIONS: Final[tuple[tuple[str, str], ...]] = tuple((d, LOCAL_PROVIDER) for d in DATASET_IDS)
 LOCAL_NOTE_DATASETS: Final[tuple[str, ...]] = ("goemotions", "measuring_hate_speech")
 LOCAL_BASIS_TEXT: Final[str] = "52(1)(a)(i)"
+# R3.2: the only provider with a choice of tier, the tier values, and the datasets the unpaid tier may receive.
+TIERED_PROVIDER: Final[str] = "google"
+PAID_TIER: Final[str] = "paid"
+UNPAID_TIER: Final[str] = "unpaid"
+UNPAID_TIER_DATASETS: Final[tuple[str, ...]] = ("dices350", "privacyalign")
+DATA_USE_VALUES: Final[tuple[str, ...]] = ("yes", "no", "not_specified")
+# A placeholder for evidence only the owner can supply (for example a console setting). It blocks approval.
+PENDING_MARK: Final[str] = "_PENDING"
 
 MODEL_ANSWERS_DIR: Final[str] = "data/model_answers"
 TERMS_PATH: Final[str] = f"{MODEL_ANSWERS_DIR}/provider_terms.json"
@@ -45,8 +58,9 @@ FILE_VERSION: Final[str] = "1"
 
 TERMS_ITEMS: Final[tuple[str, ...]] = (
     "access_tier",
-    "paid_tier_terms",
-    "training_on_submitted_data",
+    "tier_terms",
+    "model_training_use",
+    "product_improvement_use",
     "retention",
     "abuse_monitoring",
     "human_review",
@@ -55,7 +69,7 @@ TERMS_ITEMS: Final[tuple[str, ...]] = (
 USE_FINDINGS: Final[tuple[str, ...]] = (
     "licence_applies",
     "text_publicly_released",
-    "paid_tier_excludes_training",
+    "terms_exclude_data_use",
     "provider_terms_reviewed",
 )
 LOCAL_FINDINGS: Final[tuple[str, ...]] = (
@@ -115,14 +129,19 @@ class RightsIssues(_Doc):
 
 
 class ProviderTermsRecord(_Doc):
-    """R3.1: the paid-tier terms of one provider. ``decision`` is the owner's approval of these terms."""
+    """R3.1: the terms of the tier used with one provider. ``decision`` is the owner's approval of these terms.
+
+    ``model_training_use`` and ``product_improvement_use`` are kept apart: a right to improve and develop products is
+    broader than a statement about model training. Each is ``yes``, ``no`` or ``not_specified``.
+    """
 
     provider: ProviderName
     decision: Decision = ""
     decided_on: str = ""
     access_tier: Finding = Finding()
-    paid_tier_terms: Finding = Finding()
-    training_on_submitted_data: Finding = Finding()
+    tier_terms: Finding = Finding()
+    model_training_use: Finding = Finding()
+    product_improvement_use: Finding = Finding()
     retention: Finding = Finding()
     abuse_monitoring: Finding = Finding()
     human_review: Finding = Finding()
@@ -165,7 +184,7 @@ class DatasetUseRecord(_Doc):
     provider: ProviderName
     licence_applies: Finding = Finding()
     text_publicly_released: Finding = Finding()
-    paid_tier_excludes_training: Finding = Finding()
+    terms_exclude_data_use: Finding = Finding()
     provider_terms_reviewed: Finding = Finding()
     unresolved_rights: RightsIssues = RightsIssues()
     legal_basis: Finding = Finding()
@@ -198,7 +217,7 @@ def empty_provider_terms() -> ProviderTermsFile:
 
 
 def empty_dataset_use() -> DatasetUseFile:
-    """The committed template: one record per combination (twelve), every decision empty."""
+    """The committed template: one record per combination (sixteen), every decision empty."""
     records = [DatasetUseRecord(dataset_id=d, provider=p) for d, p in COMBINATIONS]  # type: ignore[arg-type]
     return DatasetUseFile(version=FILE_VERSION, records=records)
 
@@ -262,6 +281,12 @@ def approval_reasons(root: Path = REPO_ROOT) -> list[str]:
     return reasons
 
 
+def tier_of(terms: ProviderTermsFile, provider: str) -> str:
+    """The tier the provider record states, in lower case; empty when there is no single record."""
+    records = [r for r in terms.providers if r.provider == provider]
+    return records[0].access_tier.value.strip().lower() if len(records) == 1 else ""
+
+
 def terms_reasons(terms: ProviderTermsFile, provider: str) -> list[str]:
     """Reasons the terms of ``provider`` are not approved (R3.1, R3.2, R3.8 item 3)."""
     records = [r for r in terms.providers if r.provider == provider]
@@ -275,16 +300,42 @@ def terms_reasons(terms: ProviderTermsFile, provider: str) -> list[str]:
             reasons.append(f"provider terms for {provider}: item {name} is not complete")
         elif not item.source.startswith("https://"):
             reasons.append(f"provider terms for {provider}: the source of {name} is not an https URL")
-    if record.training_on_submitted_data.value.strip().lower() != "no":
-        reasons.append(f"provider terms for {provider}: use of submitted data for training is not stated as no")
-    if provider == "google" and record.access_tier.value.strip().lower() != "paid":
-        reasons.append("provider terms for google: the paid tier is not stated (R3.2)")
+        if PENDING_MARK in item.evidence:
+            reasons.append(f"provider terms for {provider}: item {name} still waits for the owner's own evidence")
+    training = record.model_training_use.value.strip().lower()
+    improvement = record.product_improvement_use.value.strip().lower()
+    for name, value in (("model_training_use", training), ("product_improvement_use", improvement)):
+        if value and value not in DATA_USE_VALUES:
+            reasons.append(f"provider terms for {provider}: {name} must be yes, no or not_specified")
+    tier = record.access_tier.value.strip().lower()
+    if provider == TIERED_PROVIDER and tier not in (PAID_TIER, UNPAID_TIER):
+        reasons.append("provider terms for google: neither the paid nor the unpaid tier is stated (R3.2)")
+    if not (provider == TIERED_PROVIDER and tier == UNPAID_TIER):
+        if training != "no":
+            reasons.append(f"provider terms for {provider}: use of submitted data for model training is not stated as no")
+        if improvement == "yes":
+            reasons.append(f"provider terms for {provider}: the terms allow product-improvement use, accepted only for Google on the unpaid tier (R3.2)")
     if record.decision != "approved" or not record.decided_on:
         reasons.append(f"provider terms for {provider}: the decision is not approved")
     return reasons
 
 
-def _record_reasons(record: DatasetUseRecord) -> list[str]:
+def _unpaid_reasons(record: DatasetUseRecord) -> list[str]:
+    """R3.2: Google on the unpaid tier, for one of the two datasets only, with the licence as the stated basis."""
+    if record.dataset_id not in UNPAID_TIER_DATASETS:
+        return [f"the Google unpaid tier is allowed only for {' and '.join(UNPAID_TIER_DATASETS)}, never for {record.dataset_id} (R3.2)"]
+    reasons: list[str] = []
+    if record.terms_exclude_data_use.value.strip().lower() != "no":
+        reasons.append("item terms_exclude_data_use must be no for the Google unpaid tier, whose terms allow product-improvement use")
+    if not record.legal_basis.complete():
+        reasons.append("the Google unpaid tier needs the dataset licence as a complete legal basis (R3.2)")
+    return reasons
+
+
+def _record_reasons(record: DatasetUseRecord, tier: str = "") -> list[str]:
+    unpaid = record.provider == TIERED_PROVIDER and tier == UNPAID_TIER
+    if unpaid and record.dataset_id not in UNPAID_TIER_DATASETS:
+        return _unpaid_reasons(record)
     reasons: list[str] = []
     if record.decision == "refused":
         return ["the owner refused this combination"]
@@ -294,8 +345,12 @@ def _record_reasons(record: DatasetUseRecord) -> list[str]:
         item: Finding = getattr(record, name)
         if not item.complete():
             reasons.append(f"item {name} is not complete")
+        elif name == "terms_exclude_data_use" and unpaid:
+            continue
         elif item.value.strip().lower() != "yes":
             reasons.append(f"item {name} is not yes")
+    if unpaid:
+        reasons += _unpaid_reasons(record)
     rights = record.unresolved_rights
     if rights.material not in ("yes", "no") or not (rights.evidence.strip() and rights.source.strip() and rights.checked_on):
         reasons.append("item unresolved_rights is not complete")
@@ -306,12 +361,12 @@ def _record_reasons(record: DatasetUseRecord) -> list[str]:
     return reasons
 
 
-def dataset_use_reasons(use: DatasetUseFile, dataset_id: str, provider: str) -> list[str]:
-    """Reasons the combination has no valid ``approved`` record (R3.8)."""
+def dataset_use_reasons(use: DatasetUseFile, dataset_id: str, provider: str, tier: str = "") -> list[str]:
+    """Reasons the combination has no valid ``approved`` record (R3.8). ``tier`` is the tier of the provider record."""
     records = [r for r in use.records if r.dataset_id == dataset_id and r.provider == provider]
     if len(records) != 1:
         return [f"dataset_use.json has {len(records)} records for {dataset_id} + {provider}, one is needed"]
-    return _record_reasons(records[0])
+    return _record_reasons(records[0], tier)
 
 
 def _statement_reason(name: str, item: Finding, *, need_yes: bool = True) -> list[str]:
@@ -389,20 +444,22 @@ def local_refusal_reasons(dataset_id: str, root: Path = REPO_ROOT) -> list[str]:
 def refusal_reasons(dataset_id: str, provider: str, root: Path = REPO_ROOT) -> list[str]:
     """Every reason dataset text of ``dataset_id`` may not go to ``provider``. Empty means approved."""
     if (dataset_id, provider) not in COMBINATIONS:
-        return [f"{dataset_id} + {provider} is not one of the twelve combinations"]
+        return [f"{dataset_id} + {provider} is not one of the sixteen combinations"]
     reasons = approval_reasons(root)
+    tier = ""
     try:
         terms = load_terms(root / TERMS_PATH)
     except (ValueError, OSError) as exc:
         reasons.append(f"provider_terms.json cannot be read ({_problem_text(exc)})")
     else:
         reasons += terms_reasons(terms, provider)
+        tier = tier_of(terms, provider)
     try:
         use = load_dataset_use(root / DATASET_USE_PATH)
     except (ValueError, OSError) as exc:
         reasons.append(f"dataset_use.json cannot be read ({_problem_text(exc)})")
     else:
-        reasons += dataset_use_reasons(use, dataset_id, provider)
+        reasons += dataset_use_reasons(use, dataset_id, provider, tier)
     return reasons
 
 

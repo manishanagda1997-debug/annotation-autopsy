@@ -19,6 +19,7 @@
         "schema_invalid_answer": 0,
         "refusal": 0,
         "no_answer_received": 0,
+        "stopped_by_provider_limit": 0,
         "no_recorded_attempt": 0
       },
       "status_counts": {

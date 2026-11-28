@@ -149,8 +149,15 @@ def _headers(response: HttpResponse) -> dict[str, str]:
 
 def _http_error(provider: Provider, response: HttpResponse, secrets: Iterable[str]) -> ProviderError:
     parsed = _decode_json(response.body)
-    hints = provider.error_hints(parsed if isinstance(parsed, Mapping) else None)
-    verdict = classify_error(status=response.status, quota_exhausted=hints.quota_exhausted, headers=_headers(response))
+    hints = provider.error_hints(parsed if isinstance(parsed, Mapping) else None, response.headers)
+    verdict = classify_error(
+        status=response.status,
+        quota_exhausted=hints.quota_exhausted,
+        headers=_headers(response),
+        body_retry_after_s=hints.retry_after_s,
+        model_output_failed=hints.model_output_failed,
+        unclassified_429=hints.unclassified_429,
+    )
     message = f"HTTP {response.status}" + (f": {hints.message}" if hints.message else "")
     return ProviderError(
         verdict.error_class,

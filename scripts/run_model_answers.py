@@ -46,7 +46,9 @@ Command line
 Exit codes: 0 ok; 2 invalid arguments, document or table; 3 refused by a gate, a combination, the licence or a
 missing key variable; 4 an approved artefact changed after its approval; 5 stopped by a budget refusal (or a dry
 run above the Planned_Budget); 6 stopped by a retry limit, a provider error that stops the provider, or a corrupt
-ledger or records file.
+ledger or records file; 7 stopped by a limit stop (R10.15: an exhausted quota, an unclassified 429, or a rate-limit
+wait above the cap). After a limit stop the same command, run again after the provider's reset, continues from the open
+Case: Cases with a model answer are kept, and only a Case whose every attempt is a limit stop is sent again.
 """
 
 from __future__ import annotations
@@ -115,7 +117,10 @@ EXIT_REFUSED = 3
 EXIT_CHANGED = 4
 EXIT_BUDGET = 5
 EXIT_STOPPED = 6
-STOP_CODES: dict[str, int] = {"budget": EXIT_BUDGET, "retry_limit": EXIT_STOPPED, "provider_stopped": EXIT_STOPPED, "ledger": EXIT_STOPPED}
+EXIT_LIMIT_STOP = 7
+STOP_CODES: dict[str, int] = {
+    "budget": EXIT_BUDGET, "retry_limit": EXIT_STOPPED, "provider_stopped": EXIT_STOPPED, "ledger": EXIT_STOPPED, "limit_stop": EXIT_LIMIT_STOP,
+}
 
 LicenceCheck = Callable[[str, Path], object]
 
@@ -293,6 +298,7 @@ def _print_result(tally: RunTally, secrets: Sequence[str], files: RunFiles, root
     lines = [
         f"first attempts: {tally.first_attempts}; new attempts: {tally.repeat_attempts}; retries: {tally.retries}",
         f"reused without a request: {tally.reused}; skipped (already attempted): {tally.skipped_existing}; without a Case_Input: {tally.without_input}",
+        f"resumed after a limit stop: {tally.resumed_after_limit_stop}",
         f"excluded as too long for num_ctx (not sent, not cut): {tally.excluded}",
         "statuses: " + ", ".join(f"{k}={v}" for k, v in sorted(tally.statuses.items())),
         f"stopped: {tally.stop_reason} ({tally.stop_message})" if tally.stop_reason else "stopped: no",

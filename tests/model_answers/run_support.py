@@ -90,6 +90,7 @@ def plan_document(**changes: Any) -> dict[str, Any]:
         "plan_version": "p-test", "seed": 1, "max_cases_per_task_type": 100, "hard_cap_usd": 10.0, "planned_budget_usd": 8.0,
         "contingency_reserve_usd": 2.0, "max_retries_per_run": 5, "max_consecutive_errors": 3, "backoff_seconds": [1.0, 2.0],
         "retry_after_cap_seconds": 30.0, "settings": settings,
+        "pacing": {"google": {"requests_per_minute": 1000, "tokens_per_minute": 10_000_000}},
     }
     return {**document, **changes}
 
@@ -109,7 +110,8 @@ def _finding(value: str = "yes") -> dict[str, str]:
 def _terms(provider: str) -> dict[str, Any]:
     return {
         "provider": provider, "decision": "approved", "decided_on": DAY, "access_tier": _finding("paid"),
-        "paid_tier_terms": _finding("paid terms"), "training_on_submitted_data": _finding("no"), "retention": _finding("30 days"),
+        "tier_terms": _finding("terms of the tier"), "model_training_use": _finding("no"), "product_improvement_use": _finding("no"),
+        "retention": _finding("30 days"),
         "abuse_monitoring": _finding("yes"), "human_review": _finding("limited"), "deletion": _finding("on request"),
     }
 
@@ -117,7 +119,7 @@ def _terms(provider: str) -> dict[str, Any]:
 def _use(dataset_id: str, provider: str, decision: str = "approved") -> dict[str, Any]:
     return {
         "dataset_id": dataset_id, "provider": provider, "licence_applies": _finding(), "text_publicly_released": _finding(),
-        "paid_tier_excludes_training": _finding(), "provider_terms_reviewed": _finding(),
+        "terms_exclude_data_use": _finding(), "provider_terms_reviewed": _finding(),
         "unresolved_rights": {"issues": [], "material": "no", "evidence": "none found", "source": URL, "checked_on": DAY},
         "legal_basis": {"value": "", "evidence": "", "source": "", "checked_on": ""}, "decision": decision, "decided_on": DAY,
     }

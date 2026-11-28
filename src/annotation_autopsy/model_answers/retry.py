@@ -8,6 +8,8 @@ Rules that never bend:
 * A response that was received and read as a model answer (valid, invalid or refused) is never retried.
 * Only ``timeout``, ``network``, ``rate_limit`` and ``server`` are retried, and only inside the limits.
 * ``auth`` and ``bad_request`` stop the provider.
+* A limit stop (``quota``, ``unclassified_429``, or a confirmed rate limit whose wait is above the cap of the plan)
+  stops the run at once and is never retried early. The Case stays open, so a later resume continues from it.
 * A retry is a new attempt. This module does not touch the ledger: the earlier attempt stays reserved.
 """
 
@@ -19,9 +21,9 @@ from dataclasses import dataclass, replace
 from typing import Final, Literal
 
 from annotation_autopsy.model_answers.config import Plan, Settings
-from annotation_autopsy.model_answers.providers.base import RETRYABLE, STOPS_PROVIDER, ErrorClass
+from annotation_autopsy.model_answers.providers.base import LIMIT_STOPS, RETRYABLE, STOPS_PROVIDER, ErrorClass
 
-Action = Literal["next_case", "retry", "stop_provider", "stop_run"]
+Action = Literal["next_case", "retry", "stop_provider", "stop_run", "stop_limit"]
 Outcome = Literal["ok", "invalid", "refused", "error"]
 
 AUTH_STATUSES: Final[frozenset[int]] = frozenset({401, 403})
@@ -56,16 +58,23 @@ def classify_error(
     quota_exhausted: bool = False,
     headers: Mapping[str, str] | None = None,
     local: bool = False,
+    body_retry_after_s: float | None = None,
+    model_output_failed: bool = False,
+    unclassified_429: bool = False,
 ) -> Classification:
     """Closed classification of a failed attempt (design "Retry policy").
 
     ``local`` is a failure before the request left the machine. ``failure`` is a transport failure kind
     (``timeout``, ``network`` or ``oversize``). Otherwise ``status`` is the HTTP status of a response that is
-    not a success. A 429 that reports an exhausted quota is ``bad_request``, because waiting does not help
-    and a retry would only add cost risk.
+    not a success. A 429 is ``quota`` when the adapter confirms an exhausted quota, ``unclassified_429`` when documented
+    fields cannot classify it, and ``rate_limit`` otherwise. The first two stop the run and leave the Case open. A rejection
+    of the model's own output (``model_output_failed``) is ``malformed``. ``body_retry_after_s`` is a wait stated in
+    the error body, used when no ``Retry-After`` header is sent.
     """
     lowered = {k.lower(): v for k, v in (headers or {}).items()}
     retry_after = parse_retry_after(lowered.get("retry-after"))
+    if retry_after is None:
+        retry_after = body_retry_after_s
     no_retry = lowered.get("x-should-retry", "").strip().lower() == "false"
     if local:
         return Classification(ErrorClass.BAD_REQUEST)
@@ -80,8 +89,15 @@ def classify_error(
     if status in AUTH_STATUSES:
         return Classification(ErrorClass.AUTH, retry_after, no_retry)
     if status == RATE_LIMIT_STATUS:
-        kind = ErrorClass.BAD_REQUEST if quota_exhausted else ErrorClass.RATE_LIMIT
+        if quota_exhausted:
+            kind = ErrorClass.QUOTA
+        elif unclassified_429:
+            kind = ErrorClass.UNCLASSIFIED_429
+        else:
+            kind = ErrorClass.RATE_LIMIT
         return Classification(kind, retry_after, no_retry)
+    if model_output_failed:
+        return Classification(ErrorClass.MALFORMED, retry_after, no_retry)
     if status >= 500:
         return Classification(ErrorClass.SERVER, retry_after, no_retry)
     return Classification(ErrorClass.BAD_REQUEST, retry_after, no_retry)
@@ -114,6 +130,15 @@ class RetryPolicy:
             backoff_seconds=tuple(plan.backoff_seconds),
             retry_after_cap_seconds=plan.retry_after_cap_seconds,
         )
+
+    def is_limit_stop(self, error_class: ErrorClass | None, retry_after_s: float | None) -> bool:
+        """True for a limit stop: a class of ``LIMIT_STOPS``, or a confirmed rate limit whose stated wait is above the cap.
+
+        A wait above the cap is never cut short: the run pauses and the Case is resumed after the reset.
+        """
+        if error_class in LIMIT_STOPS:
+            return True
+        return error_class is ErrorClass.RATE_LIMIT and retry_after_s is not None and retry_after_s > self.retry_after_cap_seconds
 
     def backoff_for(self, attempt: int) -> float:
         """The fixed wait before the attempt that follows attempt number ``attempt`` (the last step repeats)."""
@@ -161,6 +186,9 @@ def next_action(
         return _decision("next_case", f"a model answer was received ({outcome}); it is never retried", replace(counters, consecutive_errors=0))
     if error_class is None:
         raise ValueError("an error outcome needs an error class")
+    if policy.is_limit_stop(error_class, retry_after_s):
+        kind = error_class.value if error_class in LIMIT_STOPS else "rate_limit_paused: the stated wait is above the cap of the plan"
+        return _decision("stop_limit", f"limit stop ({kind}); the run stops and the Case stays open for a resume", counters)
     after = replace(counters, consecutive_errors=counters.consecutive_errors + 1)
     if error_class in STOPS_PROVIDER:
         return _decision("stop_provider", f"{error_class.value} stops the provider", after)

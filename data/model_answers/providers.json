@@ -9,6 +9,10 @@
       "provider": "google"
     },
     {
+      "key_env": "GROQ_API_KEY",
+      "provider": "groq"
+    },
+    {
       "key_env": "OPENAI_API_KEY",
       "provider": "openai"
     }

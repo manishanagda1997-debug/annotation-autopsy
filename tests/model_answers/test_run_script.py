@@ -143,7 +143,7 @@ def test_the_default_licence_check_is_used_when_none_is_injected(tmp_path: Path,
     assert "licence" in capsys.readouterr().err
 
 
-def test_google_must_state_the_paid_tier(root: Path, capsys: pytest.CaptureFixture[str]) -> None:
+def test_google_must_state_the_paid_or_the_unpaid_tier(root: Path, capsys: pytest.CaptureFixture[str]) -> None:
     path = root / "data/model_answers/provider_terms.json"
     document = json.loads(path.read_text(encoding="utf-8"))
     next(r for r in document["providers"] if r["provider"] == "google")["access_tier"]["value"] = "free"
@@ -152,7 +152,7 @@ def test_google_must_state_the_paid_tier(root: Path, capsys: pytest.CaptureFixtu
     reg = ProviderRegistry({"google": FakeProvider()})
     args = ["--provider", "google", "--dataset-id", DATASET, "--model-id", rs.MODEL, "--root", str(root)]
     code = run_model_answers.main(args, registry=reg, transport=None, environ={}, licence_check=rs.licence_ok)
-    assert code == run_model_answers.EXIT_REFUSED and "paid tier" in capsys.readouterr().err
+    assert code == run_model_answers.EXIT_REFUSED and "neither the paid nor the unpaid tier" in capsys.readouterr().err
 
 
 @pytest.mark.parametrize("gate", gates.LIVE_GATES)
@@ -374,9 +374,44 @@ def test_the_retry_limit_of_the_run_stops_the_run(root: Path) -> None:
     assert len(transport.requests) == 3  # k1 a1, k1 a2 (the one retry), k2 a1 fails and needs a retry that the run limit forbids
 
 
-def test_a_retry_after_above_the_cap_stops_the_run(root: Path) -> None:
+def test_a_retry_after_above_the_cap_pauses_the_run_and_is_never_retried_early(root: Path) -> None:
     transport = rs.fake_transport(http_error(429, retry_after="3600"), http_error(429))
-    assert live(root, transport) == run_model_answers.EXIT_STOPPED and len(transport.requests) == 1
+    assert live(root, transport) == run_model_answers.EXIT_LIMIT_STOP and len(transport.requests) == 1
+    stop = records(root)[-1]
+    assert stop["error_class"] == "rate_limit_paused" and stop["http_status"] == 429 and "above the cap" in stop["error_message_safe"]
+    assert stop["error_message_safe"].startswith("cause rate_limit; stop reason retry_after_exceeds_cap")
+
+
+def test_a_quota_stop_leaves_the_case_open_and_the_same_command_resumes_from_it(root: Path) -> None:
+    first = rs.fake_transport(success_response(rs.EMOTION_ANSWER), http_error(429, quota=True), success_response(rs.EMOTION_ANSWER))
+    assert live(root, first) == run_model_answers.EXIT_LIMIT_STOP
+    assert len(first.requests) == 2  # the run stops at the quota error; nothing more is sent
+    stop = records(root)[-1]
+    assert (stop["case_key"], stop["attempt"], stop["status"], stop["error_class"]) == ("k2", 1, "error", "quota")
+    assert stop["provider"] == "openai" and stop["requested_at_utc"] and stop["http_status"] == 429
+    again = rs.fake_transport(success_response(rs.EMOTION_ANSWER))
+    assert live(root, again) == 0
+    assert len(again.requests) == 1  # only the open Case; k1 keeps its answer
+    found = [(r["case_key"], r["attempt"], r["status"], r["retry_reason"]) for r in records(root)]
+    assert found == [("k1", 1, "ok", None), ("k2", 1, "error", None), ("k2", 2, "ok", "after_limit_stop")]
+    nothing = rs.fake_transport()
+    assert live(root, nothing) == 0 and nothing.requests == []
+
+
+def test_a_limit_stopped_case_with_a_reservation_but_no_record_is_not_resent(root: Path) -> None:
+    assert live(root, rs.fake_transport(success_response(rs.EMOTION_ANSWER), http_error(429, quota=True))) == run_model_answers.EXIT_LIMIT_STOP
+    Ledger(root / gates.LEDGER_PATH).reserve("contingency", AttemptKey(RUN_ID, "k2", 2), "openai", 0.01)  # an interrupted resume
+    again = rs.fake_transport(success_response(rs.EMOTION_ANSWER))
+    assert live(root, again) == 0 and again.requests == []
+
+
+def test_a_case_with_a_real_failure_is_not_resent_like_a_quota_stop(root: Path) -> None:
+    plan = rs.plan_document(max_consecutive_errors=10)
+    rs.write_json(root / gates.PLAN_PATH, plan)
+    rs.approve_all(root, DATASET, TASK)
+    assert live(root, rs.fake_transport(http_error(500), http_error(500), success_response(rs.EMOTION_ANSWER))) == 0
+    again = rs.fake_transport(success_response(rs.EMOTION_ANSWER))
+    assert live(root, again) == 0 and again.requests == []
 
 
 def test_no_retry_follows_a_received_model_response(root: Path) -> None:
@@ -579,3 +614,39 @@ def test_the_loader_model_tables_are_never_touched(root: Path) -> None:
     assert live(root, rs.fake_transport(*rs.answer_responses(2))) == 0
     assert rs.sha256(sentinel) == digest
     assert not (root / "data/processed/goemotions/model_explanation.csv").exists()
+
+
+def test_a_provider_with_a_pacing_entry_waits_for_its_per_minute_limit(root: Path) -> None:
+    plan = rs.plan_document()
+    plan["pacing"]["openai"] = {"requests_per_minute": 1, "tokens_per_minute": 1_000_000}
+    rs.write_json(root / gates.PLAN_PATH, plan)
+    rs.approve_all(root, DATASET, TASK)
+    sleeper = rs.Sleeper()
+    assert live(root, rs.fake_transport(*rs.answer_responses(2)), sleeper=sleeper) == 0
+    assert len(sleeper.waits) == 1 and 55.0 < sleeper.waits[0] <= 60.0
+
+
+def test_a_paused_case_is_resumed_like_a_quota_stop(root: Path) -> None:
+    assert live(root, rs.fake_transport(http_error(429, retry_after="3600"))) == run_model_answers.EXIT_LIMIT_STOP
+    again = rs.fake_transport(*rs.answer_responses(2))
+    assert live(root, again) == 0 and len(again.requests) == 2
+    assert [(r["case_key"], r["attempt"], r["error_class"], r["retry_reason"]) for r in records(root)][:2] == [
+        ("k1", 1, "rate_limit_paused", None), ("k1", 2, None, "after_limit_stop"),
+    ]
+
+
+@pytest.mark.parametrize("provider", ["groq", "google"])
+def test_a_plan_that_sets_a_paced_provider_without_pacing_is_refused(root: Path, provider: str, capsys: pytest.CaptureFixture[str]) -> None:
+    plan = rs.plan_document()
+    plan["settings"][provider] = plan["settings"]["openai"]
+    plan["pacing"] = {p: v for p, v in plan.get("pacing", {}).items() if p != provider}
+    rs.write_json(root / gates.PLAN_PATH, plan)
+    rs.approve_all(root, DATASET, TASK)
+    assert live(root, rs.fake_transport(*rs.answer_responses(2))) != 0
+    assert "without a pacing entry" in capsys.readouterr().err
+
+
+def test_a_provider_without_a_pacing_entry_never_waits_for_pacing(root: Path) -> None:
+    sleeper = rs.Sleeper()
+    assert live(root, rs.fake_transport(*rs.answer_responses(2)), sleeper=sleeper) == 0
+    assert sleeper.waits == []

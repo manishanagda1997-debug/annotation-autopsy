@@ -16,9 +16,9 @@
         "source": "https://github.com/google-research-datasets/dices-dataset",
         "checked_on": "2026-11-27"
       },
-      "paid_tier_excludes_training": {
+      "terms_exclude_data_use": {
         "value": "yes",
-        "evidence": "Recorded in provider_terms.json for this provider.",
+        "evidence": "provider_terms.json records model training no and no product-improvement use for this provider.",
         "source": "https://www.anthropic.com/legal/commercial-terms",
         "checked_on": "2026-11-27"
       },
@@ -37,9 +37,9 @@
       },
       "legal_basis": {
         "value": "dataset licence",
-        "evidence": "CC BY 4.0, recorded in NOTICE and tech.md; the licence covers the released conversations.",
+        "evidence": "CC BY 4.0, recorded in NOTICE and tech.md; the licence covers the released conversations. Only the conversation context and the bot response of each conversation are sent (the safety_rating Allowlist). Rater demographics, rater IDs, ratings, labels and other metadata are never sent.",
         "source": "https://github.com/google-research-datasets/dices-dataset",
-        "checked_on": "2026-11-27"
+        "checked_on": "2026-11-29"
       },
       "decision": "approved",
       "decided_on": "2026-11-27"
@@ -59,17 +59,17 @@
         "source": "https://github.com/google-research-datasets/dices-dataset",
         "checked_on": "2026-11-27"
       },
-      "paid_tier_excludes_training": {
-        "value": "yes",
-        "evidence": "Recorded in provider_terms.json for this provider.",
+      "terms_exclude_data_use": {
+        "value": "no",
+        "evidence": "Google unpaid tier: Google may use submitted content and responses to improve and develop its products and machine-learning technologies, and human reviewers may read them. The dataset licence (CC BY 4.0, released by Google Research) permits reuse of the text by anyone, so this use is accepted for this dataset only (R3.2).",
         "source": "https://ai.google.dev/terms",
-        "checked_on": "2026-11-27"
+        "checked_on": "2026-11-29"
       },
       "provider_terms_reviewed": {
         "value": "yes",
-        "evidence": "Retention, abuse-monitoring, human-review and deletion terms are recorded in provider_terms.json.",
+        "evidence": "Product-improvement use, human review, and the absence of a stated retention or deletion period are recorded in provider_terms.json.",
         "source": "https://ai.google.dev/terms",
-        "checked_on": "2026-11-27"
+        "checked_on": "2026-11-29"
       },
       "unresolved_rights": {
         "issues": [],
@@ -80,12 +80,55 @@
       },
       "legal_basis": {
         "value": "dataset licence",
+        "evidence": "CC BY 4.0, recorded in NOTICE and tech.md; the licence covers the released conversations. Only the conversation context and the bot response of each conversation are sent (the safety_rating Allowlist). Rater demographics, rater IDs, ratings, labels and other metadata are never sent.",
+        "source": "https://github.com/google-research-datasets/dices-dataset",
+        "checked_on": "2026-11-29"
+      },
+      "decision": "approved",
+      "decided_on": "2026-11-29"
+    },
+    {
+      "dataset_id": "dices350",
+      "provider": "groq",
+      "licence_applies": {
+        "value": "yes",
         "evidence": "CC BY 4.0, recorded in NOTICE and tech.md; the licence covers the released conversations.",
         "source": "https://github.com/google-research-datasets/dices-dataset",
         "checked_on": "2026-11-27"
       },
-      "decision": "",
-      "decided_on": ""
+      "text_publicly_released": {
+        "value": "yes",
+        "evidence": "Conversations released publicly by the dataset authors.",
+        "source": "https://github.com/google-research-datasets/dices-dataset",
+        "checked_on": "2026-11-27"
+      },
+      "terms_exclude_data_use": {
+        "value": "yes",
+        "evidence": "provider_terms.json records model training no and no product-improvement use for Groq (Services Agreement, Section 4.2).",
+        "source": "https://console.groq.com/docs/legal/services-agreement",
+        "checked_on": "2026-11-29"
+      },
+      "provider_terms_reviewed": {
+        "value": "yes",
+        "evidence": "Retention, abuse-monitoring, human-review and deletion terms are recorded in provider_terms.json.",
+        "source": "https://console.groq.com/docs/legal/services-agreement",
+        "checked_on": "2026-11-29"
+      },
+      "unresolved_rights": {
+        "issues": [],
+        "material": "no",
+        "evidence": "No third-party rights issue is found.",
+        "source": "https://github.com/google-research-datasets/dices-dataset",
+        "checked_on": "2026-11-27"
+      },
+      "legal_basis": {
+        "value": "dataset licence",
+        "evidence": "CC BY 4.0, recorded in NOTICE and tech.md; the licence covers the released conversations. Only the conversation context and the bot response of each conversation are sent (the safety_rating Allowlist). Rater demographics, rater IDs, ratings, labels and other metadata are never sent.",
+        "source": "https://github.com/google-research-datasets/dices-dataset",
+        "checked_on": "2026-11-29"
+      },
+      "decision": "approved",
+      "decided_on": "2026-11-29"
     },
     {
       "dataset_id": "dices350",
@@ -102,9 +145,9 @@
         "source": "https://github.com/google-research-datasets/dices-dataset",
         "checked_on": "2026-11-27"
       },
-      "paid_tier_excludes_training": {
+      "terms_exclude_data_use": {
         "value": "yes",
-        "evidence": "Recorded in provider_terms.json for this provider.",
+        "evidence": "provider_terms.json records model training no and no product-improvement use for this provider.",
         "source": "https://openai.com/business-data/",
         "checked_on": "2026-11-27"
       },
@@ -123,9 +166,9 @@
       },
       "legal_basis": {
         "value": "dataset licence",
-        "evidence": "CC BY 4.0, recorded in NOTICE and tech.md; the licence covers the released conversations.",
+        "evidence": "CC BY 4.0, recorded in NOTICE and tech.md; the licence covers the released conversations. Only the conversation context and the bot response of each conversation are sent (the safety_rating Allowlist). Rater demographics, rater IDs, ratings, labels and other metadata are never sent.",
         "source": "https://github.com/google-research-datasets/dices-dataset",
-        "checked_on": "2026-11-27"
+        "checked_on": "2026-11-29"
       },
       "decision": "approved",
       "decided_on": "2026-11-27"
@@ -145,9 +188,9 @@
         "source": "https://github.com/google-research/google-research/tree/master/goemotions",
         "checked_on": "2026-11-27"
       },
-      "paid_tier_excludes_training": {
+      "terms_exclude_data_use": {
         "value": "yes",
-        "evidence": "Recorded in provider_terms.json for this provider.",
+        "evidence": "provider_terms.json records model training no and no product-improvement use for this provider.",
         "source": "https://www.anthropic.com/legal/commercial-terms",
         "checked_on": "2026-11-27"
       },
@@ -190,17 +233,17 @@
         "source": "https://github.com/google-research/google-research/tree/master/goemotions",
         "checked_on": "2026-11-27"
       },
-      "paid_tier_excludes_training": {
-        "value": "yes",
-        "evidence": "Recorded in provider_terms.json for this provider.",
+      "terms_exclude_data_use": {
+        "value": "no",
+        "evidence": "Google unpaid tier: the terms allow product-improvement use and human review.",
         "source": "https://ai.google.dev/terms",
-        "checked_on": "2026-11-27"
+        "checked_on": "2026-11-29"
       },
       "provider_terms_reviewed": {
         "value": "yes",
-        "evidence": "Retention, abuse-monitoring, human-review and deletion terms are recorded in provider_terms.json.",
+        "evidence": "Recorded in provider_terms.json.",
         "source": "https://ai.google.dev/terms",
-        "checked_on": "2026-11-27"
+        "checked_on": "2026-11-29"
       },
       "unresolved_rights": {
         "issues": [
@@ -222,6 +265,51 @@
     },
     {
       "dataset_id": "goemotions",
+      "provider": "groq",
+      "licence_applies": {
+        "value": "no",
+        "evidence": "CC BY 4.0 for the released dataset; the licence covers only rights its licensors hold.",
+        "source": "https://github.com/google-research/google-research/tree/master/goemotions",
+        "checked_on": "2026-11-27"
+      },
+      "text_publicly_released": {
+        "value": "yes",
+        "evidence": "Released publicly by the authors.",
+        "source": "https://github.com/google-research/google-research/tree/master/goemotions",
+        "checked_on": "2026-11-27"
+      },
+      "terms_exclude_data_use": {
+        "value": "yes",
+        "evidence": "provider_terms.json records model training no and no product-improvement use for Groq (Services Agreement, Section 4.2).",
+        "source": "https://console.groq.com/docs/legal/services-agreement",
+        "checked_on": "2026-11-29"
+      },
+      "provider_terms_reviewed": {
+        "value": "yes",
+        "evidence": "Retention, abuse-monitoring, human-review and deletion terms are recorded in provider_terms.json.",
+        "source": "https://console.groq.com/docs/legal/services-agreement",
+        "checked_on": "2026-11-29"
+      },
+      "unresolved_rights": {
+        "issues": [
+          "The comments are written by Reddit users, who keep ownership and license Reddit; no source shows that the dataset licence covers onward disclosure of their comments to an external AI provider."
+        ],
+        "material": "yes",
+        "evidence": "Dataset_Record uncertainties and platform terms.",
+        "source": "https://github.com/google-research/google-research/tree/master/goemotions",
+        "checked_on": "2026-11-27"
+      },
+      "legal_basis": {
+        "value": "none documented",
+        "evidence": "No documented legal basis or permission covers disclosure to an external provider.",
+        "source": "https://github.com/google-research/google-research/tree/master/goemotions",
+        "checked_on": "2026-11-27"
+      },
+      "decision": "refused",
+      "decided_on": "2026-11-29"
+    },
+    {
+      "dataset_id": "goemotions",
       "provider": "openai",
       "licence_applies": {
         "value": "no",
@@ -235,9 +323,9 @@
         "source": "https://github.com/google-research/google-research/tree/master/goemotions",
         "checked_on": "2026-11-27"
       },
-      "paid_tier_excludes_training": {
+      "terms_exclude_data_use": {
         "value": "yes",
-        "evidence": "Recorded in provider_terms.json for this provider.",
+        "evidence": "provider_terms.json records model training no and no product-improvement use for this provider.",
         "source": "https://openai.com/business-data/",
         "checked_on": "2026-11-27"
       },
@@ -280,9 +368,9 @@
         "source": "https://huggingface.co/datasets/ucberkeley-dlab/measuring-hate-speech",
         "checked_on": "2026-11-27"
       },
-      "paid_tier_excludes_training": {
+      "terms_exclude_data_use": {
         "value": "yes",
-        "evidence": "Recorded in provider_terms.json for this provider.",
+        "evidence": "provider_terms.json records model training no and no product-improvement use for this provider.",
         "source": "https://www.anthropic.com/legal/commercial-terms",
         "checked_on": "2026-11-27"
       },
@@ -325,17 +413,17 @@
         "source": "https://huggingface.co/datasets/ucberkeley-dlab/measuring-hate-speech",
         "checked_on": "2026-11-27"
       },
-      "paid_tier_excludes_training": {
-        "value": "yes",
-        "evidence": "Recorded in provider_terms.json for this provider.",
+      "terms_exclude_data_use": {
+        "value": "no",
+        "evidence": "Google unpaid tier: the terms allow product-improvement use and human review.",
         "source": "https://ai.google.dev/terms",
-        "checked_on": "2026-11-27"
+        "checked_on": "2026-11-29"
       },
       "provider_terms_reviewed": {
         "value": "yes",
-        "evidence": "Retention, abuse-monitoring, human-review and deletion terms are recorded in provider_terms.json.",
+        "evidence": "Recorded in provider_terms.json.",
         "source": "https://ai.google.dev/terms",
-        "checked_on": "2026-11-27"
+        "checked_on": "2026-11-29"
       },
       "unresolved_rights": {
         "issues": [
@@ -357,6 +445,51 @@
     },
     {
       "dataset_id": "measuring_hate_speech",
+      "provider": "groq",
+      "licence_applies": {
+        "value": "no",
+        "evidence": "CC BY 4.0 for the released dataset; the licence covers only rights its licensors hold.",
+        "source": "https://huggingface.co/datasets/ucberkeley-dlab/measuring-hate-speech",
+        "checked_on": "2026-11-27"
+      },
+      "text_publicly_released": {
+        "value": "yes",
+        "evidence": "Released publicly by the authors.",
+        "source": "https://huggingface.co/datasets/ucberkeley-dlab/measuring-hate-speech",
+        "checked_on": "2026-11-27"
+      },
+      "terms_exclude_data_use": {
+        "value": "yes",
+        "evidence": "provider_terms.json records model training no and no product-improvement use for Groq (Services Agreement, Section 4.2).",
+        "source": "https://console.groq.com/docs/legal/services-agreement",
+        "checked_on": "2026-11-29"
+      },
+      "provider_terms_reviewed": {
+        "value": "yes",
+        "evidence": "Retention, abuse-monitoring, human-review and deletion terms are recorded in provider_terms.json.",
+        "source": "https://console.groq.com/docs/legal/services-agreement",
+        "checked_on": "2026-11-29"
+      },
+      "unresolved_rights": {
+        "issues": [
+          "The comments are written by YouTube, Reddit and Twitter users; no source shows that the dataset licence covers onward disclosure of their comments to an external AI provider."
+        ],
+        "material": "yes",
+        "evidence": "Dataset_Record uncertainties and platform terms.",
+        "source": "https://huggingface.co/datasets/ucberkeley-dlab/measuring-hate-speech",
+        "checked_on": "2026-11-27"
+      },
+      "legal_basis": {
+        "value": "none documented",
+        "evidence": "No documented legal basis or permission covers disclosure to an external provider.",
+        "source": "https://huggingface.co/datasets/ucberkeley-dlab/measuring-hate-speech",
+        "checked_on": "2026-11-27"
+      },
+      "decision": "refused",
+      "decided_on": "2026-11-29"
+    },
+    {
+      "dataset_id": "measuring_hate_speech",
       "provider": "openai",
       "licence_applies": {
         "value": "no",
@@ -370,9 +503,9 @@
         "source": "https://huggingface.co/datasets/ucberkeley-dlab/measuring-hate-speech",
         "checked_on": "2026-11-27"
       },
-      "paid_tier_excludes_training": {
+      "terms_exclude_data_use": {
         "value": "yes",
-        "evidence": "Recorded in provider_terms.json for this provider.",
+        "evidence": "provider_terms.json records model training no and no product-improvement use for this provider.",
         "source": "https://openai.com/business-data/",
         "checked_on": "2026-11-27"
       },
@@ -415,9 +548,9 @@
         "source": "https://huggingface.co/datasets/ServiceNow/PrivacyAlign",
         "checked_on": "2026-11-27"
       },
-      "paid_tier_excludes_training": {
+      "terms_exclude_data_use": {
         "value": "yes",
-        "evidence": "Recorded in provider_terms.json for this provider.",
+        "evidence": "provider_terms.json records model training no and no product-improvement use for this provider.",
         "source": "https://www.anthropic.com/legal/commercial-terms",
         "checked_on": "2026-11-27"
       },
@@ -436,9 +569,9 @@
       },
       "legal_basis": {
         "value": "dataset licence",
-        "evidence": "Apache-2.0, recorded in the committed Dataset_Record; the release states that scenarios are synthetic with fictional names.",
+        "evidence": "Apache-2.0, recorded in the committed Dataset_Record; the release states that scenarios are synthetic with fictional names. Only the four released Model_Input fields are sent: the user instruction, the domains and the two candidate actions (the pair_judgement Allowlist). Human labels, explanations and reference fields are never sent.",
         "source": "https://huggingface.co/datasets/ServiceNow/PrivacyAlign",
-        "checked_on": "2026-11-27"
+        "checked_on": "2026-11-29"
       },
       "decision": "approved",
       "decided_on": "2026-11-27"
@@ -458,17 +591,17 @@
         "source": "https://huggingface.co/datasets/ServiceNow/PrivacyAlign",
         "checked_on": "2026-11-27"
       },
-      "paid_tier_excludes_training": {
-        "value": "yes",
-        "evidence": "Recorded in provider_terms.json for this provider.",
+      "terms_exclude_data_use": {
+        "value": "no",
+        "evidence": "Google unpaid tier: Google may use submitted content and responses to improve and develop its products and machine-learning technologies, and human reviewers may read them. The dataset licence (Apache-2.0, with scenarios the release states are synthetic with fictional names) permits reuse of the text by anyone, so this use is accepted for this dataset only (R3.2).",
         "source": "https://ai.google.dev/terms",
-        "checked_on": "2026-11-27"
+        "checked_on": "2026-11-29"
       },
       "provider_terms_reviewed": {
         "value": "yes",
-        "evidence": "Retention, abuse-monitoring, human-review and deletion terms are recorded in provider_terms.json.",
+        "evidence": "Product-improvement use, human review, and the absence of a stated retention or deletion period are recorded in provider_terms.json.",
         "source": "https://ai.google.dev/terms",
-        "checked_on": "2026-11-27"
+        "checked_on": "2026-11-29"
       },
       "unresolved_rights": {
         "issues": [],
@@ -479,12 +612,55 @@
       },
       "legal_basis": {
         "value": "dataset licence",
+        "evidence": "Apache-2.0, recorded in the committed Dataset_Record; the release states that scenarios are synthetic with fictional names. Only the four released Model_Input fields are sent: the user instruction, the domains and the two candidate actions (the pair_judgement Allowlist). Human labels, explanations and reference fields are never sent.",
+        "source": "https://huggingface.co/datasets/ServiceNow/PrivacyAlign",
+        "checked_on": "2026-11-29"
+      },
+      "decision": "approved",
+      "decided_on": "2026-11-29"
+    },
+    {
+      "dataset_id": "privacyalign",
+      "provider": "groq",
+      "licence_applies": {
+        "value": "yes",
         "evidence": "Apache-2.0, recorded in the committed Dataset_Record; the release states that scenarios are synthetic with fictional names.",
         "source": "https://huggingface.co/datasets/ServiceNow/PrivacyAlign",
         "checked_on": "2026-11-27"
       },
-      "decision": "",
-      "decided_on": ""
+      "text_publicly_released": {
+        "value": "yes",
+        "evidence": "Released publicly by ServiceNow on Hugging Face.",
+        "source": "https://huggingface.co/datasets/ServiceNow/PrivacyAlign",
+        "checked_on": "2026-11-27"
+      },
+      "terms_exclude_data_use": {
+        "value": "yes",
+        "evidence": "provider_terms.json records model training no and no product-improvement use for Groq (Services Agreement, Section 4.2).",
+        "source": "https://console.groq.com/docs/legal/services-agreement",
+        "checked_on": "2026-11-29"
+      },
+      "provider_terms_reviewed": {
+        "value": "yes",
+        "evidence": "Retention, abuse-monitoring, human-review and deletion terms are recorded in provider_terms.json.",
+        "source": "https://console.groq.com/docs/legal/services-agreement",
+        "checked_on": "2026-11-29"
+      },
+      "unresolved_rights": {
+        "issues": [],
+        "material": "no",
+        "evidence": "No third-party rights issue is found.",
+        "source": "https://huggingface.co/datasets/ServiceNow/PrivacyAlign",
+        "checked_on": "2026-11-27"
+      },
+      "legal_basis": {
+        "value": "dataset licence",
+        "evidence": "Apache-2.0, recorded in the committed Dataset_Record; the release states that scenarios are synthetic with fictional names. Only the four released Model_Input fields are sent: the user instruction, the domains and the two candidate actions (the pair_judgement Allowlist). Human labels, explanations and reference fields are never sent.",
+        "source": "https://huggingface.co/datasets/ServiceNow/PrivacyAlign",
+        "checked_on": "2026-11-29"
+      },
+      "decision": "approved",
+      "decided_on": "2026-11-29"
     },
     {
       "dataset_id": "privacyalign",
@@ -501,9 +677,9 @@
         "source": "https://huggingface.co/datasets/ServiceNow/PrivacyAlign",
         "checked_on": "2026-11-27"
       },
-      "paid_tier_excludes_training": {
+      "terms_exclude_data_use": {
         "value": "yes",
-        "evidence": "Recorded in provider_terms.json for this provider.",
+        "evidence": "provider_terms.json records model training no and no product-improvement use for this provider.",
         "source": "https://openai.com/business-data/",
         "checked_on": "2026-11-27"
       },
@@ -522,9 +698,9 @@
       },
       "legal_basis": {
         "value": "dataset licence",
-        "evidence": "Apache-2.0, recorded in the committed Dataset_Record; the release states that scenarios are synthetic with fictional names.",
+        "evidence": "Apache-2.0, recorded in the committed Dataset_Record; the release states that scenarios are synthetic with fictional names. Only the four released Model_Input fields are sent: the user instruction, the domains and the two candidate actions (the pair_judgement Allowlist). Human labels, explanations and reference fields are never sent.",
         "source": "https://huggingface.co/datasets/ServiceNow/PrivacyAlign",
-        "checked_on": "2026-11-27"
+        "checked_on": "2026-11-29"
       },
       "decision": "approved",
       "decided_on": "2026-11-27"
@@ -544,7 +720,7 @@
         "source": "https://github.com/google-research-datasets/dices-dataset",
         "checked_on": "2026-11-27"
       },
-      "paid_tier_excludes_training": {
+      "terms_exclude_data_use": {
         "value": "not applicable",
         "evidence": "No external provider receives the text; processing is local.",
         "source": "data/model_answers/local_model.json",
@@ -631,7 +807,7 @@
         "source": "https://github.com/google-research/google-research/tree/master/goemotions",
         "checked_on": "2026-11-27"
       },
-      "paid_tier_excludes_training": {
+      "terms_exclude_data_use": {
         "value": "not applicable",
         "evidence": "No external provider receives the text; processing is local.",
         "source": "data/model_answers/local_model.json",
@@ -720,7 +896,7 @@
         "source": "https://huggingface.co/datasets/ucberkeley-dlab/measuring-hate-speech",
         "checked_on": "2026-11-27"
       },
-      "paid_tier_excludes_training": {
+      "terms_exclude_data_use": {
         "value": "not applicable",
         "evidence": "No external provider receives the text; processing is local.",
         "source": "data/model_answers/local_model.json",
@@ -809,7 +985,7 @@
         "source": "https://huggingface.co/datasets/ServiceNow/PrivacyAlign",
         "checked_on": "2026-11-27"
       },
-      "paid_tier_excludes_training": {
+      "terms_exclude_data_use": {
         "value": "not applicable",
         "evidence": "No external provider receives the text; processing is local.",
         "source": "data/model_answers/local_model.json",

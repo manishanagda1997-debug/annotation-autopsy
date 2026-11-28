@@ -11,17 +11,23 @@
         "source": "https://www.anthropic.com/legal/commercial-terms",
         "checked_on": "2026-11-27"
       },
-      "paid_tier_terms": {
+      "tier_terms": {
         "value": "Anthropic Commercial Terms of Service",
         "evidence": "Section B, Customer Content.",
         "source": "https://www.anthropic.com/legal/commercial-terms",
         "checked_on": "2026-11-27"
       },
-      "training_on_submitted_data": {
+      "model_training_use": {
         "value": "no",
         "evidence": "Anthropic may not train models on Customer Content from Services.",
         "source": "https://www.anthropic.com/legal/commercial-terms",
         "checked_on": "2026-11-27"
+      },
+      "product_improvement_use": {
+        "value": "not_specified",
+        "evidence": "The Commercial Terms bar training on Customer Content and grant no right to use it for product improvement; they state no product-improvement use.",
+        "source": "https://www.anthropic.com/legal/commercial-terms",
+        "checked_on": "2026-11-29"
       },
       "retention": {
         "value": "30 days; up to 2 years if flagged",
@@ -50,49 +56,108 @@
     },
     {
       "provider": "google",
-      "decision": "",
-      "decided_on": "",
+      "decision": "approved",
+      "decided_on": "2026-11-29",
       "access_tier": {
-        "value": "",
-        "evidence": "Paid only through a Cloud Project with an active billing account; the owner verifies billing on the project that issues the key before approval.",
+        "value": "unpaid",
+        "evidence": "Unpaid quota of the Gemini API. The API is a Paid Service only through a Cloud Project with an active billing account; the Cloud Project of the key has none. The paid tier needs a first prepayment that the owner's billing screen shows as 3,000 Indian rupees, an amount specific to that account; the owner decides not to buy it.",
         "source": "https://ai.google.dev/terms",
-        "checked_on": "2026-11-27"
+        "checked_on": "2026-11-29"
       },
-      "paid_tier_terms": {
-        "value": "Gemini API Additional Terms of Service, effective 23 March 2026, Paid Services",
-        "evidence": "Section How Google Uses Your Data, Paid Services.",
+      "tier_terms": {
+        "value": "Gemini API Additional Terms of Service, effective 23 March 2026, How Google Uses Your Data, Unpaid Services",
+        "evidence": "Section How Google Uses Your Data, Unpaid Services.",
         "source": "https://ai.google.dev/terms",
-        "checked_on": "2026-11-27"
+        "checked_on": "2026-11-29"
       },
-      "training_on_submitted_data": {
-        "value": "no",
-        "evidence": "Paid Services: prompts and responses are not used to improve products.",
+      "model_training_use": {
+        "value": "not_specified",
+        "evidence": "The unpaid terms state use to provide, improve and develop Google products and services and machine-learning technologies. They do not state that every submitted item is used to train a model.",
         "source": "https://ai.google.dev/terms",
-        "checked_on": "2026-11-27"
+        "checked_on": "2026-11-29"
+      },
+      "product_improvement_use": {
+        "value": "yes",
+        "evidence": "Google uses the content submitted to the Services and any generated responses to provide, improve and develop Google products and services and machine-learning technologies.",
+        "source": "https://ai.google.dev/terms",
+        "checked_on": "2026-11-29"
       },
       "retention": {
-        "value": "limited period, duration not stated",
-        "evidence": "Prompts and responses are logged for a limited period solely to detect Prohibited Use Policy violations and for required legal or regulatory disclosures.",
+        "value": "not specified in these terms",
+        "evidence": "The unpaid terms give no retention period for prompts and responses.",
         "source": "https://ai.google.dev/terms",
-        "checked_on": "2026-11-27"
+        "checked_on": "2026-11-29"
       },
       "abuse_monitoring": {
-        "value": "yes",
-        "evidence": "Logging for Prohibited Use Policy violations.",
+        "value": "not specified in these terms",
+        "evidence": "The unpaid section describes product-improvement use and human review; it states no separate abuse-monitoring period.",
         "source": "https://ai.google.dev/terms",
-        "checked_on": "2026-11-27"
+        "checked_on": "2026-11-29"
       },
       "human_review": {
-        "value": "unspecified",
-        "evidence": "The Paid Services section does not state whether human review takes place.",
+        "value": "yes",
+        "evidence": "Human reviewers may read, annotate and process API input and output. Google disconnects the data from the Google Account, API key and Cloud project before reviewers see or annotate it. The terms say not to submit sensitive, confidential or personal information to the Unpaid Services.",
         "source": "https://ai.google.dev/terms",
-        "checked_on": "2026-11-27"
+        "checked_on": "2026-11-29"
       },
       "deletion": {
-        "value": "after the limited period, duration not stated",
-        "evidence": "No exact period is published.",
+        "value": "not specified in these terms",
+        "evidence": "The unpaid terms give no deletion period.",
         "source": "https://ai.google.dev/terms",
-        "checked_on": "2026-11-27"
+        "checked_on": "2026-11-29"
+      }
+    },
+    {
+      "provider": "groq",
+      "decision": "approved",
+      "decided_on": "2026-11-29",
+      "access_tier": {
+        "value": "free plan",
+        "evidence": "GroqCloud free plan, with no payment method. The Services Agreement allows Cloud Services to be designated fee-free (Section 5.1).",
+        "source": "https://console.groq.com/docs/legal/services-agreement",
+        "checked_on": "2026-11-29"
+      },
+      "tier_terms": {
+        "value": "Groq Services Agreement, last modified 22 June 2026, with the Customer Data Processing Addendum and the Your Data page",
+        "evidence": "Sections 4.2, 5.1 and 11.5(b) of the Services Agreement; Your Data page.",
+        "source": "https://console.groq.com/docs/legal/services-agreement",
+        "checked_on": "2026-11-29"
+      },
+      "model_training_use": {
+        "value": "no",
+        "evidence": "Section 4.2: Groq is not permitted to use Inputs or Outputs for training or fine-tuning any AI Model Services or other models, unless the customer explicitly permits or instructs it. No such permission is given.",
+        "source": "https://console.groq.com/docs/legal/services-agreement",
+        "checked_on": "2026-11-29"
+      },
+      "product_improvement_use": {
+        "value": "no",
+        "evidence": "Section 4.2: Groq does not access, use, store or retain Inputs or Outputs except as necessary to provide the Cloud Services, follow the customer's instructions, comply with law, ensure reliable operation and check compliance with the Acceptable Use Policy.",
+        "source": "https://console.groq.com/docs/legal/services-agreement",
+        "checked_on": "2026-11-29"
+      },
+      "retention": {
+        "value": "no retention of inputs and outputs: Inference APIs ZDR enabled",
+        "evidence": "Provider terms: by default Groq does not retain customer data for inference requests, and inputs and outputs may be logged for up to 30 days to troubleshoot reliability errors and investigate suspected abuse, unless law requires longer; Zero Data Retention turns this logging off. Usage metadata is always collected and holds no inputs or outputs. Retained customer data is stored in Google Cloud Platform buckets in the United States. Account setting: the owner's Groq console, Settings, Data Controls, shows Inference APIs ZDR Enabled on 2026-11-29; Batch and Fine-tuning and LoRA Inference stay On and are not used by this project.",
+        "source": "https://console.groq.com/docs/your-data",
+        "checked_on": "2026-11-29"
+      },
+      "abuse_monitoring": {
+        "value": "no retention for abuse monitoring under ZDR",
+        "evidence": "Provider terms: inputs and outputs may be logged temporarily to investigate suspected abuse, and Groq may access them to confirm compliance with the Acceptable Use Policy (Services Agreement, Section 4.2); Zero Data Retention turns this logging off. Account setting: Inference APIs ZDR Enabled on 2026-11-29.",
+        "source": "https://console.groq.com/docs/your-data",
+        "checked_on": "2026-11-29"
+      },
+      "human_review": {
+        "value": "not_specified",
+        "evidence": "Neither the Services Agreement nor the Your Data page states whether people review inputs or outputs. Section 4.2 permits access to confirm compliance with the Acceptable Use Policy.",
+        "source": "https://console.groq.com/docs/legal/services-agreement",
+        "checked_on": "2026-11-29"
+      },
+      "deletion": {
+        "value": "nothing retained under ZDR; all Customer Data within 30 days of termination",
+        "evidence": "Provider terms: Section 11.5(b), Groq deletes Customer Data within 30 days of termination unless law requires it to keep the data. Account setting: with Inference APIs ZDR Enabled, inputs and outputs are not kept for reliability or abuse monitoring.",
+        "source": "https://console.groq.com/docs/legal/services-agreement",
+        "checked_on": "2026-11-29"
       }
     },
     {
@@ -105,13 +170,19 @@
         "source": "https://developers.openai.com/api/docs/guides/your-data",
         "checked_on": "2026-11-27"
       },
-      "paid_tier_terms": {
+      "tier_terms": {
         "value": "OpenAI API platform terms and data controls",
         "evidence": "API data controls page, per-endpoint table.",
         "source": "https://developers.openai.com/api/docs/guides/your-data",
         "checked_on": "2026-11-27"
       },
-      "training_on_submitted_data": {
+      "model_training_use": {
+        "value": "no",
+        "evidence": "API inputs and outputs are not used for training or improving models by default.",
+        "source": "https://openai.com/business-data/",
+        "checked_on": "2026-11-27"
+      },
+      "product_improvement_use": {
         "value": "no",
         "evidence": "API inputs and outputs are not used for training or improving models by default.",
         "source": "https://openai.com/business-data/",
