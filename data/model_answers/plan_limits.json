@@ -59,7 +59,7 @@
       },
       "survey_answers": {
         "count": 4,
-        "max_estimated_total_tokens": 5190,
+        "max_estimated_total_tokens": 5555,
         "largest_case_key": "cap-mhs-03"
       }
     },
@@ -81,7 +81,7 @@
       },
       "survey_answers": {
         "count": 100,
-        "max_estimated_total_tokens": 5487,
+        "max_estimated_total_tokens": 5852,
         "largest_case_key": "3599"
       }
     },

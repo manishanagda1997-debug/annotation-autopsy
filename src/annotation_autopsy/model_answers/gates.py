@@ -22,7 +22,7 @@ from typing import Final
 from pydantic import ValidationError
 
 from annotation_autopsy.model_answers.allowlist import ALLOWLIST_DIR
-from annotation_autopsy.model_answers.config import LOCAL_PROVIDER, Approval
+from annotation_autopsy.model_answers.config import LOCAL_PROVIDER, Approval, template_version_for
 from annotation_autopsy.model_answers.mhs_mapping import MAPPING_RECORD_PATH
 from annotation_autopsy.model_answers.questions import QUESTIONS_PATH
 from annotation_autopsy.model_answers.requests.render import PROMPT_DIR
@@ -36,7 +36,6 @@ PROVIDERS_PATH: Final[str] = f"{MODEL_ANSWERS_DIR}/providers.json"
 LEDGER_PATH: Final[str] = f"{MODEL_ANSWERS_DIR}/ledger.jsonl"
 SUMMARY_DIR: Final[str] = f"{MODEL_ANSWERS_DIR}/summaries"
 MANIFEST_DIR: Final[str] = f"{MODEL_ANSWERS_DIR}/manifests"
-TEMPLATE_VERSION: Final[str] = "v1"
 MANIFEST_FILE: Final[str] = "m1.json"
 LIVE_GATES: Final[tuple[str, ...]] = ("M2", "M3", "M3R", "M4", "M5", "M6", "M7")
 CAPABILITY_ITEMS_PATH: Final[str] = f"{MODEL_ANSWERS_DIR}/capability/items.json"
@@ -74,7 +73,7 @@ def required_artefacts(gate: str, dataset_id: str, task_type: str, provider: str
     if gate == "M4":
         extra = {"safety_rating": (QUESTIONS_PATH,), "survey_answers": (MAPPING_RECORD_PATH,)}.get(task_type, ())
         return (
-            f"{PROMPT_DIR}/{dataset_id}/{task_type}/{TEMPLATE_VERSION}.txt",
+            f"{PROMPT_DIR}/{dataset_id}/{task_type}/{template_version_for(task_type)}.txt",
             f"{MODEL_ANSWERS_DIR}/schemas/{task_type}.{SCHEMA_VERSION}.json",
             f"{ALLOWLIST_DIR}/{task_type}.json",
             *extra,

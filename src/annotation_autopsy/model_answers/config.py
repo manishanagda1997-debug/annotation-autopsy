@@ -29,6 +29,14 @@ RUN_TYPE_CAPABILITY = "capability"
 RUN_TYPES: tuple[str, ...] = (RUN_TYPE_DATASET, RUN_TYPE_CAPABILITY)
 
 HARD_CAP_USD: float = 10.0
+# The Prompt_Template version of each Task_Type. survey_answers uses v2, which adds the project-defined values for a
+# comment that targets none of the eight identity groups. There is no fallback: an unknown Task_Type raises KeyError.
+TEMPLATE_VERSIONS: dict[str, str] = {
+    "safety_rating": "v1",
+    "pair_judgement": "v1",
+    "emotion_labels": "v1",
+    "survey_answers": "v2",
+}
 PLANNED_BUDGET_USD: float = 8.0
 CONTINGENCY_RESERVE_USD: float = 2.0
 
@@ -197,3 +205,8 @@ class Allowlist(_Doc):
     @property
     def field_columns(self) -> tuple[str, ...]:
         return tuple(f.column for f in self.fields)
+
+
+def template_version_for(task_type: str) -> str:
+    """The approved Prompt_Template version of ``task_type``. Raises ``KeyError`` for an unknown Task_Type."""
+    return TEMPLATE_VERSIONS[task_type]

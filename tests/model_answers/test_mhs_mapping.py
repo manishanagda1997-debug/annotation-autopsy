@@ -151,3 +151,9 @@ def test_an_invalid_record_is_refused(tmp_path: Path, change: Any) -> None:
 
 def test_a_valid_copy_loads(tmp_path: Path) -> None:
     assert isinstance(load_mapping_record(_write(tmp_path, _document())), MappingRecord)
+
+
+def test_the_no_target_values_are_recorded_as_project_defined_and_not_as_author_or_human_values() -> None:
+    text = load_mapping_record().project_mapping.no_target_defaults
+    for part in ("project-defined defaults", "skipped", "neither an author instruction nor a human annotation", "stays missing", "respect 2", "status 2", "attack_defend 2"):
+        assert part in text

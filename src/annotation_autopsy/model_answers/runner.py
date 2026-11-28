@@ -37,7 +37,15 @@ from annotation_autopsy.model_answers.budget import (
 )
 from annotation_autopsy.model_answers.cache import CacheKey, find_reusable
 from annotation_autopsy.model_answers.case_inputs import CaseInput, CaseInputs
-from annotation_autopsy.model_answers.config import LOCAL_PROVIDER, RUN_TYPE_DATASET, Allowlist, Plan, PriceRecord, Settings
+from annotation_autopsy.model_answers.config import (
+    LOCAL_PROVIDER,
+    RUN_TYPE_DATASET,
+    Allowlist,
+    Plan,
+    PriceRecord,
+    Settings,
+    template_version_for,
+)
 from annotation_autopsy.model_answers.context_window import load_prices, price_for, prompt_text
 from annotation_autopsy.model_answers.dry_run import run_dry_run
 from annotation_autopsy.model_answers.gates import PLAN_PATH, PRICES_PATH, manifest_path
@@ -586,7 +594,7 @@ def assemble_setup(
         price = price_for(load_prices(root / PRICES_PATH), provider, model_id)  # type: ignore[arg-type]
         _check_local_settings(provider, settings, price)
         digest = _approved_digest(root) if provider == LOCAL_PROVIDER else ""
-        template = load_template(allowlist, "v1", root)
+        template = load_template(allowlist, template_version_for(task_type), root)
         statics = static_slots(task_type, root)
     except (ValueError, OSError, BudgetError) as error:
         raise SetupError(str(error)) from error

@@ -11,6 +11,7 @@ import pytest
 
 from annotation_autopsy.model_answers.allowlist import REPO_ROOT, load_allowlists
 from annotation_autopsy.model_answers.case_inputs import CaseInput
+from annotation_autopsy.model_answers.config import TEMPLATE_VERSIONS, template_version_for
 from annotation_autopsy.model_answers.requests.builders import (
     SLOT_COLUMNS,
     RequestPayload,
@@ -67,7 +68,7 @@ def _render(task_type: str, payload: RequestPayload | None = None, root: Path = 
 def test_every_committed_template_matches_its_allowlist(task_type: str) -> None:
     template = load_template(ALLOWLISTS[task_type])
     assert template_problems(template, ALLOWLISTS[task_type]) == []
-    assert template.version == "v1"
+    assert template.version == template_version_for(task_type)
     assert template_placeholders(template) == frozenset(SLOT_COLUMNS[task_type]) | frozenset(STATIC_SLOTS[task_type])
 
 
@@ -261,4 +262,26 @@ def test_every_allowlist_has_its_slots_covered() -> None:
     for task_type, allowlist in ALLOWLISTS.items():
         columns = {c for cols in SLOT_COLUMNS[task_type].values() for c in cols}
         assert columns == set(allowlist.field_columns)
+
+
+def test_the_template_versions_are_v1_except_survey_answers_v2_with_no_fallback() -> None:
+    assert TEMPLATE_VERSIONS == {"safety_rating": "v1", "pair_judgement": "v1", "emotion_labels": "v1", "survey_answers": "v2"}
+    with pytest.raises(KeyError):
+        template_version_for("unknown_task")
+
+
+def test_survey_answers_v2_is_v1_plus_the_no_target_paragraph_and_v1_stays_loadable() -> None:
+    allowlist = ALLOWLISTS["survey_answers"]
+    v1, v2 = load_template(allowlist, "v1"), load_template(allowlist, "v2")
+    assert v1.version == "v1" and v2.version == "v2"
+    assert v2.system == v1.system and v2.user.startswith(v1.user.rstrip("\n"))
+    added = v2.user[len(v1.user.rstrip("\n")):]
+    for text in ("none of the eight identity groups", "respect 2", "genocide 0", "status 2", "attack_defend 2", "hatespeech by its own definition"):
+        assert text in added
+    assert template_placeholders(v2) == template_placeholders(v1)
+
+
+def test_a_missing_approved_template_version_is_an_error_not_a_fallback(tmp_path: Path) -> None:
+    with pytest.raises(TemplateError):
+        load_template(ALLOWLISTS["survey_answers"], root=tmp_path)
 

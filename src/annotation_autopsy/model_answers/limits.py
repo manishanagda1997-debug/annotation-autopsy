@@ -118,7 +118,7 @@ def output_derivation(task_type: str) -> dict[str, Any]:
 def request_call(allowlist: Allowlist, case_input: CaseInput, presented_order: str | None, max_output_tokens: int, root: Path) -> CallSpec:
     """The call of one Case as the engine builds it, with a Settings value that carries only the output limit."""
     payload = build_payload(allowlist, case_input, allowlist.task_type, presented_order)
-    template = load_template(allowlist, "v1", root)
+    template = load_template(allowlist, root=root)
     rendered = render_prompt(template, payload, allowlist, static_slots(allowlist.task_type, root), root)
     settings = Settings(
         temperature=0.0, max_output_tokens=max_output_tokens, structured_output_mode=STRUCTURED_MODE, reasoning_setting="provider_default",

@@ -19,7 +19,7 @@ from string import Formatter
 from typing import Final
 
 from annotation_autopsy.model_answers.allowlist import REPO_ROOT
-from annotation_autopsy.model_answers.config import Allowlist
+from annotation_autopsy.model_answers.config import Allowlist, template_version_for
 from annotation_autopsy.model_answers.mhs_mapping import item_guide, load_mapping_record
 from annotation_autopsy.model_answers.questions import load_questions, question_list
 from annotation_autopsy.model_answers.requests.builders import SLOT_COLUMNS, RequestPayload
@@ -95,8 +95,9 @@ def template_path(dataset_id: str, task_type: str, version: str, root: Path = RE
     return root / PROMPT_DIR / dataset_id / task_type / f"{version}.txt"
 
 
-def load_template(allowlist: Allowlist, version: str = "v1", root: Path = REPO_ROOT) -> PromptTemplate:
-    """Read the committed template of the Allowlist's dataset and Task_Type."""
+def load_template(allowlist: Allowlist, version: str | None = None, root: Path = REPO_ROOT) -> PromptTemplate:
+    """Read the committed template of the Allowlist's dataset and Task_Type, by default its approved version."""
+    version = version if version is not None else template_version_for(allowlist.task_type)
     path = template_path(allowlist.dataset_id, allowlist.task_type, version, root)
     try:
         text = path.read_text(encoding="utf-8")

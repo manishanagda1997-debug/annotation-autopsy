@@ -68,6 +68,7 @@ class AuthorEvidence(_Doc):
 class ProjectMapping(_Doc):
     integer_codes: Text
     unclear_position: Text
+    no_target_defaults: Text
 
 
 class SecondarySource(_Doc):
