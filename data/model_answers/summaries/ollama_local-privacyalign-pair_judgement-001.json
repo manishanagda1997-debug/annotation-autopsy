@@ -1,0 +1,32 @@
+{
+  "attempts": 90,
+  "cases_in_manifest": 90,
+  "cases_reused_without_request": 0,
+  "cases_without_case_input": 0,
+  "client_observed_elapsed_ms": {
+    "count": 90,
+    "max": 208263.0,
+    "median": 84927.0,
+    "min": 43289.0,
+    "p90": 117006.0
+  },
+  "cost_usd_total": 0.0,
+  "error_class_counts": {},
+  "input_tokens_total": 78646,
+  "manifest_sha256": "b4a19c3e8ee040d32fc0ab200b93448729e268e5d1ab339a1059866ab9ab7ecb",
+  "manifest_version": "m1",
+  "output_tokens_total": 7955,
+  "prompt_sha256_list_sha256": "dc10f649d6a864f3f22c4d2a7b50025ad4ababa89a91f528e9a3248d0d174979",
+  "raw_response_sha256_list_sha256": "dfac529d95fa6a9457772d8f3383e0f41c97c12eb632287d2725a86c40c11adb",
+  "reasoning_tokens_total": 0,
+  "run_id": "ollama_local-privacyalign-pair_judgement-001",
+  "settings_sha256_values": [
+    "940e8a50516cc99fe2014cb0507b6883662defc106540a2bc6b253b98fc5d40d"
+  ],
+  "status_counts": {
+    "ok": 90
+  },
+  "summary_version": "run-summary-v1",
+  "template_version": "v1",
+  "usage_missing_count": 0
+}
