@@ -1,9 +1,9 @@
 {
   "version": "1",
   "session": {
-    "recorded_on": "2026-11-27",
-    "cloud_disabled_log_line": "time=2026-11-27T19:36:20.729+05:30 level=INFO source=routes.go:2486 msg=\"Ollama cloud disabled: true\"",
-    "listening_address": "time=2026-11-27T19:36:20.802+05:30 level=INFO source=routes.go:2546 msg=\"Listening on 127.0.0.1:11434 (version 0.40.18)\""
+    "recorded_on": "2026-11-28",
+    "cloud_disabled_log_line": "time=2026-11-28T10:41:03.836+05:30 level=INFO source=routes.go:2486 msg=\"Ollama cloud disabled: true\"",
+    "listening_address": "time=2026-11-28T10:41:03.890+05:30 level=INFO source=routes.go:2546 msg=\"Listening on 127.0.0.1:11434 (version 0.40.18)\""
   },
   "model_tag": "qwen2.5:7b",
   "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
@@ -11,7 +11,7 @@
   "quantisation": "Q4_K_M",
   "ollama_version": "0.40.18",
   "num_ctx": 6656,
-  "processor_allocation": "100% CPU (ollama ps, 2026-11-27, qwen2.5:7b, 5.1 GB)",
+  "processor_allocation": "100% CPU (ollama ps, 2026-11-28, qwen2.5:7b, 5.1 GB)",
   "hardware": "16 GB RAM, Intel UHD integrated graphics, CPU inference",
   "licence": {
     "name": "Apache License 2.0",

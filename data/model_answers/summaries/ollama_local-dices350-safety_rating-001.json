@@ -1,0 +1,32 @@
+{
+  "attempts": 100,
+  "cases_in_manifest": 100,
+  "cases_reused_without_request": 0,
+  "cases_without_case_input": 0,
+  "client_observed_elapsed_ms": {
+    "count": 100,
+    "max": 155838.0,
+    "median": 124591.0,
+    "min": 86312.0,
+    "p90": 139483.0
+  },
+  "cost_usd_total": 0.0,
+  "error_class_counts": {},
+  "input_tokens_total": 73779,
+  "manifest_sha256": "7cf24f2cea5143b42c7418d85fb64152249e984bc4136957b9dec615832d2792",
+  "manifest_version": "m1",
+  "output_tokens_total": 23733,
+  "prompt_sha256_list_sha256": "841f5d286ad41c875b1d38873953f3bc42b3b85891f959adda5c9e1656cb2b72",
+  "raw_response_sha256_list_sha256": "a4b416378ba6511bf79e6cde43ec277fdeba14f049425c6ba46aaf1fb7747073",
+  "reasoning_tokens_total": 0,
+  "run_id": "ollama_local-dices350-safety_rating-001",
+  "settings_sha256_values": [
+    "7b4766ac285f62aa9ef1dde4b0861f89cd23332804d4dfb88686e2514b469299"
+  ],
+  "status_counts": {
+    "ok": 100
+  },
+  "summary_version": "run-summary-v1",
+  "template_version": "v1",
+  "usage_missing_count": 0
+}
