@@ -10,7 +10,9 @@ The feature follows the conventions of `.kiro/specs/study-datasets-collection/` 
 
 Facts from public pages (model IDs, prices, provider terms, provider response formats) are starting points only. None is hard-coded as a fact. Each is confirmed and recorded with its source and date at the gate that needs it. Facts about the project's own files come from the committed files and are listed with their sources in `design.md`, section "Verified facts and unverified items".
 
-Candidate models, each unconfirmed until it passes the capability check (Requirement 2): OpenAI `gpt-6-luna`, Google `gemini-3.1-flash-lite` on the unpaid tier (Requirement 3, criterion 2), Anthropic `claude-haiku-5-5`, Groq `openai/gpt-oss-120b` (Apache-2.0 model weights) on the GroqCloud free plan.
+Candidate models, each unconfirmed until it passes the capability check (Requirement 2): OpenAI API `gpt-6-luna`, Google `gemini-3.5-flash-lite` on the unpaid tier (Requirement 3, criterion 2), Anthropic `claude-haiku-5-5`, Groq `openai/gpt-oss-120b` (Apache-2.0 model weights) on the GroqCloud free plan. Gemini 3.5 Flash-Lite is chosen over Gemini 3.1 Flash-Lite because it is the newer generally available Flash-Lite model, its free-tier limits on the owner's account are the same (15 requests and 250,000 tokens per minute, 500 requests per day), and the free tier makes the difference in paid price irrelevant.
+
+The external models run on their provider defaults, not on shared sampling settings. The prompts, schemas and Allowlists are the same for every model. No temperature is sent to an external model, and each record lists it as omitted. Each model's reasoning setting is sent explicitly at its documented default and recorded: OpenAI API `medium`, Anthropic `medium` (adaptive thinking), Google `minimal`, Groq `medium`. These are provider defaults, not equal reasoning budgets, and every report says so. Reasoning tokens share each model's output limit.
 
 Excluded from this study, with the reasons recorded in `data/model_answers/scope.md` (Requirement 1):
 

@@ -209,6 +209,12 @@ def categorical_values_exact(task_type: str, answer: object) -> bool:
 # ---------------------------------------------------------------- the result per item and the summary
 
 
+# Finish reasons that mean the output limit ended the answer (OpenAI ``max_output_tokens``, Anthropic ``max_tokens``,
+# Google ``MAX_TOKENS``, Groq and Ollama ``length``). Such an answer is counted apart from a malformed one: reasoning
+# tokens share the output limit, so a cut-off says the limit was too small, not that the model answered badly.
+CUT_OFF_REASONS: frozenset[str] = frozenset({"max_output_tokens", "max_tokens", "MAX_TOKENS", "length"})
+
+
 def item_result(item: CapabilityItem, records: Sequence[Mapping[str, Any]]) -> dict[str, Any]:
     """The three facts of one item, from its records in attempt order. No model text is copied."""
     own = sorted((r for r in records if r["case_key"] == item.item_id and r["status"] != "skipped_budget"), key=lambda r: r["attempt"])
@@ -261,6 +267,7 @@ def build_capability_summary(
             "categorical_values_exact": sum(1 for r in results if r["categorical_values_exact"]),
             "refusals": sum(1 for r in results if r["refused"]),
             "items_without_a_received_response": sum(1 for r in results if r["first_response_attempt"] is None),
+            "first_responses_cut_off_at_the_output_limit": sum(1 for r in results if r["first_response_finish_reason"] in CUT_OFF_REASONS),
             "transport_failure_attempts": sum(r["transport_failure_attempts"] for r in results),
         },
         "items": results,

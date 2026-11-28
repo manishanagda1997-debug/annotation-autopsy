@@ -11,7 +11,9 @@ Facts from the provider documentation, read on 2026-11-27 (see the task report f
   list are removed from the copy that is sent and reported in ``schema_keywords_removed``. ``validate_answer``
   stays the judge of every rule that is not enforced.
 * ``temperature`` is documented as ignored on Gemini 3.6 and newer, with a warning header and a future 400. It is
-  sent as set, because the model ID is decided at gate M3.
+  sent only when the Settings set one; otherwise it is left to the model and reported in ``omitted_settings``.
+* Gemini 3 models take ``generationConfig.thinkingConfig.thinkingLevel`` (``minimal``, ``low``, ``medium``, ``high``).
+  The Flash-Lite models default to ``minimal``. An explicit level is sent so the record states the level used.
 * A block arrives as ``promptFeedback.blockReason`` with no candidates, or as a ``finishReason`` such as
   ``SAFETY``. Parts with ``thought: true`` are never read or stored.
 * Usage: ``usageMetadata.promptTokenCount``, ``candidatesTokenCount`` and ``thoughtsTokenCount``. Thinking tokens
@@ -78,6 +80,18 @@ PER_DAY: Final[str] = "PerDay"
 _DELAY = re.compile(r"^(\d+(?:\.\d+)?)s$")
 
 
+THINKING_LEVELS: Final[frozenset[str]] = frozenset({"minimal", "low", "medium", "high"})
+
+
+def _thinking(setting: str) -> dict[str, Any]:
+    """The thinking level of Gemini 3 models (``generationConfig.thinkingConfig.thinkingLevel``)."""
+    if setting == PROVIDER_DEFAULT:
+        return {}
+    if setting in THINKING_LEVELS:
+        return {"thinkingConfig": {"thinkingLevel": setting}}
+    raise local_error(f"reasoning_setting {setting!r} is not implemented for google")
+
+
 class GoogleAdapter:
     """``Provider`` for ``generateContent``."""
 
@@ -86,17 +100,18 @@ class GoogleAdapter:
     def build_request(self, call: CallSpec, api_key: str) -> BuiltRequest:
         check_common_settings(call)
         settings = call.settings
-        if settings.reasoning_setting != PROVIDER_DEFAULT:
-            raise local_error(f"reasoning_setting {settings.reasoning_setting!r} is not implemented for google")
+        thinking = _thinking(settings.reasoning_setting)
         schema, removed = reduce_schema(call.schema, SCHEMA_KEYWORDS)
+        generation: dict[str, Any] = {
+            "maxOutputTokens": settings.max_output_tokens,
+            **({} if settings.temperature is None else {"temperature": settings.temperature}),
+            "responseFormat": {"text": {"mimeType": "APPLICATION_JSON", "schema": schema}},
+            **thinking,
+        }
         body: dict[str, Any] = {
             "systemInstruction": {"parts": [{"text": call.system}]},
             "contents": [{"role": "user", "parts": [{"text": call.user}]}],
-            "generationConfig": {
-                "maxOutputTokens": settings.max_output_tokens,
-                "temperature": settings.temperature,
-                "responseFormat": {"text": {"mimeType": "APPLICATION_JSON", "schema": schema}},
-            },
+            "generationConfig": generation,
         }
         url = ENDPOINT_TEMPLATE.format(model=urllib.parse.quote(check_model_id(call.model_id), safe=""))
         headers: Headers = (
@@ -105,7 +120,8 @@ class GoogleAdapter:
             ("Accept", "application/json"),
         )
         http = HttpRequest(url, json_bytes(body), headers, settings.connect_timeout_s, settings.read_timeout_s, call.max_response_bytes)
-        return BuiltRequest(http, API_VERSION, (), removed)
+        omitted = ("temperature",) if settings.temperature is None else ()
+        return BuiltRequest(http, API_VERSION, omitted, removed)
 
     def error_hints(self, body: Mapping[str, Any] | None, headers: Headers = ()) -> ErrorHints:
         error = body.get("error") if body else None

@@ -94,7 +94,7 @@ class OpenAIAdapter:
             "instructions": call.system,
             "input": call.user,
             "max_output_tokens": settings.max_output_tokens,
-            "temperature": settings.temperature,
+            **({} if settings.temperature is None else {"temperature": settings.temperature}),
             "store": False,
             "text": {"format": {"type": "json_schema", "name": call.task_type, "schema": schema, "strict": True}},
             **_reasoning(settings.reasoning_setting),
@@ -105,7 +105,8 @@ class OpenAIAdapter:
             ("Accept", "application/json"),
         )
         http = HttpRequest(ENDPOINT, json_bytes(body), headers, settings.connect_timeout_s, settings.read_timeout_s, call.max_response_bytes)
-        return BuiltRequest(http, API_VERSION, (), removed)
+        omitted = ("temperature",) if settings.temperature is None else ()
+        return BuiltRequest(http, API_VERSION, omitted, removed)
 
     def error_hints(self, body: Mapping[str, Any] | None, headers: Headers = ()) -> ErrorHints:
         error = body.get("error") if body else None

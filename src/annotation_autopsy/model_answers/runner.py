@@ -165,7 +165,7 @@ class RunSetup:
 
     @property
     def price_sha256(self) -> str:
-        return sha256_text(canonical_json(self.price.model_dump()))
+        return sha256_text(canonical_json(self.price.model_dump(exclude_none=True)))
 
     def presented_order(self, case_key: str) -> str | None:
         """``original`` or ``swapped`` for a PrivacyAlign Case, ``None`` for the other Task_Types."""

@@ -113,7 +113,7 @@ class GroqAdapter:
             "model": _model_id(call.model_id),
             "messages": [{"role": "system", "content": call.system}, {"role": "user", "content": call.user}],
             "max_completion_tokens": settings.max_output_tokens,
-            "temperature": settings.temperature,
+            **({} if settings.temperature is None else {"temperature": settings.temperature}),
             "response_format": {
                 "type": "json_schema",
                 "json_schema": {"name": call.task_type, "schema": schema, "strict": True},
@@ -126,7 +126,8 @@ class GroqAdapter:
             ("Accept", "application/json"),
         )
         http = HttpRequest(ENDPOINT, json_bytes(body), headers, settings.connect_timeout_s, settings.read_timeout_s, call.max_response_bytes)
-        return BuiltRequest(http, API_VERSION, (), removed)
+        omitted = ("temperature",) if settings.temperature is None else ()
+        return BuiltRequest(http, API_VERSION, omitted, removed)
 
     def error_hints(self, body: Mapping[str, Any] | None, headers: Headers = ()) -> ErrorHints:
         error = body.get("error") if body else None

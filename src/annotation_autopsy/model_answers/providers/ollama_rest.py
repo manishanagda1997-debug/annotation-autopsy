@@ -90,7 +90,11 @@ class OllamaAdapter:
             "messages": [{"role": "system", "content": call.system}, {"role": "user", "content": call.user}],
             "format": json.loads(json.dumps(call.schema)),
             "stream": False,
-            "options": {"num_ctx": num_ctx, "temperature": settings.temperature, "num_predict": settings.max_output_tokens},
+            "options": {
+                "num_ctx": num_ctx,
+                **({} if settings.temperature is None else {"temperature": settings.temperature}),
+                "num_predict": settings.max_output_tokens,
+            },
         }
         headers: Headers = (("Content-Type", "application/json"), ("Accept", "application/json"))
         http = HttpRequest(ENDPOINT, json_bytes(body), headers, settings.connect_timeout_s, settings.read_timeout_s, call.max_response_bytes)

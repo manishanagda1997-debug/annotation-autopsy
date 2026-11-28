@@ -49,9 +49,24 @@ def test_the_budget_lines_are_8_planned_2_reserve_and_10_hard_cap() -> None:
     assert (PLAN.planned_budget_usd, PLAN.contingency_reserve_usd, PLAN.hard_cap_usd) == (8.0, 2.0, 10.0)
 
 
-def test_the_plan_names_the_local_provider_only() -> None:
-    assert set(PLAN.settings) == {LOCAL_PROVIDER}
-    assert set(LOCAL_SETTINGS) == set(TASK_TYPES)
+EXTERNAL_REASONING = {"openai": "medium", "anthropic": "medium", "google": "minimal", "groq": "medium"}
+
+
+def test_the_plan_names_the_local_provider_and_the_four_external_ones() -> None:
+    assert set(PLAN.settings) == {LOCAL_PROVIDER, *EXTERNAL_REASONING}
+    assert all(set(PLAN.settings[p]) == set(TASK_TYPES) for p in PLAN.settings)
+
+
+def test_the_external_models_run_on_provider_defaults_with_the_recorded_reasoning_level() -> None:
+    for provider, level in EXTERNAL_REASONING.items():
+        for task_type, settings in PLAN.settings[provider].items():  # type: ignore[index]
+            assert settings.temperature is None  # left to the provider, reported as omitted
+            assert settings.reasoning_setting == level and settings.max_attempts == 3 and settings.num_ctx is None
+            assert settings.max_output_tokens == LOCAL_SETTINGS[task_type].max_output_tokens  # type: ignore[index]
+
+
+def test_google_and_groq_are_paced_at_the_owner_account_limits() -> None:
+    assert {p: (v.requests_per_minute, v.tokens_per_minute) for p, v in PLAN.pacing.items()} == {"google": (15, 250_000), "groq": (30, 8000)}
 
 
 def test_the_settings_of_every_task_type_are_the_agreed_ones() -> None:
@@ -64,8 +79,12 @@ def test_the_settings_of_every_task_type_are_the_agreed_ones() -> None:
         assert settings.num_ctx is not None, task_type
 
 
+def _local_price() -> PriceRecord:
+    return next(p for p in load_prices(REPO_ROOT / PRICES_PATH) if p.provider == LOCAL_PROVIDER)
+
+
 def test_the_price_record_of_the_local_model() -> None:
-    (price,) = load_prices(REPO_ROOT / PRICES_PATH)
+    price = _local_price()
     assert isinstance(price, PriceRecord)
     assert (price.provider, price.model_id) == (LOCAL_PROVIDER, "qwen2.5:7b")
     assert price.input_usd_per_million_tokens == 0 and price.output_usd_per_million_tokens == 0
@@ -75,7 +94,7 @@ def test_the_price_record_of_the_local_model() -> None:
 
 def test_the_approved_local_model_is_the_priced_one() -> None:
     approved = load_approved_model(REPO_ROOT / "data/model_answers/local_model_approved.json")
-    (price,) = load_prices(REPO_ROOT / PRICES_PATH)
+    price = _local_price()
     assert approved.model_tag == price.model_id == "qwen2.5:7b"
     assert approved.documented_context_tokens == price.context_window_tokens
 
@@ -182,3 +201,16 @@ def test_the_record_holds_no_item_text() -> None:
     for item in json.loads(_raw("data/model_answers/capability/items.json"))["items"]:
         for value in item["fields"].values():
             assert value not in text
+
+
+def test_the_price_records_of_the_external_models() -> None:
+    prices = {p.provider: p for p in load_prices(REPO_ROOT / PRICES_PATH)}
+    assert {p: prices[p].model_id for p in EXTERNAL_REASONING} == {
+        "openai": "gpt-6-luna", "anthropic": "claude-haiku-5-5", "google": "gemini-3.5-flash-lite", "groq": "openai/gpt-oss-120b",
+    }
+    assert (prices["openai"].input_usd_per_million_tokens, prices["openai"].output_usd_per_million_tokens) == (0.10, 0.50)
+    assert (prices["anthropic"].input_usd_per_million_tokens, prices["anthropic"].output_usd_per_million_tokens) == (0.10, 0.50)
+    for free in ("google", "groq"):  # free tiers: the budget counts 0, the standard rates are kept for reference
+        assert prices[free].input_usd_per_million_tokens == prices[free].output_usd_per_million_tokens == 0
+        assert prices[free].reference_note and "reference only" in prices[free].reference_note
+    assert all(p.source_url.startswith("https://") and p.checked_on == "2026-11-29" for p in prices.values() if p.provider != LOCAL_PROVIDER)

@@ -605,3 +605,22 @@ def test_an_external_provider_keeps_the_plain_model_id_in_the_cache_key(tmp_path
     setup = replace(plan.setups[2], model_digest="")
     case = plan.inputs[setup.task_type].cases[0]
     assert cache_key_for(setup, case, render_case(setup, case)).model_id == ls.MODEL
+
+
+@pytest.mark.parametrize("finish", sorted(cap.CUT_OFF_REASONS))
+def test_an_answer_cut_off_at_the_output_limit_is_counted_apart_from_a_malformed_one(finish: str) -> None:
+    items = cap.load_items(REPO_ROOT, load_allowlists())
+    ordered = sorted(items.items, key=lambda i: i.item_id)
+    base = {"attempt": 1, "answer_presented": None, "returned_model_id": None, "provider_model_version": None}
+    records = [
+        {**base, "case_key": ordered[0].item_id, "status": "invalid", "finish_reason": finish},
+        {**base, "case_key": ordered[1].item_id, "status": "invalid", "finish_reason": "stop"},
+    ]
+    results = [cap.item_result(item, records) for item in ordered[:2]]
+    assert [r["first_response_finish_reason"] for r in results] == [finish, "stop"]
+    assert sum(1 for r in results if r["first_response_finish_reason"] in cap.CUT_OFF_REASONS) == 1
+    assert not results[0]["passed"] and not results[1]["passed"]
+
+
+def test_the_cut_off_reasons_cover_every_provider_finish_reason_for_the_output_limit() -> None:
+    assert cap.CUT_OFF_REASONS == {"max_output_tokens", "max_tokens", "MAX_TOKENS", "length"}

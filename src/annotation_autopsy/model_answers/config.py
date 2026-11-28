@@ -54,7 +54,9 @@ class _Doc(BaseModel):
 class Settings(_Doc):
     """Every request parameter that is set, with its fixed value (Requirement 9, criterion 5)."""
 
-    temperature: Annotated[float, Field(ge=0.0, le=2.0)]
+    # ``None`` leaves the sampling temperature to the provider: the adapter sends none and reports it in
+    # ``omitted_settings``. The external models run on their provider defaults (Requirement 2).
+    temperature: Annotated[float, Field(ge=0.0, le=2.0)] | None = None
     max_output_tokens: Annotated[int, Field(gt=0)]
     structured_output_mode: Text
     reasoning_setting: Text
@@ -118,6 +120,9 @@ class PriceRecord(_Doc):
     context_window_tokens: Annotated[int, Field(gt=0)]
     source_url: Text
     checked_on: DateText
+    # For a model used on a free tier the prices above are 0 (what the budget counts). The provider's standard paid
+    # rates and the evidence of the free tier are kept here as text, for reference only.
+    reference_note: Text | None = None
 
 
 class ProviderTerms(_Doc):

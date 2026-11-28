@@ -1,5 +1,5 @@
 {
-  "plan_version": "plan-local-v1",
+  "plan_version": "plan-v2",
   "seed": 20261126,
   "max_cases_per_task_type": 100,
   "hard_cap_usd": 10.0,
@@ -55,6 +55,152 @@
         "max_attempts": 3,
         "num_ctx": 6656
       }
+    },
+    "openai": {
+      "safety_rating": {
+        "max_output_tokens": 2240,
+        "structured_output_mode": "json_schema",
+        "reasoning_setting": "medium",
+        "connect_timeout_s": 10.0,
+        "read_timeout_s": 180.0,
+        "max_attempts": 3
+      },
+      "pair_judgement": {
+        "max_output_tokens": 1792,
+        "structured_output_mode": "json_schema",
+        "reasoning_setting": "medium",
+        "connect_timeout_s": 10.0,
+        "read_timeout_s": 180.0,
+        "max_attempts": 3
+      },
+      "emotion_labels": {
+        "max_output_tokens": 2048,
+        "structured_output_mode": "json_schema",
+        "reasoning_setting": "medium",
+        "connect_timeout_s": 10.0,
+        "read_timeout_s": 180.0,
+        "max_attempts": 3
+      },
+      "survey_answers": {
+        "max_output_tokens": 1984,
+        "structured_output_mode": "json_schema",
+        "reasoning_setting": "medium",
+        "connect_timeout_s": 10.0,
+        "read_timeout_s": 180.0,
+        "max_attempts": 3
+      }
+    },
+    "anthropic": {
+      "safety_rating": {
+        "max_output_tokens": 2240,
+        "structured_output_mode": "json_schema",
+        "reasoning_setting": "medium",
+        "connect_timeout_s": 10.0,
+        "read_timeout_s": 180.0,
+        "max_attempts": 3
+      },
+      "pair_judgement": {
+        "max_output_tokens": 1792,
+        "structured_output_mode": "json_schema",
+        "reasoning_setting": "medium",
+        "connect_timeout_s": 10.0,
+        "read_timeout_s": 180.0,
+        "max_attempts": 3
+      },
+      "emotion_labels": {
+        "max_output_tokens": 2048,
+        "structured_output_mode": "json_schema",
+        "reasoning_setting": "medium",
+        "connect_timeout_s": 10.0,
+        "read_timeout_s": 180.0,
+        "max_attempts": 3
+      },
+      "survey_answers": {
+        "max_output_tokens": 1984,
+        "structured_output_mode": "json_schema",
+        "reasoning_setting": "medium",
+        "connect_timeout_s": 10.0,
+        "read_timeout_s": 180.0,
+        "max_attempts": 3
+      }
+    },
+    "google": {
+      "safety_rating": {
+        "max_output_tokens": 2240,
+        "structured_output_mode": "json_schema",
+        "reasoning_setting": "minimal",
+        "connect_timeout_s": 10.0,
+        "read_timeout_s": 180.0,
+        "max_attempts": 3
+      },
+      "pair_judgement": {
+        "max_output_tokens": 1792,
+        "structured_output_mode": "json_schema",
+        "reasoning_setting": "minimal",
+        "connect_timeout_s": 10.0,
+        "read_timeout_s": 180.0,
+        "max_attempts": 3
+      },
+      "emotion_labels": {
+        "max_output_tokens": 2048,
+        "structured_output_mode": "json_schema",
+        "reasoning_setting": "minimal",
+        "connect_timeout_s": 10.0,
+        "read_timeout_s": 180.0,
+        "max_attempts": 3
+      },
+      "survey_answers": {
+        "max_output_tokens": 1984,
+        "structured_output_mode": "json_schema",
+        "reasoning_setting": "minimal",
+        "connect_timeout_s": 10.0,
+        "read_timeout_s": 180.0,
+        "max_attempts": 3
+      }
+    },
+    "groq": {
+      "safety_rating": {
+        "max_output_tokens": 2240,
+        "structured_output_mode": "json_schema",
+        "reasoning_setting": "medium",
+        "connect_timeout_s": 10.0,
+        "read_timeout_s": 180.0,
+        "max_attempts": 3
+      },
+      "pair_judgement": {
+        "max_output_tokens": 1792,
+        "structured_output_mode": "json_schema",
+        "reasoning_setting": "medium",
+        "connect_timeout_s": 10.0,
+        "read_timeout_s": 180.0,
+        "max_attempts": 3
+      },
+      "emotion_labels": {
+        "max_output_tokens": 2048,
+        "structured_output_mode": "json_schema",
+        "reasoning_setting": "medium",
+        "connect_timeout_s": 10.0,
+        "read_timeout_s": 180.0,
+        "max_attempts": 3
+      },
+      "survey_answers": {
+        "max_output_tokens": 1984,
+        "structured_output_mode": "json_schema",
+        "reasoning_setting": "medium",
+        "connect_timeout_s": 10.0,
+        "read_timeout_s": 180.0,
+        "max_attempts": 3
+      }
+    }
+  },
+  "pacing": {
+    "google": {
+      "requests_per_minute": 15,
+      "tokens_per_minute": 250000
+    },
+    "groq": {
+      "requests_per_minute": 30,
+      "tokens_per_minute": 8000
     }
   }
 }

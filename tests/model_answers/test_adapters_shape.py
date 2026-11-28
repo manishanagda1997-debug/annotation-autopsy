@@ -734,3 +734,40 @@ def test_the_two_transport_failures_are_classified_without_a_response(name: str)
 def test_a_wrong_content_type_and_a_body_that_is_not_json_are_malformed(name: str) -> None:
     assert _run(name, fake.wrong_content_type_response()).error_class is ErrorClass.MALFORMED
     assert _run(name, fake.not_json_response()).error_class is ErrorClass.MALFORMED
+
+
+# ================================================================ provider defaults: temperature and thinking level
+
+
+@pytest.mark.parametrize("name", ["openai", "google", "groq"])
+def test_no_temperature_in_the_settings_sends_none_and_reports_it_omitted(name: str) -> None:
+    call = make_call(temperature=None, model_id="openai/gpt-oss-120b" if name == "groq" else "model-under-test")
+    built = ADAPTERS[name].build_request(call, CANARY_KEY)
+    assert "temperature" not in built.http.body.decode("utf-8")
+    assert built.omitted_settings == ("temperature",)
+
+
+@pytest.mark.parametrize("name", ["openai", "google", "groq"])
+def test_a_set_temperature_is_sent_and_not_reported_omitted(name: str) -> None:
+    call = make_call(temperature=0.0, model_id="openai/gpt-oss-120b" if name == "groq" else "model-under-test")
+    built = ADAPTERS[name].build_request(call, CANARY_KEY)
+    assert '"temperature":0.0' in built.http.body.decode("utf-8") and built.omitted_settings == ()
+
+
+def test_anthropic_never_sends_a_temperature() -> None:
+    for temperature in (None, 0.0):
+        built = ADAPTERS["anthropic"].build_request(make_call(temperature=temperature), CANARY_KEY)
+        assert "temperature" not in built.http.body.decode("utf-8") and built.omitted_settings == ("temperature",)
+
+
+@pytest.mark.parametrize("level", ["minimal", "low", "medium", "high"])
+def test_google_sends_an_explicit_thinking_level(level: str) -> None:
+    body = _body("google", make_call(reasoning_setting=level))
+    assert body["generationConfig"]["thinkingConfig"] == {"thinkingLevel": level}
+    assert "thinkingConfig" not in _body("google", make_call())["generationConfig"]
+
+
+@pytest.mark.parametrize(("name", "setting", "path"), [("openai", "medium", ("reasoning", "effort")), ("anthropic", "medium", ("output_config", "effort"))])
+def test_the_explicit_reasoning_setting_of_each_paid_provider_is_sent(name: str, setting: str, path: tuple[str, str]) -> None:
+    body = _body(name, make_call(reasoning_setting=setting))
+    assert body[path[0]][path[1]] == setting
