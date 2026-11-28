@@ -264,8 +264,8 @@ def test_every_allowlist_has_its_slots_covered() -> None:
         assert columns == set(allowlist.field_columns)
 
 
-def test_the_template_versions_are_v1_except_survey_answers_v2_with_no_fallback() -> None:
-    assert TEMPLATE_VERSIONS == {"safety_rating": "v1", "pair_judgement": "v1", "emotion_labels": "v1", "survey_answers": "v2"}
+def test_the_template_versions_are_v1_except_survey_answers_v3_with_no_fallback() -> None:
+    assert TEMPLATE_VERSIONS == {"safety_rating": "v1", "pair_judgement": "v1", "emotion_labels": "v1", "survey_answers": "v3"}
     with pytest.raises(KeyError):
         template_version_for("unknown_task")
 
@@ -285,3 +285,13 @@ def test_a_missing_approved_template_version_is_an_error_not_a_fallback(tmp_path
     with pytest.raises(TemplateError):
         load_template(ALLOWLISTS["survey_answers"], root=tmp_path)
 
+
+
+def test_survey_answers_v3_is_v2_plus_the_scope_limit_of_the_defaults() -> None:
+    allowlist = ALLOWLISTS["survey_answers"]
+    v2, v3 = load_template(allowlist, "v2"), load_template(allowlist, "v3")
+    assert v3.system == v2.system and v3.user.startswith(v2.user.rstrip("\n"))
+    added = v3.user[len(v2.user.rstrip("\n")):]
+    assert "apply only when none of the eight identity-target flags is true" in added
+    assert "do not apply any of these defaults" in added
+    assert template_placeholders(v3) == template_placeholders(v2)

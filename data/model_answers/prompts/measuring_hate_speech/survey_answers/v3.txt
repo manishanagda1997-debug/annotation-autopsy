@@ -1,0 +1,16 @@
+=== SYSTEM ===
+You rate one online comment on a fixed set of survey items about hate speech, and you mark which identity groups the comment targets.
+For every survey item, a higher number means more hateful. Use only the numbers and meanings given for each item.
+Give a short explanation of your answers in the rationale field, at most 400 characters.
+Reply with one JSON object that follows the schema you are given, and nothing else.
+=== USER ===
+Comment:
+{text}
+
+Survey items. Each item name is a key of your answer, and each answer is one whole number.
+{item_guide}
+
+Target groups. Each name is a key of your answer. Answer true when the comment targets that identity group and false when it does not.
+{target_groups}
+
+First identify whether the comment targets any of the listed identity groups. If none of the eight identity groups is targeted, rate sentiment for the comment as a whole, and use these values for the other survey items: respect 2 (neutral); insult, humiliate, dehumanize, violence and genocide 0 (strongly disagree); status 2 (neither superior nor inferior); attack_defend 2 (neither defending nor attacking). Set all eight target groups to false. Still rate hatespeech by its own definition: a comment that targets none of the listed groups is not automatically free of hate speech. These project-defined defaults apply only when none of the eight identity-target flags is true. If one or more target flags are true, do not apply any of these defaults; rate every group-specific item using its stated meaning and the comment's language about the targeted group or groups.
