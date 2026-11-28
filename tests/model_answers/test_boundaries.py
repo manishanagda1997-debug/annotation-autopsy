@@ -138,13 +138,14 @@ def test_the_request_scan_allows_the_key_join_step_alone(tmp_path: Path) -> None
     assert request_side_violations(tmp_path) == []
 
 
-def test_only_the_key_join_step_reads_tables_in_the_package() -> None:
+def test_only_the_key_join_step_and_the_human_evidence_reader_read_tables_in_the_package() -> None:
+    """The Key_Join step is the only request-side reader; the comparison reads the human evidence in one module."""
     readers = sorted(
         p.relative_to(REPO_ROOT).as_posix()
         for p in (REPO_ROOT / PACKAGE).rglob("*.py")
         if "__pycache__" not in p.parts and any(_starts(n, ("csv", "pandas", "pyarrow")) for n in _imports(p))
     )
-    assert readers == [KEY_READER]
+    assert readers == sorted([KEY_READER, f"{PACKAGE}/compare/humans.py"])
 
 
 # ---------------------------------------------------------------- network modules

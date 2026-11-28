@@ -1,1 +1,1 @@
-"""Comparison of model answers with human evidence. Request-building code never imports this package."""
+"""Comparison of stored model answers with the human evidence (Requirement 8)."""
