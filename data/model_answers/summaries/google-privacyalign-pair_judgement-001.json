@@ -1,0 +1,32 @@
+{
+  "attempts": 90,
+  "cases_in_manifest": 90,
+  "cases_reused_without_request": 0,
+  "cases_without_case_input": 0,
+  "client_observed_elapsed_ms": {
+    "count": 90,
+    "max": 6848.0,
+    "median": 1683.0,
+    "min": 1000.0,
+    "p90": 2975.0
+  },
+  "cost_usd_total": 0.0,
+  "error_class_counts": {},
+  "input_tokens_total": 81347,
+  "manifest_sha256": "b4a19c3e8ee040d32fc0ab200b93448729e268e5d1ab339a1059866ab9ab7ecb",
+  "manifest_version": "m1",
+  "output_tokens_total": 9750,
+  "prompt_sha256_list_sha256": "dc10f649d6a864f3f22c4d2a7b50025ad4ababa89a91f528e9a3248d0d174979",
+  "raw_response_sha256_list_sha256": "3c3647ab0895a15850674f5475c5759da3eb73f525ed6f3527624cb996c565d9",
+  "reasoning_tokens_total": 0,
+  "run_id": "google-privacyalign-pair_judgement-001",
+  "settings_sha256_values": [
+    "343f8d97c162a5ba5e6574724fd9bb537e1b6380f41218eac4764dc81aeb9cf8"
+  ],
+  "status_counts": {
+    "ok": 90
+  },
+  "summary_version": "run-summary-v1",
+  "template_version": "v1",
+  "usage_missing_count": 0
+}

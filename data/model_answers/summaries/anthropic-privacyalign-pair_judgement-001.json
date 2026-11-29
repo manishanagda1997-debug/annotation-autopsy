@@ -1,0 +1,33 @@
+{
+  "attempts": 90,
+  "cases_in_manifest": 90,
+  "cases_reused_without_request": 0,
+  "cases_without_case_input": 0,
+  "client_observed_elapsed_ms": {
+    "count": 90,
+    "max": 7665.0,
+    "median": 4157.0,
+    "min": 1838.0,
+    "p90": 5111.0
+  },
+  "cost_usd_total": 0.0434174,
+  "error_class_counts": {},
+  "input_tokens_total": 157439,
+  "manifest_sha256": "b4a19c3e8ee040d32fc0ab200b93448729e268e5d1ab339a1059866ab9ab7ecb",
+  "manifest_version": "m1",
+  "output_tokens_total": 55347,
+  "prompt_sha256_list_sha256": "dc10f649d6a864f3f22c4d2a7b50025ad4ababa89a91f528e9a3248d0d174979",
+  "raw_response_sha256_list_sha256": "33985422be4a4d898f77101adcf24bbbfa17e54152984ec2d5a6e8c3e134072e",
+  "reasoning_tokens_total": 40964,
+  "run_id": "anthropic-privacyalign-pair_judgement-001",
+  "settings_sha256_values": [
+    "a4716811d436e795688e4c01e2d77bb71af9844ba69e65918d491781d18184bb"
+  ],
+  "status_counts": {
+    "invalid": 1,
+    "ok": 89
+  },
+  "summary_version": "run-summary-v1",
+  "template_version": "v1",
+  "usage_missing_count": 0
+}

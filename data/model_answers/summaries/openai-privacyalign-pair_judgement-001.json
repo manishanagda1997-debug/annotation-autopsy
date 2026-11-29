@@ -1,0 +1,32 @@
+{
+  "attempts": 90,
+  "cases_in_manifest": 90,
+  "cases_reused_without_request": 0,
+  "cases_without_case_input": 0,
+  "client_observed_elapsed_ms": {
+    "count": 90,
+    "max": 13509.0,
+    "median": 4607.0,
+    "min": 2181.0,
+    "p90": 7095.0
+  },
+  "cost_usd_total": 0.0341223,
+  "error_class_counts": {},
+  "input_tokens_total": 82428,
+  "manifest_sha256": "b4a19c3e8ee040d32fc0ab200b93448729e268e5d1ab339a1059866ab9ab7ecb",
+  "manifest_version": "m1",
+  "output_tokens_total": 51759,
+  "prompt_sha256_list_sha256": "dc10f649d6a864f3f22c4d2a7b50025ad4ababa89a91f528e9a3248d0d174979",
+  "raw_response_sha256_list_sha256": "831b7819ed9162dd15a1b003fbbfbb8c383e490cdac8ef0ad144736882d43d0e",
+  "reasoning_tokens_total": 42860,
+  "run_id": "openai-privacyalign-pair_judgement-001",
+  "settings_sha256_values": [
+    "a4716811d436e795688e4c01e2d77bb71af9844ba69e65918d491781d18184bb"
+  ],
+  "status_counts": {
+    "ok": 90
+  },
+  "summary_version": "run-summary-v1",
+  "template_version": "v1",
+  "usage_missing_count": 0
+}

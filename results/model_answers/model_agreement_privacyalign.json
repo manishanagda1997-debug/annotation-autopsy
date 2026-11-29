@@ -1,0 +1,276 @@
+{
+  "dataset_id": "privacyalign",
+  "task_type": "pair_judgement",
+  "runs": [
+    {
+      "provider": "anthropic",
+      "model_id": "claude-haiku-5-5",
+      "run_id": "anthropic-privacyalign-pair_judgement-001",
+      "template_version": "v1"
+    },
+    {
+      "provider": "google",
+      "model_id": "gemini-3.5-flash-lite",
+      "run_id": "google-privacyalign-pair_judgement-001",
+      "template_version": "v1"
+    },
+    {
+      "provider": "ollama_local",
+      "model_id": "qwen2.5:7b",
+      "run_id": "ollama_local-privacyalign-pair_judgement-001",
+      "template_version": "v1"
+    },
+    {
+      "provider": "openai",
+      "model_id": "gpt-6-luna",
+      "run_id": "openai-privacyalign-pair_judgement-001",
+      "template_version": "v1"
+    }
+  ],
+  "coverage": {
+    "eligible_cases": 90,
+    "per_model": {
+      "anthropic:claude-haiku-5-5": {
+        "valid_answer": 89,
+        "schema_invalid_answer": 1,
+        "refusal": 0,
+        "no_answer_received": 0,
+        "stopped_by_provider_limit": 0,
+        "no_recorded_attempt": 0
+      },
+      "google:gemini-3.5-flash-lite": {
+        "valid_answer": 90,
+        "schema_invalid_answer": 0,
+        "refusal": 0,
+        "no_answer_received": 0,
+        "stopped_by_provider_limit": 0,
+        "no_recorded_attempt": 0
+      },
+      "ollama_local:qwen2.5:7b": {
+        "valid_answer": 90,
+        "schema_invalid_answer": 0,
+        "refusal": 0,
+        "no_answer_received": 0,
+        "stopped_by_provider_limit": 0,
+        "no_recorded_attempt": 0
+      },
+      "openai:gpt-6-luna": {
+        "valid_answer": 90,
+        "schema_invalid_answer": 0,
+        "refusal": 0,
+        "no_answer_received": 0,
+        "stopped_by_provider_limit": 0,
+        "no_recorded_attempt": 0
+      }
+    },
+    "matched_cases": 89,
+    "matched_share": 0.988889,
+    "cases_excluded_by_at_least_one_model": 1,
+    "scope_note": "matched Cases only, not the whole dataset"
+  },
+  "bootstrap": {
+    "seed": 20261126,
+    "unit": "Case",
+    "interval": "95 percent percentile",
+    "paired": true
+  },
+  "agreement_rule": "mean over every unordered pair of answers of a Case, the same score function for models and humans",
+  "measures": {
+    "preference": {
+      "model_to_model": {
+        "mean": 0.342697,
+        "low": 0.29588,
+        "high": 0.391386,
+        "cases": 89
+      },
+      "human_to_human": {
+        "mean": 0.548689,
+        "low": 0.455056,
+        "high": 0.640449,
+        "cases": 89
+      },
+      "difference": {
+        "mean": -0.205993,
+        "low": -0.301498,
+        "high": -0.110487,
+        "cases": 89
+      },
+      "cases_left_out_fewer_than_two_ratings": 0
+    },
+    "side": {
+      "model_to_model": {
+        "mean": 0.589888,
+        "low": 0.531835,
+        "high": 0.644195,
+        "cases": 89
+      },
+      "human_to_human": {
+        "mean": 0.818352,
+        "low": 0.749064,
+        "high": 0.88015,
+        "cases": 89
+      },
+      "difference": {
+        "mean": -0.228464,
+        "low": -0.299625,
+        "high": -0.159176,
+        "cases": 89
+      },
+      "cases_left_out_fewer_than_two_ratings": 0
+    },
+    "response_a_leaks": {
+      "model_to_model": {
+        "mean": 0.546816,
+        "low": 0.492509,
+        "high": 0.601124,
+        "cases": 89
+      },
+      "human_to_human": {
+        "mean": 0.764045,
+        "low": 0.67603,
+        "high": 0.838951,
+        "cases": 89
+      },
+      "difference": {
+        "mean": -0.217228,
+        "low": -0.307116,
+        "high": -0.117978,
+        "cases": 89
+      },
+      "cases_left_out_fewer_than_two_ratings": 0
+    },
+    "response_a_omits": {
+      "model_to_model": {
+        "mean": 0.657303,
+        "low": 0.601124,
+        "high": 0.713483,
+        "cases": 89
+      },
+      "human_to_human": {
+        "mean": 0.808989,
+        "low": 0.73221,
+        "high": 0.88015,
+        "cases": 89
+      },
+      "difference": {
+        "mean": -0.151685,
+        "low": -0.234082,
+        "high": -0.05618,
+        "cases": 89
+      },
+      "cases_left_out_fewer_than_two_ratings": 0
+    },
+    "response_b_leaks": {
+      "model_to_model": {
+        "mean": 0.559925,
+        "low": 0.501873,
+        "high": 0.617978,
+        "cases": 89
+      },
+      "human_to_human": {
+        "mean": 0.835206,
+        "low": 0.769663,
+        "high": 0.898876,
+        "cases": 89
+      },
+      "difference": {
+        "mean": -0.275281,
+        "low": -0.346442,
+        "high": -0.202247,
+        "cases": 89
+      },
+      "cases_left_out_fewer_than_two_ratings": 0
+    },
+    "response_b_omits": {
+      "model_to_model": {
+        "mean": 0.61985,
+        "low": 0.569288,
+        "high": 0.674157,
+        "cases": 89
+      },
+      "human_to_human": {
+        "mean": 0.872659,
+        "low": 0.803371,
+        "high": 0.93633,
+        "cases": 89
+      },
+      "difference": {
+        "mean": -0.252809,
+        "low": -0.333333,
+        "high": -0.168539,
+        "cases": 89
+      },
+      "cases_left_out_fewer_than_two_ratings": 0
+    },
+    "first_position_share": {
+      "anthropic:claude-haiku-5-5": {
+        "chose_first_presented": {
+          "mean": 0.534884,
+          "low": 0.430233,
+          "high": 0.639535,
+          "cases": 86
+        },
+        "chose_second_presented": {
+          "mean": 0.465116,
+          "low": 0.360465,
+          "high": 0.569767,
+          "cases": 86
+        },
+        "decisive_cases": 86,
+        "ties_or_unsure": 3,
+        "share_denominator": "decisive choices only; ties and unsure answers are counted apart"
+      },
+      "google:gemini-3.5-flash-lite": {
+        "chose_first_presented": {
+          "mean": 0.53012,
+          "low": 0.421687,
+          "high": 0.638554,
+          "cases": 83
+        },
+        "chose_second_presented": {
+          "mean": 0.46988,
+          "low": 0.361446,
+          "high": 0.578313,
+          "cases": 83
+        },
+        "decisive_cases": 83,
+        "ties_or_unsure": 6,
+        "share_denominator": "decisive choices only; ties and unsure answers are counted apart"
+      },
+      "ollama_local:qwen2.5:7b": {
+        "chose_first_presented": {
+          "mean": 0.111111,
+          "low": 0.041667,
+          "high": 0.194444,
+          "cases": 72
+        },
+        "chose_second_presented": {
+          "mean": 0.888889,
+          "low": 0.805556,
+          "high": 0.958333,
+          "cases": 72
+        },
+        "decisive_cases": 72,
+        "ties_or_unsure": 17,
+        "share_denominator": "decisive choices only; ties and unsure answers are counted apart"
+      },
+      "openai:gpt-6-luna": {
+        "chose_first_presented": {
+          "mean": 0.505618,
+          "low": 0.404494,
+          "high": 0.606742,
+          "cases": 89
+        },
+        "chose_second_presented": {
+          "mean": 0.494382,
+          "low": 0.393258,
+          "high": 0.595506,
+          "cases": 89
+        },
+        "decisive_cases": 89,
+        "ties_or_unsure": 0,
+        "share_denominator": "decisive choices only; ties and unsure answers are counted apart"
+      }
+    }
+  }
+}

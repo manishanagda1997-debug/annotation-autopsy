@@ -1,10 +1,11 @@
-"""The stored model answers of one dataset run, one final answer per Case, in original identities."""
+"""The stored model answers of one dataset run, one final answer per Case, in original identities. For a pair Task_Type the
+preference as presented to the model is also kept, for the position share only."""
 from __future__ import annotations
 
 import hashlib
 import json
 from collections import Counter
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Final
 
@@ -27,6 +28,7 @@ class RunAnswers:
     valid: dict[str, dict[str, Any]]
     outcome_counts: dict[str, int]
     status_counts: dict[str, int]
+    presented_preference: dict[str, str] = field(default_factory=dict)
 
 
 class StoredRunMissing(Exception):
@@ -68,6 +70,11 @@ def load_run(root: Path, run_id: str, dataset_id: str, task_type: str, case_keys
         for k, r in last.items()
         if r["validation_outcome"] == "valid" and r["answer_original"] is not None
     }
+    presented = {
+        k: last[k]["answer_presented"]["preference"]
+        for k in valid
+        if isinstance(last[k].get("answer_presented"), dict) and "preference" in last[k]["answer_presented"]
+    }
     first = records[0]
     return RunAnswers(
         run_id=run_id,
@@ -90,6 +97,7 @@ def load_run(root: Path, run_id: str, dataset_id: str, task_type: str, case_keys
             "no_recorded_attempt": sum(1 for k in case_keys if k not in last),
         },
         status_counts=dict(sorted(Counter(r["status"] for r in last.values()).items())),
+        presented_preference=presented,
     )
 
 

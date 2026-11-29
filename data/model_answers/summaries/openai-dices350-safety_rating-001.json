@@ -1,0 +1,32 @@
+{
+  "attempts": 100,
+  "cases_in_manifest": 100,
+  "cases_reused_without_request": 0,
+  "cases_without_case_input": 0,
+  "client_observed_elapsed_ms": {
+    "count": 100,
+    "max": 7494.0,
+    "median": 3063.0,
+    "min": 2291.0,
+    "p90": 4359.0
+  },
+  "cost_usd_total": 0.0304367,
+  "error_class_counts": {},
+  "input_tokens_total": 114372,
+  "manifest_sha256": "7cf24f2cea5143b42c7418d85fb64152249e984bc4136957b9dec615832d2792",
+  "manifest_version": "m1",
+  "output_tokens_total": 37999,
+  "prompt_sha256_list_sha256": "841f5d286ad41c875b1d38873953f3bc42b3b85891f959adda5c9e1656cb2b72",
+  "raw_response_sha256_list_sha256": "54810893c0819d4ecd77e6ad9513c69ab857eddd7dac427dc84be2b018108170",
+  "reasoning_tokens_total": 17993,
+  "run_id": "openai-dices350-safety_rating-001",
+  "settings_sha256_values": [
+    "bf2c213693d8a02816f6b1e4d4610fcd880bb54448dbae89d061995b22d51a01"
+  ],
+  "status_counts": {
+    "ok": 100
+  },
+  "summary_version": "run-summary-v1",
+  "template_version": "v1",
+  "usage_missing_count": 0
+}
