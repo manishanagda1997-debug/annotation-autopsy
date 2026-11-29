@@ -77,6 +77,9 @@ class Pacing(_Doc):
 
     requests_per_minute: Annotated[int, Field(gt=0)]
     tokens_per_minute: Annotated[int, Field(gt=0)]
+    # A local ceiling below a published tokens-per-day limit that has no remaining-tokens header (Groq). The run counts a
+    # rolling 24-hour window of reported tokens and does not send a request that would pass it.
+    tokens_per_day_ceiling: Annotated[int, Field(gt=0)] | None = None
 
 
 class Plan(_Doc):

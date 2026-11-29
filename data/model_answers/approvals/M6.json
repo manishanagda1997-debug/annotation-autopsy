@@ -1,8 +1,8 @@
 {
-  "approved_on": "2026-11-28",
+  "approved_on": "2026-11-29",
   "artefact_sha256": {
-    "data/model_answers/plan.json": "d4660a2e3c778797b6ffad40927026b933772c5fce979fb6484612deee73fc91",
-    "data/model_answers/prices.json": "2d7deb37bc6799cebf993575b472c1adbbc96e886e8ab41a2b839ba786edbb74"
+    "data/model_answers/plan.json": "b0b3b4b1d919daa4f675fc00945d5b9c50e846dca32b27cbfe6ca8bedee269f2",
+    "data/model_answers/prices.json": "f8ceb5eb28402568d6a5e3ea2df3dedf7457d1cdb66e996ab0ef4174dbacb059"
   },
   "gate": "M6"
 }

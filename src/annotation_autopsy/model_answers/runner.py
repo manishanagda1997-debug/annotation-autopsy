@@ -55,6 +55,19 @@ from annotation_autopsy.model_answers.context_window import load_prices, price_f
 from annotation_autopsy.model_answers.dry_run import run_dry_run
 from annotation_autopsy.model_answers.gates import PLAN_PATH, PRICES_PATH, manifest_path
 from annotation_autopsy.model_answers.local_model import LOCAL_APPROVED_PATH, load_approved_model
+from annotation_autopsy.model_answers.daily_ceiling import (
+    EVENTS_FILE,
+    RESERVATIONS_FILE,
+    DailyCeiling,
+    DailyCeilingReached,
+    DamagedUsage,
+    append_line,
+    parse_utc,
+    provider_usage,
+    refusal_event,
+    reported_tokens,
+    reservation_line,
+)
 from annotation_autopsy.model_answers.pacing import Pacer
 from annotation_autopsy.model_answers.providers.attempt import AttemptResult, run_attempt, settled_cost
 from annotation_autopsy.model_answers.providers.base import (
@@ -329,6 +342,9 @@ class Engine:
         self._counters = counters or RunCounters()
         limits = setup.plan.pacing.get(setup.provider)  # type: ignore[call-overload]
         self.pacer = pacer if pacer is not None else (Pacer(limits, clock, sleep) if limits is not None else None)
+        ceiling = limits.tokens_per_day_ceiling if limits is not None else None
+        self._ceiling = ceiling
+        self.daily: DailyCeiling | None = None
         self.tally = RunTally()
 
     def __repr__(self) -> str:
@@ -362,6 +378,11 @@ class Engine:
     def run(self) -> RunTally:
         """Process the Cases of the manifest in order. A stop is recorded in the tally, never raised."""
         try:
+            if self._ceiling:
+                try:
+                    self.daily = DailyCeiling.from_usage(self._ceiling, provider_usage(self.setup.root, self.setup.provider))
+                except DamagedUsage as damaged:
+                    raise RunStop("ledger", f"local daily token ceiling: {damaged}; the count cannot be trusted, so nothing is sent") from None
             prior = self._prior_attempts()
             for case_key in self.setup.case_keys:
                 if self._only is None or case_key in self._only:
@@ -407,6 +428,7 @@ class Engine:
     def _attempts(self, case_input: CaseInput, rendered: RenderedPrompt, key: CacheKey, attempt: int, reason: str | None) -> None:
         local = 1
         while True:
+            self._check_daily_ceiling(case_input, rendered)
             if attempt == 1:
                 self.tally.first_attempts += 1
             elif reason in (NEW_ATTEMPT_REASON, AFTER_LIMIT_REASON):
@@ -461,11 +483,13 @@ class Engine:
         if self.pacer is not None:
             self.pacer.wait_before(estimated_request_tokens(call))
         started_at = self._now()
+        self._reserve_tokens(case_input.case_key, attempt, started_at, call)
         started = self._clock()
         result = run_attempt(self._provider, self._transport, call, self._api_key)
         if self.pacer is not None and result.request_sent:
             self.pacer.reconcile(result.usage.input_tokens, result.usage.output_tokens)
         result = self._paused_class(result)
+        self._settle_tokens(case_input.case_key, attempt, started_at, result)
         elapsed = round((self._clock() - started) * 1000) if result.request_sent else None
         raw_file, raw_sha = self._store_response(result, slug)
         interpretation = interpret_result(setup.task_type, result, setup.presented_order(case_input.case_key))
@@ -476,6 +500,41 @@ class Engine:
         self._write(record)
         self._settle(attempt_key, result, cost)
         return result, record
+
+    def _check_daily_ceiling(self, case_input: CaseInput, rendered: RenderedPrompt) -> None:
+        """Stop before sending when the request would pass the local daily token ceiling (R10.14).
+
+        No reservation, Run_Record or ledger line is written; an audit event goes to the Run_Folder.
+        """
+        if self.daily is None:
+            return
+        now = self._now()
+        try:
+            self.daily.check(parse_utc(now), estimated_request_tokens(self._call(rendered)))
+        except DailyCeilingReached as reached:
+            plan_sha = hashlib.sha256((self.setup.root / PLAN_PATH).read_bytes()).hexdigest() if (self.setup.root / PLAN_PATH).is_file() else ""
+            append_line(self._folder / EVENTS_FILE, refusal_event(self.setup.provider, self.setup.run_id, case_input.case_key, now, reached, plan_sha))
+            raise RunStop("limit_stop", str(reached)) from None
+
+    def _reserve_tokens(self, case_key: str, attempt: int, started_at: str, call: CallSpec) -> None:
+        """Persist the conservative estimate before sending, so a lost answer or a crash never erases it."""
+        if self.daily is None:
+            return
+        estimate = estimated_request_tokens(call)
+        key = (self.setup.run_id, case_key, attempt)
+        append_line(self._folder / RESERVATIONS_FILE, reservation_line(self.setup.provider, key, started_at, estimate))
+        self.daily.set(key, parse_utc(started_at), estimate)
+
+    def _settle_tokens(self, case_key: str, attempt: int, started_at: str, result: AttemptResult) -> None:
+        """Reported usage replaces the reservation; a sent request without usage keeps it; an unsent one counts 0."""
+        if self.daily is None:
+            return
+        key = (self.setup.run_id, case_key, attempt)
+        tokens = reported_tokens({"input_tokens": result.usage.input_tokens, "output_tokens": result.usage.output_tokens})
+        if tokens is not None:
+            self.daily.set(key, parse_utc(started_at), tokens)
+        elif not result.request_sent:
+            self.daily.set(key, parse_utc(started_at), 0)
 
     def _paused_class(self, result: AttemptResult) -> AttemptResult:
         """A confirmed rate limit whose stated wait is above the cap is recorded as ``rate_limit_paused``: it is never retried early."""

@@ -67,6 +67,7 @@ def test_the_external_models_run_on_provider_defaults_with_the_recorded_reasonin
 
 def test_google_and_groq_are_paced_at_the_owner_account_limits() -> None:
     assert {p: (v.requests_per_minute, v.tokens_per_minute) for p, v in PLAN.pacing.items()} == {"google": (15, 250_000), "groq": (30, 8000)}
+    assert PLAN.pacing["groq"].tokens_per_day_ceiling == 180_000 and PLAN.pacing["google"].tokens_per_day_ceiling is None
 
 
 def test_the_settings_of_every_task_type_are_the_agreed_ones() -> None:

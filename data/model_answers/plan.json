@@ -200,7 +200,8 @@
     },
     "groq": {
       "requests_per_minute": 30,
-      "tokens_per_minute": 8000
+      "tokens_per_minute": 8000,
+      "tokens_per_day_ceiling": 180000
     }
   }
 }

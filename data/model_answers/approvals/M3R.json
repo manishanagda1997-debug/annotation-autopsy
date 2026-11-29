@@ -8,7 +8,7 @@
     "data/model_answers/capability/summaries/ollama_local-capability-qwen2.5_7b-001.json": "0240242199d722ec08f0fb8b6c582688c9d27d4752d64bb7a62a54cd280cf27a",
     "data/model_answers/capability/summaries/openai-capability-gpt-6-luna-001.json": "b88b53cfc5fbb7ee3bc11fdf5a81a689dc1ebfb7b1dffe4caa8917cf2c9fd053",
     "data/model_answers/local_model_approved.json": "b1a640a103db3c15eb8ad0f18b7411cb999cf2c48184d6866cdef5eee98cb774",
-    "data/model_answers/plan.json": "097d5e80cc3b2ad5f80bcdd465f419786cec1ebfc953b740f9bc313e04e5248c",
+    "data/model_answers/plan.json": "b0b3b4b1d919daa4f675fc00945d5b9c50e846dca32b27cbfe6ca8bedee269f2",
     "data/model_answers/prices.json": "f8ceb5eb28402568d6a5e3ea2df3dedf7457d1cdb66e996ab0ef4174dbacb059",
     "results/model_answers/capability_report.md": "da70889c2056debaeb1df2b5be759b77d34ec6ba9152adb29e9dfd923aa750b2"
   },

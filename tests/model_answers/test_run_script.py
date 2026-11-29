@@ -650,3 +650,75 @@ def test_a_provider_without_a_pacing_entry_never_waits_for_pacing(root: Path) ->
     sleeper = rs.Sleeper()
     assert live(root, rs.fake_transport(*rs.answer_responses(2)), sleeper=sleeper) == 0
     assert sleeper.waits == []
+
+
+def test_the_local_daily_ceiling_stops_before_sending_and_the_same_command_resumes(root: Path) -> None:
+    usage = root / "data/processed/model_capability_runs/openai-capability-earlier-001/run_records.jsonl"
+    usage.parent.mkdir(parents=True)
+    usage.write_text(json.dumps({"provider": "openai", "run_id": "openai-capability-earlier-001", "case_key": "x", "attempt": 1,
+                                 "requested_at_utc": rs.fixed_now(), "input_tokens": 900_000, "output_tokens": 50_000}) + "\n", encoding="utf-8")
+    plan = rs.plan_document()
+    plan["pacing"]["openai"] = {"requests_per_minute": 1000, "tokens_per_minute": 10_000_000, "tokens_per_day_ceiling": 950_100}
+    rs.write_json(root / gates.PLAN_PATH, plan)
+    rs.approve_all(root, DATASET, TASK)
+    blocked = rs.fake_transport(*rs.answer_responses(2))
+    assert live(root, blocked) == run_model_answers.EXIT_LIMIT_STOP
+    assert blocked.requests == [] and records(root) == [] and ledger_lines(root) == []
+    plan["pacing"]["openai"]["tokens_per_day_ceiling"] = 2_000_000
+    rs.write_json(root / gates.PLAN_PATH, plan)
+    rs.approve_all(root, DATASET, TASK)
+    again = rs.fake_transport(*rs.answer_responses(2))
+    assert live(root, again) == 0 and len(again.requests) == 2
+
+
+def _ceiling_plan(root: Path, ceiling: int) -> None:
+    plan = rs.plan_document()
+    plan["pacing"]["openai"] = {"requests_per_minute": 1000, "tokens_per_minute": 10_000_000, "tokens_per_day_ceiling": ceiling}
+    rs.write_json(root / gates.PLAN_PATH, plan)
+    rs.approve_all(root, DATASET, TASK)
+
+
+def test_each_sent_request_reserves_its_estimate_and_reported_usage_replaces_it(root: Path) -> None:
+    _ceiling_plan(root, 10_000_000)
+    assert live(root, rs.fake_transport(*rs.answer_responses(2))) == 0
+    folder = root / "data/processed/model_runs" / RUN_ID
+    reservations = [json.loads(line) for line in (folder / "token_reservations.jsonl").read_text(encoding="utf-8").splitlines()]
+    assert [(r["case_key"], r["attempt"]) for r in reservations] == [("k1", 1), ("k2", 1)]
+    assert all(r["estimated_tokens"] > 120 for r in reservations)
+    from annotation_autopsy.model_answers.daily_ceiling import provider_usage
+
+    assert sorted(t for _, t in provider_usage(root, "openai").values()) == [120, 120]  # the reported 100 + 20 each
+
+
+def test_a_timeout_after_sending_keeps_the_reservation_in_the_count(root: Path) -> None:
+    _ceiling_plan(root, 10_000_000)
+    assert live(root, rs.fake_transport(timeout_failure(), timeout_failure(), timeout_failure(), *rs.answer_responses(2))) in (0, run_model_answers.EXIT_STOPPED)
+    from annotation_autopsy.model_answers.daily_ceiling import provider_usage
+
+    usage = provider_usage(root, "openai")
+    timed_out = [t for (_, case, _), (_, t) in usage.items() if case == "k1"]
+    assert timed_out and all(t > 120 for t in timed_out[:2])  # each timed-out attempt keeps its full estimate
+
+
+def test_a_refusal_by_the_daily_ceiling_writes_an_audit_event_and_nothing_else(root: Path) -> None:
+    usage = root / "data/processed/model_capability_runs/openai-capability-earlier-001/run_records.jsonl"
+    usage.parent.mkdir(parents=True)
+    usage.write_text(json.dumps({"provider": "openai", "run_id": "openai-capability-earlier-001", "case_key": "x", "attempt": 1,
+                                 "requested_at_utc": rs.fixed_now(), "input_tokens": 900_000, "output_tokens": 50_000}) + "\n", encoding="utf-8")
+    _ceiling_plan(root, 950_100)
+    assert live(root, rs.fake_transport(*rs.answer_responses(2))) == run_model_answers.EXIT_LIMIT_STOP
+    folder = root / "data/processed/model_runs" / RUN_ID
+    (event,) = [json.loads(line) for line in (folder / "limit_events.jsonl").read_text(encoding="utf-8").splitlines()]
+    assert event["event"] == "daily_ceiling_refusal" and event["case_key"] == "k1" and event["used_tokens_last_24h"] == 950_000
+    assert event["ceiling"] == 950_100 and event["remaining_tokens"] == 100 and event["next_request_estimate"] > 100
+    assert len(event["plan_sha256"]) == 64 and event["at_utc"] == rs.fixed_now()
+    assert not (folder / "token_reservations.jsonl").exists() and records(root) == [] and ledger_lines(root) == []
+
+
+def test_a_damaged_reservation_stops_the_run_before_any_request(root: Path) -> None:
+    folder = root / "data/processed/model_runs" / RUN_ID
+    folder.mkdir(parents=True)
+    (folder / "token_reservations.jsonl").write_text('{"provider": "openai", "run_id"\n', encoding="utf-8")
+    _ceiling_plan(root, 10_000_000)
+    transport = rs.fake_transport(*rs.answer_responses(2))
+    assert live(root, transport) == run_model_answers.EXIT_STOPPED and transport.requests == []

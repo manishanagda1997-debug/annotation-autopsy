@@ -3,7 +3,7 @@
   "artefact_sha256": {
     "data/model_answers/capability/items.json": "6868c3dfaef863f46252a9e92ef956e0235fe6d12df8e0f0a021c5c2f973f50e",
     "data/model_answers/local_model_approved.json": "b1a640a103db3c15eb8ad0f18b7411cb999cf2c48184d6866cdef5eee98cb774",
-    "data/model_answers/plan.json": "097d5e80cc3b2ad5f80bcdd465f419786cec1ebfc953b740f9bc313e04e5248c",
+    "data/model_answers/plan.json": "b0b3b4b1d919daa4f675fc00945d5b9c50e846dca32b27cbfe6ca8bedee269f2",
     "data/model_answers/plan_limits.json": "d5689a1f340bb32d9868371474d2d5b26040bdb3b9370f00e548ce3458a446d7",
     "data/model_answers/prices.json": "f8ceb5eb28402568d6a5e3ea2df3dedf7457d1cdb66e996ab0ef4174dbacb059"
   },
