@@ -24,6 +24,9 @@ Facts from the provider documentation, read on 2026-11-29:
   requests are left for the day; a confirmed per-minute token limit when the per-minute token allowance is used up and
   a ``retry-after`` is given (a wait above the cap of the plan pauses the run); and ``unclassified_429`` otherwise,
   which includes a requests-per-minute or daily-token limit (fail closed).
+* GroqCloud sits behind Cloudflare, which refuses the default ``Python-urllib`` client signature with a 403
+  (Cloudflare error 1010, ``browser_signature_banned``) before the API sees the request. Every request therefore sends
+  a ``User-Agent`` that names this project's research client honestly; it does not imitate a browser.
 * ``usage.completion_tokens`` already holds the reasoning tokens. Pacing counts input plus completion tokens once;
   ``reasoning_tokens`` is recorded and never added a second time.
 """
@@ -57,6 +60,7 @@ from annotation_autopsy.model_answers.retry import parse_retry_after
 
 NAME: Final[str] = "groq"
 ENDPOINT: Final[str] = "https://api.groq.com/openai/v1/chat/completions"
+USER_AGENT: Final[str] = "annotation-autopsy-research/1.0"
 API_VERSION: Final[str] = "v1"
 MIN_OUTPUT_TOKENS: Final[int] = 16
 EFFORTS: Final[frozenset[str]] = frozenset({"low", "medium", "high"})
@@ -124,6 +128,7 @@ class GroqAdapter:
             ("Authorization", f"Bearer {api_key}"),
             ("Content-Type", "application/json"),
             ("Accept", "application/json"),
+            ("User-Agent", USER_AGENT),
         )
         http = HttpRequest(ENDPOINT, json_bytes(body), headers, settings.connect_timeout_s, settings.read_timeout_s, call.max_response_bytes)
         omitted = ("temperature",) if settings.temperature is None else ()

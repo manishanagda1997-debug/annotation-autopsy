@@ -771,3 +771,10 @@ def test_google_sends_an_explicit_thinking_level(level: str) -> None:
 def test_the_explicit_reasoning_setting_of_each_paid_provider_is_sent(name: str, setting: str, path: tuple[str, str]) -> None:
     body = _body(name, make_call(reasoning_setting=setting))
     assert body[path[0]][path[1]] == setting
+
+
+def test_groq_requests_name_the_research_client_and_do_not_imitate_a_browser() -> None:
+    built = ADAPTERS["groq"].build_request(make_call(model_id="openai/gpt-oss-120b"), CANARY_KEY)
+    agents = [v for k, v in built.http.headers if k.lower() == "user-agent"]
+    assert agents == ["annotation-autopsy-research/1.0"]
+    assert "Mozilla" not in agents[0] and "Python-urllib" not in agents[0]
