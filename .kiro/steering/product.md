@@ -1,19 +1,44 @@
 # Product: Annotation Autopsy
 
 ## Purpose
-Annotation Autopsy is a platform-independent, retrospective audit workbench. It reconstructs
-disputed annotation decisions from the worker's submission, the reviewer's rationale and the
-versioned guideline. It adds peer, expert and timing evidence when suitable data is available,
-and produces a traceable investigation report for a human to review.
+Annotation Autopsy helps AI data companies protect human annotation and evaluation work. It is an
+audit workbench: for a flagged or disputed submission, it brings together the worker's submission,
+the reviewer's rationale, the versioned guideline, and the available peer, expert, timing and
+work-activity evidence, and produces a traceable investigation report for a human to review. The
+workbench shows what might be wrong with a submission; the work-activity evidence helps show how
+the submission was produced.
+
+Work-activity evidence can include:
+- task time and completion patterns;
+- browser tab and window focus changes;
+- switching between applications, where the collector supports it;
+- copy and paste event counts;
+- typing rhythm and timing;
+- writing-pattern features;
+- indicators consistent with automated submissions.
+
+Each signal has its own project-level switch. Each task records which signals were on and which were
+unavailable, and a signal that is switched off or cannot be observed is never shown as normal
+activity. Copy and paste monitoring records events, not clipboard contents. Typing monitoring records
+timing and intervals, not which keys are pressed or what is typed. Workers see which signals are
+active before a task starts, and their acknowledgement is recorded as evidence that they received the
+notice, not as proof of consent. No camera, screen recording or key content is collected. Each client
+deployment must define and document its applicable notice, retention, access and data-handling
+requirements before activity collection begins. The respective responsibilities of the client and
+product operator must be established for that deployment.
+
+AI use on a separate device, such as a phone, cannot be observed directly. Timing or writing patterns
+can give a reason for further investigation, but they do not prove that AI was used.
+
 Timing comparisons use task-specific reference data. DICES timing results are used only for the
-DICES demonstration and benchmark.
+DICES demonstration and benchmark, and are not thresholds for other datasets or client tasks.
 
 ## Users
 - QA leads and project managers at AI data service companies
 - Reviewers and annotators who want a fair check of a disputed decision
 
 ## Main workflow (MVP)
-1. Import: a normalised CSV or a Label Studio JSON export, plus a QC decision sidecar CSV and a guideline file with its version.
+1. Import: a normalised CSV or a Label Studio JSON export, plus a QC decision sidecar CSV, a guideline file with its version, and an optional work-activity log.
 2. Select one disputed or rejected submission.
 3. Retrieve the relevant guideline clauses and show the exact source passages.
 4. Investigate: compare the submission with the reviewer's reason; add the available evidence cards.
@@ -71,6 +96,10 @@ is available."
 When no task-specific reference data is available, the application shows: "Timing evidence
 unavailable: no task-specific reference data is available for this task type."
 
+When no activity signal is enabled for the task, the application shows: "Work-activity evidence
+unavailable: no activity signals were enabled for this task." When a signal is enabled but the collector
+cannot observe it or its recording fails, the card states that for the signal.
+
 ## Evidence cards
 - Guideline evidence: which rule applies, with the exact clause text and version.
 - Peer and expert reference: agreement with other raters and with expert labels on the same task or a
@@ -78,6 +107,13 @@ unavailable: no task-specific reference data is available for this task type."
   unrelated company tasks.
 - Timing anomaly analysis: unusually short task durations, low timing variation, short intervals between
   submissions and unusual gaps, compared with task-specific reference data.
+
+- Work-activity evidence: an event-level trail for the task, showing each recorded event, when it
+  happened and which collector recorded it, such as tab visibility changes, paste events and the
+  sequence of typing intervals and pauses. It shows recorded events, not a suspicion score. Each
+  signal has one status: enabled and recorded; enabled, no events observed; disabled; unsupported by
+  the collector; or collection failed. A missing signal is never read as a sign that nothing unusual
+  happened.
 
 Each card states what its evidence supports and what it cannot establish.
 
@@ -94,7 +130,9 @@ available for this task."
 
 AI-reference similarity is a separate research experiment. It is not part of the main dossier and does
 not produce a worker-level AI-use judgement. Any experimental results are reported separately with the
-tested models, simulation conditions and limitations.
+tested models, simulation conditions and limitations. Stage 4 compares model answers with human annotations on public datasets. The
+results are research evidence about model behaviour. Model comparisons remain outside the investigation
+dossier and are not used as evidence about an individual worker.
 
 ## Outcomes
 | Internal label | Meaning |
@@ -112,6 +150,7 @@ Expert or peer disagreement is context. It does not decide the outcome on its ow
 - Missing fields are reported. Evidence is never invented.
 - Demographic fields are never product input. See "Demographic data and fairness research".
 - Only public or constructed data goes to external AI services. Private company data needs explicit authorisation.
+- A flag asks a reviewer to look more closely. No automatic penalty or account restriction follows from a flag.
 
 ## Demographic data and fairness research
 
@@ -133,7 +172,9 @@ Research-only experiment, `experiments/fairness_check/`:
 
 ## Out of scope for the hackathon
 Account-sharing detection; image, audio and video annotation; automatic verdicts;
-worker-level AI-use judgements; and reviewer-history analytics as a separate feature.
+automated worker-level AI-use verdicts; and reviewer-history analytics as a separate feature. The system can
+link activity patterns to a submission and flag them for human investigation, but it does not decide that
+a worker used AI.
 The project studies the records of transcription, video and screen-based tasks (labels,
 text, timing and accessibility text) and never opens, decodes or sends image, audio or
 video files.
@@ -142,7 +183,7 @@ video files.
 1. DICES foundation
 2. Benchmark tools, part 1
 3. Collect all datasets
-4. Model answers (ChatGPT, Gemini, Claude) with reasons
+4. Model answers (OpenAI, Anthropic, Google, Groq and a local model) with short rationales
 5. Pattern analysis on all datasets, including false alerts and fairness
 6. Annotator pattern report on all datasets
 7. Benchmark tools, part 2

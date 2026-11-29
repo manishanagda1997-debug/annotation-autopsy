@@ -12,17 +12,24 @@
 
 ## External AI use
 - The application works without an external AI provider.
-- Three providers are used for the Stage 4 model-answer study and later experiments: OpenAI (ChatGPT), Google (Gemini) and Anthropic (Claude).
+- Stage 4 uses OpenAI and Anthropic (paid APIs), Google (unpaid tier), Groq (free plan) and a local model through Ollama. Later experiments use these providers only where the dataset-use decision, provider conditions and required approvals permit them. Some datasets remain local-only.
 - The application itself never requires an external AI provider.
 - Total project spending on external AI services must not exceed 10 US dollars.
 - Private company data is never sent to an external provider without explicit authorisation.
-- API keys live only in a local .env file. The .env file is never committed.
+- API keys are loaded only into the owner's own terminal from a private file outside the project folder and outside any synced folder. No key or key file is ever in the project.
 - Each AI call stores the exact request and response, provider, model identifier, available model
   version, prompt version, parameters and timestamp.
 - Cached responses are reused without a new API call. A repeated model call is not assumed to give an
   identical answer.
 - Every rule citation from the AI is checked in code against the real guideline text.
   A citation to a rule that does not exist counts as a failure.
+
+## Work-activity demonstration
+- The hackathon demonstration records only browser-observable events from the owner's own session:
+  tab visibility, window focus, paste events inside the page, typing intervals without key content,
+  and submission events.
+- Application switching and system-wide clipboard activity need a separate browser extension or
+  desktop collector, which stays in the product direction.
 
 ## Data and reproducibility
 - All random processes use fixed seeds.
