@@ -145,6 +145,42 @@ dossier and are not used as evidence about an individual worker.
 A missing rule means insufficient_evidence, not contradicted.
 Expert or peer disagreement is context. It does not decide the outcome on its own.
 
+## Flag outcomes and rule feedback
+
+When the system raises a flag, a human reviewer investigates the evidence and records one outcome:
+under investigation, concern supported, concern not supported, or inconclusive. The outcome is
+recorded with the reviewer's role, identity and time. The tool never determines an outcome on its own.
+
+A finding that a concern is not supported means that the available evidence does not support it. It
+does not establish that AI was never used. A determination that AI use is confirmed is recorded
+separately and requires a documented human finding and supporting evidence.
+
+When a concern is not supported, the reviewer can give feedback on each evidence item. Feedback
+distinguishes an accurately recorded event with a legitimate explanation, an event whose
+interpretation was inappropriate, an incorrectly recorded or attributed event, and an event that
+cannot be assessed because context is missing. The feedback includes a reason category, such as
+permitted reference material, assistive input, reading instructions, task design, collector fault
+or other, together with an optional note.
+
+Feedback is sent to a separate rule-review page, where an authorised person can examine it grouped
+by signal, project and task type. Five distinct investigation cases from at least two reviewers are
+required before a rule-change proposal can be opened. This threshold does not approve a change
+automatically.
+
+A proposed change can disable a signal for a particular project or task type, introduce an
+exception, or adjust a detection threshold. It is tested against the simulated patterns and honest
+controls, with detection and false-alert results compared against the previous version. A rule
+change checked on the simulator is a simulated check, not validation on real workers. It must also
+pass validation on fresh evidence that has not been used to tune the existing rules.
+
+A person other than the proposer approves a rule change before it becomes active. Each approved
+change receives a new version and records its reason, author, approver, affected scope, supporting
+feedback, validation results and effective date. Changes can be reversed. Dossiers retain the exact
+rule version used when they were created. Historical records are never silently rewritten.
+
+Feedback never changes detection rules automatically. The rule-review page also shows how often each
+signal, exception and rule adjustment is used.
+
 ## Principles
 - The tool never accuses a person. The final decision is always a human's.
 - Missing fields are reported. Evidence is never invented.
