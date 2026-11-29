@@ -1552,12 +1552,12 @@ Tasks in one wave are independent. The same lists are in the Task Dependency Gra
     - Approval: none
     - Create `tests/study/test_repository_hygiene.py`: `.gitignore` lists `data/raw/`, `data/processed/`, `data/simulated/generated/` and does not list `results/study_datasets_validation/`, `data/study_datasets/`, `data/samples/`, `data/simulated/plans/` (R4.11, R10.17); no committed file other than a Permitted_Worker_ID_File holds a worker ID or an email-like text (R14.10, R14.16); the held-out folder name appears in no new file (R15.5). Does not edit `.gitignore`; if a rule is missing the test reports it and the owner decides.
     - _Requirements: 4.11, 10.17, 14.10, 14.16, 15.4, 15.5_
-  - [ ] 22.4 Approval gate G9: `structure.md` change
+  - [x] 22.4 Approval gate G9: `structure.md` change
     - Depends on: 21
     - Gates: G9 (this task clears it)
     - Approval: APPROVAL REQUIRED: the exact BEFORE and AFTER blocks of the design's "Proposed change to structure.md" (blocks 1 to 7 and the footer); where: show them in chat, stop, edit nothing until an explicit yes; a revised proposal voids an earlier yes
     - _Requirements: 18.5_
-  - [ ] 22.5 Apply the `structure.md` edit
+  - [x] 22.5 Apply the `structure.md` edit
     - Depends on: 22.4
     - Gates: G9 (blocks start)
     - Approval: none beyond 22.4
