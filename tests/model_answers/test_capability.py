@@ -18,7 +18,7 @@ from annotation_autopsy.model_answers import capability as cap
 from annotation_autopsy.model_answers import gates
 from annotation_autopsy.model_answers.allowlist import REPO_ROOT, TASK_TYPES, load_allowlists
 from annotation_autopsy.model_answers.budget import Ledger
-from annotation_autopsy.model_answers.providers.fake import FakeTransport, refusal_response, success_response, timeout_failure
+from annotation_autopsy.model_answers.providers.fake import FakeTransport, http_error, refusal_response, success_response, timeout_failure
 from annotation_autopsy.model_answers.records import CAPABILITY_RUNS_DIR, RUNS_DIR, collect_dataset_records, read_records
 from annotation_autopsy.model_answers.schemas import MHS_ORDINAL_FIELDS, MHS_TARGET_FIELDS, SAFETY_FIELDS
 from tests.model_answers import local_support as ls
@@ -213,6 +213,23 @@ def test_the_options_of_a_dataset_run_are_refused_in_capability_mode(tmp_path: P
     root = local_root(tmp_path)
     for extra in (("--dataset-id", "goemotions"), ("--case-key", "cap-emo-01"), ("--live", "--new-attempt")):
         assert run_cap(root, FakeTransport(), *extra) == run_model_answers.EXIT_INVALID
+    assert run_cap(root, FakeTransport(), "--live", "--new-attempt", "--case-key", "no-such-item") == run_model_answers.EXIT_INVALID
+
+
+def test_an_item_rejected_before_the_model_answered_gets_a_new_attempt_and_only_that_item_is_sent(tmp_path: Path) -> None:
+    root = external_root(tmp_path)
+    answers = answers_for_all_items()
+    assert run_cap(root, FakeTransport([http_error(401)]), "--live", local=False) == run_model_answers.EXIT_STOPPED
+    assert run_cap(root, FakeTransport(external_steps(answers[1:])), "--live", local=False) == 0
+    assert summaries(root)[0]["counts"]["items_passed"] == 15
+    again = FakeTransport(external_steps(answers[:1]))
+    first_item = sorted(cap_records(root), key=lambda r: r["requested_at_utc"] or "")[0]["case_key"]
+    assert run_cap(root, again, "--live", "--new-attempt", "--case-key", first_item, local=False) == 0
+    assert len(again.requests) == 1
+    (summary,) = summaries(root)
+    assert summary["result"] == "passed" and summary["counts"]["items_passed"] == 16
+    item = item_by_id(summary, first_item)
+    assert item["first_response_attempt"] == 2 and item["transport_failure_attempts"] == 1
 
 
 def test_a_dataset_run_still_needs_a_dataset_id(tmp_path: Path) -> None:

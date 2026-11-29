@@ -21,7 +21,7 @@ from __future__ import annotations
 import hashlib
 import json
 import re
-from collections.abc import Callable, Mapping, Sequence
+from collections.abc import Callable, Collection, Mapping, Sequence
 from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import Annotated, Any, Final, Literal
@@ -375,6 +375,7 @@ def run_capability(
     clock: Callable[[], float],
     sleep: Callable[[float], None],
     now: Callable[[], str] = utc_now,
+    new_attempt_cases: Collection[str] = (),
 ) -> CapabilityOutcome:
     """Run the items Task_Type by Task_Type, one request at a time. The first stop ends the run.
 
@@ -389,6 +390,7 @@ def run_capability(
         engine = Engine(
             setup, provider, transport, api_key, ledger, plan.inputs[setup.task_type],
             counters=counters, clock=clock, sleep=sleep, now=now, pacer=pacer,
+            new_attempt_cases=new_attempt_cases, only_cases=new_attempt_cases or None,
         )
         part = engine.run()
         counters = engine.counters

@@ -29,8 +29,10 @@ is ``data/processed/model_capability_runs/<run_id>``, no Stage 4 table and no da
 gives, per item, whether the first received answer was schema-valid, whether every categorical value is an exact allowed
 value and whether the model refused. The model passes only if every item passes. There is no correctness score. A live
 capability run needs the gates M2, M3 and M4 (M3 must list the item file) and, for a local provider, the session record of
-today. It needs neither M5 nor M6, because the items are no manifest Cases. It takes no ``--dataset-id``, no ``--case-key`` and
-no ``--new-attempt``. Without ``--live`` it is a dry run that sends nothing.
+today. It needs neither M5 nor M6, because the items are no manifest Cases. It takes no ``--dataset-id``. ``--new-attempt`` with
+one or more ``--case-key`` item IDs sends a new attempt for those items only (for example after an attempt the provider
+rejected before the model answered); the summary counts the first received answer of each item. Without ``--live`` it is a
+dry run that sends nothing.
 
 Command line
 ------------
@@ -171,8 +173,10 @@ def _parser() -> argparse.ArgumentParser:
 def _check_arguments(args: argparse.Namespace) -> None:
     if args.live and args.dry_run:
         raise Stop(EXIT_INVALID, "--live and --dry-run exclude each other")
-    if args.capability and (args.dataset_id or args.case_key or args.new_attempt):
-        raise Stop(EXIT_INVALID, "--capability takes no --dataset-id, no --case-key and no --new-attempt")
+    if args.capability and args.dataset_id:
+        raise Stop(EXIT_INVALID, "--capability takes no --dataset-id")
+    if args.capability and args.case_key and not args.new_attempt:
+        raise Stop(EXIT_INVALID, "--capability takes --case-key only with --new-attempt, so a capability run is always whole")
     if not args.capability and not args.dataset_id:
         raise Stop(EXIT_INVALID, "--dataset-id is required for a dataset run")
     if args.new_attempt and not args.case_key:
@@ -381,16 +385,21 @@ def _capability_dry_run(plan: CapabilityPlan, ledger: Ledger) -> int:
     return EXIT_OK if projected <= PLANNED_BUDGET_USD else EXIT_BUDGET
 
 
-def _capability_live(plan: CapabilityPlan, provider: Provider, ledger: Ledger, deps: Dependencies, key: str) -> int:
+def _capability_live(
+    plan: CapabilityPlan, provider: Provider, ledger: Ledger, deps: Dependencies, key: str, new_attempt_cases: tuple[str, ...] = ()
+) -> int:
     transport = deps.transport if deps.transport is not None else _real_transport()
-    outcome = run_capability(plan, provider, transport, key, ledger, clock=deps.clock, sleep=deps.sleep, now=deps.now)
+    outcome = run_capability(
+        plan, provider, transport, key, ledger, clock=deps.clock, sleep=deps.sleep, now=deps.now,
+        new_attempt_cases=new_attempt_cases,
+    )
     summary, tally = outcome.summary, outcome.tally
     counts = summary["counts"]
     lines = [
         f"LIVE capability run {plan.run_id} (run type capability)",
         f"{summary['check_name']}: {summary['result']}; items passed {counts['items_passed']} of {counts['items']}",
         f"schema-valid first answers: {counts['first_attempt_schema_valid']}; exact categorical values: {counts['categorical_values_exact']}; refusals: {counts['refusals']}",
-        f"first attempts: {tally.first_attempts}; retries: {tally.retries}; reused without a request: {tally.reused}; skipped (already attempted): {tally.skipped_existing}",
+        f"first attempts: {tally.first_attempts}; new attempts: {tally.repeat_attempts}; retries: {tally.retries}; reused without a request: {tally.reused}; skipped (already attempted): {tally.skipped_existing}",
         "statuses: " + ", ".join(f"{k}={v}" for k, v in sorted(tally.statuses.items())),
         f"stopped: {tally.stop_reason} ({tally.stop_message})" if tally.stop_reason else "stopped: no",
         f"summary: {outcome.summary_file.relative_to(plan.setups[0].root).as_posix()}",
@@ -420,7 +429,10 @@ def _run_capability(args: argparse.Namespace, deps: Dependencies, secrets: list[
     ledger = Ledger(args.root / LEDGER_PATH)
     if not args.live:
         return _capability_dry_run(plan, ledger)
-    return _capability_live(plan, provider, ledger, deps, key)
+    unknown = sorted(set(args.case_key) - {item.item_id for item in plan.items.items})
+    if unknown:
+        raise Stop(EXIT_INVALID, f"--case-key names no capability item: {', '.join(unknown)}")
+    return _capability_live(plan, provider, ledger, deps, key, tuple(args.case_key) if args.new_attempt else ())
 
 
 def _run(args: argparse.Namespace, deps: Dependencies, secrets: list[str]) -> int:
