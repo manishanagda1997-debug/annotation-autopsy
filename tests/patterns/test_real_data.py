@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import csv
 import json
+import re
 import shutil
 from pathlib import Path
 
@@ -208,3 +209,18 @@ def test_the_script_stops_with_exit_2_naming_the_file(root: Path, capsys: pytest
     assert detect_patterns.main(["--real", "crowdspeech", "--root", str(root)]) == 2
     err = capsys.readouterr().err
     assert "data/processed/crowdspeech/shared_table.csv" in err and str(root) not in err
+
+
+@pytest.mark.parametrize(("dataset", "file", "column", "key"), [
+    ("crowdspeech", "data/processed/crowdspeech/shared_table.csv", "original_record_id", "original_record_id"),
+    ("goemotions", "data/processed/goemotions/shared_table.csv", "worker_id", "(worker_id, task_id)"),
+    ("judgmentbench", "data/processed/judgmentbench/shared_table.csv", "original_record_id", "original_record_id"),
+    ("dices350", "data/processed/dices350_operational.csv", "conversation_id", "(rater_id, conversation_id)"),
+])
+def test_a_single_empty_logical_task_key_stops_the_data_check(root: Path, dataset: str, file: str, column: str, key: str) -> None:
+    path = root / file
+    rows = list(csv.DictReader(path.open(encoding="utf-8")))
+    rows[-1][column] = " "
+    _csv(path, list(rows[0]), [list(r.values()) for r in rows])
+    with pytest.raises(rd.DataCheckError, match=f"{file}: the Logical_Task key {re.escape(key)} is empty in a row"):
+        rd.LOADERS[dataset](root)

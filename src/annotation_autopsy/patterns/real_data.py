@@ -104,9 +104,11 @@ def read_rows(path: Path, columns: Sequence[str]) -> list[dict[str, str]]:
 
 
 def unique_key(rows: Iterable[Sequence[str]], path: Path, key: str) -> None:
-    """Stop, naming the file and the key columns, when a Logical_Task key repeats."""
+    """Stop, naming the file and the key columns, when a Logical_Task key is empty in any part or repeats."""
     seen: set[tuple[str, ...]] = set()
     for values in rows:
+        if any(not value.strip() for value in values):
+            raise DataCheckError(f"{path.as_posix()}: the Logical_Task key {key} is empty in a row")
         if tuple(values) in seen:
             raise DataCheckError(f"{path.as_posix()}: the Logical_Task key {key} is not unique")
         seen.add(tuple(values))
