@@ -70,7 +70,9 @@ def _folder_bytes(folder: Path) -> int:
 
 
 def run(root: Path, groups: Sequence[str], representative: bool) -> list[str]:
-    """Generate and write each group; returns the printed lines."""
+    """Generate and write each group; returns the printed lines. Every group is checked before any is generated."""
+    for group in groups:
+        check_evaluation_allowed(root, group)
     plan, _ = read_plan(root / PLAN_PATH)
     lines: list[str] = []
     total_workers = sum(block.workers for block in plan.common.roster)
@@ -98,10 +100,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     except SystemExit as exc:
         return exc.code if isinstance(exc.code, int) else EXIT_FAILED
     try:
-        groups = args.group or ["development"]
-        for group in groups:
-            check_evaluation_allowed(args.root, group)
-        lines = run(args.root, groups, args.representative)
+        lines = run(args.root, args.group or ["development"], args.representative)
     except BeforeFreezeError as error:
         print(f"ERROR {error}", file=sys.stderr)
         return EXIT_BEFORE_FREEZE

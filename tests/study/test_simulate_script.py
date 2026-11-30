@@ -59,3 +59,12 @@ def test_a_missing_plan_exits_2(tmp_path: Path, capsys: pytest.CaptureFixture[st
 
 def test_a_bad_argument_exits_2() -> None:
     assert simulate_workers.main(["--group", "practice"]) == 2
+
+
+def test_run_itself_refuses_before_generating_anything(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    root = _root(tmp_path, "direct")
+    generated: list[str] = []
+    monkeypatch.setattr(simulate_workers, "generate_group", lambda plan, group, per_block=None: generated.append(group))
+    with pytest.raises(simulate_workers.BeforeFreezeError):
+        simulate_workers.run(root, ["development", "evaluation"], representative=False)
+    assert generated == [] and not (root / "data" / "simulated" / "generated").exists()
