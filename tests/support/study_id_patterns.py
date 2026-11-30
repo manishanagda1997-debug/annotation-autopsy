@@ -39,6 +39,8 @@ ALLOWED_PATTERN_IN_FILE: dict[tuple[str, str], str] = {
 ALLOWED_VALUES: dict[tuple[str, str], str] = {
     ("tests/study/test_dataset_records.py", "A1B2C3D4E5F6G"): "planted worker-ID-like value that the record validator must refuse",
     ("tests/study/test_host_patterns.py", "user@hf.co"): "URL user-info in a host-pattern test, not an address",
+    ("tests/support/study_id_patterns.py", "A1B2C3D4E5F6G"): "this allow-list's own entry for the planted value above",
+    ("tests/support/study_id_patterns.py", "user@hf.co"): "this allow-list's own entry for the host-pattern value above",
 }
 
 

@@ -1,0 +1,955 @@
+{
+  "common": {
+    "activity_auxiliary_draws": 24,
+    "activity_draws_per_task": 512,
+    "adjectives": [
+      "steady",
+      "narrow",
+      "bright",
+      "uneven",
+      "plain",
+      "dense",
+      "faint",
+      "regular"
+    ],
+    "definitions": {
+      "a1_max_key_intervals": 5,
+      "a1_paste_share": 0.9,
+      "a1_quiet_window_ms": 30000,
+      "a1_share": 0.8,
+      "a2_paste_share": 0.8,
+      "a2_paste_within_ms": 3000,
+      "a2_share": 0.6,
+      "a3_max_cv": 0.1,
+      "a3_min_intervals": 20,
+      "a3_min_mean_ms": 30,
+      "a3_share": 0.8,
+      "a4_share": 0.8,
+      "away_min_ms": 3000,
+      "cycle_lengths": [
+        2,
+        3,
+        4
+      ],
+      "l1_share": 0.95,
+      "l2_max_agreement": 0.4,
+      "minimum_records": 15,
+      "t2_max_cv": 0.05,
+      "t3_share": 0.9,
+      "t3_threshold_factor": 0.1,
+      "t4_max_abs_slope": 0.1,
+      "t4_min_cv": 0.05,
+      "t5_long_gap_ms": 21600000,
+      "t5_min_long_gaps": 3,
+      "t5_short_gap_ms": 3000,
+      "t5_short_share": 0.8,
+      "w1_share": 0.95
+    },
+    "end_margin_ms": 100,
+    "end_margin_share": 0.05,
+    "families": 12,
+    "families_per_level": 8,
+    "frames": {
+      "F1": "I chose {label_word} because the {noun_a} fits the {noun_b} rule.",
+      "F2": "The {noun_a} is {adj} so {label_word} applies.",
+      "F3": "{label_word} is right here since the {noun_a} follows the {noun_b}.",
+      "F4": "Because the {noun_a} looks {adj}, I went with {label_word}.",
+      "F5": "After checking the {noun_a} and the {noun_b}, {label_word} seems correct.",
+      "F6": "The {noun_b} is {adj}, which supports {label_word}."
+    },
+    "label_words": [
+      "alpha",
+      "bravo",
+      "charlie",
+      "delta"
+    ],
+    "labels": [
+      "LBL_ALPHA",
+      "LBL_BRAVO",
+      "LBL_CHARLIE",
+      "LBL_DELTA"
+    ],
+    "levels": 5,
+    "max_retries_per_worker": 20,
+    "nouns": [
+      "amber",
+      "birch",
+      "cobalt",
+      "dune",
+      "ember",
+      "fjord",
+      "grove",
+      "harbor",
+      "indigo",
+      "juniper",
+      "kelp",
+      "lantern",
+      "meadow",
+      "nectar",
+      "orchard",
+      "prism"
+    ],
+    "original_slots": 184,
+    "reference_duration_ms": [
+      8000,
+      12000,
+      18000,
+      27000,
+      40500
+    ],
+    "roster": [
+      {
+        "block": "T1",
+        "kind": "pattern",
+        "workers": 6
+      },
+      {
+        "block": "T2",
+        "kind": "pattern",
+        "workers": 6
+      },
+      {
+        "block": "T3",
+        "kind": "pattern",
+        "workers": 6
+      },
+      {
+        "block": "T4",
+        "kind": "pattern",
+        "workers": 6
+      },
+      {
+        "block": "T5",
+        "kind": "pattern",
+        "workers": 6
+      },
+      {
+        "block": "L1",
+        "kind": "pattern",
+        "workers": 6
+      },
+      {
+        "block": "L2",
+        "kind": "pattern",
+        "workers": 6
+      },
+      {
+        "block": "L3",
+        "kind": "pattern",
+        "workers": 6
+      },
+      {
+        "block": "W1",
+        "kind": "pattern",
+        "workers": 6
+      },
+      {
+        "block": "W2",
+        "kind": "pattern",
+        "workers": 6
+      },
+      {
+        "block": "A1",
+        "kind": "pattern",
+        "workers": 6
+      },
+      {
+        "block": "A2",
+        "kind": "pattern",
+        "workers": 6
+      },
+      {
+        "block": "A3",
+        "kind": "pattern",
+        "workers": 6
+      },
+      {
+        "block": "A4",
+        "kind": "pattern",
+        "workers": 6
+      },
+      {
+        "block": "C1",
+        "kind": "control",
+        "workers": 8
+      },
+      {
+        "block": "C2",
+        "kind": "control",
+        "workers": 16
+      },
+      {
+        "block": "C3",
+        "kind": "control",
+        "workers": 8
+      },
+      {
+        "block": "C4",
+        "kind": "control",
+        "workers": 8
+      },
+      {
+        "block": "C5",
+        "kind": "control",
+        "workers": 8
+      },
+      {
+        "block": "C6",
+        "kind": "control",
+        "workers": 8
+      },
+      {
+        "block": "C7",
+        "kind": "control",
+        "workers": 8
+      },
+      {
+        "block": "C8",
+        "kind": "control",
+        "workers": 8
+      },
+      {
+        "block": "C9",
+        "kind": "control",
+        "workers": 8
+      },
+      {
+        "block": "C10",
+        "kind": "control",
+        "workers": 8
+      },
+      {
+        "block": "H1",
+        "kind": "hard_case",
+        "workers": 4
+      },
+      {
+        "block": "H2",
+        "kind": "hard_case",
+        "workers": 4
+      },
+      {
+        "block": "H3",
+        "kind": "hard_case",
+        "workers": 4
+      },
+      {
+        "block": "H4",
+        "kind": "hard_case",
+        "workers": 4
+      },
+      {
+        "block": "H5",
+        "kind": "hard_case",
+        "workers": 4
+      },
+      {
+        "block": "H6",
+        "kind": "hard_case",
+        "workers": 4
+      },
+      {
+        "block": "H7",
+        "kind": "hard_case",
+        "workers": 4
+      },
+      {
+        "block": "H8",
+        "kind": "hard_case",
+        "workers": 4
+      },
+      {
+        "block": "H9",
+        "kind": "hard_case",
+        "workers": 4
+      },
+      {
+        "block": "H10",
+        "kind": "hard_case",
+        "workers": 4
+      },
+      {
+        "block": "H11",
+        "kind": "hard_case",
+        "workers": 4
+      },
+      {
+        "block": "H12",
+        "kind": "hard_case",
+        "workers": 4
+      },
+      {
+        "block": "K1",
+        "kind": "combination",
+        "workers": 4
+      },
+      {
+        "block": "K2",
+        "kind": "combination",
+        "workers": 4
+      },
+      {
+        "block": "K3",
+        "kind": "combination",
+        "workers": 4
+      },
+      {
+        "block": "K4",
+        "kind": "combination",
+        "workers": 4
+      },
+      {
+        "block": "K5",
+        "kind": "combination",
+        "workers": 4
+      },
+      {
+        "block": "K6",
+        "kind": "combination",
+        "workers": 4
+      },
+      {
+        "block": "K7",
+        "kind": "combination",
+        "workers": 4
+      },
+      {
+        "block": "K8",
+        "kind": "combination",
+        "workers": 4
+      },
+      {
+        "block": "K9",
+        "kind": "combination",
+        "workers": 4
+      },
+      {
+        "block": "K10",
+        "kind": "combination",
+        "workers": 4
+      },
+      {
+        "block": "K11",
+        "kind": "combination",
+        "workers": 4
+      }
+    ],
+    "signals": {
+      "A1": [
+        "A1"
+      ],
+      "A2": [
+        "A2"
+      ],
+      "A3": [
+        "A3"
+      ],
+      "A4": [
+        "A4"
+      ],
+      "C1": [],
+      "C10": [],
+      "C2": [],
+      "C3": [],
+      "C4": [],
+      "C5": [],
+      "C6": [],
+      "C7": [],
+      "C8": [],
+      "C9": [],
+      "H1": [
+        "T3"
+      ],
+      "H10": [
+        "A2"
+      ],
+      "H11": [
+        "A4"
+      ],
+      "H12": [
+        "A3",
+        "W1"
+      ],
+      "H2": [
+        "T2"
+      ],
+      "H3": [
+        "L1"
+      ],
+      "H4": [
+        "L3"
+      ],
+      "H5": [
+        "W2"
+      ],
+      "H6": [
+        "W1"
+      ],
+      "H7": [
+        "T5"
+      ],
+      "H8": [
+        "T1"
+      ],
+      "H9": [
+        "T4"
+      ],
+      "K1": [
+        "T1",
+        "L1"
+      ],
+      "K10": [
+        "A2",
+        "W1"
+      ],
+      "K11": [
+        "A4",
+        "T1"
+      ],
+      "K2": [
+        "T2",
+        "W2"
+      ],
+      "K3": [
+        "T3",
+        "L2"
+      ],
+      "K4": [
+        "T3",
+        "W1"
+      ],
+      "K5": [
+        "L1",
+        "W1"
+      ],
+      "K6": [
+        "L3",
+        "W2"
+      ],
+      "K7": [
+        "T5",
+        "L1",
+        "W2"
+      ],
+      "K8": [
+        "T4",
+        "L2",
+        "W1"
+      ],
+      "K9": [
+        "A1",
+        "T3"
+      ],
+      "L1": [
+        "L1"
+      ],
+      "L2": [
+        "L2"
+      ],
+      "L3": [
+        "L3"
+      ],
+      "T1": [
+        "T1"
+      ],
+      "T2": [
+        "T2"
+      ],
+      "T3": [
+        "T3"
+      ],
+      "T4": [
+        "T4"
+      ],
+      "T5": [
+        "T5"
+      ],
+      "W1": [
+        "W1"
+      ],
+      "W2": [
+        "W2"
+      ]
+    },
+    "tasks_per_worker": 40,
+    "worker_id_prefix": {
+      "development": "SIM-D-",
+      "evaluation": "SIM-E-"
+    }
+  },
+  "dataset_name": "simulated_pattern_test",
+  "groups": {
+    "development": {
+      "a1": {
+        "paste_at_share": [
+          0.5,
+          0.8
+        ]
+      },
+      "a2": {
+        "away_share": [
+          0.4,
+          0.7
+        ],
+        "delay_ms": [
+          300,
+          2500
+        ],
+        "minimum_away_ms": 1000,
+        "start_share": [
+          0.0,
+          0.2
+        ]
+      },
+      "a3": {
+        "key_median_ms": 120,
+        "key_sigma": 0.04
+      },
+      "activity_b0": {
+        "away_cap_share": 0.9,
+        "away_share": [
+          0.1,
+          0.3
+        ],
+        "focus_loss_probability": 0.2,
+        "focus_minimum_reading_ms": 1000,
+        "key_median_ms": 190,
+        "key_sigma": 0.55,
+        "paste_probability": 0.1,
+        "paste_share": [
+          0.05,
+          0.2
+        ],
+        "pause_ms": [
+          1500,
+          6000
+        ],
+        "pause_probability": 0.08,
+        "reading_share": [
+          0.2,
+          0.4
+        ]
+      },
+      "c1": {
+        "floor_factor": 0.12,
+        "sigma": 0.35,
+        "speed": [
+          0.3,
+          0.45
+        ]
+      },
+      "c10": {
+        "minimum_duration_ms": 2000,
+        "pause_ms": [
+          2000,
+          15000
+        ],
+        "pause_probability": 0.25,
+        "typing_start_share": [
+          0.3,
+          0.6
+        ]
+      },
+      "c3": {
+        "sigma": 0.55,
+        "speed": [
+          0.7,
+          1.4
+        ]
+      },
+      "c4": {
+        "pool_size": 3,
+        "reuse_probability": 0.5
+      },
+      "c5": {
+        "frame": "F3",
+        "noun_count": 16
+      },
+      "c6": {
+        "agreement": 0.95
+      },
+      "c7": {
+        "copy_probability": 0.6,
+        "paste_share": [
+          0.2,
+          0.5
+        ]
+      },
+      "c8": {
+        "key_median_ms": 110,
+        "key_sigma": 0.45
+      },
+      "c9": {
+        "away_share": [
+          0.2,
+          0.6
+        ],
+        "minimum_duration_ms": 2000,
+        "start_share": [
+          0.0,
+          0.1
+        ],
+        "tab_probability": 0.7
+      },
+      "h1": {
+        "cap_factor": 0.095,
+        "median_factor": 0.05,
+        "sigma": 0.35
+      },
+      "h12": {
+        "key_median_ms": 80,
+        "key_sigma": 0.02
+      },
+      "h2": {
+        "constant_ms": [
+          5000,
+          20000
+        ],
+        "variation": 0.045
+      },
+      "h3": {
+        "tasks": 15
+      },
+      "h5": {
+        "frame": "F3",
+        "noun_set_size": 4
+      },
+      "h7": {
+        "batch_size": 10,
+        "between_gap_ms": [
+          21600000,
+          43200000
+        ],
+        "within_gap_ms": [
+          1000,
+          3000
+        ]
+      },
+      "h8": {
+        "limits_ms": [
+          10000,
+          15000,
+          20000
+        ]
+      },
+      "h9": {
+        "boxes_ms": [
+          9000,
+          14000,
+          20000
+        ],
+        "sigma": 0.14
+      },
+      "l2": {
+        "max_salts": 100
+      },
+      "l3": {
+        "cycle_lengths": [
+          2,
+          3,
+          4
+        ]
+      },
+      "label_deviation": [
+        0.05,
+        0.08,
+        0.12,
+        0.18,
+        0.25
+      ],
+      "t1": {
+        "constant_ms": [
+          5000,
+          20000
+        ]
+      },
+      "t2": {
+        "constant_ms": [
+          5000,
+          20000
+        ],
+        "variation": 0.03
+      },
+      "t3": {
+        "factor": [
+          0.02,
+          0.08
+        ],
+        "minimum_ms": 100
+      },
+      "t4": {
+        "median_ms": 14000,
+        "sigma": 0.15
+      },
+      "t5": {
+        "batch_sizes": [
+          8,
+          9,
+          10
+        ],
+        "between_gap_ms": [
+          21600000,
+          64800000
+        ],
+        "within_gap_ms": [
+          1000,
+          3000
+        ]
+      },
+      "timing_b0": {
+        "break_cap_ms": 14400000,
+        "break_median_ms": 1200000,
+        "break_probability": 0.05,
+        "break_sigma": 0.8,
+        "pause_cap_ms": 600000,
+        "pause_median_ms": 4000,
+        "pause_sigma": 1.0,
+        "sigma": 0.35,
+        "speed": [
+          0.8,
+          1.3
+        ]
+      }
+    },
+    "evaluation": {
+      "a1": {
+        "paste_at_share": [
+          0.5,
+          0.8
+        ]
+      },
+      "a2": {
+        "away_share": [
+          0.4,
+          0.7
+        ],
+        "delay_ms": [
+          300,
+          2500
+        ],
+        "minimum_away_ms": 1000,
+        "start_share": [
+          0.0,
+          0.2
+        ]
+      },
+      "a3": {
+        "key_median_ms": 120,
+        "key_sigma": 0.06
+      },
+      "activity_b0": {
+        "away_cap_share": 0.9,
+        "away_share": [
+          0.1,
+          0.3
+        ],
+        "focus_loss_probability": 0.2,
+        "focus_minimum_reading_ms": 1000,
+        "key_median_ms": 190,
+        "key_sigma": 0.65,
+        "paste_probability": 0.1,
+        "paste_share": [
+          0.05,
+          0.2
+        ],
+        "pause_ms": [
+          1500,
+          6000
+        ],
+        "pause_probability": 0.08,
+        "reading_share": [
+          0.2,
+          0.4
+        ]
+      },
+      "c1": {
+        "floor_factor": 0.1,
+        "sigma": 0.45,
+        "speed": [
+          0.2,
+          0.3
+        ]
+      },
+      "c10": {
+        "minimum_duration_ms": 2000,
+        "pause_ms": [
+          2000,
+          20000
+        ],
+        "pause_probability": 0.25,
+        "typing_start_share": [
+          0.3,
+          0.6
+        ]
+      },
+      "c3": {
+        "sigma": 0.55,
+        "speed": [
+          0.6,
+          1.6
+        ]
+      },
+      "c4": {
+        "pool_size": 2,
+        "reuse_probability": 0.7
+      },
+      "c5": {
+        "frame": "F3",
+        "noun_count": 8
+      },
+      "c6": {
+        "agreement": 0.95
+      },
+      "c7": {
+        "copy_probability": 0.6,
+        "paste_share": [
+          0.2,
+          0.6
+        ]
+      },
+      "c8": {
+        "key_median_ms": 110,
+        "key_sigma": 0.45
+      },
+      "c9": {
+        "away_share": [
+          0.2,
+          0.6
+        ],
+        "minimum_duration_ms": 2000,
+        "start_share": [
+          0.0,
+          0.1
+        ],
+        "tab_probability": 0.85
+      },
+      "h1": {
+        "cap_factor": 0.095,
+        "median_factor": 0.07,
+        "sigma": 0.35
+      },
+      "h12": {
+        "key_median_ms": 80,
+        "key_sigma": 0.02
+      },
+      "h2": {
+        "constant_ms": [
+          5000,
+          20000
+        ],
+        "variation": 0.045
+      },
+      "h3": {
+        "tasks": 15
+      },
+      "h5": {
+        "frame": "F3",
+        "noun_set_size": 4
+      },
+      "h7": {
+        "batch_size": 10,
+        "between_gap_ms": [
+          21600000,
+          43200000
+        ],
+        "within_gap_ms": [
+          1000,
+          3000
+        ]
+      },
+      "h8": {
+        "limits_ms": [
+          10000,
+          15000,
+          20000
+        ]
+      },
+      "h9": {
+        "boxes_ms": [
+          9000,
+          14000,
+          20000
+        ],
+        "sigma": 0.14
+      },
+      "l2": {
+        "max_salts": 100
+      },
+      "l3": {
+        "cycle_lengths": [
+          2,
+          3,
+          4
+        ]
+      },
+      "label_deviation": [
+        0.08,
+        0.12,
+        0.18,
+        0.26,
+        0.35
+      ],
+      "t1": {
+        "constant_ms": [
+          5000,
+          20000
+        ]
+      },
+      "t2": {
+        "constant_ms": [
+          5000,
+          20000
+        ],
+        "variation": 0.04
+      },
+      "t3": {
+        "factor": [
+          0.05,
+          0.095
+        ],
+        "minimum_ms": 100
+      },
+      "t4": {
+        "median_ms": 14000,
+        "sigma": 0.15
+      },
+      "t5": {
+        "batch_sizes": [
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "between_gap_ms": [
+          21600000,
+          36000000
+        ],
+        "within_gap_ms": [
+          2000,
+          3000
+        ]
+      },
+      "timing_b0": {
+        "break_cap_ms": 18000000,
+        "break_median_ms": 1200000,
+        "break_probability": 0.05,
+        "break_sigma": 0.8,
+        "pause_cap_ms": 600000,
+        "pause_median_ms": 4000,
+        "pause_sigma": 1.0,
+        "sigma": 0.45,
+        "speed": [
+          0.65,
+          1.15
+        ]
+      }
+    }
+  },
+  "plan_version": "v1",
+  "seeds": {
+    "development": 410731,
+    "evaluation": 958264
+  },
+  "stream_prefix": "sim-v1"
+}

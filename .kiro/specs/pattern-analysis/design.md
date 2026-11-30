@@ -15,7 +15,7 @@ Stage 5 runs in five steps. Each step ends with a result the owner sees before t
 | Path | Contents |
 |---|---|
 | `src/annotation_autopsy/activity/events.py` | event row and capture-status row models, readers, validators (R2) |
-| `src/annotation_autopsy/simulation/` | `plan.py`, `rng.py`, `draws.py`, `patterns.py`, `controls.py`, `activity.py`, `generate.py` (study tasks 24.2 to 24.5) |
+| `src/annotation_autopsy/simulation/` | `plan.py`, `rng.py` (streams and draws), `context.py`, `patterns.py` (the fourteen definitions), `timing.py`, `labels.py`, `writing.py`, `activity.py` (one module per dimension, with its patterns, controls and hard cases), `generate.py` (study tasks 24.2 to 24.5) |
 | `src/annotation_autopsy/patterns/rules.py` | Rules_File model and reader |
 | `src/annotation_autopsy/patterns/detectors.py` | one Detector per Definition, built on the `satisfies` code |
 | `src/annotation_autopsy/patterns/real_data.py` | real-dataset adapters: Logical_Tasks, durations, labels, text, order; applicability |
@@ -154,6 +154,8 @@ The file also states, once, that the results are descriptive and show only wheth
 | P6 | The Freeze_Record is written once; evaluation steps append to a separate Evaluation_Record. | Every input that can change a result is fixed before evaluation, and each later output is fixed as it is made, without changing the freeze. |
 | P7 | Fairness groups are opaque in committed files. | Counts by group stay reviewable without any demographic value entering a committed file. |
 | P8 | Measuring Hate Speech race is analysed column by column. | The release records race as several yes-or-no columns, so one worker can select several. |
+| P9 | Definition A1 means exactly one qualifying paste (at least 0.9·n characters); smaller pastes in the same task are permitted. | The plan's "one paste of at least 0.9·n" is read as one qualifying paste. Simulated A1 workers write a single paste of all n characters, so both readings agree on them; on real activity, smaller pastes may occur and do not disqualify the task. |
+| P10 | `simulate_workers.py` refuses the evaluation group until the Freeze_Record exists, and its representative run measures the development group only. | Enforces P4 in code. Plan section 27 asks for a representative run of each group; before the freeze only the development group may exist, and the evaluation group has the same size and generator. |
 
 ## 9. What the results cannot show
 

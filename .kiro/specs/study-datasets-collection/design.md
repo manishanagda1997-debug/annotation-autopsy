@@ -178,10 +178,11 @@ src/annotation_autopsy/
   simulation/
     __init__.py
     plan.py                   pydantic models for Simulation_Plan
-    rng.py                    seeded per-worker random.Random from sha256(seed|worker)
-    patterns.py               timing, labelling and writing pattern generators
-    controls.py               legitimate human controls
-    generate.py               group assignment, ground-truth table, writers, readers with rejection
+    rng.py                    one random.Random per stream, seeded from sha256 of the stream key; draw helpers
+    context.py                worker context: slot key, parameters, stream names and retry salts
+    patterns.py               the fourteen pattern definitions and satisfies()
+    timing.py  labels.py  writing.py  activity.py   one module per dimension: its patterns, controls and hard cases
+    generate.py               group assignment, guard and retries, ground-truth table, writers, readers with rejection
     video.py                  after-core Video_Test (R19)
 scripts/
   fetch_study.py              the only new module that imports urllib.request
@@ -822,8 +823,8 @@ def satisfies(pattern_id: str, records: Sequence[SimRecord], params: Mapping[str
 def read_simulated_records(path: Path) -> list[SimRecord]            # rejects any record lacking all three labels or with an inconsistent set
 ```
 
-- The committed `data/simulated/plans/simulation_plan_v1.json` defines the nine automation-like patterns (R13.1), six legitimate controls (R13.2), the difficulty scale, label set, reason vocabulary and templates (R13.3, R13.15), the signal combinations (R13.16), the hard cases that may overlap a pattern (R13.19), and two groups with different integer seeds (R13.9, R13.17). The Simulator's per-worker generator is `random.Random(int)` seeded from `sha256(seed|worker_id)`, with no AI call and no real data (R13.10, R13.15).
-- Output goes to `data/simulated/generated/<group>/` only: `records.csv` (columns `dataset_id`, `worker_id`, `is_simulated`, `task_id`, `difficulty`, `label`, `reason`, `timing_value`, `timing_unit`, `timing_meaning`) and a separate `ground_truth.csv` (`worker_id`, `group`, `signals`, `pattern_id`, `params_json`). Labels: worker ID prefix `SIM-`, dataset name `simulated_<name>`, `is_simulated` `true` (R13.4). Real-data readers reject any such record (`SimulatedRecordError`); simulated readers reject records missing any label (R13.6, R13.7, R13.12).
+- The committed `data/simulated/plans/simulation_plan_v1.json` defines the fourteen automation-like patterns: ten timing, labelling and writing patterns (R13.1) and four activity patterns (pattern-analysis spec), ten legitimate controls: six plain controls (R13.2) and four activity controls (pattern-analysis spec), the difficulty scale, label set, reason vocabulary and templates (R13.3, R13.15), the signal combinations (R13.16), the hard cases that may overlap a pattern (R13.19), and two groups with different integer seeds (R13.9, R13.17). The Simulator draws every random value from its own random.Random(int), seeded from sha256("sim-v1|<seed>|<stream>|<slot_key or ->|<index>"). The slot_key is the internal roster key of the worker, not the public SIM- worker ID. This deliberately replaces the earlier sha256(seed|worker_id), so that adding or removing a worker cannot change the records of any other worker. There is no AI call and no real data (R13.10, R13.15).
+- Output goes to `data/simulated/generated/<group>/` only: `records.csv` (columns `dataset_id`, `worker_id`, `is_simulated`, `task_id`, `difficulty`, `label`, `reason`, `timing_value`, `timing_unit`, `timing_meaning`) and a separate `ground_truth.csv` (`worker_id`, `group`, `signals`, `pattern_id`, `params_json`). Each task gives two rows distinguished by timing_meaning: simulated_duration_ms, and from the second task also simulated_submission_gap_ms. The internal slot key of each worker is stored in params_json of ground_truth.csv. Labels: worker ID prefix `SIM-`, dataset name `simulated_<name>`, `is_simulated` `true` (R13.4). Real-data readers reject any such record (`SimulatedRecordError`); simulated readers reject records missing any label (R13.6, R13.7, R13.12).
 - Video_Test (`video.py`, `simulate_video_test.py`, R19) is a separate after-core module set that no core module imports (static test). Records hold three separate fields `video_length_ms`, `playback_time_ms`, `submission_time` (R19.5). The automation-like pattern generates `playback_time_ms < video_length_ms` with a plan-defined shortfall range; controls generate `playback_time_ms >= video_length_ms` including pauses and replays (R19.6, R19.7). No function derives a playback time from submission times (R19.8, test R19.12). Plan file `data/simulated/plans/video_test_plan_v1.json`.
 - Terms in all outputs: "simulated worker" and "automation-like pattern" only. No real worker, and none of the 19 flagged DICES raters, is described as a bot or AI user (R13.11).
 

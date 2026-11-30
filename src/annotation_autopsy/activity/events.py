@@ -269,23 +269,27 @@ def check_capture_status(statuses: Sequence[CaptureStatus], events: Sequence[Act
     by_task: dict[TaskKey, list[CaptureStatus]] = {}
     for status in statuses:
         by_task.setdefault(status.task, []).append(status)
-    for task in sorted({e.task for e in events} | set(by_task)):
+    events_by_task: dict[TaskKey, list[ActivityEvent]] = {}
+    for event in events:
+        events_by_task.setdefault(event.task, []).append(event)
+    for task in sorted(set(events_by_task) | set(by_task)):
         rows = by_task.get(task, [])
+        task_events = events_by_task.get(task, [])
         if sorted(r.signal for r in rows) != sorted(SIGNALS):
             problems.append(f"task {task}: needs exactly one capture-status row per signal")
             continue
         sources = {r.source for r in rows}
-        event_sources = {e.source for e in events if e.task == task}
+        event_sources = {e.source for e in task_events}
         if len(sources) != 1 or not event_sources <= sources:
             problems.append(f"task {task}: capture-status source {sorted(sources)} does not match event sources {sorted(event_sources)}")
             continue
         (source,) = sources
-        if not any(e.task == task and e.source == source and e.event_type == "task_start" for e in events):
+        if not any(e.source == source and e.event_type == "task_start" for e in task_events):
             problems.append(f"task {task}: capture-status rows but no task_start event from {source}")
             continue
+        counts = Counter(e.event_type for e in task_events if e.source == source)
         for row in rows:
-            found = sum(1 for e in events if e.task == task and e.source == row.source and e.event_type in SIGNAL_EVENTS[row.signal])
-            problem = _status_problem(row, found)
+            problem = _status_problem(row, sum(counts[t] for t in sorted(SIGNAL_EVENTS[row.signal])))
             if problem:
                 problems.append(problem)
     return problems

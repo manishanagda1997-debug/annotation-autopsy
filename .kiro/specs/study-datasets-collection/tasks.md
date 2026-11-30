@@ -1623,57 +1623,63 @@ Tasks in one wave are independent. The same lists are in the Task Dependency Gra
   - Depends on: 23
   - Gates: G13-like plan approval (24.1 only)
   - Approval: APPROVAL REQUIRED: simulation plan parameters and seeds (where: 24.1) and the NOTICE credit for the research methods (where: 24.11)
-  - [ ] 24.1 Approval gate: Simulation_Plan parameters
+  - [x] 24.1 Approval gate: Simulation_Plan parameters
     - Depends on: 23
     - Gates: G13 (same kind of decision, applied to the simulation plan; this task clears it)
     - Approval: APPROVAL REQUIRED: parameters of each timing, labelling and writing pattern, each legitimate control with the deliberate hard cases, the synthetic difficulty scale, label set, reason vocabulary, signal combinations, and two different integer seeds; where: before the plan file is committed
     - _Requirements: 13.1, 13.2, 13.3, 13.9, 13.15, 13.16, 13.17, 13.19_
-  - [ ] 24.2 Plan models and seeded random source
+  - [x] 24.2 Plan models and seeded random source
     - Depends on: 24.1
     - Gates: G13 (blocks start)
     - Approval: APPROVAL REQUIRED: commit of `data/simulated/plans/simulation_plan_v1.json`; where: after the owner reads it
-    - Create `simulation/__init__.py`, `simulation/plan.py` (pydantic models), `simulation/rng.py` (per-worker `random.Random` seeded from `sha256(seed|worker)`) and the plan file. Tested by `tests/study/test_simulation_plan.py` (invalid plan refused, same seed same stream; `test_plan_requires_integer_seed`: a Simulation_Plan whose seeds are missing, not integers or bool is rejected, R14.2; the Simulation_Plan shape in the design has no `method` field, so only seeds are checked).
+    - Create `simulation/__init__.py`, `simulation/plan.py` (pydantic models), `simulation/rng.py` (one random.Random per stream, seeded from sha256("sim-v1|<seed>|<stream>|<slot_key or ->|<index>")) and the plan file. Tested by `tests/study/test_simulation_plan.py` (invalid plan refused, same seed same stream; `test_plan_requires_integer_seed`: a Simulation_Plan whose seeds are missing, not integers or bool is rejected, R14.2; the Simulation_Plan shape in the design has no `method` field, so only seeds are checked).
+    - Tests of Simulation_Plan v1 section 19.1 (`test_plan_requires_integer_seed`, `test_stream_key_golden`, `test_streams_independent_of_other_streams`, `test_streams_uncorrelated`, `test_no_global_random_use`, `test_plan_parameter_blocks_frozen`, `test_truncated_draw_golden`, `test_truncated_draw_never_below_floor`, `test_truncated_draw_monotone`, `test_truncated_draw_upper_golden`, `test_truncated_draw_upper_monotone`), in `tests/study/test_simulation_plan.py`.
     - _Requirements: 13.1 to 13.3, 13.9, 13.15, 13.17_
-  - [ ] 24.3 Automation-like pattern generators
+  - [x] 24.3 Automation-like pattern generators
     - Depends on: 24.2
     - Gates: none
     - Approval: none
     - Create `simulation/patterns.py` (timing, labelling and writing patterns with a numeric or rule definition each) and `satisfies(pattern_id, records, params)`. Tested by `tests/study/test_sim_patterns.py` (each pattern alone, combined signals).
+    - Generator-level tests of Simulation_Plan v1 section 19.2 named for 24.3 (the T3 integer rule and the W2 tests), and the activity tests of section 19.4 for A1 to A4 and the event format.
     - _Requirements: 13.1, 13.11, 13.13, 13.16_
-  - [ ] 24.4 Legitimate human controls
+  - [x] 24.4 Legitimate human controls
     - Depends on: 24.2
     - Gates: none
     - Approval: none
     - Create `simulation/controls.py`. Tested by `tests/study/test_sim_controls.py`: no control satisfies a pattern except listed hard cases.
+    - Generator-level tests of Simulation_Plan v1 section 19.2 named for 24.4 (C1, H1, H5 and C5), and the activity tests of section 19.4 for C7 to C10 and H10 to H12.
     - _Requirements: 13.2, 13.19_
-  - [ ] 24.5 Group assignment, writers and readers
+  - [x] 24.5 Group assignment, writers and readers
     - Depends on: 6.7, 24.3, 24.4
     - Gates: none (the earlier G8-C2 gate rested on the assumed `tables.py` import of `classes.py`, which the design does not give; the simulator reads no real data and no field class)
     - Approval: none
     - Create `simulation/generate.py`: `generate_group`, ground-truth table with signals and group, `SIM-` prefix, `simulated_` dataset name and `is_simulated` in every row, writers only into `data/simulated/generated/`, `read_simulated_records` rejecting any record missing a label or with an inconsistent set.
     - Tested by: `tests/study/test_sim_generate.py` (no worker in both groups, different seeds, output only in the Simulated_Folder).
+    - `generate_group` returns a retry summary built from the ground truth, and `render_retry_table(ground_truth)` renders it (Simulation_Plan v1 section 16.2): one row for every plain control, pattern, hard case and combination, with the workers in the block, the workers with at least one retry, the total and maximum retries and the retries by dimension; a second list with the per-worker retry counts by dimension; blocks with no retries print with zeros, and a report without the table is invalid. Tested by `test_retry_table_in_report`.
     - _Requirements: 13.4, 13.5, 13.7, 13.8, 13.10, 13.17, 13.18_
-  - [ ] 24.6 Write property test for simulated workers
+  - [x] 24.6 Write property test for simulated workers
     - Depends on: 24.5
     - Gates: none
     - Approval: none
     - **Property 26: Simulated workers satisfy their definitions**
     - File `tests/study/test_sim_properties.py` (mechanisms: pure function twice, separate output folders).
+    - Generation-level tests of Simulation_Plan v1 section 19.3 (timing, label and writing perturbation, draw alignment, roster, seed only, guard isolation) and `test_retry_table_in_report`; the section 19.2 and 19.4 tests are re-run over both parameter blocks.
     - **Validates: Requirements 13.9, 13.13, 13.16, 13.17, 13.18, 13.19**
-  - [ ] 24.7 Write property test for record separation
+  - [x] 24.7 Write property test for record separation
     - Depends on: 24.5
     - Gates: none
     - Approval: none
     - **Property 27: Simulated records are separable from real records**
     - File `tests/study/test_sim_separation.py`.
     - **Validates: Requirements 13.4, 13.6, 13.7, 13.12, 19.10**
-  - [ ] 24.8 Script `scripts/simulate_workers.py`
+  - [x] 24.8 Script `scripts/simulate_workers.py`
     - Depends on: 24.5
     - Gates: none
     - Approval: none
     - Thin wrapper over `generate_group`; exit codes 0 and 2. Tested by `tests/study/test_simulate_script.py` (no AI call, no `data/raw/` read, byte-identical output in two separate folders).
+    - The script prints the retry table of Simulation_Plan v1 section 16.2; `test_retry_table_in_report` covers it.
     - _Requirements: 13.5, 13.9, 15.1_
-  - [ ] 24.9 Simulator isolation and wording tests
+  - [x] 24.9 Simulator isolation and wording tests
     - Depends on: 24.5
     - Gates: none
     - Approval: none
@@ -1690,6 +1696,7 @@ Tasks in one wave are independent. The same lists are in the Task Dependency Gra
     - Gates: none
     - Approval: APPROVAL REQUIRED: the exact NOTICE credit text for the papers and dataset cards behind `docs/study_methods.md`, and its location; where: show the draft in chat, stop, edit `NOTICE` only after an explicit yes (like the dataset drafts, R18.2, R18.3, `tech.md`); a requested change means a REVISED draft is shown and any earlier approval is void (R18.6); the original NOTICE bytes stay unchanged and the new credit is only appended after them
     - After approval, apply only the approved text to `NOTICE`, appended after the existing text, and run `tests/study/test_notice_and_docs_unchanged.py` and `tests/study/test_notice_entries.py`. The first test enforces that the original NOTICE bytes stay unchanged and that new entries are only appended after them.
+    - No NOTICE text is drafted until every R-marked source has been read in full and its status changed to C with the passage noted.
     - _Requirements: 17.6, 18.2, 18.3, 18.6, 18.8_
 
 - [ ] 25. Checkpoint - Simulator

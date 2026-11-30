@@ -115,7 +115,11 @@ SIMULATION_FORBIDDEN_PATH_TEXT = (
 )
 VIDEO_MODULE = "annotation_autopsy.simulation.video"
 TIMING_COLUMN_NAMES = ("timing_value", "timing_unit", "timing_meaning", "shared.timing_value")
-TIMING_COLUMN_FILES = (f"{STUDY_PACKAGE}/tables.py", f"{STUDY_PACKAGE}/loader.py", f"{STUDY_PACKAGE}/timing.py")
+# simulation/generate.py writes the simulated records, whose columns design C11 fixes; it may not import the
+# study package (scan_simulator_isolation), so it names the three columns itself, one timing meaning per row.
+TIMING_COLUMN_FILES = (
+    f"{STUDY_PACKAGE}/tables.py", f"{STUDY_PACKAGE}/loader.py", f"{STUDY_PACKAGE}/timing.py", f"{PACKAGE}/simulation/generate.py",
+)
 GOVERNED_BASENAMES = ("notice", "notice.md", "readme", "readme.md", "structure.md", "dataset_record.json")
 STUDY_SCRIPT_GLOBS = ("*_study*.py", "build_dices_split.py")
 URL_CHECK_NAMES = ("https_url_problem", "pin_url_problems")

@@ -34,7 +34,7 @@ Stage 5. Tasks run in order. No task commits; the owner commits after each appro
   - Create `activity/events.py` and `tests/activity/test_events.py`: the forbidden fields, the `source` and `is_simulated` agreement, the `application_switch` sources, `seq` and `at_ms` order, one capture-status row per Logical_Task and signal, and status consistency with events.
   - _Requirements: 2.1 to 2.3_
 
-- [ ] 5.6 Simulator core (study tasks 24.2 to 24.9)
+- [x] 5.6 Simulator core (study tasks 24.2 to 24.9)
   - Approval: APPROVAL REQUIRED at study task 24.2 (commit of `data/simulated/plans/simulation_plan_v1.json` after the owner reads it).
   - Tested by every test of plan section 19, including 19.4.
   - _Requirements: 3.1_
