@@ -56,6 +56,7 @@
 - Fast relevant tests run through Kiro file-save hooks.
 - The full test suite runs at the end of each development task.
 - Git pre-commit checks use a separate Git hook or pre-commit configuration.
+- `coverage` is used only by the test suite for the function execution-coverage check of R17.5, and the application never imports it.
 
 ## Code rules
 - No code is copied from repositories without an open-source licence.

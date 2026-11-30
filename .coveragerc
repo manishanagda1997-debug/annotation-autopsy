@@ -1,0 +1,7 @@
+[run]
+branch = False
+dynamic_context = test_function
+data_file = data/processed/.coverage-function-check
+source =
+    src/annotation_autopsy
+    scripts

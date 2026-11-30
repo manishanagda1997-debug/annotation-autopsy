@@ -14,7 +14,7 @@ from __future__ import annotations
 import json
 import re
 from collections.abc import Mapping, Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 
 from annotation_autopsy.ingest.header import HeaderProblems, compare_header
@@ -658,136 +658,128 @@ def records_problems(
     return problems
 
 
-def parse_study_mapping(text: str) -> StudyMapping:
-    """Parse and validate mapping text. Raises StudyMappingError with every problem found."""
-    problems: list[str] = []
-    if "\r" in text:
-        raise StudyMappingError(["mapping file must use LF line endings"])
-    lines = text.split("\n")
-    dataset_id = ""
-    group_rows: dict[str, list[list[str]]] = {}
-    judgement_rows: dict[str, list[list[str]]] = {}
-    judgement_read: set[str] = set()
-    shared_rows_rows: dict[str, list[list[str]]] = {}
-    shared_rows_read: set[str] = set()
-    records_rows: dict[str, list[list[str]]] = {}
-    records_read: set[str] = set()
+_SUBSECTIONS: dict[str, tuple[str, tuple[str, ...]]] = {
+    JUDGEMENT_HEADING: ("Judgement list", JUDGEMENT_COLUMNS),
+    SHARED_ROWS_HEADING: ("Shared rows", SHARED_ROWS_COLUMNS),
+    RECORDS_HEADING: ("Records", RECORDS_COLUMNS),
+}
+
+
+@dataclass
+class _Scan:
+    """What the line scan of a mapping file has read so far."""
+
+    lines: list[str]
+    problems: list[str] = field(default_factory=list)
+    dataset_id: str = ""
+    group_rows: dict[str, list[list[str]]] = field(default_factory=dict)
+    sub_rows: dict[str, dict[str, list[list[str]]]] = field(default_factory=lambda: {h: {} for h in _SUBSECTIONS})
+    sub_read: dict[str, set[str]] = field(default_factory=lambda: {h: set() for h in _SUBSECTIONS})
     table_rows: list[list[str]] | None = None
     section: str | None = None
-    seen_table = False
-    in_judgement = False
-    in_shared = False
-    in_records = False
+    seen_table: bool = False
+    active: str | None = None
+
+
+def _skip_table(lines: list[str], index: int) -> int:
+    while index < len(lines) and lines[index].lstrip().startswith("|"):
+        index += 1
+    return index
+
+
+def _on_subheading(scan: _Scan, index: int) -> int:
+    scan.active = None
+    heading = scan.lines[index].strip()
+    if heading in _SUBSECTIONS:
+        if scan.section is None or scan.section == TABLES_HEADING:
+            scan.problems.append(f"line {index + 1}: '{heading}' outside a group section")
+        elif scan.section in scan.sub_rows[heading]:
+            scan.problems.append(f"Group {scan.section}: '{heading}' appears twice")
+        else:
+            scan.active = heading
+            scan.sub_rows[heading][scan.section] = []
+    return index + 1
+
+
+def _on_heading(scan: _Scan, index: int) -> int:
+    line = scan.lines[index]
+    scan.seen_table = False
+    scan.active = None
+    if line.startswith(GROUP_PREFIX):
+        scan.section = line[len(GROUP_PREFIX):].strip()
+        if not scan.section:
+            scan.problems.append(f"line {index + 1}: group heading has no group id")
+            scan.section = None
+        elif scan.section in scan.group_rows:
+            scan.problems.append(f"group {scan.section!r} appears twice")
+            scan.section = None
+    elif line.strip() == TABLES_HEADING and scan.table_rows is None:
+        scan.section = TABLES_HEADING
+    else:
+        scan.problems.append(f"line {index + 1}: unexpected or repeated heading {line.strip()!r}")
+        scan.section = None
+    return index + 1
+
+
+def _on_subsection_table(scan: _Scan, index: int, section: str, heading: str) -> int:
+    # The column table may follow the sub-section, so a table with the column-table header is the
+    # column table; any other table under the heading belongs to the sub-section.
+    label, columns = _SUBSECTIONS[heading]
+    if section in scan.sub_read[heading]:
+        scan.problems.append(f"{section}: more than one table in the {label} sub-section")
+        return _skip_table(scan.lines, index)
+    scan.sub_read[heading].add(section)
+    data, index = _read_table(scan.lines, index, columns, f"{section} {label}", scan.problems)
+    scan.sub_rows[heading][section] = data
+    return index
+
+
+def _on_table(scan: _Scan, index: int) -> int:
+    section = scan.section
+    if section is None:
+        scan.problems.append(f"line {index + 1}: table outside a group or {TABLES_HEADING} section")
+        return _skip_table(scan.lines, index)
+    if scan.active is not None and _table_header(scan.lines[index]) != MAPPING_COLUMNS:
+        return _on_subsection_table(scan, index, section, scan.active)
+    if scan.seen_table:
+        scan.problems.append(f"{section}: more than one table in a section")
+        return _skip_table(scan.lines, index)
+    scan.seen_table = True
+    expected = TABLES_COLUMNS if section == TABLES_HEADING else MAPPING_COLUMNS
+    data, index = _read_table(scan.lines, index, expected, section, scan.problems)
+    if section == TABLES_HEADING:
+        scan.table_rows = data
+    else:
+        scan.group_rows[section] = data
+    return index
+
+
+def _scan_mapping(text: str) -> _Scan:
+    scan = _Scan(lines=text.split("\n"))
     index = 0
-    while index < len(lines):
-        line = lines[index]
-        if line.startswith(TITLE_PREFIX) and not dataset_id:
-            dataset_id = line[len(TITLE_PREFIX):].strip()
+    while index < len(scan.lines):
+        line = scan.lines[index]
+        if line.startswith(TITLE_PREFIX) and not scan.dataset_id:
+            scan.dataset_id = line[len(TITLE_PREFIX):].strip()
             index += 1
         elif line.startswith("### "):
-            in_judgement = False
-            in_shared = False
-            in_records = False
-            if line.strip() == JUDGEMENT_HEADING:
-                if section is None or section == TABLES_HEADING:
-                    problems.append(f"line {index + 1}: '{JUDGEMENT_HEADING}' outside a group section")
-                elif section in judgement_rows:
-                    problems.append(f"Group {section}: '{JUDGEMENT_HEADING}' appears twice")
-                else:
-                    in_judgement = True
-                    judgement_rows[section] = []
-            elif line.strip() == SHARED_ROWS_HEADING:
-                if section is None or section == TABLES_HEADING:
-                    problems.append(f"line {index + 1}: '{SHARED_ROWS_HEADING}' outside a group section")
-                elif section in shared_rows_rows:
-                    problems.append(f"Group {section}: '{SHARED_ROWS_HEADING}' appears twice")
-                else:
-                    in_shared = True
-                    shared_rows_rows[section] = []
-            elif line.strip() == RECORDS_HEADING:
-                if section is None or section == TABLES_HEADING:
-                    problems.append(f"line {index + 1}: '{RECORDS_HEADING}' outside a group section")
-                elif section in records_rows:
-                    problems.append(f"Group {section}: '{RECORDS_HEADING}' appears twice")
-                else:
-                    in_records = True
-                    records_rows[section] = []
-            index += 1
+            index = _on_subheading(scan, index)
         elif line.startswith("## "):
-            seen_table = False
-            in_judgement = False
-            in_shared = False
-            in_records = False
-            if line.startswith(GROUP_PREFIX):
-                section = line[len(GROUP_PREFIX):].strip()
-                if not section:
-                    problems.append(f"line {index + 1}: group heading has no group id")
-                    section = None
-                elif section in group_rows:
-                    problems.append(f"group {section!r} appears twice")
-                    section = None
-            elif line.strip() == TABLES_HEADING and table_rows is None:
-                section = TABLES_HEADING
-            else:
-                problems.append(f"line {index + 1}: unexpected or repeated heading {line.strip()!r}")
-                section = None
-            index += 1
+            index = _on_heading(scan, index)
         elif line.lstrip().startswith("|"):
-            if section is None:
-                problems.append(f"line {index + 1}: table outside a group or {TABLES_HEADING} section")
-                while index < len(lines) and lines[index].lstrip().startswith("|"):
-                    index += 1
-            elif in_judgement and _table_header(lines[index]) != MAPPING_COLUMNS:
-                # The column table may follow the sub-section, so a table with the column-table header
-                # is the column table; any other table under the heading is the Judgement list table.
-                if section in judgement_read:
-                    problems.append(f"{section}: more than one table in the Judgement list sub-section")
-                    while index < len(lines) and lines[index].lstrip().startswith("|"):
-                        index += 1
-                else:
-                    judgement_read.add(section)
-                    data, index = _read_table(lines, index, JUDGEMENT_COLUMNS, f"{section} Judgement list", problems)
-                    judgement_rows[section] = data
-            elif in_shared and _table_header(lines[index]) != MAPPING_COLUMNS:
-                # Same reading as the Judgement list: a table under the heading that is not the column table.
-                if section in shared_rows_read:
-                    problems.append(f"{section}: more than one table in the Shared rows sub-section")
-                    while index < len(lines) and lines[index].lstrip().startswith("|"):
-                        index += 1
-                else:
-                    shared_rows_read.add(section)
-                    data, index = _read_table(lines, index, SHARED_ROWS_COLUMNS, f"{section} Shared rows", problems)
-                    shared_rows_rows[section] = data
-            elif in_records and _table_header(lines[index]) != MAPPING_COLUMNS:
-                # Same reading as the Shared rows: a table under the heading that is not the column table.
-                if section in records_read:
-                    problems.append(f"{section}: more than one table in the Records sub-section")
-                    while index < len(lines) and lines[index].lstrip().startswith("|"):
-                        index += 1
-                else:
-                    records_read.add(section)
-                    data, index = _read_table(lines, index, RECORDS_COLUMNS, f"{section} Records", problems)
-                    records_rows[section] = data
-            elif seen_table:
-                problems.append(f"{section}: more than one table in a section")
-                while index < len(lines) and lines[index].lstrip().startswith("|"):
-                    index += 1
-            else:
-                seen_table = True
-                expected = TABLES_COLUMNS if section == TABLES_HEADING else MAPPING_COLUMNS
-                data, index = _read_table(lines, index, expected, section, problems)
-                if section == TABLES_HEADING:
-                    table_rows = data
-                else:
-                    group_rows[section] = data
+            index = _on_table(scan, index)
         else:
             index += 1
-    if not dataset_id:
-        problems.append(f"the file must start with '{TITLE_PREFIX}<dataset_id>'")
-    if not group_rows:
-        problems.append("the file has no '## Group: <group_id>' section")
-    if table_rows is None:
-        problems.append(f"the file has no '{TABLES_HEADING}' section")
+    if not scan.dataset_id:
+        scan.problems.append(f"the file must start with '{TITLE_PREFIX}<dataset_id>'")
+    if not scan.group_rows:
+        scan.problems.append("the file has no '## Group: <group_id>' section")
+    if scan.table_rows is None:
+        scan.problems.append(f"the file has no '{TABLES_HEADING}' section")
+    return scan
+
+
+def _linked_tables(table_rows: list[list[str]] | None, problems: list[str]) -> dict[str, LinkedTableSpec]:
     tables: dict[str, LinkedTableSpec] = {}
     for row in table_rows or []:
         if not row[0] or not row[1]:
@@ -796,47 +788,63 @@ def parse_study_mapping(text: str) -> StudyMapping:
             problems.append(f"{TABLES_HEADING}: table {row[0]!r} listed twice")
         else:
             tables[row[0]] = LinkedTableSpec(row[0], row[1])
-    groups: dict[str, GroupMapping] = {}
-    for group_id, rows in group_rows.items():
-        columns: list[MappedColumn] = []
-        for number, cells in enumerate(rows, start=1):
-            try:
-                columns.append(_column_from_cells(cells))
-            except (ValueError, json.JSONDecodeError) as error:
-                problems.append(f"Group {group_id}: row {number} ({cells[0]!r}): {error}")
-        seen: set[str] = set()
-        for column in columns:
-            if column.source_column in seen:
-                problems.append(f"Group {group_id}: source column {column.source_column!r} listed twice")
-            seen.add(column.source_column)
-            problems.extend(_check_column(column, f"Group {group_id}", tables))
-        # The Judgement list rules run after the column table and the sub-section are both read,
-        # so the result does not depend on the order of the two in the file.
-        judgement: JudgementList | None = None
-        declared = group_id in judgement_rows
-        if declared:
-            judgement = _judgement_from_rows(f"Group {group_id}", judgement_rows[group_id], problems)
-            if judgement is not None:
-                problems.extend(_declaration_problems(group_id, columns, judgement))
-        if judgement is not None:  # a group without a declaration is read as before (R5.17)
-            problems.extend(_element_problems(group_id, columns, judgement))
-        # The Shared rows opt-in is read the same way: absent means off, and any wrong row is refused, never ignored.
-        shared_rows: SharedRows | None = None
-        if group_id in shared_rows_rows:
-            shared_rows = _shared_rows_from_rows(f"Group {group_id}", shared_rows_rows[group_id], problems)
-            if shared_rows is not None:
-                problems.extend(shared_rows_problems(group_id, columns, judgement, shared_rows))
-        # The Records sub-section is read the same way: absent means the file has a header and no link is required.
-        records: RecordRules | None = None
-        if group_id in records_rows:
-            records = _records_from_rows(f"Group {group_id}", records_rows[group_id], problems)
-            if records is not None:
-                problems.extend(records_problems(group_id, columns, judgement, records))
-        groups[group_id] = GroupMapping(group_id, tuple(columns), judgement, shared_rows, records)
-    problems.extend(_duplicate_model_input_fields(groups))
-    if problems:
-        raise StudyMappingError(problems)
-    return StudyMapping(dataset_id, groups, tables)
+    return tables
+
+
+def _group_columns(group_id: str, rows: list[list[str]], tables: dict[str, LinkedTableSpec], problems: list[str]) -> list[MappedColumn]:
+    columns: list[MappedColumn] = []
+    for number, cells in enumerate(rows, start=1):
+        try:
+            columns.append(_column_from_cells(cells))
+        except (ValueError, json.JSONDecodeError) as error:
+            problems.append(f"Group {group_id}: row {number} ({cells[0]!r}): {error}")
+    seen: set[str] = set()
+    for column in columns:
+        if column.source_column in seen:
+            problems.append(f"Group {group_id}: source column {column.source_column!r} listed twice")
+        seen.add(column.source_column)
+        problems.extend(_check_column(column, f"Group {group_id}", tables))
+    return columns
+
+
+def _build_group(group_id: str, rows: list[list[str]], scan: _Scan, tables: dict[str, LinkedTableSpec]) -> GroupMapping:
+    problems = scan.problems
+    columns = _group_columns(group_id, rows, tables, problems)
+    # The Judgement list rules run after the column table and the sub-section are both read,
+    # so the result does not depend on the order of the two in the file.
+    judgement: JudgementList | None = None
+    if group_id in scan.sub_rows[JUDGEMENT_HEADING]:
+        judgement = _judgement_from_rows(f"Group {group_id}", scan.sub_rows[JUDGEMENT_HEADING][group_id], problems)
+        if judgement is not None:
+            problems.extend(_declaration_problems(group_id, columns, judgement))
+    if judgement is not None:  # a group without a declaration is read as before (R5.17)
+        problems.extend(_element_problems(group_id, columns, judgement))
+    # The Shared rows opt-in is read the same way: absent means off, and any wrong row is refused, never ignored.
+    shared_rows: SharedRows | None = None
+    if group_id in scan.sub_rows[SHARED_ROWS_HEADING]:
+        shared_rows = _shared_rows_from_rows(f"Group {group_id}", scan.sub_rows[SHARED_ROWS_HEADING][group_id], problems)
+        if shared_rows is not None:
+            problems.extend(shared_rows_problems(group_id, columns, judgement, shared_rows))
+    # The Records sub-section is read the same way: absent means the file has a header and no link is required.
+    records: RecordRules | None = None
+    if group_id in scan.sub_rows[RECORDS_HEADING]:
+        records = _records_from_rows(f"Group {group_id}", scan.sub_rows[RECORDS_HEADING][group_id], problems)
+        if records is not None:
+            problems.extend(records_problems(group_id, columns, judgement, records))
+    return GroupMapping(group_id, tuple(columns), judgement, shared_rows, records)
+
+
+def parse_study_mapping(text: str) -> StudyMapping:
+    """Parse and validate mapping text. Raises StudyMappingError with every problem found."""
+    if "\r" in text:
+        raise StudyMappingError(["mapping file must use LF line endings"])
+    scan = _scan_mapping(text)
+    tables = _linked_tables(scan.table_rows, scan.problems)
+    groups = {group_id: _build_group(group_id, rows, scan, tables) for group_id, rows in scan.group_rows.items()}
+    scan.problems.extend(_duplicate_model_input_fields(groups))
+    if scan.problems:
+        raise StudyMappingError(scan.problems)
+    return StudyMapping(scan.dataset_id, groups, tables)
 
 
 def read_study_mapping(path: Path) -> StudyMapping:

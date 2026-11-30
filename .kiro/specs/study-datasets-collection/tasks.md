@@ -1580,7 +1580,7 @@ Tasks in one wave are independent. The same lists are in the Task Dependency Gra
     - Approval: none
     - Create `tests/study/test_layout.py` (R17.1), a static test over `src/annotation_autopsy/`: every module that belongs to the study work (any path containing `study`, any module that imports `annotation_autopsy.ingest.study`, and the modules named in the design layout) lies under `ingest/study/`, `research/study_attributes.py`, `simulation/` or `reference/dices_split.py` (the DICES split builder placed by the design layout); and no module outside `research/` reads a Research_Only_File (it names none of `read_study_attributes`, `read_demographics`, the study file-name pattern or the DICES research-only stem). A planted module in a wrong folder makes the test fail. The scan is by file path and names, so code that builds a path at run time is not covered.
     - _Requirements: 17.1_
-  - [ ] 22.8 Function hygiene test
+  - [x] 22.8 Function hygiene test
     - Depends on: 21
     - Gates: none
     - Approval: APPROVAL REQUIRED (A22): the `coverage` package, TEST-ONLY, with the exact proposal listed below; where: show items 1 to 5 in chat, stop, and edit no dependency file, `tech.md`, `.coveragerc` or test until an explicit yes; the network use (install, availability check, lock run) needs its own second yes; a requested change means a REVISED draft is shown and any earlier approval is void (R18.6); this approval blocks only the coverage part of 22.8, not the annotation and size-limit parts
