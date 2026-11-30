@@ -22,7 +22,7 @@ Stage 5. Tasks run in order. No task commits; the owner commits after each appro
   - Done: checkpoint 23 passes (full suite).
   - _Requirements: 3.2, 9.4_
 
-- [ ] 5.3 DICES worker split
+- [x] 5.3 DICES worker split
   - The owner runs `python scripts/build_dices_split.py` (seed 20261121, approved in study task 8.11). Commit approval as in that spec.
   - _Requirements: 6.2_
 

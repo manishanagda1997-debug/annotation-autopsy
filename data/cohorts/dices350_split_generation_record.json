@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "generation_base_revision": "ac68f666dbd8e83bc23544ebfbdd7d77684d2daa",
+  "generated_at_utc": "2026-11-30T14:51:55Z",
+  "entries": [
+    {
+      "file": "dices350_worker_split.json",
+      "sha256": "3dca60100f2a9c5dcb8112d219cbf4a46c31b76027a40f69b80fc88e8762b137",
+      "seed": 20261121
+    }
+  ]
+}
