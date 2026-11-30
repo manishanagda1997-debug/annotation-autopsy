@@ -33,6 +33,8 @@ def test_one_percent_rule_holds_no_plain_control_needed_a_retry(group: str) -> N
 def test_same_seed_gives_byte_identical_output_in_separate_roots(tmp_path: Path) -> None:
     outputs = []
     for name in ("first", "second"):
+        (tmp_path / name / "data" / "pattern_analysis").mkdir(parents=True)
+        (tmp_path / name / "data" / "pattern_analysis" / "freeze_record.json").write_text("{}", encoding="utf-8")
         folder = write_group(plan(), generate_group(plan(), "evaluation", per_block=2), tmp_path / name)
         outputs.append({p.name: p.read_bytes() for p in sorted(folder.iterdir())})
     assert outputs[0] == outputs[1]

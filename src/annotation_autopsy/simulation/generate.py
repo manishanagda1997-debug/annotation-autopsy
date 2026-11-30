@@ -25,6 +25,9 @@ from annotation_autopsy.simulation.timing import DurationModel, GapModel, timing
 from annotation_autopsy.simulation.writing import generate_reasons
 
 GENERATED_ROOT = Path("data") / "simulated" / "generated"
+# Pattern-analysis decisions P4 and P10: no evaluation record is written before the Stage 5 freeze. Until
+# task 5.11 builds the Freeze_Record checks, the gate is the record's presence; 5.11 replaces it with them.
+FREEZE_RECORD = Path("data") / "pattern_analysis" / "freeze_record.json"
 # The record columns of design C11. The three timing columns carry one timing meaning per row (D15).
 TIMING_COLUMNS: tuple[str, str, str] = ("timing_value", "timing_unit", "timing_meaning")
 RECORD_FIELDS: tuple[str, ...] = ("dataset_id", "worker_id", "is_simulated", "task_id", "difficulty", "label", "reason", *TIMING_COLUMNS)
@@ -206,8 +209,22 @@ def ground_truth_rows(group: SimulatedGroup, plan: SimulationPlan) -> list[list[
     return rows
 
 
+class BeforeFreezeError(GenerationError):
+    """The evaluation group was to be written before the Stage 5 freeze."""
+
+
+def check_evaluation_allowed(root: Path, group: str) -> None:
+    """Refuse the evaluation group below ``root`` until the Freeze_Record exists (decisions P4 and P10)."""
+    if group == "evaluation" and not (root / FREEZE_RECORD).is_file():
+        raise BeforeFreezeError("the evaluation group is generated only after the Stage 5 freeze (no freeze record)")
+
+
 def write_group(plan: SimulationPlan, group: SimulatedGroup, root: Path) -> Path:
-    """Write the four files under ``<root>/data/simulated/generated/<group>/`` and nowhere else."""
+    """Write the four files under ``<root>/data/simulated/generated/<group>/`` and nowhere else.
+
+    The evaluation group is refused before anything is written until the Freeze_Record exists.
+    """
+    check_evaluation_allowed(root, group.group)
     folder = root / GENERATED_ROOT / group.group
     folder.mkdir(parents=True, exist_ok=True)
     _write_csv(folder / "records.csv", RECORD_FIELDS, [r for w in group.workers for r in _record_rows(plan, w)])

@@ -59,7 +59,7 @@ Stage 5. Tasks run in order. No task commits; the owner commits after each appro
   - _Requirements: 8.1 to 8.7, 8.10, 8.12_
 
 - [ ] 5.11 Freeze
-  - `patterns/freeze.py`, `scripts/freeze_patterns.py`. Tests: refused when an evaluation output or the Evaluation_Record exists; never overwritten; every item of design section 5 is in the record, including the fairness files; evaluation scripts and the fairness script name each changed frozen item and refuse; a changed earlier Evaluation_Record line is refused.
+  - `patterns/freeze.py`, `scripts/freeze_patterns.py`. The evaluation gate of `simulation/generate.py` (`check_evaluation_allowed`, decision P10) changes from the Freeze_Record's presence to the Freeze_Record checks built here. Tests: refused when an evaluation output or the Evaluation_Record exists; never overwritten; every item of design section 5 is in the record, including the fairness files; evaluation scripts and the fairness script name each changed frozen item and refuse; a changed earlier Evaluation_Record line is refused.
   - Approval: APPROVAL REQUIRED: the owner runs the freeze after reviewing the 5.9 results.
   - _Requirements: 7.1 to 7.4_
 

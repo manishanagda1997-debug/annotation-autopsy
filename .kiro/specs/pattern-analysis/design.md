@@ -155,7 +155,7 @@ The file also states, once, that the results are descriptive and show only wheth
 | P7 | Fairness groups are opaque in committed files. | Counts by group stay reviewable without any demographic value entering a committed file. |
 | P8 | Measuring Hate Speech race is analysed column by column. | The release records race as several yes-or-no columns, so one worker can select several. |
 | P9 | Definition A1 means exactly one qualifying paste (at least 0.9·n characters); smaller pastes in the same task are permitted. | The plan's "one paste of at least 0.9·n" is read as one qualifying paste. Simulated A1 workers write a single paste of all n characters, so both readings agree on them; on real activity, smaller pastes may occur and do not disqualify the task. |
-| P10 | `simulate_workers.py` refuses the evaluation group until the Freeze_Record exists, and its representative run measures the development group only. | Enforces P4 in code. Plan section 27 asks for a representative run of each group; before the freeze only the development group may exist, and the evaluation group has the same size and generator. |
+| P10 | `simulate_workers.py` and `write_group` refuse the evaluation group until the Freeze_Record exists (task 5.11 replaces the presence check with the Freeze_Record checks), and the representative run measures the development group only. | Enforces P4 in code, on every write path. Plan section 27 asks for a representative run of each group; before the freeze only the development group may exist, and the evaluation group has the same size and generator. |
 
 ## 9. What the results cannot show
 

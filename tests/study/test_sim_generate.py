@@ -126,3 +126,15 @@ def test_the_retry_cap_stops_generation(monkeypatch: pytest.MonkeyPatch) -> None
 def test_a_worker_with_no_retry_reports_zeros() -> None:
     w = generate_worker(plan(), "development", "C2-01", "C2", "SIM-D-0001")
     assert w.retries == {"timing": 0, "label": 0, "writing": 0, "activity": 0}
+
+
+def test_write_group_refuses_the_evaluation_group_before_the_freeze(tmp_path: Path) -> None:
+    from annotation_autopsy.simulation.generate import BeforeFreezeError
+
+    group = generate_group(plan(), "evaluation", only_blocks=["C2"], per_block=1)
+    with pytest.raises(BeforeFreezeError, match="freeze"):
+        write_group(plan(), group, tmp_path)
+    assert not (tmp_path / "data").exists()
+    (tmp_path / "data" / "pattern_analysis").mkdir(parents=True)
+    (tmp_path / "data" / "pattern_analysis" / "freeze_record.json").write_text("{}", encoding="utf-8")
+    assert (write_group(plan(), group, tmp_path) / "records.csv").is_file()

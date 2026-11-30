@@ -9,8 +9,11 @@ makes no AI call and reads no real dataset. Output goes only to
 always printed.
 
 The evaluation group is generated only after the Stage 5 freeze (pattern-analysis decision P4): the script
-refuses ``--group evaluation`` until ``data/pattern_analysis/freeze_record.json`` exists below ``--root``,
-so no evaluation record can exist while rules can still change.
+refuses ``--group evaluation`` (before anything is generated or written) until
+``data/pattern_analysis/freeze_record.json`` exists below ``--root``, so no evaluation record can exist
+while rules can still change. ``write_group`` applies the same check, so every write path respects it.
+Until Stage 5 task 5.11 builds the Freeze_Record checks, the gate is the record's presence; 5.11 replaces
+it with those checks.
 
 Command line
 ------------
@@ -39,13 +42,19 @@ if _SRC not in sys.path:
     sys.path.insert(0, _SRC)
 
 from annotation_autopsy.simulation.context import GenerationError  # noqa: E402
-from annotation_autopsy.simulation.generate import generate_group, ground_truth_rows, render_retry_table, write_group  # noqa: E402
+from annotation_autopsy.simulation.generate import (  # noqa: E402
+    BeforeFreezeError,
+    check_evaluation_allowed,
+    generate_group,
+    ground_truth_rows,
+    render_retry_table,
+    write_group,
+)
 from annotation_autopsy.simulation.plan import GROUPS, PLAN_PATH, PlanError, read_plan  # noqa: E402
 
 EXIT_OK = 0
 EXIT_FAILED = 2
 EXIT_BEFORE_FREEZE = 3
-FREEZE_RECORD = Path("data") / "pattern_analysis" / "freeze_record.json"
 
 
 def _parser() -> argparse.ArgumentParser:
@@ -90,10 +99,12 @@ def main(argv: Sequence[str] | None = None) -> int:
         return exc.code if isinstance(exc.code, int) else EXIT_FAILED
     try:
         groups = args.group or ["development"]
-        if "evaluation" in groups and not (args.root / FREEZE_RECORD).is_file():
-            print("ERROR the evaluation group is generated only after the Stage 5 freeze (no freeze record)", file=sys.stderr)
-            return EXIT_BEFORE_FREEZE
+        for group in groups:
+            check_evaluation_allowed(args.root, group)
         lines = run(args.root, groups, args.representative)
+    except BeforeFreezeError as error:
+        print(f"ERROR {error}", file=sys.stderr)
+        return EXIT_BEFORE_FREEZE
     except (PlanError, GenerationError, OSError) as error:
         print(f"ERROR {error}", file=sys.stderr)
         return EXIT_FAILED

@@ -1,4 +1,4 @@
-"""The ``simulate_workers.py`` script (study task 24.8; Stage 5 task 5.7)."""
+"""The ``simulate_workers.py`` script (study task 24.8, built in Stage 5 task 5.6; its representative run is task 5.7)."""
 from __future__ import annotations
 
 import shutil
