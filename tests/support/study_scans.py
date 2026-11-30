@@ -115,10 +115,10 @@ SIMULATION_FORBIDDEN_PATH_TEXT = (
 )
 VIDEO_MODULE = "annotation_autopsy.simulation.video"
 TIMING_COLUMN_NAMES = ("timing_value", "timing_unit", "timing_meaning", "shared.timing_value")
-# simulation/patterns.py names the columns of the simulated records, which design C11 fixes; the simulator may not
+# simulation/timing.py names the columns of the simulated records, which design C11 fixes; the simulator may not
 # import the study package (scan_simulator_isolation), and the Stage 5 detectors read the records through it.
 TIMING_COLUMN_FILES = (
-    f"{STUDY_PACKAGE}/tables.py", f"{STUDY_PACKAGE}/loader.py", f"{STUDY_PACKAGE}/timing.py", f"{PACKAGE}/simulation/patterns.py",
+    f"{STUDY_PACKAGE}/tables.py", f"{STUDY_PACKAGE}/loader.py", f"{STUDY_PACKAGE}/timing.py", f"{PACKAGE}/simulation/timing.py",
 )
 GOVERNED_BASENAMES = ("notice", "notice.md", "readme", "readme.md", "structure.md", "dataset_record.json")
 STUDY_SCRIPT_GLOBS = ("*_study*.py", "build_dices_split.py")

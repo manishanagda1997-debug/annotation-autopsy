@@ -34,11 +34,6 @@ SLOTS: tuple[str, ...] = ("noun_a", "noun_b", "adj")
 AWAY_PAIRS: tuple[tuple[str, str, str], ...] = (
     ("focus_lost", "focus_returned", "window_focus"), ("tab_hidden", "tab_visible", "tab_visibility"),
 )
-# The timing columns of simulated records (design C11). One row carries one timing meaning (D15). The detectors
-# read the records with these names, so they live here and not in generate.py, which the detectors may not import.
-TIMING_COLUMNS: tuple[str, str, str] = ("timing_value", "timing_unit", "timing_meaning")
-DURATION_MEANING = "simulated_duration_ms"
-GAP_MEANING = "simulated_submission_gap_ms"
 INTERACTION_EVENTS: frozenset[str] = frozenset(
     {"key_interval", "paste", "copy", "focus_lost", "focus_returned", "tab_hidden", "tab_visible", "application_switch"}
 )

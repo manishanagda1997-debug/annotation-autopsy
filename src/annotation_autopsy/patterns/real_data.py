@@ -199,7 +199,7 @@ def load_judgmentbench(root: Path) -> RealData:
     for row in shared:
         if row["worker_id"] in development:
             if row[TIMING_UNIT] != "s" or linked[row["original_record_id"]]["method"] != _jb_method(row):
-                raise DataCheckError("judgmentbench shared_table.csv: timing_unit is not s, or the method does not match its linked table")
+                raise DataCheckError(f"judgmentbench shared_table.csv: {TIMING_UNIT} is not s, or the method does not match its linked table")
             by_worker.setdefault(row["worker_id"], []).append(row)
     for worker, items in sorted(by_worker.items()):
         rubric = sorted((r for r in items if _jb_method(r) == "rubric"), key=lambda r: int(linked[r["original_record_id"]]["annotation_order"]))

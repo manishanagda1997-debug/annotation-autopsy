@@ -15,6 +15,12 @@ from annotation_autopsy.simulation.rng import (
     upper_truncated_normal,
 )
 
+# The timing columns of simulated records (design C11). One row carries one timing meaning (D15). The detectors
+# read the records with these names, so they live in this timing module and not in generate.py, which the
+# detectors may not import.
+TIMING_COLUMNS: tuple[str, str, str] = ("timing_value", "timing_unit", "timing_meaning")
+DURATION_MEANING = "simulated_duration_ms"
+GAP_MEANING = "simulated_submission_gap_ms"
 TIMING_KINDS: tuple[str, ...] = ("T1", "T2", "T3", "T4", "T5", "C1", "C3", "H1", "H2", "H7", "H8", "H9")
 DIM = "timing"
 

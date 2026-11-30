@@ -18,18 +18,17 @@ from annotation_autopsy.activity.events import ActivityEvent, CaptureStatus, wri
 from annotation_autopsy.simulation.activity import capture_status, task_events
 from annotation_autopsy.simulation.context import DIMENSIONS, GenerationError, WorkerContext
 from annotation_autopsy.simulation.labels import generate_labels
-from annotation_autopsy.simulation.patterns import (
-    DIMENSION_OF,
+from annotation_autopsy.simulation.patterns import DIMENSION_OF, SimTask, WorkerData, met_definitions
+from annotation_autopsy.simulation.plan import GROUPS, SimulationPlan
+from annotation_autopsy.simulation.rng import sha256_order, sha256_pick, stream_key_text
+from annotation_autopsy.simulation.timing import (
     DURATION_MEANING,
     GAP_MEANING,
     TIMING_COLUMNS,
-    SimTask,
-    WorkerData,
-    met_definitions,
+    DurationModel,
+    GapModel,
+    timing_kind,
 )
-from annotation_autopsy.simulation.plan import GROUPS, SimulationPlan
-from annotation_autopsy.simulation.rng import sha256_order, sha256_pick, stream_key_text
-from annotation_autopsy.simulation.timing import DurationModel, GapModel, timing_kind
 from annotation_autopsy.simulation.writing import generate_reasons
 
 GENERATED_ROOT = Path("data") / "simulated" / "generated"

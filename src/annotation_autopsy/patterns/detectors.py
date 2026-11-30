@@ -27,9 +27,6 @@ from annotation_autopsy.simulation.patterns import (
     A4_SIGNALS,
     CHECKS,
     DEFINITION_IDS,
-    DURATION_MEANING,
-    GAP_MEANING,
-    TIMING_COLUMNS,
     SimTask,
     WorkerData,
     agreement,
@@ -40,6 +37,7 @@ from annotation_autopsy.simulation.patterns import (
     t3_reference,
 )
 from annotation_autopsy.simulation.plan import Common, Definitions
+from annotation_autopsy.simulation.timing import DURATION_MEANING, GAP_MEANING, TIMING_COLUMNS
 
 FIRES, DOES_NOT_FIRE, UNAVAILABLE, INSUFFICIENT = "fires", "does_not_fire", "unavailable", "insufficient_data"
 PREDICTION_FIELDS: tuple[str, ...] = ("worker_id", "definition", "status", "values_json", "reason")
@@ -62,7 +60,7 @@ def _rounded(value: float) -> float:
     return round(value, 6)
 
 
-def _timing_values(definition: str, worker: WorkerData, d: Definitions, common: Common) -> dict[str, object]:
+def _duration_values(definition: str, worker: WorkerData, d: Definitions, common: Common) -> dict[str, object]:
     durations = [t.duration_ms for t in worker.tasks]
     values: dict[str, object] = {"records": len(durations), "distinct_durations": len(set(durations))}
     if definition in ("T2", "T4"):
@@ -134,7 +132,7 @@ def detect(definition: str, worker_id: str, worker: WorkerData, definitions: Def
     if reason:
         return DetectorResult(worker_id, definition, UNAVAILABLE, {"records": len(worker.tasks)}, reason)
     if definition.startswith("T"):
-        values = _timing_values(definition, worker, definitions, common)
+        values = _duration_values(definition, worker, definitions, common)
     elif definition.startswith("L"):
         values = _label_values(definition, worker, common)
     elif definition.startswith("W"):
