@@ -25,6 +25,7 @@ LIBRARY_INTERFACE = (
 # Approved library consumers outside the study folders, one entry per module: path -> reason.
 # A consumer may import only the library interface and is still scanned for research-only reads.
 LIBRARY_CONSUMERS: dict[str, str] = {
+    "patterns/real_data.py": "Stage 5 real-data adapters read the study Shared_Table timing columns through the study timing registry",
     "model_answers/allowlist.py": "Stage 4 Allowlists check fields against the study Field_Mapping and its classes and timing names",
     "model_answers/licence_check.py": "Stage 4 checks the study Dataset_Record licence entries before any request",
     "model_answers/mhs_mapping.py": "Stage 4 reads the committed Measuring Hate Speech mapping record as a study document",

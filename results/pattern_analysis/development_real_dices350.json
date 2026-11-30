@@ -1,0 +1,168 @@
+{
+  "counts": {
+    "removed_19": {
+      "L1": {
+        "eligible_workers": 9,
+        "firing_rate": {
+          "count": 2,
+          "of": 9,
+          "wilson95": [
+            0.0632,
+            0.5474
+          ]
+        },
+        "insufficient_data": 0,
+        "unavailable": 0
+      },
+      "L3": {
+        "eligible_workers": 9,
+        "firing_rate": {
+          "count": 0,
+          "of": 9,
+          "wilson95": [
+            0.0,
+            0.2991
+          ]
+        },
+        "insufficient_data": 0,
+        "unavailable": 0
+      },
+      "T1": {
+        "eligible_workers": 9,
+        "firing_rate": {
+          "count": 0,
+          "of": 9,
+          "wilson95": [
+            0.0,
+            0.2991
+          ]
+        },
+        "insufficient_data": 0,
+        "unavailable": 0
+      },
+      "T2": {
+        "eligible_workers": 9,
+        "firing_rate": {
+          "count": 0,
+          "of": 9,
+          "wilson95": [
+            0.0,
+            0.2991
+          ]
+        },
+        "insufficient_data": 0,
+        "unavailable": 0
+      },
+      "T3": {
+        "eligible_workers": 9,
+        "firing_rate": {
+          "count": 0,
+          "of": 9,
+          "wilson95": [
+            0.0,
+            0.2991
+          ]
+        },
+        "insufficient_data": 0,
+        "unavailable": 0
+      },
+      "T5": {
+        "eligible_workers": 9,
+        "firing_rate": {
+          "count": 0,
+          "of": 9,
+          "wilson95": [
+            0.0,
+            0.2991
+          ]
+        },
+        "insufficient_data": 0,
+        "unavailable": 0
+      }
+    },
+    "retained_104": {
+      "L1": {
+        "eligible_workers": 52,
+        "firing_rate": {
+          "count": 0,
+          "of": 52,
+          "wilson95": [
+            0.0,
+            0.0688
+          ]
+        },
+        "insufficient_data": 0,
+        "unavailable": 0
+      },
+      "L3": {
+        "eligible_workers": 52,
+        "firing_rate": {
+          "count": 0,
+          "of": 52,
+          "wilson95": [
+            0.0,
+            0.0688
+          ]
+        },
+        "insufficient_data": 0,
+        "unavailable": 0
+      },
+      "T1": {
+        "eligible_workers": 52,
+        "firing_rate": {
+          "count": 0,
+          "of": 52,
+          "wilson95": [
+            0.0,
+            0.0688
+          ]
+        },
+        "insufficient_data": 0,
+        "unavailable": 0
+      },
+      "T2": {
+        "eligible_workers": 52,
+        "firing_rate": {
+          "count": 0,
+          "of": 52,
+          "wilson95": [
+            0.0,
+            0.0688
+          ]
+        },
+        "insufficient_data": 0,
+        "unavailable": 0
+      },
+      "T3": {
+        "eligible_workers": 52,
+        "firing_rate": {
+          "count": 0,
+          "of": 52,
+          "wilson95": [
+            0.0,
+            0.0688
+          ]
+        },
+        "insufficient_data": 0,
+        "unavailable": 0
+      },
+      "T5": {
+        "eligible_workers": 52,
+        "firing_rate": {
+          "count": 0,
+          "of": 52,
+          "wilson95": [
+            0.0,
+            0.0688
+          ]
+        },
+        "insufficient_data": 0,
+        "unavailable": 0
+      }
+    }
+  },
+  "dataset_id": "dices350",
+  "group": "development",
+  "note": "A firing rate is the share of eligible real workers on whom the detector fires. It is not a detection rate or a false-alert rate.",
+  "rules_version": "rules-v1"
+}

@@ -62,8 +62,8 @@ def test_t2_planted() -> None:
 
 def test_t3_uses_integer_rule() -> None:
     c = common()
-    assert not below_t3_threshold(800, 1, c) and below_t3_threshold(799, 1, c)
-    assert not below_t3_threshold(4050, 5, c) and below_t3_threshold(4049, 5, c)
+    assert not below_t3_threshold(800, 8000, 10) and below_t3_threshold(799, 8000, 10)
+    assert not below_t3_threshold(4050, 40500, 10) and below_t3_threshold(4049, 40500, 10)
     nine = [799] * 9 + [800]
     assert satisfies("T3", worker(tasks(durations=nine, levels=[1] * 10)), c)
     assert not satisfies("T3", worker(tasks(durations=[799] * 8 + [800] * 2, levels=[1] * 10)), c)
@@ -393,3 +393,13 @@ def test_a2_and_h10_fall_back_to_activity_b0_when_the_cap_leaves_too_little_away
     calls.clear()
     long = act.task_events(ctx, "SIM-D-0001", "SIMT-01-1", 30_000, "q" * 40)
     assert calls == [] and [e.event_type for e in long][1:4] == ["focus_lost", "focus_returned", "paste"]
+
+
+def test_t3_uses_per_task_references_on_real_data_and_skips_tasks_without_one() -> None:
+    from annotation_autopsy.simulation.patterns import WorkerData
+
+    t = tasks(durations=[700] * 9 + [5000] * 3, levels=[1] * 12)
+    refs = {task.task_id: 8000 for task in t[:10]}
+    assert satisfies("T3", WorkerData(t, t3_references=refs), common())
+    assert not satisfies("T3", WorkerData(t, t3_references={task.task_id: 8000 for task in t}), common())
+    assert not satisfies("T3", WorkerData(t, t3_references={}), common())

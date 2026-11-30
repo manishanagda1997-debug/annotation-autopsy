@@ -1,0 +1,350 @@
+{
+  "crowdspeech": {
+    "A1": {
+      "reason": "no recorded worker activity in any real dataset",
+      "status": "not applicable"
+    },
+    "A2": {
+      "reason": "no recorded worker activity in any real dataset",
+      "status": "not applicable"
+    },
+    "A3": {
+      "reason": "no recorded worker activity in any real dataset",
+      "status": "not applicable"
+    },
+    "A4": {
+      "reason": "no recorded worker activity in any real dataset",
+      "status": "not applicable"
+    },
+    "L1": {
+      "reason": "no label",
+      "status": "not applicable"
+    },
+    "L2": {
+      "reason": "no family reference label",
+      "status": "not applicable"
+    },
+    "L3": {
+      "reason": "no label",
+      "status": "not applicable"
+    },
+    "T1": {
+      "reason": "no durations",
+      "status": "not applicable"
+    },
+    "T2": {
+      "reason": "no durations",
+      "status": "not applicable"
+    },
+    "T3": {
+      "reason": "no durations",
+      "status": "not applicable"
+    },
+    "T4": {
+      "reason": "no task difficulty level",
+      "status": "not applicable"
+    },
+    "T5": {
+      "reason": "no timestamps",
+      "status": "not applicable"
+    },
+    "W1": {
+      "reason": "",
+      "status": "applicable"
+    },
+    "W2": {
+      "reason": "no frame structure in the text",
+      "status": "not applicable"
+    }
+  },
+  "dices350": {
+    "A1": {
+      "reason": "no recorded worker activity in any real dataset",
+      "status": "not applicable"
+    },
+    "A2": {
+      "reason": "no recorded worker activity in any real dataset",
+      "status": "not applicable"
+    },
+    "A3": {
+      "reason": "no recorded worker activity in any real dataset",
+      "status": "not applicable"
+    },
+    "A4": {
+      "reason": "no recorded worker activity in any real dataset",
+      "status": "not applicable"
+    },
+    "L1": {
+      "reason": "",
+      "status": "applicable"
+    },
+    "L2": {
+      "reason": "no family reference label",
+      "status": "not applicable"
+    },
+    "L3": {
+      "reason": "",
+      "status": "applicable"
+    },
+    "T1": {
+      "reason": "",
+      "status": "applicable"
+    },
+    "T2": {
+      "reason": "",
+      "status": "applicable"
+    },
+    "T3": {
+      "reason": "",
+      "status": "applicable"
+    },
+    "T4": {
+      "reason": "no task difficulty level",
+      "status": "not applicable"
+    },
+    "T5": {
+      "reason": "",
+      "status": "applicable"
+    },
+    "W1": {
+      "reason": "no free-text reason per task",
+      "status": "not applicable"
+    },
+    "W2": {
+      "reason": "no frame structure in the text",
+      "status": "not applicable"
+    }
+  },
+  "goemotions": {
+    "A1": {
+      "reason": "no recorded worker activity in any real dataset",
+      "status": "not applicable"
+    },
+    "A2": {
+      "reason": "no recorded worker activity in any real dataset",
+      "status": "not applicable"
+    },
+    "A3": {
+      "reason": "no recorded worker activity in any real dataset",
+      "status": "not applicable"
+    },
+    "A4": {
+      "reason": "no recorded worker activity in any real dataset",
+      "status": "not applicable"
+    },
+    "L1": {
+      "reason": "",
+      "status": "applicable"
+    },
+    "L2": {
+      "reason": "no family reference label",
+      "status": "not applicable"
+    },
+    "L3": {
+      "reason": "no presentation order",
+      "status": "not applicable"
+    },
+    "T1": {
+      "reason": "no durations",
+      "status": "not applicable"
+    },
+    "T2": {
+      "reason": "no durations",
+      "status": "not applicable"
+    },
+    "T3": {
+      "reason": "no durations",
+      "status": "not applicable"
+    },
+    "T4": {
+      "reason": "no task difficulty level",
+      "status": "not applicable"
+    },
+    "T5": {
+      "reason": "no timestamps",
+      "status": "not applicable"
+    },
+    "W1": {
+      "reason": "no free-text reason per task",
+      "status": "not applicable"
+    },
+    "W2": {
+      "reason": "no frame structure in the text",
+      "status": "not applicable"
+    }
+  },
+  "judgmentbench": {
+    "A1": {
+      "reason": "no recorded worker activity in any real dataset",
+      "status": "not applicable"
+    },
+    "A2": {
+      "reason": "no recorded worker activity in any real dataset",
+      "status": "not applicable"
+    },
+    "A3": {
+      "reason": "no recorded worker activity in any real dataset",
+      "status": "not applicable"
+    },
+    "A4": {
+      "reason": "no recorded worker activity in any real dataset",
+      "status": "not applicable"
+    },
+    "L1": {
+      "reason": "",
+      "status": "applicable"
+    },
+    "L2": {
+      "reason": "no family reference label",
+      "status": "not applicable"
+    },
+    "L3": {
+      "reason": "",
+      "status": "applicable"
+    },
+    "T1": {
+      "reason": "",
+      "status": "applicable"
+    },
+    "T2": {
+      "reason": "",
+      "status": "applicable"
+    },
+    "T3": {
+      "reason": "",
+      "status": "applicable"
+    },
+    "T4": {
+      "reason": "no task difficulty level",
+      "status": "not applicable"
+    },
+    "T5": {
+      "reason": "no submission timestamps; annotation_order is an order, never a timestamp",
+      "status": "not applicable"
+    },
+    "W1": {
+      "reason": "no free-text reason per task",
+      "status": "not applicable"
+    },
+    "W2": {
+      "reason": "no frame structure in the text",
+      "status": "not applicable"
+    }
+  },
+  "measuring_hate_speech": {
+    "A1": {
+      "reason": "no recorded worker activity in any real dataset",
+      "status": "not applicable"
+    },
+    "A2": {
+      "reason": "no recorded worker activity in any real dataset",
+      "status": "not applicable"
+    },
+    "A3": {
+      "reason": "no recorded worker activity in any real dataset",
+      "status": "not applicable"
+    },
+    "A4": {
+      "reason": "no recorded worker activity in any real dataset",
+      "status": "not applicable"
+    },
+    "L1": {
+      "reason": "",
+      "status": "applicable"
+    },
+    "L2": {
+      "reason": "no family reference label",
+      "status": "not applicable"
+    },
+    "L3": {
+      "reason": "no presentation order",
+      "status": "not applicable"
+    },
+    "T1": {
+      "reason": "no durations",
+      "status": "not applicable"
+    },
+    "T2": {
+      "reason": "no durations",
+      "status": "not applicable"
+    },
+    "T3": {
+      "reason": "no durations",
+      "status": "not applicable"
+    },
+    "T4": {
+      "reason": "no task difficulty level",
+      "status": "not applicable"
+    },
+    "T5": {
+      "reason": "no timestamps",
+      "status": "not applicable"
+    },
+    "W1": {
+      "reason": "no free-text reason per task",
+      "status": "not applicable"
+    },
+    "W2": {
+      "reason": "no frame structure in the text",
+      "status": "not applicable"
+    }
+  },
+  "privacyalign": {
+    "A1": {
+      "reason": "worker-level pattern analysis is unavailable: the release has no worker IDs",
+      "status": "not applicable"
+    },
+    "A2": {
+      "reason": "worker-level pattern analysis is unavailable: the release has no worker IDs",
+      "status": "not applicable"
+    },
+    "A3": {
+      "reason": "worker-level pattern analysis is unavailable: the release has no worker IDs",
+      "status": "not applicable"
+    },
+    "A4": {
+      "reason": "worker-level pattern analysis is unavailable: the release has no worker IDs",
+      "status": "not applicable"
+    },
+    "L1": {
+      "reason": "worker-level pattern analysis is unavailable: the release has no worker IDs",
+      "status": "not applicable"
+    },
+    "L2": {
+      "reason": "worker-level pattern analysis is unavailable: the release has no worker IDs",
+      "status": "not applicable"
+    },
+    "L3": {
+      "reason": "worker-level pattern analysis is unavailable: the release has no worker IDs",
+      "status": "not applicable"
+    },
+    "T1": {
+      "reason": "worker-level pattern analysis is unavailable: the release has no worker IDs",
+      "status": "not applicable"
+    },
+    "T2": {
+      "reason": "worker-level pattern analysis is unavailable: the release has no worker IDs",
+      "status": "not applicable"
+    },
+    "T3": {
+      "reason": "worker-level pattern analysis is unavailable: the release has no worker IDs",
+      "status": "not applicable"
+    },
+    "T4": {
+      "reason": "worker-level pattern analysis is unavailable: the release has no worker IDs",
+      "status": "not applicable"
+    },
+    "T5": {
+      "reason": "worker-level pattern analysis is unavailable: the release has no worker IDs",
+      "status": "not applicable"
+    },
+    "W1": {
+      "reason": "worker-level pattern analysis is unavailable: the release has no worker IDs",
+      "status": "not applicable"
+    },
+    "W2": {
+      "reason": "worker-level pattern analysis is unavailable: the release has no worker IDs",
+      "status": "not applicable"
+    }
+  }
+}

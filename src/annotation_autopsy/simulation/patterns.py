@@ -34,6 +34,11 @@ SLOTS: tuple[str, ...] = ("noun_a", "noun_b", "adj")
 AWAY_PAIRS: tuple[tuple[str, str, str], ...] = (
     ("focus_lost", "focus_returned", "window_focus"), ("tab_hidden", "tab_visible", "tab_visibility"),
 )
+# The timing columns of simulated records (design C11). One row carries one timing meaning (D15). The detectors
+# read the records with these names, so they live here and not in generate.py, which the detectors may not import.
+TIMING_COLUMNS: tuple[str, str, str] = ("timing_value", "timing_unit", "timing_meaning")
+DURATION_MEANING = "simulated_duration_ms"
+GAP_MEANING = "simulated_submission_gap_ms"
 INTERACTION_EVENTS: frozenset[str] = frozenset(
     {"key_interval", "paste", "copy", "focus_lost", "focus_returned", "tab_hidden", "tab_visible", "application_switch"}
 )
@@ -60,6 +65,8 @@ class WorkerData:
     tasks: tuple[SimTask, ...]
     events: Mapping[str, tuple[ActivityEvent, ...]] = field(default_factory=dict)
     statuses: Mapping[str, Mapping[str, CaptureStatus]] = field(default_factory=dict)
+    # T3 reference per task ID for real data (Requirement 6.7); None means the plan's m(d) by difficulty.
+    t3_references: Mapping[str, int] | None = None
 
 
 # ---------------------------------------------------------------- small statistics
@@ -102,16 +109,30 @@ def _t2(worker: WorkerData, d: Definitions, common: Common) -> bool:
     return len(values) >= d.minimum_records and len(set(values)) > 1 and population_cv(values) <= d.t2_max_cv
 
 
-def below_t3_threshold(duration_ms: int, level: int, common: Common) -> bool:
-    """The integer T3 rule: 10·D < m(d), never a float product (section 14)."""
-    return 10 * duration_ms < common.reference_duration_ms[level - 1]
+def t3_multiplier(d: Definitions) -> int:
+    """The integer multiplier of the T3 rule: 10 for a threshold factor of 0.10."""
+    return round(1 / d.t3_threshold_factor)
+
+
+def below_t3_threshold(duration_ms: int, reference_ms: int, multiplier: int) -> bool:
+    """The integer T3 rule: multiplier·D < reference, never a float product (plan section 14)."""
+    return multiplier * duration_ms < reference_ms
+
+
+def t3_reference(worker: WorkerData, task: SimTask, common: Common) -> int | None:
+    """m(d) of the plan, or the task's own reference on real data (a task without one does not count)."""
+    if worker.t3_references is None:
+        return common.reference_duration_ms[task.level - 1]
+    return worker.t3_references.get(task.task_id)
 
 
 def _t3(worker: WorkerData, d: Definitions, common: Common) -> bool:
-    if not worker.tasks:
+    pairs = [(t.duration_ms, t3_reference(worker, t, common)) for t in worker.tasks]
+    counted = [(duration, ref) for duration, ref in pairs if ref is not None]
+    if not counted:
         return False
-    below = sum(1 for t in worker.tasks if below_t3_threshold(t.duration_ms, t.level, common))
-    return below >= d.t3_share * len(worker.tasks)
+    below = sum(1 for duration, ref in counted if below_t3_threshold(duration, ref, t3_multiplier(d)))
+    return below >= d.t3_share * len(counted)
 
 
 def _t4(worker: WorkerData, d: Definitions, common: Common) -> bool:

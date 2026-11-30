@@ -1,0 +1,6097 @@
+{
+  "detectors": {
+    "A1": {
+      "combinations": {
+        "K1": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "K10": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "K11": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "K2": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "K3": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "K4": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "K5": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "K6": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "K7": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "K8": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "K9": {
+          "count": 4,
+          "intended": true,
+          "of": 4,
+          "wilson95": [
+            0.5101,
+            1.0
+          ]
+        }
+      },
+      "controls": {
+        "C1": {
+          "count": 0,
+          "intended": false,
+          "of": 8,
+          "wilson95": [
+            0.0,
+            0.3244
+          ]
+        },
+        "C10": {
+          "count": 0,
+          "intended": false,
+          "of": 8,
+          "wilson95": [
+            0.0,
+            0.3244
+          ]
+        },
+        "C2": {
+          "count": 0,
+          "intended": false,
+          "of": 16,
+          "wilson95": [
+            0.0,
+            0.1936
+          ]
+        },
+        "C3": {
+          "count": 0,
+          "intended": false,
+          "of": 8,
+          "wilson95": [
+            0.0,
+            0.3244
+          ]
+        },
+        "C4": {
+          "count": 0,
+          "intended": false,
+          "of": 8,
+          "wilson95": [
+            0.0,
+            0.3244
+          ]
+        },
+        "C5": {
+          "count": 0,
+          "intended": false,
+          "of": 8,
+          "wilson95": [
+            0.0,
+            0.3244
+          ]
+        },
+        "C6": {
+          "count": 0,
+          "intended": false,
+          "of": 8,
+          "wilson95": [
+            0.0,
+            0.3244
+          ]
+        },
+        "C7": {
+          "count": 0,
+          "intended": false,
+          "of": 8,
+          "wilson95": [
+            0.0,
+            0.3244
+          ]
+        },
+        "C8": {
+          "count": 0,
+          "intended": false,
+          "of": 8,
+          "wilson95": [
+            0.0,
+            0.3244
+          ]
+        },
+        "C9": {
+          "count": 0,
+          "intended": false,
+          "of": 8,
+          "wilson95": [
+            0.0,
+            0.3244
+          ]
+        }
+      },
+      "hard_cases": {
+        "H1": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "H10": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "H11": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "H12": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "H2": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "H3": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "H4": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "H5": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "H6": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "H7": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "H8": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "H9": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        }
+      },
+      "other_patterns": {
+        "A2": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "A3": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "A4": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "L1": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "L2": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "L3": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "T1": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "T2": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "T3": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "T4": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "T5": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "W1": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "W2": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        }
+      },
+      "own_pattern": {
+        "A1": {
+          "count": 6,
+          "intended": true,
+          "of": 6,
+          "wilson95": [
+            0.6097,
+            1.0
+          ]
+        }
+      }
+    },
+    "A2": {
+      "combinations": {
+        "K1": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "K10": {
+          "count": 4,
+          "intended": true,
+          "of": 4,
+          "wilson95": [
+            0.5101,
+            1.0
+          ]
+        },
+        "K11": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "K2": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "K3": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "K4": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "K5": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "K6": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "K7": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "K8": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "K9": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        }
+      },
+      "controls": {
+        "C1": {
+          "count": 0,
+          "intended": false,
+          "of": 8,
+          "wilson95": [
+            0.0,
+            0.3244
+          ]
+        },
+        "C10": {
+          "count": 0,
+          "intended": false,
+          "of": 8,
+          "wilson95": [
+            0.0,
+            0.3244
+          ]
+        },
+        "C2": {
+          "count": 0,
+          "intended": false,
+          "of": 16,
+          "wilson95": [
+            0.0,
+            0.1936
+          ]
+        },
+        "C3": {
+          "count": 0,
+          "intended": false,
+          "of": 8,
+          "wilson95": [
+            0.0,
+            0.3244
+          ]
+        },
+        "C4": {
+          "count": 0,
+          "intended": false,
+          "of": 8,
+          "wilson95": [
+            0.0,
+            0.3244
+          ]
+        },
+        "C5": {
+          "count": 0,
+          "intended": false,
+          "of": 8,
+          "wilson95": [
+            0.0,
+            0.3244
+          ]
+        },
+        "C6": {
+          "count": 0,
+          "intended": false,
+          "of": 8,
+          "wilson95": [
+            0.0,
+            0.3244
+          ]
+        },
+        "C7": {
+          "count": 0,
+          "intended": false,
+          "of": 8,
+          "wilson95": [
+            0.0,
+            0.3244
+          ]
+        },
+        "C8": {
+          "count": 0,
+          "intended": false,
+          "of": 8,
+          "wilson95": [
+            0.0,
+            0.3244
+          ]
+        },
+        "C9": {
+          "count": 0,
+          "intended": false,
+          "of": 8,
+          "wilson95": [
+            0.0,
+            0.3244
+          ]
+        }
+      },
+      "hard_cases": {
+        "H1": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "H10": {
+          "count": 4,
+          "intended": true,
+          "of": 4,
+          "wilson95": [
+            0.5101,
+            1.0
+          ]
+        },
+        "H11": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "H12": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "H2": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "H3": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "H4": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "H5": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "H6": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "H7": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "H8": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "H9": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        }
+      },
+      "other_patterns": {
+        "A1": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "A3": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "A4": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "L1": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "L2": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "L3": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "T1": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "T2": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "T3": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "T4": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "T5": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "W1": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "W2": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        }
+      },
+      "own_pattern": {
+        "A2": {
+          "count": 6,
+          "intended": true,
+          "of": 6,
+          "wilson95": [
+            0.6097,
+            1.0
+          ]
+        }
+      }
+    },
+    "A3": {
+      "combinations": {
+        "K1": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "K10": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "K11": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "K2": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "K3": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "K4": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "K5": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "K6": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "K7": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "K8": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "K9": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        }
+      },
+      "controls": {
+        "C1": {
+          "count": 0,
+          "intended": false,
+          "of": 8,
+          "wilson95": [
+            0.0,
+            0.3244
+          ]
+        },
+        "C10": {
+          "count": 0,
+          "intended": false,
+          "of": 8,
+          "wilson95": [
+            0.0,
+            0.3244
+          ]
+        },
+        "C2": {
+          "count": 0,
+          "intended": false,
+          "of": 16,
+          "wilson95": [
+            0.0,
+            0.1936
+          ]
+        },
+        "C3": {
+          "count": 0,
+          "intended": false,
+          "of": 8,
+          "wilson95": [
+            0.0,
+            0.3244
+          ]
+        },
+        "C4": {
+          "count": 0,
+          "intended": false,
+          "of": 8,
+          "wilson95": [
+            0.0,
+            0.3244
+          ]
+        },
+        "C5": {
+          "count": 0,
+          "intended": false,
+          "of": 8,
+          "wilson95": [
+            0.0,
+            0.3244
+          ]
+        },
+        "C6": {
+          "count": 0,
+          "intended": false,
+          "of": 8,
+          "wilson95": [
+            0.0,
+            0.3244
+          ]
+        },
+        "C7": {
+          "count": 0,
+          "intended": false,
+          "of": 8,
+          "wilson95": [
+            0.0,
+            0.3244
+          ]
+        },
+        "C8": {
+          "count": 0,
+          "intended": false,
+          "of": 8,
+          "wilson95": [
+            0.0,
+            0.3244
+          ]
+        },
+        "C9": {
+          "count": 0,
+          "intended": false,
+          "of": 8,
+          "wilson95": [
+            0.0,
+            0.3244
+          ]
+        }
+      },
+      "hard_cases": {
+        "H1": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "H10": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "H11": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "H12": {
+          "count": 4,
+          "intended": true,
+          "of": 4,
+          "wilson95": [
+            0.5101,
+            1.0
+          ]
+        },
+        "H2": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "H3": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "H4": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "H5": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "H6": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "H7": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "H8": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "H9": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        }
+      },
+      "other_patterns": {
+        "A1": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "A2": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "A4": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "L1": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "L2": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "L3": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "T1": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "T2": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "T3": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "T4": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "T5": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "W1": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "W2": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        }
+      },
+      "own_pattern": {
+        "A3": {
+          "count": 6,
+          "intended": true,
+          "of": 6,
+          "wilson95": [
+            0.6097,
+            1.0
+          ]
+        }
+      }
+    },
+    "A4": {
+      "combinations": {
+        "K1": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "K10": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "K11": {
+          "count": 4,
+          "intended": true,
+          "of": 4,
+          "wilson95": [
+            0.5101,
+            1.0
+          ]
+        },
+        "K2": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "K3": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "K4": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "K5": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "K6": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "K7": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "K8": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "K9": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        }
+      },
+      "controls": {
+        "C1": {
+          "count": 0,
+          "intended": false,
+          "of": 8,
+          "wilson95": [
+            0.0,
+            0.3244
+          ]
+        },
+        "C10": {
+          "count": 0,
+          "intended": false,
+          "of": 8,
+          "wilson95": [
+            0.0,
+            0.3244
+          ]
+        },
+        "C2": {
+          "count": 0,
+          "intended": false,
+          "of": 16,
+          "wilson95": [
+            0.0,
+            0.1936
+          ]
+        },
+        "C3": {
+          "count": 0,
+          "intended": false,
+          "of": 8,
+          "wilson95": [
+            0.0,
+            0.3244
+          ]
+        },
+        "C4": {
+          "count": 0,
+          "intended": false,
+          "of": 8,
+          "wilson95": [
+            0.0,
+            0.3244
+          ]
+        },
+        "C5": {
+          "count": 0,
+          "intended": false,
+          "of": 8,
+          "wilson95": [
+            0.0,
+            0.3244
+          ]
+        },
+        "C6": {
+          "count": 0,
+          "intended": false,
+          "of": 8,
+          "wilson95": [
+            0.0,
+            0.3244
+          ]
+        },
+        "C7": {
+          "count": 0,
+          "intended": false,
+          "of": 8,
+          "wilson95": [
+            0.0,
+            0.3244
+          ]
+        },
+        "C8": {
+          "count": 0,
+          "intended": false,
+          "of": 8,
+          "wilson95": [
+            0.0,
+            0.3244
+          ]
+        },
+        "C9": {
+          "count": 0,
+          "intended": false,
+          "of": 8,
+          "wilson95": [
+            0.0,
+            0.3244
+          ]
+        }
+      },
+      "hard_cases": {
+        "H1": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "H10": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "H11": {
+          "count": 4,
+          "intended": true,
+          "of": 4,
+          "wilson95": [
+            0.5101,
+            1.0
+          ]
+        },
+        "H12": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "H2": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "H3": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "H4": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "H5": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "H6": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "H7": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "H8": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "H9": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        }
+      },
+      "other_patterns": {
+        "A1": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "A2": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "A3": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "L1": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "L2": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "L3": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "T1": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "T2": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "T3": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "T4": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "T5": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "W1": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "W2": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        }
+      },
+      "own_pattern": {
+        "A4": {
+          "count": 6,
+          "intended": true,
+          "of": 6,
+          "wilson95": [
+            0.6097,
+            1.0
+          ]
+        }
+      }
+    },
+    "L1": {
+      "combinations": {
+        "K1": {
+          "count": 4,
+          "intended": true,
+          "of": 4,
+          "wilson95": [
+            0.5101,
+            1.0
+          ]
+        },
+        "K10": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "K11": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "K2": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "K3": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "K4": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "K5": {
+          "count": 4,
+          "intended": true,
+          "of": 4,
+          "wilson95": [
+            0.5101,
+            1.0
+          ]
+        },
+        "K6": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "K7": {
+          "count": 4,
+          "intended": true,
+          "of": 4,
+          "wilson95": [
+            0.5101,
+            1.0
+          ]
+        },
+        "K8": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "K9": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        }
+      },
+      "controls": {
+        "C1": {
+          "count": 0,
+          "intended": false,
+          "of": 8,
+          "wilson95": [
+            0.0,
+            0.3244
+          ]
+        },
+        "C10": {
+          "count": 0,
+          "intended": false,
+          "of": 8,
+          "wilson95": [
+            0.0,
+            0.3244
+          ]
+        },
+        "C2": {
+          "count": 0,
+          "intended": false,
+          "of": 16,
+          "wilson95": [
+            0.0,
+            0.1936
+          ]
+        },
+        "C3": {
+          "count": 0,
+          "intended": false,
+          "of": 8,
+          "wilson95": [
+            0.0,
+            0.3244
+          ]
+        },
+        "C4": {
+          "count": 0,
+          "intended": false,
+          "of": 8,
+          "wilson95": [
+            0.0,
+            0.3244
+          ]
+        },
+        "C5": {
+          "count": 0,
+          "intended": false,
+          "of": 8,
+          "wilson95": [
+            0.0,
+            0.3244
+          ]
+        },
+        "C6": {
+          "count": 0,
+          "intended": false,
+          "of": 8,
+          "wilson95": [
+            0.0,
+            0.3244
+          ]
+        },
+        "C7": {
+          "count": 0,
+          "intended": false,
+          "of": 8,
+          "wilson95": [
+            0.0,
+            0.3244
+          ]
+        },
+        "C8": {
+          "count": 0,
+          "intended": false,
+          "of": 8,
+          "wilson95": [
+            0.0,
+            0.3244
+          ]
+        },
+        "C9": {
+          "count": 0,
+          "intended": false,
+          "of": 8,
+          "wilson95": [
+            0.0,
+            0.3244
+          ]
+        }
+      },
+      "hard_cases": {
+        "H1": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "H10": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "H11": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "H12": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "H2": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "H3": {
+          "count": 4,
+          "intended": true,
+          "of": 4,
+          "wilson95": [
+            0.5101,
+            1.0
+          ]
+        },
+        "H4": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "H5": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "H6": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "H7": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "H8": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "H9": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        }
+      },
+      "other_patterns": {
+        "A1": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "A2": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "A3": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "A4": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "L2": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "L3": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "T1": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "T2": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "T3": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "T4": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "T5": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "W1": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "W2": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        }
+      },
+      "own_pattern": {
+        "L1": {
+          "count": 6,
+          "intended": true,
+          "of": 6,
+          "wilson95": [
+            0.6097,
+            1.0
+          ]
+        }
+      }
+    },
+    "L2": {
+      "combinations": {
+        "K1": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "K10": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "K11": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "K2": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "K3": {
+          "count": 4,
+          "intended": true,
+          "of": 4,
+          "wilson95": [
+            0.5101,
+            1.0
+          ]
+        },
+        "K4": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "K5": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "K6": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "K7": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "K8": {
+          "count": 4,
+          "intended": true,
+          "of": 4,
+          "wilson95": [
+            0.5101,
+            1.0
+          ]
+        },
+        "K9": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        }
+      },
+      "controls": {
+        "C1": {
+          "count": 0,
+          "intended": false,
+          "of": 8,
+          "wilson95": [
+            0.0,
+            0.3244
+          ]
+        },
+        "C10": {
+          "count": 0,
+          "intended": false,
+          "of": 8,
+          "wilson95": [
+            0.0,
+            0.3244
+          ]
+        },
+        "C2": {
+          "count": 0,
+          "intended": false,
+          "of": 16,
+          "wilson95": [
+            0.0,
+            0.1936
+          ]
+        },
+        "C3": {
+          "count": 0,
+          "intended": false,
+          "of": 8,
+          "wilson95": [
+            0.0,
+            0.3244
+          ]
+        },
+        "C4": {
+          "count": 0,
+          "intended": false,
+          "of": 8,
+          "wilson95": [
+            0.0,
+            0.3244
+          ]
+        },
+        "C5": {
+          "count": 0,
+          "intended": false,
+          "of": 8,
+          "wilson95": [
+            0.0,
+            0.3244
+          ]
+        },
+        "C6": {
+          "count": 0,
+          "intended": false,
+          "of": 8,
+          "wilson95": [
+            0.0,
+            0.3244
+          ]
+        },
+        "C7": {
+          "count": 0,
+          "intended": false,
+          "of": 8,
+          "wilson95": [
+            0.0,
+            0.3244
+          ]
+        },
+        "C8": {
+          "count": 0,
+          "intended": false,
+          "of": 8,
+          "wilson95": [
+            0.0,
+            0.3244
+          ]
+        },
+        "C9": {
+          "count": 0,
+          "intended": false,
+          "of": 8,
+          "wilson95": [
+            0.0,
+            0.3244
+          ]
+        }
+      },
+      "hard_cases": {
+        "H1": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "H10": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "H11": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "H12": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "H2": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "H3": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "H4": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "H5": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "H6": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "H7": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "H8": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "H9": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        }
+      },
+      "other_patterns": {
+        "A1": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "A2": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "A3": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "A4": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "L1": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "L3": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "T1": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "T2": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "T3": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "T4": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "T5": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "W1": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "W2": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        }
+      },
+      "own_pattern": {
+        "L2": {
+          "count": 6,
+          "intended": true,
+          "of": 6,
+          "wilson95": [
+            0.6097,
+            1.0
+          ]
+        }
+      }
+    },
+    "L3": {
+      "combinations": {
+        "K1": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "K10": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "K11": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "K2": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "K3": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "K4": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "K5": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "K6": {
+          "count": 4,
+          "intended": true,
+          "of": 4,
+          "wilson95": [
+            0.5101,
+            1.0
+          ]
+        },
+        "K7": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "K8": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "K9": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        }
+      },
+      "controls": {
+        "C1": {
+          "count": 0,
+          "intended": false,
+          "of": 8,
+          "wilson95": [
+            0.0,
+            0.3244
+          ]
+        },
+        "C10": {
+          "count": 0,
+          "intended": false,
+          "of": 8,
+          "wilson95": [
+            0.0,
+            0.3244
+          ]
+        },
+        "C2": {
+          "count": 0,
+          "intended": false,
+          "of": 16,
+          "wilson95": [
+            0.0,
+            0.1936
+          ]
+        },
+        "C3": {
+          "count": 0,
+          "intended": false,
+          "of": 8,
+          "wilson95": [
+            0.0,
+            0.3244
+          ]
+        },
+        "C4": {
+          "count": 0,
+          "intended": false,
+          "of": 8,
+          "wilson95": [
+            0.0,
+            0.3244
+          ]
+        },
+        "C5": {
+          "count": 0,
+          "intended": false,
+          "of": 8,
+          "wilson95": [
+            0.0,
+            0.3244
+          ]
+        },
+        "C6": {
+          "count": 0,
+          "intended": false,
+          "of": 8,
+          "wilson95": [
+            0.0,
+            0.3244
+          ]
+        },
+        "C7": {
+          "count": 0,
+          "intended": false,
+          "of": 8,
+          "wilson95": [
+            0.0,
+            0.3244
+          ]
+        },
+        "C8": {
+          "count": 0,
+          "intended": false,
+          "of": 8,
+          "wilson95": [
+            0.0,
+            0.3244
+          ]
+        },
+        "C9": {
+          "count": 0,
+          "intended": false,
+          "of": 8,
+          "wilson95": [
+            0.0,
+            0.3244
+          ]
+        }
+      },
+      "hard_cases": {
+        "H1": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "H10": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "H11": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "H12": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "H2": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "H3": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "H4": {
+          "count": 4,
+          "intended": true,
+          "of": 4,
+          "wilson95": [
+            0.5101,
+            1.0
+          ]
+        },
+        "H5": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "H6": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "H7": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "H8": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "H9": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        }
+      },
+      "other_patterns": {
+        "A1": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "A2": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "A3": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "A4": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "L1": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "L2": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "T1": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "T2": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "T3": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "T4": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "T5": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "W1": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "W2": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        }
+      },
+      "own_pattern": {
+        "L3": {
+          "count": 6,
+          "intended": true,
+          "of": 6,
+          "wilson95": [
+            0.6097,
+            1.0
+          ]
+        }
+      }
+    },
+    "T1": {
+      "combinations": {
+        "K1": {
+          "count": 4,
+          "intended": true,
+          "of": 4,
+          "wilson95": [
+            0.5101,
+            1.0
+          ]
+        },
+        "K10": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "K11": {
+          "count": 4,
+          "intended": true,
+          "of": 4,
+          "wilson95": [
+            0.5101,
+            1.0
+          ]
+        },
+        "K2": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "K3": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "K4": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "K5": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "K6": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "K7": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "K8": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "K9": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        }
+      },
+      "controls": {
+        "C1": {
+          "count": 0,
+          "intended": false,
+          "of": 8,
+          "wilson95": [
+            0.0,
+            0.3244
+          ]
+        },
+        "C10": {
+          "count": 0,
+          "intended": false,
+          "of": 8,
+          "wilson95": [
+            0.0,
+            0.3244
+          ]
+        },
+        "C2": {
+          "count": 0,
+          "intended": false,
+          "of": 16,
+          "wilson95": [
+            0.0,
+            0.1936
+          ]
+        },
+        "C3": {
+          "count": 0,
+          "intended": false,
+          "of": 8,
+          "wilson95": [
+            0.0,
+            0.3244
+          ]
+        },
+        "C4": {
+          "count": 0,
+          "intended": false,
+          "of": 8,
+          "wilson95": [
+            0.0,
+            0.3244
+          ]
+        },
+        "C5": {
+          "count": 0,
+          "intended": false,
+          "of": 8,
+          "wilson95": [
+            0.0,
+            0.3244
+          ]
+        },
+        "C6": {
+          "count": 0,
+          "intended": false,
+          "of": 8,
+          "wilson95": [
+            0.0,
+            0.3244
+          ]
+        },
+        "C7": {
+          "count": 0,
+          "intended": false,
+          "of": 8,
+          "wilson95": [
+            0.0,
+            0.3244
+          ]
+        },
+        "C8": {
+          "count": 0,
+          "intended": false,
+          "of": 8,
+          "wilson95": [
+            0.0,
+            0.3244
+          ]
+        },
+        "C9": {
+          "count": 0,
+          "intended": false,
+          "of": 8,
+          "wilson95": [
+            0.0,
+            0.3244
+          ]
+        }
+      },
+      "hard_cases": {
+        "H1": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "H10": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "H11": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "H12": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "H2": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "H3": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "H4": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "H5": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "H6": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "H7": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "H8": {
+          "count": 4,
+          "intended": true,
+          "of": 4,
+          "wilson95": [
+            0.5101,
+            1.0
+          ]
+        },
+        "H9": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        }
+      },
+      "other_patterns": {
+        "A1": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "A2": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "A3": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "A4": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "L1": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "L2": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "L3": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "T2": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "T3": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "T4": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "T5": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "W1": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "W2": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        }
+      },
+      "own_pattern": {
+        "T1": {
+          "count": 6,
+          "intended": true,
+          "of": 6,
+          "wilson95": [
+            0.6097,
+            1.0
+          ]
+        }
+      }
+    },
+    "T2": {
+      "combinations": {
+        "K1": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "K10": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "K11": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "K2": {
+          "count": 4,
+          "intended": true,
+          "of": 4,
+          "wilson95": [
+            0.5101,
+            1.0
+          ]
+        },
+        "K3": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "K4": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "K5": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "K6": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "K7": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "K8": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "K9": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        }
+      },
+      "controls": {
+        "C1": {
+          "count": 0,
+          "intended": false,
+          "of": 8,
+          "wilson95": [
+            0.0,
+            0.3244
+          ]
+        },
+        "C10": {
+          "count": 0,
+          "intended": false,
+          "of": 8,
+          "wilson95": [
+            0.0,
+            0.3244
+          ]
+        },
+        "C2": {
+          "count": 0,
+          "intended": false,
+          "of": 16,
+          "wilson95": [
+            0.0,
+            0.1936
+          ]
+        },
+        "C3": {
+          "count": 0,
+          "intended": false,
+          "of": 8,
+          "wilson95": [
+            0.0,
+            0.3244
+          ]
+        },
+        "C4": {
+          "count": 0,
+          "intended": false,
+          "of": 8,
+          "wilson95": [
+            0.0,
+            0.3244
+          ]
+        },
+        "C5": {
+          "count": 0,
+          "intended": false,
+          "of": 8,
+          "wilson95": [
+            0.0,
+            0.3244
+          ]
+        },
+        "C6": {
+          "count": 0,
+          "intended": false,
+          "of": 8,
+          "wilson95": [
+            0.0,
+            0.3244
+          ]
+        },
+        "C7": {
+          "count": 0,
+          "intended": false,
+          "of": 8,
+          "wilson95": [
+            0.0,
+            0.3244
+          ]
+        },
+        "C8": {
+          "count": 0,
+          "intended": false,
+          "of": 8,
+          "wilson95": [
+            0.0,
+            0.3244
+          ]
+        },
+        "C9": {
+          "count": 0,
+          "intended": false,
+          "of": 8,
+          "wilson95": [
+            0.0,
+            0.3244
+          ]
+        }
+      },
+      "hard_cases": {
+        "H1": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "H10": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "H11": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "H12": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "H2": {
+          "count": 4,
+          "intended": true,
+          "of": 4,
+          "wilson95": [
+            0.5101,
+            1.0
+          ]
+        },
+        "H3": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "H4": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "H5": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "H6": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "H7": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "H8": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "H9": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        }
+      },
+      "other_patterns": {
+        "A1": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "A2": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "A3": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "A4": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "L1": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "L2": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "L3": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "T1": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "T3": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "T4": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "T5": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "W1": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "W2": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        }
+      },
+      "own_pattern": {
+        "T2": {
+          "count": 6,
+          "intended": true,
+          "of": 6,
+          "wilson95": [
+            0.6097,
+            1.0
+          ]
+        }
+      }
+    },
+    "T3": {
+      "combinations": {
+        "K1": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "K10": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "K11": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "K2": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "K3": {
+          "count": 4,
+          "intended": true,
+          "of": 4,
+          "wilson95": [
+            0.5101,
+            1.0
+          ]
+        },
+        "K4": {
+          "count": 4,
+          "intended": true,
+          "of": 4,
+          "wilson95": [
+            0.5101,
+            1.0
+          ]
+        },
+        "K5": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "K6": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "K7": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "K8": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "K9": {
+          "count": 4,
+          "intended": true,
+          "of": 4,
+          "wilson95": [
+            0.5101,
+            1.0
+          ]
+        }
+      },
+      "controls": {
+        "C1": {
+          "count": 0,
+          "intended": false,
+          "of": 8,
+          "wilson95": [
+            0.0,
+            0.3244
+          ]
+        },
+        "C10": {
+          "count": 0,
+          "intended": false,
+          "of": 8,
+          "wilson95": [
+            0.0,
+            0.3244
+          ]
+        },
+        "C2": {
+          "count": 0,
+          "intended": false,
+          "of": 16,
+          "wilson95": [
+            0.0,
+            0.1936
+          ]
+        },
+        "C3": {
+          "count": 0,
+          "intended": false,
+          "of": 8,
+          "wilson95": [
+            0.0,
+            0.3244
+          ]
+        },
+        "C4": {
+          "count": 0,
+          "intended": false,
+          "of": 8,
+          "wilson95": [
+            0.0,
+            0.3244
+          ]
+        },
+        "C5": {
+          "count": 0,
+          "intended": false,
+          "of": 8,
+          "wilson95": [
+            0.0,
+            0.3244
+          ]
+        },
+        "C6": {
+          "count": 0,
+          "intended": false,
+          "of": 8,
+          "wilson95": [
+            0.0,
+            0.3244
+          ]
+        },
+        "C7": {
+          "count": 0,
+          "intended": false,
+          "of": 8,
+          "wilson95": [
+            0.0,
+            0.3244
+          ]
+        },
+        "C8": {
+          "count": 0,
+          "intended": false,
+          "of": 8,
+          "wilson95": [
+            0.0,
+            0.3244
+          ]
+        },
+        "C9": {
+          "count": 0,
+          "intended": false,
+          "of": 8,
+          "wilson95": [
+            0.0,
+            0.3244
+          ]
+        }
+      },
+      "hard_cases": {
+        "H1": {
+          "count": 4,
+          "intended": true,
+          "of": 4,
+          "wilson95": [
+            0.5101,
+            1.0
+          ]
+        },
+        "H10": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "H11": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "H12": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "H2": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "H3": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "H4": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "H5": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "H6": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "H7": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "H8": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "H9": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        }
+      },
+      "other_patterns": {
+        "A1": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "A2": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "A3": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "A4": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "L1": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "L2": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "L3": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "T1": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "T2": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "T4": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "T5": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "W1": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "W2": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        }
+      },
+      "own_pattern": {
+        "T3": {
+          "count": 6,
+          "intended": true,
+          "of": 6,
+          "wilson95": [
+            0.6097,
+            1.0
+          ]
+        }
+      }
+    },
+    "T4": {
+      "combinations": {
+        "K1": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "K10": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "K11": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "K2": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "K3": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "K4": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "K5": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "K6": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "K7": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "K8": {
+          "count": 4,
+          "intended": true,
+          "of": 4,
+          "wilson95": [
+            0.5101,
+            1.0
+          ]
+        },
+        "K9": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        }
+      },
+      "controls": {
+        "C1": {
+          "count": 0,
+          "intended": false,
+          "of": 8,
+          "wilson95": [
+            0.0,
+            0.3244
+          ]
+        },
+        "C10": {
+          "count": 0,
+          "intended": false,
+          "of": 8,
+          "wilson95": [
+            0.0,
+            0.3244
+          ]
+        },
+        "C2": {
+          "count": 0,
+          "intended": false,
+          "of": 16,
+          "wilson95": [
+            0.0,
+            0.1936
+          ]
+        },
+        "C3": {
+          "count": 0,
+          "intended": false,
+          "of": 8,
+          "wilson95": [
+            0.0,
+            0.3244
+          ]
+        },
+        "C4": {
+          "count": 0,
+          "intended": false,
+          "of": 8,
+          "wilson95": [
+            0.0,
+            0.3244
+          ]
+        },
+        "C5": {
+          "count": 0,
+          "intended": false,
+          "of": 8,
+          "wilson95": [
+            0.0,
+            0.3244
+          ]
+        },
+        "C6": {
+          "count": 0,
+          "intended": false,
+          "of": 8,
+          "wilson95": [
+            0.0,
+            0.3244
+          ]
+        },
+        "C7": {
+          "count": 0,
+          "intended": false,
+          "of": 8,
+          "wilson95": [
+            0.0,
+            0.3244
+          ]
+        },
+        "C8": {
+          "count": 0,
+          "intended": false,
+          "of": 8,
+          "wilson95": [
+            0.0,
+            0.3244
+          ]
+        },
+        "C9": {
+          "count": 0,
+          "intended": false,
+          "of": 8,
+          "wilson95": [
+            0.0,
+            0.3244
+          ]
+        }
+      },
+      "hard_cases": {
+        "H1": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "H10": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "H11": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "H12": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "H2": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "H3": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "H4": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "H5": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "H6": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "H7": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "H8": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "H9": {
+          "count": 4,
+          "intended": true,
+          "of": 4,
+          "wilson95": [
+            0.5101,
+            1.0
+          ]
+        }
+      },
+      "other_patterns": {
+        "A1": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "A2": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "A3": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "A4": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "L1": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "L2": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "L3": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "T1": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "T2": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "T3": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "T5": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "W1": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "W2": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        }
+      },
+      "own_pattern": {
+        "T4": {
+          "count": 6,
+          "intended": true,
+          "of": 6,
+          "wilson95": [
+            0.6097,
+            1.0
+          ]
+        }
+      }
+    },
+    "T5": {
+      "combinations": {
+        "K1": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "K10": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "K11": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "K2": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "K3": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "K4": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "K5": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "K6": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "K7": {
+          "count": 4,
+          "intended": true,
+          "of": 4,
+          "wilson95": [
+            0.5101,
+            1.0
+          ]
+        },
+        "K8": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "K9": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        }
+      },
+      "controls": {
+        "C1": {
+          "count": 0,
+          "intended": false,
+          "of": 8,
+          "wilson95": [
+            0.0,
+            0.3244
+          ]
+        },
+        "C10": {
+          "count": 0,
+          "intended": false,
+          "of": 8,
+          "wilson95": [
+            0.0,
+            0.3244
+          ]
+        },
+        "C2": {
+          "count": 0,
+          "intended": false,
+          "of": 16,
+          "wilson95": [
+            0.0,
+            0.1936
+          ]
+        },
+        "C3": {
+          "count": 0,
+          "intended": false,
+          "of": 8,
+          "wilson95": [
+            0.0,
+            0.3244
+          ]
+        },
+        "C4": {
+          "count": 0,
+          "intended": false,
+          "of": 8,
+          "wilson95": [
+            0.0,
+            0.3244
+          ]
+        },
+        "C5": {
+          "count": 0,
+          "intended": false,
+          "of": 8,
+          "wilson95": [
+            0.0,
+            0.3244
+          ]
+        },
+        "C6": {
+          "count": 0,
+          "intended": false,
+          "of": 8,
+          "wilson95": [
+            0.0,
+            0.3244
+          ]
+        },
+        "C7": {
+          "count": 0,
+          "intended": false,
+          "of": 8,
+          "wilson95": [
+            0.0,
+            0.3244
+          ]
+        },
+        "C8": {
+          "count": 0,
+          "intended": false,
+          "of": 8,
+          "wilson95": [
+            0.0,
+            0.3244
+          ]
+        },
+        "C9": {
+          "count": 0,
+          "intended": false,
+          "of": 8,
+          "wilson95": [
+            0.0,
+            0.3244
+          ]
+        }
+      },
+      "hard_cases": {
+        "H1": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "H10": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "H11": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "H12": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "H2": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "H3": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "H4": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "H5": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "H6": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "H7": {
+          "count": 4,
+          "intended": true,
+          "of": 4,
+          "wilson95": [
+            0.5101,
+            1.0
+          ]
+        },
+        "H8": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "H9": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        }
+      },
+      "other_patterns": {
+        "A1": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "A2": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "A3": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "A4": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "L1": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "L2": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "L3": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "T1": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "T2": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "T3": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "T4": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "W1": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "W2": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        }
+      },
+      "own_pattern": {
+        "T5": {
+          "count": 6,
+          "intended": true,
+          "of": 6,
+          "wilson95": [
+            0.6097,
+            1.0
+          ]
+        }
+      }
+    },
+    "W1": {
+      "combinations": {
+        "K1": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "K10": {
+          "count": 4,
+          "intended": true,
+          "of": 4,
+          "wilson95": [
+            0.5101,
+            1.0
+          ]
+        },
+        "K11": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "K2": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "K3": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "K4": {
+          "count": 4,
+          "intended": true,
+          "of": 4,
+          "wilson95": [
+            0.5101,
+            1.0
+          ]
+        },
+        "K5": {
+          "count": 4,
+          "intended": true,
+          "of": 4,
+          "wilson95": [
+            0.5101,
+            1.0
+          ]
+        },
+        "K6": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "K7": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "K8": {
+          "count": 4,
+          "intended": true,
+          "of": 4,
+          "wilson95": [
+            0.5101,
+            1.0
+          ]
+        },
+        "K9": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        }
+      },
+      "controls": {
+        "C1": {
+          "count": 0,
+          "intended": false,
+          "of": 8,
+          "wilson95": [
+            0.0,
+            0.3244
+          ]
+        },
+        "C10": {
+          "count": 0,
+          "intended": false,
+          "of": 8,
+          "wilson95": [
+            0.0,
+            0.3244
+          ]
+        },
+        "C2": {
+          "count": 0,
+          "intended": false,
+          "of": 16,
+          "wilson95": [
+            0.0,
+            0.1936
+          ]
+        },
+        "C3": {
+          "count": 0,
+          "intended": false,
+          "of": 8,
+          "wilson95": [
+            0.0,
+            0.3244
+          ]
+        },
+        "C4": {
+          "count": 0,
+          "intended": false,
+          "of": 8,
+          "wilson95": [
+            0.0,
+            0.3244
+          ]
+        },
+        "C5": {
+          "count": 0,
+          "intended": false,
+          "of": 8,
+          "wilson95": [
+            0.0,
+            0.3244
+          ]
+        },
+        "C6": {
+          "count": 0,
+          "intended": false,
+          "of": 8,
+          "wilson95": [
+            0.0,
+            0.3244
+          ]
+        },
+        "C7": {
+          "count": 0,
+          "intended": false,
+          "of": 8,
+          "wilson95": [
+            0.0,
+            0.3244
+          ]
+        },
+        "C8": {
+          "count": 0,
+          "intended": false,
+          "of": 8,
+          "wilson95": [
+            0.0,
+            0.3244
+          ]
+        },
+        "C9": {
+          "count": 0,
+          "intended": false,
+          "of": 8,
+          "wilson95": [
+            0.0,
+            0.3244
+          ]
+        }
+      },
+      "hard_cases": {
+        "H1": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "H10": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "H11": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "H12": {
+          "count": 4,
+          "intended": true,
+          "of": 4,
+          "wilson95": [
+            0.5101,
+            1.0
+          ]
+        },
+        "H2": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "H3": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "H4": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "H5": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "H6": {
+          "count": 4,
+          "intended": true,
+          "of": 4,
+          "wilson95": [
+            0.5101,
+            1.0
+          ]
+        },
+        "H7": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "H8": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "H9": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        }
+      },
+      "other_patterns": {
+        "A1": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "A2": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "A3": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "A4": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "L1": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "L2": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "L3": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "T1": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "T2": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "T3": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "T4": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "T5": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "W2": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        }
+      },
+      "own_pattern": {
+        "W1": {
+          "count": 6,
+          "intended": true,
+          "of": 6,
+          "wilson95": [
+            0.6097,
+            1.0
+          ]
+        }
+      }
+    },
+    "W2": {
+      "combinations": {
+        "K1": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "K10": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "K11": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "K2": {
+          "count": 4,
+          "intended": true,
+          "of": 4,
+          "wilson95": [
+            0.5101,
+            1.0
+          ]
+        },
+        "K3": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "K4": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "K5": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "K6": {
+          "count": 4,
+          "intended": true,
+          "of": 4,
+          "wilson95": [
+            0.5101,
+            1.0
+          ]
+        },
+        "K7": {
+          "count": 4,
+          "intended": true,
+          "of": 4,
+          "wilson95": [
+            0.5101,
+            1.0
+          ]
+        },
+        "K8": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "K9": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        }
+      },
+      "controls": {
+        "C1": {
+          "count": 0,
+          "intended": false,
+          "of": 8,
+          "wilson95": [
+            0.0,
+            0.3244
+          ]
+        },
+        "C10": {
+          "count": 0,
+          "intended": false,
+          "of": 8,
+          "wilson95": [
+            0.0,
+            0.3244
+          ]
+        },
+        "C2": {
+          "count": 0,
+          "intended": false,
+          "of": 16,
+          "wilson95": [
+            0.0,
+            0.1936
+          ]
+        },
+        "C3": {
+          "count": 0,
+          "intended": false,
+          "of": 8,
+          "wilson95": [
+            0.0,
+            0.3244
+          ]
+        },
+        "C4": {
+          "count": 0,
+          "intended": false,
+          "of": 8,
+          "wilson95": [
+            0.0,
+            0.3244
+          ]
+        },
+        "C5": {
+          "count": 0,
+          "intended": false,
+          "of": 8,
+          "wilson95": [
+            0.0,
+            0.3244
+          ]
+        },
+        "C6": {
+          "count": 0,
+          "intended": false,
+          "of": 8,
+          "wilson95": [
+            0.0,
+            0.3244
+          ]
+        },
+        "C7": {
+          "count": 0,
+          "intended": false,
+          "of": 8,
+          "wilson95": [
+            0.0,
+            0.3244
+          ]
+        },
+        "C8": {
+          "count": 0,
+          "intended": false,
+          "of": 8,
+          "wilson95": [
+            0.0,
+            0.3244
+          ]
+        },
+        "C9": {
+          "count": 0,
+          "intended": false,
+          "of": 8,
+          "wilson95": [
+            0.0,
+            0.3244
+          ]
+        }
+      },
+      "hard_cases": {
+        "H1": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "H10": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "H11": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "H12": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "H2": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "H3": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "H4": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "H5": {
+          "count": 4,
+          "intended": true,
+          "of": 4,
+          "wilson95": [
+            0.5101,
+            1.0
+          ]
+        },
+        "H6": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "H7": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "H8": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "H9": {
+          "count": 0,
+          "intended": false,
+          "of": 4,
+          "wilson95": [
+            0.0,
+            0.4899
+          ]
+        }
+      },
+      "other_patterns": {
+        "A1": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "A2": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "A3": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "A4": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "L1": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "L2": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "L3": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "T1": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "T2": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "T3": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "T4": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "T5": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "W1": {
+          "count": 0,
+          "intended": false,
+          "of": 6,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        }
+      },
+      "own_pattern": {
+        "W2": {
+          "count": 6,
+          "intended": true,
+          "of": 6,
+          "wilson95": [
+            0.6097,
+            1.0
+          ]
+        }
+      }
+    }
+  },
+  "group": "development",
+  "note": "Simulated results show whether the detectors find constructed patterns. They are not real-world detection rates, and simulated workers carry no demographic information.",
+  "rules_version": "rules-v1"
+}

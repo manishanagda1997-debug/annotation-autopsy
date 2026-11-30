@@ -1,0 +1,23 @@
+{
+  "counts": {
+    "all": {
+      "L1": {
+        "eligible_workers": 2971,
+        "firing_rate": {
+          "count": 8,
+          "of": 2971,
+          "wilson95": [
+            0.0014,
+            0.0053
+          ]
+        },
+        "insufficient_data": 985,
+        "unavailable": 0
+      }
+    }
+  },
+  "dataset_id": "measuring_hate_speech",
+  "group": "development",
+  "note": "A firing rate is the share of eligible real workers on whom the detector fires. It is not a detection rate or a false-alert rate.",
+  "rules_version": "rules-v1"
+}

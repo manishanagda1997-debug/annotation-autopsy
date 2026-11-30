@@ -39,16 +39,16 @@ Stage 5. Tasks run in order. No task commits; the owner commits after each appro
   - Tested by every test of plan section 19, including 19.4.
   - _Requirements: 3.1_
 
-- [ ] 5.7 Representative run
+- [x] 5.7 Representative run
   - The owner runs `python scripts/simulate_workers.py --representative`: one worker of each of the 47 blocks per group. Report generation time, peak memory and output size.
   - Approval: APPROVAL REQUIRED: the owner approves the full Development_Group generation after seeing the measurements.
   - _Requirements: 3.3_
 
-- [ ] 5.8 Full Development_Group generation, Rules_File and Detectors
+- [x] 5.8 Full Development_Group generation, Rules_File and Detectors
   - The owner runs `simulate_workers.py --group development`. Create `rules_v1.json`, `patterns/rules.py`, `patterns/detectors.py`. Tests: `test_rules_match_plan`, one test per Detector on planted records, `test_detectors_never_read_ground_truth`, `test_predictions_independent_of_ground_truth`, separate listing of several firing Detectors.
   - _Requirements: 3.4, 4.1 to 4.6_
 
-- [ ] 5.9 Simulated and real development results
+- [x] 5.9 Simulated and real development results
   - `patterns/evaluate.py`, `patterns/real_data.py`, `scripts/detect_patterns.py`. The data check confirms every file and column of design section 4 and the uniqueness of each Logical_Task key, and writes the Applicability_Record; PrivacyAlign is recorded as unavailable for worker-level analysis. Tests: Wilson intervals, block counts with denominators, minimum-data handling, the T3 task-specific reference, DICES cohorts apart, no worker ID in output.
   - The owner runs the development commands. The results are shown in chat.
   - _Requirements: 5.1 to 5.3, 6.1 to 6.8, 6.10, 9.1 to 9.3_

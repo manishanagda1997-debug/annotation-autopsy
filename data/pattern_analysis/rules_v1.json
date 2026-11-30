@@ -1,0 +1,79 @@
+{
+  "A1": {
+    "away_ms": 3000,
+    "key_intervals_max": 4,
+    "lookback_ms": 30000,
+    "min_tasks": 15,
+    "paste_share_min": 0.9,
+    "share_min": 0.8
+  },
+  "A2": {
+    "away_ms": 3000,
+    "min_tasks": 15,
+    "paste_share_min": 0.8,
+    "return_window_ms": 3000,
+    "share_min": 0.6
+  },
+  "A3": {
+    "cv_max": 0.1,
+    "key_intervals_min": 20,
+    "mean_interval_min_ms": 30,
+    "min_tasks": 15,
+    "share_min": 0.8
+  },
+  "A4": {
+    "min_tasks": 15,
+    "share_min": 0.8
+  },
+  "L1": {
+    "min_records": 15,
+    "share_min": 0.95
+  },
+  "L2": {
+    "agreement_max": 0.4,
+    "cycle_lengths": [
+      2,
+      3,
+      4
+    ]
+  },
+  "L3": {
+    "cycle_lengths": [
+      2,
+      3,
+      4
+    ],
+    "min_records": 15
+  },
+  "T1": {
+    "min_records": 15
+  },
+  "T2": {
+    "cv_max": 0.05,
+    "min_records": 15
+  },
+  "T3": {
+    "duration_multiplier": 10,
+    "share_min": 0.9
+  },
+  "T4": {
+    "abs_slope_max": 0.1,
+    "cv_min": 0.05,
+    "min_records": 15
+  },
+  "T5": {
+    "long_gap_ms": 21600000,
+    "long_gaps_min": 3,
+    "short_gap_ms": 3000,
+    "short_share_min": 0.8
+  },
+  "W1": {
+    "min_records": 15,
+    "share_min": 0.95
+  },
+  "W2": {
+    "min_records": 15
+  },
+  "min_logical_tasks": 15,
+  "rules_version": "rules-v1"
+}

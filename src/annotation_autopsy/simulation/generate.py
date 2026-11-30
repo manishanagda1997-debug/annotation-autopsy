@@ -18,7 +18,15 @@ from annotation_autopsy.activity.events import ActivityEvent, CaptureStatus, wri
 from annotation_autopsy.simulation.activity import capture_status, task_events
 from annotation_autopsy.simulation.context import DIMENSIONS, GenerationError, WorkerContext
 from annotation_autopsy.simulation.labels import generate_labels
-from annotation_autopsy.simulation.patterns import DIMENSION_OF, SimTask, WorkerData, met_definitions
+from annotation_autopsy.simulation.patterns import (
+    DIMENSION_OF,
+    DURATION_MEANING,
+    GAP_MEANING,
+    TIMING_COLUMNS,
+    SimTask,
+    WorkerData,
+    met_definitions,
+)
 from annotation_autopsy.simulation.plan import GROUPS, SimulationPlan
 from annotation_autopsy.simulation.rng import sha256_order, sha256_pick, stream_key_text
 from annotation_autopsy.simulation.timing import DurationModel, GapModel, timing_kind
@@ -28,13 +36,9 @@ GENERATED_ROOT = Path("data") / "simulated" / "generated"
 # Pattern-analysis decisions P4 and P10: no evaluation record is written before the Stage 5 freeze. Until
 # task 5.11 builds the Freeze_Record checks, the gate is the record's presence; 5.11 replaces it with them.
 FREEZE_RECORD = Path("data") / "pattern_analysis" / "freeze_record.json"
-# The record columns of design C11. The three timing columns carry one timing meaning per row (D15).
-TIMING_COLUMNS: tuple[str, str, str] = ("timing_value", "timing_unit", "timing_meaning")
 RECORD_FIELDS: tuple[str, ...] = ("dataset_id", "worker_id", "is_simulated", "task_id", "difficulty", "label", "reason", *TIMING_COLUMNS)
 VALUE_FIELD, UNIT_FIELD, MEANING_FIELD = TIMING_COLUMNS
 GROUND_TRUTH_FIELDS: tuple[str, ...] = ("worker_id", "group", "signals", "pattern_id", "params_json")
-DURATION_MEANING = "simulated_duration_ms"
-GAP_MEANING = "simulated_submission_gap_ms"
 ACTIVITY_BLOCKS: frozenset[str] = frozenset({"A1", "A2", "A3", "A4", "C7", "C8", "C9", "C10", "H10", "H11", "H12", "K9", "K10", "K11"})
 
 
