@@ -127,8 +127,8 @@ def test_source_ids_order_task_id_and_grains(tmp_path: Path) -> None:
 
     shared = rows_of(out / "shared_table.csv")
     assert [(r["task_id"], r["original_record_id"], r["worker_id"], r["label_value"]) for r in shared] == [
-        ("doc#1 a", "A-1", "w1", "keep"),
-        ("doc#1 a", "A-2", "w2", "drop"),
+        ("synthetic-doc#1 a", "A-1", "w1", "keep"),
+        ("synthetic-doc#1 a", "A-2", "w2", "drop"),
         ("7", "A-9", "w1", "keep"),
     ]
     assert {r["dataset_id"] for r in shared} == {DATASET_ID}
@@ -139,7 +139,7 @@ def test_source_ids_order_task_id_and_grains(tmp_path: Path) -> None:
     assert [r["original_record_id"] for r in extra] == ["A-1", "A-2", "A-9"]
     task_info = rows_of(out / "linked_task_info.csv")  # Task_Grain: one row per parent, zero judgements included
     assert [(r["task_id"], r["topic"], r["confidence"]) for r in task_info] == [
-        ("doc#1 a", "lamps", "0.50"),
+        ("synthetic-doc#1 a", "lamps", "0.50"),
         ("doc2", "kites", "0.50"),
         ("7", "boats", "0.50"),
     ]

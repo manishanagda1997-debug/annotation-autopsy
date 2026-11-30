@@ -1530,23 +1530,23 @@ Tasks in one wave are independent. The same lists are in the Task Dependency Gra
   - Approval: none
   - Run `python -m pytest`. Ensure all tests pass, ask the user if questions arise. A dataset still blocked by an open gate (G1, G2, G7, a pending licence or pin approval) is listed to the owner as not collected; its real-data tests skip with a visible reason and are not failures.
 
-- [ ] 22. Cross-dataset checks and structure document
+- [x] 22. Cross-dataset checks and structure document
   - Depends on: 21
   - Gates: G9 (blocks start of 22.5 only)
   - Approval: APPROVAL REQUIRED: `structure.md` change; where: 22.4
-  - [ ] 22.1 Raw files unchanged across the pipeline
+  - [x] 22.1 Raw files unchanged across the pipeline
     - Depends on: 21
     - Gates: none
     - Approval: none
     - Create `tests/study/test_real_raw_unchanged.py`: for every `data/raw/<id>/` present, compare the SHA-256 of every Raw_File before and after the load and validate scripts run into a temporary processed folder; datasets not collected skip with a visible reason. No network.
     - _Requirements: 4.12, 14.1, 14.5_
-  - [ ] 22.2 Evidence audit over committed summaries
+  - [x] 22.2 Evidence audit over committed summaries
     - Depends on: 21
     - Gates: none
     - Approval: none
     - Create `tests/study/test_committed_evidence.py` using `tests/support/study_evidence_audit.py`: every committed file in `results/study_datasets_validation/` holds no worker ID, row ID, row text or demographic value, carries required labels (HelpSteer3 subset label, PrivacyAlign gold wording), and `reported_difference` and `not_verifiable` checks are listed on their own. Worker IDs for the audit come from the processed files and the test skips with a reason when they are absent.
     - _Requirements: 10.13, 10.14, 22.3, 25.9_
-  - [ ] 22.3 Repository hygiene on the real tree
+  - [x] 22.3 Repository hygiene on the real tree
     - Depends on: 21
     - Gates: none
     - Approval: none
@@ -1563,7 +1563,7 @@ Tasks in one wave are independent. The same lists are in the Task Dependency Gra
     - Approval: none beyond 22.4
     - Apply only the approved text to `.kiro/steering/structure.md`. Add `tests/study/test_structure_matches_layout.py` checking that the folders named in the approved text exist where the code writes them (paths from `StudyPaths`).
     - _Requirements: 18.5_
-  - [ ] 22.6 Fixture and document hygiene
+  - [x] 22.6 Fixture and document hygiene
     - Depends on: 21
     - Gates: none
     - Approval: none
@@ -1573,12 +1573,16 @@ Tasks in one wave are independent. The same lists are in the Task Dependency Gra
     - Literals that are not fixture data are skipped by structure, not by guess: operands inside an `assert` statement, the `match=` argument of `pytest.raises`, arguments of `pytest.fail`, `pytest.skip` and `reason=` keywords, docstrings, dictionary keys and keyword names, and any literal without whitespace (rule names, check names, file names and identifiers such as `members_readable`). The scan cannot tell apart other literals that hold an expected error message or rule text (for example a message stored in a parametrize list and asserted later). Those go into the allow-list constant `HYGIENE_ALLOWED_LITERALS` (one entry per literal with a one-line reason; an entry without a reason fails the test, and a stale entry that no longer matches any literal fails it) or carry `SYNTHETIC_PREFIX`. Files that must hold pattern or marker text by purpose (`study_fixture_scan.py`, `study_scans.py`, `test_fixture_hygiene.py`, `test_study_separation.py`, `test_repository_hygiene.py`) are listed in `HYGIENE_ALLOWED_FILES` with a reason each; tests of the scan build their planted defects at run time from fragments written into `tmp_path`, so the test files hold no complete defect literal.
     - Create `tests/study/test_fixture_text_not_in_raw.py`, one parameter per Dataset_ID, each marked `real_data` and `study_dataset("<id>")` and skipped with a visible reason when `data/raw/<id>/` is missing: no fixture text value and no non-exempt string literal found in the new scan targets, of at least `MIN_RAW_TEXT_LENGTH` characters, occurs in any raw file of that dataset (exact substring over decoded text, streamed).
     - What the tests cannot detect: a paraphrased or lightly edited real text, short real strings, real IDs that match no pattern, real text inside a compressed archive, and anything in a dataset whose raw files are absent. Added limits for the new targets: literals skipped by structure (assertion operands, `match=`, docstrings, no-whitespace tokens) are neither pattern-checked nor compared with raw files; literals built by concatenation, f-string expressions or read from a data file are not evaluated; and an allow-listed literal or file is trusted as written.
+    - Amendment (approved): the unmarked-free-text rule for the new scan targets (`tests/study/`, `tests/support/study_*.py`) is replaced, because it flags expected messages and rule text in about a thousand literals rather than fixture data. In its place, `test_fixture_text_not_in_raw.py` compares the raw files of each dataset with every string literal that contains whitespace, in all scan targets, including the fixed parts of f-strings. Each literal is trimmed of the whitespace at its ends before the `MIN_RAW_TEXT_LENGTH = 12` threshold applies, and the trimmed text is compared, so a padded single word of 12 or more characters is still checked. A literal without any whitespace is not compared. The raw text is compared as stored and also as decoded values: CSV and TSV cells through the CSV reader (doubled quotes undone, quoted line breaks kept), JSON and JSON lines string values, and Parquet string cells. The search finds overlapping matches. The worker-ID, email and marker checks stay, and they read every string literal of a scanned file, with no structural skip. The synthetic-mark check stays for the fixture files (`tests/fixtures/study_*.py`).
+    - Amendment (approved): every raw-text match is investigated. A match that is not copied data is listed in `RAW_COLLISIONS_EXPLAINED` in `test_fixture_text_not_in_raw.py` as one exact literal, the datasets in which it occurs and a specific one-line reason. There are no wildcard, prefix or phrase-based exemptions. An entry that no longer matches a literal, or no longer occurs in a listed dataset, fails the test. Any new match fails until it is investigated and explained, or the literal is changed. A literal exactly equal to a missing code documented in the committed Field_Mapping of the dataset being compared (for example `Not reported` for JudgmentBench) is not counted. The code is read from that mapping at run time and exempts nothing in another dataset.
+    - Amendment (approved): a fixture text value carries the synthetic mark when it starts with the word `synthetic` in any letter case followed by a character that is not a letter in any script (`str.isalpha`), or by the end of the value. The builders keep writing `SYNTHETIC_PREFIX`. The other forms keep the loaders' letter-case, spacing and quoting tests possible. Only the leading part of an f-string sets the mark. That part is either a marked fixed part, or a plain `{NAME}` (no conversion, no format) where `NAME` is bound exactly once in the whole module, counting every binding form in every scope (assignments, parameters, imports, `def` and `class` names, loop, `with`, `except`, `match` and `:=` targets, type parameters, `global` and `nonlocal`), by a module-level statement, to a marked literal. A module that calls `globals`, `locals`, `vars`, `exec`, `eval`, `setattr` or `__import__`, or holds a `from ... import *`, has no accepted name. The check is conservative and static: a change to the module's namespace made from outside the module is not seen. The later fixed parts of that f-string belong to the marked value. A documented missing code is exempt only in the fixture of its own dataset. An identifier padded with spaces is not a text value for this rule. `MARK_EXEMPT_FIXTURES` exempts only `study_flat_regression.py`, and only from this rule: its outputs are pinned by SHA-256 in `test_flat_loader_regression.py`, so its invented text cannot change. Its regression check, the raw comparison and the worker-ID, email and marker checks stay on.
     - _Requirements: 14.3, 14.6_
-  - [ ] 22.7 Code layout test
+  - [x] 22.7 Code layout test
     - Depends on: 21
     - Gates: none
     - Approval: none
     - Create `tests/study/test_layout.py` (R17.1), a static test over `src/annotation_autopsy/`: every module that belongs to the study work (any path containing `study`, any module that imports `annotation_autopsy.ingest.study`, and the modules named in the design layout) lies under `ingest/study/`, `research/study_attributes.py`, `simulation/` or `reference/dices_split.py` (the DICES split builder placed by the design layout); and no module outside `research/` reads a Research_Only_File (it names none of `read_study_attributes`, `read_demographics`, the study file-name pattern or the DICES research-only stem). A planted module in a wrong folder makes the test fail. The scan is by file path and names, so code that builds a path at run time is not covered.
+    - Amendment (approved): approved library consumers outside the study folders are listed one module at a time in `LIBRARY_CONSUMERS`, each with its reason (the seven Stage 4 `model_answers` modules). A consumer may import only the study library interface, which is the fixed list `LIBRARY_INTERFACE` (`ingest/study` modules `classes`, `docs`, `field_mapping`, `licence`, `sampling`, `tables` and `timing`). It is still scanned for research-only reads. Any other module that imports the study package fails the test.
     - _Requirements: 17.1_
   - [x] 22.8 Function hygiene test
     - Depends on: 21
@@ -1602,14 +1606,14 @@ Tasks in one wave are independent. The same lists are in the Task Dependency Gra
       - Then STOP and wait for an explicit yes. Only after the yes: edit the dependency files and `tech.md`, create `.coveragerc`, apply the test amendment, install (second yes for the network), regenerate the lock, then write the script, the coverage glue and its unit tests. The coverage files are not written before the yes, because their import of `coverage` would break the pin test. If the owner declines, the coverage part of 22.8 stays open and is reported at checkpoints 23 and 27; no fallback is invented.
     - The annotation check (a) and the size limit (c), with their helpers and unit tests, can be written and run without A22. 22.8 depends on no new task and no new gate.
     - _Requirements: 14.7, 14.8, 17.5_
-  - [ ] 22.9 README unchanged check
+  - [x] 22.9 README unchanged check
     - Depends on: 21
     - Gates: none
     - Approval: none
     - Checklist step, no code (R18.7): run `git status --porcelain -- README.md` and `git diff --name-only HEAD -- README.md`; both must print nothing, which shows `README.md` was neither created nor modified. If either prints a path, stop and tell the owner. The same step is repeated at checkpoint 27.
     - _Requirements: 18.7_
 
-- [ ] 23. Checkpoint - Cross-dataset checks
+- [x] 23. Checkpoint - Cross-dataset checks
   - Depends on: 22.1 to 22.9
   - Gates: none
   - Approval: none

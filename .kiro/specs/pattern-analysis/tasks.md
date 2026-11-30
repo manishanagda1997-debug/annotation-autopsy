@@ -17,7 +17,7 @@ Stage 5. Tasks run in order. No task commits; the owner commits after each appro
 - [x] 5.1 Spec approval
   - Approval: APPROVAL REQUIRED: owner and reviewer agree on this requirements, design and tasks set; then the three files are written to `.kiro/specs/pattern-analysis/`.
 
-- [ ] 5.2 Study prerequisites: tasks 22 and 23 of `study-datasets-collection`
+- [x] 5.2 Study prerequisites: tasks 22 and 23 of `study-datasets-collection`
   - Approval: APPROVAL REQUIRED: G9 (`structure.md` BEFORE and AFTER blocks of that spec, extended with the four folders of R9.4) and A22 (`coverage` test-only package; the network install is a second yes).
   - Done: checkpoint 23 passes (full suite).
   - _Requirements: 3.2, 9.4_
@@ -26,11 +26,11 @@ Stage 5. Tasks run in order. No task commits; the owner commits after each appro
   - The owner runs `python scripts/build_dices_split.py` (seed 20261121, approved in study task 8.11). Commit approval as in that spec.
   - _Requirements: 6.2_
 
-- [ ] 5.4 `product.md` fairness line
+- [x] 5.4 `product.md` fairness line
   - Approval: APPROVAL REQUIRED: the one-line change naming DICES-350 and Measuring Hate Speech in the fairness section.
   - _Requirements: 8.8_
 
-- [ ] 5.5 Shared event format
+- [x] 5.5 Shared event format
   - Create `activity/events.py` and `tests/activity/test_events.py`: the forbidden fields, the `source` and `is_simulated` agreement, the `application_switch` sources, `seq` and `at_ms` order, one capture-status row per Logical_Task and signal, and status consistency with events.
   - _Requirements: 2.1 to 2.3_
 

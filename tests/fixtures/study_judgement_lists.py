@@ -27,7 +27,7 @@ from tests.support.study_mapping import make_column, make_judgement_list
 DATASET_ID = "jlist"
 ATTRIBUTES_NAME = "jlist_attributes_research_only.csv"
 ITEMS_PATH = "data/items.jsonl"
-ALLOWED = AllowedCase("invented note 4", "section 2")
+ALLOWED = AllowedCase("synthetic-note 4", "synthetic-section 2")
 
 DEFAULT_ELEMENT: dict[str, str] = {
     "aid": '"A-1"',
@@ -143,7 +143,7 @@ def build_jl_env(
 def standard_records() -> list[str]:
     """Three parents: a task ID with ``#`` and two judgements, an explicit empty list, one judgement."""
     return [
-        parent_json(q("doc#1 a"), list_json([
+        parent_json(q("synthetic-doc#1 a"), list_json([
             source_element("A-1", "w1", label=q("keep")),
             source_element("A-2", "w2", label=q("drop"), age='"41"'),
         ])),
@@ -186,7 +186,7 @@ def pa_columns() -> list[MappedColumn]:
         make_column("annotations[].preference", target="shared.label_value", internal_name="preference"),
         make_column(
             "annotations[].explanation", target="shared.reason", internal_name="explanation",
-            note="human-written per the invented dataset card",
+            note="synthetic-human-written per the dataset card",
         ),
         make_column("annotations[].gold", field_class="linked", target="linked.gold", internal_name="gold"),
     ]

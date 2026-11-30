@@ -197,13 +197,13 @@ Operational product:
 - They are never sent to an external AI service.
 
 Research-only experiment, `experiments/fairness_check/`:
-- Uses the public DICES rater attributes to examine whether the tool's own flags fall unevenly across rater groups.
+- Uses the public rater attributes of DICES-350 and Measuring Hate Speech to examine whether the tool's own flags fall unevenly across rater groups.
 - Uses one attribute at a time. No combined groups or cross-tabulations.
 - Applies sample-size rules to distinct raters, not to annotation records.
 - Reports a group with fewer than 20 distinct raters as too small to assess, and never merges it automatically with another group.
 - Reports group size, number of flagged raters, flag rate and an uncertainty range for each group.
 - Results are descriptive signals for further investigation. They are not proof of discrimination or of differences in actual AI use.
-- DICES has no verified labels showing which raters used automation, so the experiment measures uneven flagging only. It cannot show whether error rates are equal across groups.
+- Neither dataset has verified labels showing which raters used automation, so the experiment measures uneven flagging only. It cannot show whether error rates are equal across groups.
 - Demographic data stays outside the product pipeline and never changes its decisions. No demographic-linked report about an individual is ever produced.
 
 ## Out of scope for the hackathon
