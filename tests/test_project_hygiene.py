@@ -14,6 +14,7 @@ from hypothesis import strategies as st
 
 import make_lock as ml
 from make_lock import LockError, freeze_matches_lock, lock_contains_pins, parse_pins
+from tests.support.protected_scan import files_under, offending_paths, protected_names
 from tests.support.pins import SCAN_ROOTS, find_pin_mismatches, first_party_names, imported_top_level_names, third_party_distributions
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
@@ -111,12 +112,33 @@ def test_no_network_client_outside_the_downloader() -> None:
     assert {k: v for k, v in offenders.items() if v} == {}
 
 
-def test_no_reference_to_the_held_out_folder() -> None:
+# Docs this feature adds under docs/ and benchmark/ (benchmark/protocol.md, an existing project document that may
+# state the folder's role, is not scanned). Each new document of dev-benchmark-tools is added here.
+BENCHMARK_DOCS: tuple[str, ...] = ("docs/benchmark_tools.md",)
+
+
+def held_out_scan_files() -> list[Path]:
+    """Every file the held-out-folder scan reads (dev-benchmark-tools design, Mechanism 4)."""
     files = [p for r in ROOTS for p in r.rglob("*.py")]
-    files += [REPO_ROOT / n for n in ("pytest.ini", "requirements.txt") if (REPO_ROOT / n).exists()]
+    files += [REPO_ROOT / n for n in ("pytest.ini", "requirements.txt", "requirements-lock.txt") if (REPO_ROOT / n).exists()]
     files += list((REPO_ROOT / ".kiro" / "hooks").glob("*.json"))
-    offenders = [str(p.relative_to(REPO_ROOT)) for p in files if HELD_OUT in p.read_text(encoding="utf-8").lower()]
+    files += files_under(REPO_ROOT / ".kiro" / "specs" / "dev-benchmark-tools")
+    files += files_under(REPO_ROOT / "benchmark" / "config") + files_under(REPO_ROOT / "benchmark" / "dev")
+    files += [REPO_ROOT / n for n in BENCHMARK_DOCS]
+    return files
+
+
+def test_no_reference_to_the_held_out_folder() -> None:
+    assert HELD_OUT in protected_names()
+    offenders = [str(p.relative_to(REPO_ROOT)) for p in offending_paths(held_out_scan_files())]
     assert offenders == []
+
+
+def test_the_held_out_scan_covers_the_benchmark_lists() -> None:
+    files = {p.relative_to(REPO_ROOT).as_posix() for p in held_out_scan_files()}
+    assert "requirements-lock.txt" in files
+    assert {".kiro/specs/dev-benchmark-tools/design.md", ".kiro/specs/dev-benchmark-tools/tasks.md"} <= files
+    assert "src/annotation_autopsy/benchmark/vocab.py" in files and "benchmark/protocol.md" not in files
 
 # ---------------------------------------------------------------- make_lock.py: arguments and cleanup (no network, no venvs)
 

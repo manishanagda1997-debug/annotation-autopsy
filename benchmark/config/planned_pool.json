@@ -1,0 +1,198 @@
+{
+  "entries": [
+    {
+      "basis": null,
+      "condition": null,
+      "deciding_options": [
+        [
+          "2.1"
+        ],
+        [
+          "2.3"
+        ],
+        [
+          "2.4"
+        ],
+        [
+          "2.5"
+        ],
+        [
+          "2.6"
+        ],
+        [
+          "2.7"
+        ],
+        [
+          "2.8"
+        ],
+        [
+          "2.10"
+        ],
+        [
+          "3.1",
+          "3.2(a)"
+        ],
+        [
+          "3.1",
+          "3.2(b)"
+        ],
+        [
+          "3.1",
+          "3.2(c)"
+        ],
+        [
+          "3.1",
+          "3.2(d)"
+        ],
+        [
+          "4.1"
+        ],
+        [
+          "5.1"
+        ],
+        [
+          "5.2"
+        ],
+        [
+          "6.1"
+        ],
+        [
+          "6.4"
+        ]
+      ],
+      "outcome": "supported",
+      "readings": {
+        "2.8": "clear"
+      }
+    },
+    {
+      "basis": null,
+      "condition": null,
+      "deciding_options": [
+        [
+          "2.2"
+        ],
+        [
+          "2.9"
+        ],
+        [
+          "4.2"
+        ],
+        [
+          "4.3"
+        ],
+        [
+          "5.3"
+        ],
+        [
+          "6.2"
+        ],
+        [
+          "7.4"
+        ]
+      ],
+      "outcome": "contradicted",
+      "readings": null
+    },
+    {
+      "basis": null,
+      "condition": "P6_misdescribed",
+      "deciding_options": [],
+      "outcome": "contradicted",
+      "readings": null
+    },
+    {
+      "basis": null,
+      "condition": null,
+      "deciding_options": [
+        [
+          "3.4",
+          "3.6"
+        ],
+        [
+          "6.1",
+          "6.3"
+        ],
+        [
+          "2.8"
+        ],
+        [
+          "3.5"
+        ]
+      ],
+      "outcome": "conflicting_or_ambiguous",
+      "readings": {
+        "2.8": "borderline",
+        "3.5": "borderline"
+      }
+    },
+    {
+      "basis": "rests_on_rule",
+      "condition": null,
+      "deciding_options": [
+        [
+          "2.11"
+        ],
+        [
+          "3.3"
+        ],
+        [
+          "6.5"
+        ]
+      ],
+      "outcome": "insufficient_evidence",
+      "readings": null
+    },
+    {
+      "basis": "rests_on_rule",
+      "condition": null,
+      "deciding_options": [
+        [
+          "8.1"
+        ],
+        [
+          "8.2"
+        ]
+      ],
+      "outcome": "insufficient_evidence",
+      "readings": null
+    },
+    {
+      "basis": "no_rule_or_record_missing",
+      "condition": "style_or_length",
+      "deciding_options": [],
+      "outcome": "insufficient_evidence",
+      "readings": null
+    },
+    {
+      "basis": "no_rule_or_record_missing",
+      "condition": "no_rule_matches",
+      "deciding_options": [],
+      "outcome": "insufficient_evidence",
+      "readings": null
+    },
+    {
+      "basis": "no_rule_or_record_missing",
+      "condition": "P7_off_guideline",
+      "deciding_options": [],
+      "outcome": "insufficient_evidence",
+      "readings": null
+    },
+    {
+      "basis": "no_rule_or_record_missing",
+      "condition": "record_missing",
+      "deciding_options": [],
+      "outcome": "insufficient_evidence",
+      "readings": null
+    },
+    {
+      "basis": "no_rule_or_record_missing",
+      "condition": "P8_incomplete",
+      "deciding_options": [],
+      "outcome": "insufficient_evidence",
+      "readings": null
+    }
+  ],
+  "kind": "planned_pool",
+  "schema_version": 1
+}

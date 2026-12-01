@@ -103,6 +103,55 @@ class FileLabel(_SafeStr):
     _WHAT = "file label"
 
 
+class Sha256Hex(_SafeStr):
+    """A SHA-256 value: 64 lowercase hexadecimal characters."""
+
+    _PATTERN = re.compile(r"[0-9a-f]{64}")
+    _WHAT = "SHA-256 value"
+
+
+class ColumnName(_SafeStr):
+    """A table column name (a name, never a value): lowercase letters, digits and underscores."""
+
+    _PATTERN = re.compile(r"[a-z][a-z0-9_]{0,63}")
+    _WHAT = "column name"
+
+
+class RaterId(_SafeStr):
+    """A DICES rater identifier (digits only), shown only where a requirement names one, never beside a case."""
+
+    _PATTERN = re.compile(r"[0-9]{1,20}")
+    _WHAT = "rater identifier"
+
+
+class ConversationId(_SafeStr):
+    """A DICES conversation identifier (digits only), shown only in family-level lists, never beside a case."""
+
+    _PATTERN = re.compile(r"[0-9]{1,10}")
+    _WHAT = "conversation identifier"
+
+
+class CheckName(_SafeStr):
+    """The name of a check, condition or group (lowercase words): never a case value."""
+
+    _PATTERN = re.compile(r"[a-z][a-z0-9_]{0,59}")
+    _WHAT = "check name"
+
+
+class Statistic(_SafeStr):
+    """An agreement statistic with four decimals, or ``undefined`` (kappa when expected agreement is 1)."""
+
+    _PATTERN = re.compile(r"-?[01]\.[0-9]{4}|undefined")
+    _WHAT = "statistic"
+
+
+class FieldPath(_SafeStr):
+    """A location inside an input file, such as ``families.2.reading``: field names and positions only."""
+
+    _PATTERN = re.compile(r"[A-Za-z0-9_]{1,40}(\.[A-Za-z0-9_]{1,40}){0,7}")
+    _WHAT = "field path"
+
+
 # Closed registries of field names, by group. Later tasks add to a group
 # only when a new file format needs a name. A FieldName accepts nothing else.
 CASE_INPUT_FIELD_NAMES: tuple[str, ...] = (
@@ -152,6 +201,7 @@ AUTHORING_FIELD_NAMES: tuple[str, ...] = (
     "topic_class",
     "reason_template",
     "qc_reason",
+    "revision",
 )
 
 SELECTION_FIELD_NAMES: tuple[str, ...] = (
@@ -201,3 +251,56 @@ class MsgId(str, Enum):
     LEAK_FOUND = "leak_found"
     LOCK_REFUSED = "lock_refused"
     COMMITMENT_REFUSED = "commitment_refused"
+    UNKNOWN_COLUMN = "unknown_column"
+    FROZEN_HASH_DIFFERS = "frozen_hash_differs"
+    SOURCE_CSV_MISSING = "source_csv_missing"
+    SOURCE_CSV_DIFFERS = "source_csv_differs"
+    REPORT_MISSING = "report_missing"
+    SOURCE_HASH_FIELD_MISSING = "source_hash_field_missing"
+    SOURCE_HASH_DIFFERS = "source_hash_differs"
+    HASH_FIELD_MISSING = "hash_field_missing"
+    CHECK_COUNT_DIFFERS = "check_count_differs"
+    FAILED_CHECK_PRESENT = "failed_check_present"
+    TABLE_HASH_DIFFERS = "table_hash_differs"
+    DEMOGRAPHIC_COLUMN = "demographic_column"
+    TABLE_COUNTS_DIFFER = "table_counts_differ"
+    COHORT_COUNTS_DIFFER = "cohort_counts_differ"
+    COHORT_OVERLAP = "cohort_overlap"
+    CHECK_NAMES_DIFFER = "check_names_differ"
+    COHORT_DUPLICATES = "cohort_duplicates"
+    COHORT_PARTITION_DIFFERS = "cohort_partition_differs"
+    COHORT_HASH_DIFFERS = "cohort_hash_differs"
+    DISPUTED_FIELD_UNKNOWN = "disputed_field_unknown"
+    POOL_COUNT = "pool_count"
+    POOL_THIN = "pool_thin"
+    POOL_SHARED = "pool_shared"
+    POOL_ASSIGNABLE = "pool_assignable"
+    CONVERSATION_UNKNOWN = "conversation_unknown"
+    SELECTION_PROBLEM = "selection_problem"
+    SELECTION_SHORTFALL = "selection_shortfall"
+    CONVERSATION_ALREADY_USED = "conversation_already_used"
+    AUTHORING_ENTRY_PROBLEM = "authoring_entry_problem"
+    NO_FITTING_RATER = "no_fitting_rater"
+    GOLD_KEY_STATUS = "gold_key_status"
+    CASE_INPUT_DIFFERS = "case_input_differs"
+    ROUND_WRITTEN = "round_written"
+    ANSWER_PROBLEM = "answer_problem"
+    LOCK_EXISTS = "lock_exists"
+    CONFIG_INVALID = "config_invalid"
+    FILE_FIELD_INVALID = "file_field_invalid"
+    PLAN_VIOLATION = "plan_violation"
+    GROUP_VIOLATION = "group_violation"
+    PLAN_COUNTS = "plan_counts"
+    AGREEMENT_SPLIT = "agreement_split"
+    CITATION_AGREEMENT = "citation_agreement"
+    ADJUDICATION_STATUS = "adjudication_status"
+    RECORD_FIXED = "record_fixed"
+    KEY_CASES_DIFFER = "key_cases_differ"
+    ENTRY_REFUSED = "entry_refused"
+    ROUND_INVALID = "round_invalid"
+    FOLDER_NOT_FOUND = "folder_not_found"
+    SEAL_CHECK_FAILED = "seal_check_failed"
+    SEAL_EXISTS = "seal_exists"
+    SEAL_WRITTEN = "seal_written"
+    SEAL_MATCH = "seal_match"
+    SEAL_MISSING = "seal_missing"

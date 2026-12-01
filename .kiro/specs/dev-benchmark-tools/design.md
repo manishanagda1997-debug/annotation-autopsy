@@ -1146,7 +1146,7 @@ Reflection. Criteria that share one generator and one oracle were merged: 1.3 an
 
 ### Property 33: No gold or demographic content in output
 
-*For any* script and any fixture with marker values in gold fields, selection reasons and demographic columns, no gold marker appears in stdout, stderr, log records, exception text or any output file other than `gold_key.json`, and no demographic marker appears anywhere. Validation errors name only `case_id` and field name. Before a verified lock the agreement checker prints no gold content. After it, printed gold content is limited to the five disclosure columns. `repr`, `str` and `format` of gold-holding objects contain no field value. The show command prints the conversation id, context and response and nothing else.
+*For any* script and any fixture with marker values in gold fields, selection reasons and demographic columns, no gold marker appears in stdout, stderr, log records, exception text or any output file other than `gold_key.json`, a selection-reason marker appears only in `skip_log.json` (Req 10 makes the Skip_Log carry the reasons), and no demographic marker appears anywhere. Validation errors name only `case_id` and field name. Before a verified lock the agreement checker prints no gold content. After it, printed gold content is limited to the five disclosure columns. `repr`, `str` and `format` of gold-holding objects contain no field value. The show command prints the conversation id, context and response and nothing else.
 
 **Validates: Requirements 16.7, 18.1, 18.2, 18.3, 21.1, 21.2, 21.3, 21.4, 21.5, 21.7, 21.8, 21.9**
 
@@ -1347,6 +1347,22 @@ Decisions added with the author commitment:
 | 9 | The record includes the case input and blank sheet hashes besides the two author file hashes. They strengthen the anchor and leak no gold content. Case count is a total only. | Mechanism 5, Commitment_Record |
 | 10 | The owner's confirmation is a small file written by `confirm_commitment.py` from the owner's values. The tools check that it is complete and that its hash equals the record on disk. They cannot check the push. | Mechanism 5, Commitment_Confirmation |
 | 11 | An invalid round is never partly reused. The whole round is treated as invalid, a new round gets a new record, a new blank sheet and new labeller answers, and every case is labelled blind again. Older records are kept. | Mechanism 5, An invalid round |
+
+Decisions added while building tasks 12 to 27:
+
+| # | Decision | Where in this design |
+|---|---|---|
+| 12 | `tools/output.py` is the one tools module that may import `lock`, only so that `Reporter.disclose` can check that its argument is a `VerifiedLock`. `disclose` is called only from `commands/check_agreement.py`. The static scan enforces both. | Import layers, Mechanism 3 |
+| 13 | Read-only modes name what they read: `check_agreement.py report --print` takes `--folder`; `seal_split.py --verify` takes `--folder` and `--hashes-file`. Neither takes an output argument, and passing one is refused. | Mechanism 4, read-only modes |
+| 14 | The Leak_Checker leaves `guideline_version` out of the identifier token checks only while it holds `1.0`, the one value the schema allows (Req 16.3 amended to match). | Mechanism 1 |
+| 15 | `adjudicate` refuses when the initial disagreement list does not exist yet, when the case is not in it, when the case already has an entry, and when the round is logged as invalid. `report` refuses a round logged as invalid. | Agreement checker |
+| 16 | `agreement_report.r<N>.json` is derived: the same bytes are kept and other bytes need `--overwrite`. `initial_disagreements.r<N>.json` is never rewritten. Every value is computed and every refusal made before the first line is printed; a linked or non-regular target is refused before any of its bytes are read. | Agreement checker, Mechanism 4 |
+| 17 | `OutputFolder.check_writable` makes every refusal `write` would make without writing, and both refuse a link and any existing target that is not a regular file, even with `--overwrite`. | Mechanism 4 |
+| 18 | The Sealer also checks: no artefact of any later round exists (`later_round_exists`); the written disagreement list equals a recomputation (`disagreements_stale`); the gold key and the Family_File are for the sealed split; the pool report has exactly one well-formed row per planned family (`family_id`, `candidates`, `planned`, both counts non-negative integers) with the planned counts (`pool_report_incomplete`). The pool, leak and agreement reports are read from `--work-folder`. After a lock refusal no gold key is read, not even to hash it. | Sealer |
+| 19 | The `split_hashes.md` header names the hash basis: "case_input.json SHA-256 (raw bytes)" and "gold_key.json SHA-256 (raw bytes)" (Req 25.16). | Sealer |
+| 20 | Property 33 allows a selection-reason marker in `skip_log.json`, because Req 10 makes the Skip_Log carry the reasons. | Property 33 |
+| 21 | The safe slot type `Statistic` (four decimals or `undefined`) carries agreement numbers; the catalogue gains the agreement, adjudication and Sealer messages. | Mechanism 3 |
+| 22 | The commitment layer's reader is `read_commitment_record`, so that no benchmark name collides with the study reader `read_record` that the project scans restrict. | Mechanism 5 |
 
 ## Open Points
 
