@@ -48,6 +48,10 @@ class Walk:
     def authored(self) -> list[str]:
         return ["--authoring-file", str(self.files["authoring"]), "--selection-file", str(self.files["selection"])]
 
+    def builder(self) -> list[str]:
+        return ["--family-file", str(self.files["family"]), "--candidates-file", str(self.files["candidates"]), "--used-ids-file",
+                str(self.files["used"]), "--seed", "9"]
+
     def disagreement(self, k: int) -> str:
         return json.loads((self.out / "initial_disagreements.r1.json").read_text(encoding="utf-8"))["disagreements"][k]["case_id"]
 
@@ -96,10 +100,10 @@ STEPS: tuple[Step, ...] = (
                     "e" * 40, "--confirmed-by", "Manisha Nagda", "--output-folder", str(w.out)],
          after=lambda w: gold_answers(w.out, 2) and None),
     Step("lock_answers", "lock_answers", ("root", "now"), lambda w: ["--round", "1", *w.authored(), "--output-folder", str(w.out)]),
-    Step("check_agreement_report", "check_agreement", ("root", "now"),
-         lambda w: ["report", "--round", "1", *w.authored(), "--output-folder", str(w.out)]),
-    Step("check_agreement_print", "check_agreement", ("root", "now"),
-         lambda w: ["report", "--round", "1", *w.authored(), "--print", "--folder", str(w.out)], read_only=True),
+    Step("check_agreement_report", "check_agreement", ("root", "now", "pins", "expected"),
+         lambda w: ["report", "--round", "1", *w.authored(), *w.builder(), "--output-folder", str(w.out)]),
+    Step("check_agreement_print", "check_agreement", ("root", "now", "pins", "expected"),
+         lambda w: ["report", "--round", "1", *w.authored(), *w.builder(), "--print", "--folder", str(w.out)], read_only=True),
     Step("adjudicate_first", "check_agreement", ("root", "now"),
          lambda w: ["adjudicate", "--round", "1", "--case-id", w.disagreement(0), "--decision", "agreed_after_discussion", "--reason",
                     "talked it through", "--output-folder", str(w.out)]),
@@ -108,7 +112,8 @@ STEPS: tuple[Step, ...] = (
                     "talked it through", "--output-folder", str(w.out)]),
     Step("seal_split", "seal_split", ("root", "pins", "expected", "now"),
          lambda w: ["--split", "dev", "--round", "1", "--work-folder", str(w.out), "--family-file", str(w.files["family"]),
-                    "--candidates-file", str(w.files["candidates"]), *w.authored(), "--output-folder", str(w.bench)]),
+                    "--candidates-file", str(w.files["candidates"]), *w.authored(), "--used-ids-file", str(w.files["used"]), "--seed", "9",
+                    "--output-folder", str(w.bench)]),
     Step("seal_verify", "seal_split", (),
          lambda w: ["--split", "dev", "--verify", "--folder", str(w.out), "--hashes-file", str(w.bench / "split_hashes.md")], read_only=True),
 )

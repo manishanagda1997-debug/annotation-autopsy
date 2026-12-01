@@ -11,7 +11,7 @@ from hypothesis import strategies as st
 
 from annotation_autopsy.benchmark.commitment import CommitmentPaths, build_commitment, confirm, record_bytes
 from annotation_autopsy.benchmark.gold.permit import GoldPermit, LockArgs, Withheld, permit_for_write
-from annotation_autopsy.benchmark.gold.store import read_gold_key, write_gold_key
+from annotation_autopsy.benchmark.gold.store import gold_key_problem, read_gold_key, write_gold_key
 from annotation_autopsy.benchmark.lock import make_lock_record, verify_lock
 from annotation_autopsy.benchmark.tools.canonical import sha256_file
 from tests.support.benchmark_cases import make_case, make_gold
@@ -19,7 +19,7 @@ from tests.support.benchmark_cases import make_case, make_gold
 NOW = datetime(2026, 12, 2, 10, 0, tzinfo=timezone.utc)
 
 
-def _locked_round(out: Path, private: Path) -> LockArgs:
+def _locked_round(out: Path, private: Path, gold_key_sha256: str = "d" * 64) -> LockArgs:
     out.mkdir(parents=True, exist_ok=True)
     private.mkdir(parents=True, exist_ok=True)
     (private / "authoring.json").write_text("a", encoding="utf-8")
@@ -29,7 +29,7 @@ def _locked_round(out: Path, private: Path) -> LockArgs:
     paths = CommitmentPaths(out / "commitment_record.r1.json", out / "commitment_confirmation.r1.json", out / "answer_sheet.r1.csv",
                             out / "case_input.json", private / "authoring.json", private / "selection.json")
     paths.record.write_bytes(record_bytes(build_commitment(1, "dev", paths.authoring, paths.selection, paths.case_input,
-                                                           paths.answer_sheet, 1, lambda: NOW)))
+                                                           paths.answer_sheet, 1, lambda: NOW, gold_key_sha256=gold_key_sha256)))
     paths.confirmation.write_bytes(record_bytes(confirm(paths.record, 1, "dev", sha256_file(paths.record), "c" * 40, "Owner", lambda: NOW)))
     answers = out / "labeller_answers.r1.csv"
     answers.write_text("x", encoding="utf-8")
@@ -98,6 +98,30 @@ def test_the_store_needs_a_genuine_permit_or_lock(tmp_path: Path) -> None:
     assert read_gold_key(path, permit) == gold
     with pytest.raises(TypeError):
         read_gold_key(path, object())  # type: ignore[arg-type]
-    lock = _locked_round(tmp_path / "round", tmp_path / "private")
+    lock = _locked_round(tmp_path / "round", tmp_path / "private", sha256_file(path))
     verified = verify_lock(lock.lock_path, lock.answers, lock.commitment, 1)
-    assert read_gold_key(path, verified) == gold
+    rebuilt = ((tmp_path / "round" / "case_input.json").read_bytes(), path.read_bytes())
+    assert read_gold_key(path, verified) == gold and gold_key_problem(verified, path, tmp_path / "round" / "case_input.json", rebuilt) is None
+
+
+def test_after_a_lock_only_the_committed_gold_key_is_read(tmp_path: Path) -> None:
+    """The rebuild, the committed hash and the file must agree; each disagreement has its own name."""
+    case = make_case(0)
+    path = tmp_path / "gold_key.json"
+    write_gold_key(path, [make_gold(case, 0)], permit_for_write(tmp_path / "outside", tmp_path / "repo", None))
+    good = path.read_bytes()
+    lock = _locked_round(tmp_path / "round", tmp_path / "private", sha256_file(path))
+    verified = verify_lock(lock.lock_path, lock.answers, lock.commitment, 1)
+    case_input = tmp_path / "round" / "case_input.json"
+    rebuilt = (case_input.read_bytes(), good)
+    assert gold_key_problem(verified, path, case_input, rebuilt) is None
+    assert gold_key_problem(verified, path, case_input, None) == "author_files_do_not_build"
+    assert gold_key_problem(verified, path, case_input, (b"other", good)) == "case_input_not_reproduced"
+    assert gold_key_problem(verified, path, case_input, (case_input.read_bytes(), good + b" ")) == "committed_gold_hash_wrong"
+    assert gold_key_problem(verified, tmp_path / "absent.json", case_input, rebuilt) == "gold_key_missing"
+    path.write_bytes(good + b" ")
+    assert gold_key_problem(verified, path, case_input, rebuilt) == "gold_key_stale"
+    with pytest.raises(ValueError):
+        read_gold_key(path, verified)
+    with pytest.raises(TypeError):
+        gold_key_problem(object(), path, case_input, rebuilt)  # type: ignore[arg-type]

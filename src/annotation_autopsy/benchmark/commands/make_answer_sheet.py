@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 from collections.abc import Callable, Sequence
 from datetime import datetime, timezone
 from pathlib import Path
@@ -68,7 +69,10 @@ def main(argv: Sequence[str] | None = None, root: Path | None = None, now: Calla
                                  else FileLabel("input_file"))
     report = json.loads(report_path.read_text(encoding="utf-8"))
     authoring_sha, selection_sha = sha256_file(args.authoring_file), sha256_file(args.selection_file)
-    if (authoring_sha, selection_sha) != (report.get("authoring_file_sha256"), report.get("selection_file_sha256")):
+    gold_sha = report.get("generated_gold_key_sha256")
+    if ((authoring_sha, selection_sha, sha256_file(case_path)) != (report.get("authoring_file_sha256"), report.get("selection_file_sha256"),
+                                                                  report.get("case_input_sha256"))
+            or not isinstance(gold_sha, str) or re.fullmatch(r"[0-9a-f]{64}", gold_sha) is None):
         raise _refuse("build_stale", report_path.name)
     try:
         cases = load_cases(case_path)
@@ -80,7 +84,7 @@ def main(argv: Sequence[str] | None = None, root: Path | None = None, now: Calla
     instructions = instructions_bytes((base / PROTOCOL_PATH).read_text(encoding="utf-8"), GUIDELINE_PATH.as_posix(),
                                       sha256_file_lf(base / GUIDELINE_PATH))
     record = commitment_record(args.round, Split(args.split), authoring_sha, selection_sha, sha256_file(case_path), sha256_bytes(sheet),
-                               len(cases), now)
+                               len(cases), now, gold_key_sha256=gold_sha)
     writer = OutputFolder(folder.folder, overwrite=folder.overwrite)
     instructions_name = LayoutName.fixed("answer_sheet_instructions.md")
     if not (folder.path_of(instructions_name).is_file() and folder.path_of(instructions_name).read_bytes() == instructions):

@@ -2,7 +2,8 @@
 Mechanism 5; Req 20.9, 28).
 
 ``build_commitment`` hashes the raw bytes of the Authoring_File, the Selection_File, the case input and the sheet;
-the record holds those four hashes, the round, the split, the total case count, the tool version and a UTC time
+the record holds those four hashes, the SHA-256 of the gold key the build generated from those author files (written
+or withheld; a hash only, so the gold key on disk can later be tied to the committed state), the round, the split, the total case count, the tool version and a UTC time
 from an injected clock, and nothing else. ``confirm`` checks the owner's values against the record on disk.
 ``verify_commitment`` runs the chain in the designed order and raises ``LockRefused`` with the named condition and
 the file role. This module imports only ``vocab``, ``tools.canonical``, pydantic and the standard library.
@@ -53,6 +54,7 @@ class CommitmentRecord(BaseModel):
     selection_file_sha256: str = Field(pattern=_HEX64)
     case_input_sha256: str = Field(pattern=_HEX64)
     answer_sheet_sha256: str = Field(pattern=_HEX64)
+    gold_key_sha256: str = Field(pattern=_HEX64)
     case_count: int = Field(ge=1)
     tool_version: str
     created_at_utc: str
@@ -89,19 +91,19 @@ def _utc(now: Callable[[], datetime]) -> datetime:
 
 
 def commitment_record(round_number: int, split: Split, authoring_sha256: str, selection_sha256: str, case_input_sha256: str,
-                      sheet_sha256: str, case_count: int, now: Callable[[], datetime]) -> CommitmentRecord:
+                      sheet_sha256: str, case_count: int, now: Callable[[], datetime], *, gold_key_sha256: str) -> CommitmentRecord:
     """The record from the four hashes, so the sheet step can build it before writing either file."""
     return CommitmentRecord(schema_version=1, kind="commitment_record", round=round_number, split=split,
                             authoring_file_sha256=authoring_sha256, selection_file_sha256=selection_sha256,
                             case_input_sha256=case_input_sha256, answer_sheet_sha256=sheet_sha256,
-                            case_count=case_count, tool_version=BENCHMARK_TOOLS_VERSION,
+                            gold_key_sha256=gold_key_sha256, case_count=case_count, tool_version=BENCHMARK_TOOLS_VERSION,
                             created_at_utc=_utc(now).strftime("%Y-%m-%dT%H:%M:%SZ"))
 
 
 def build_commitment(round_number: int, split: Split, authoring: Path, selection: Path, case_input: Path, sheet: Path,
-                     case_count: int, now: Callable[[], datetime]) -> CommitmentRecord:
+                     case_count: int, now: Callable[[], datetime], *, gold_key_sha256: str) -> CommitmentRecord:
     return commitment_record(round_number, split, sha256_file(authoring), sha256_file(selection), sha256_file(case_input),
-                             sha256_file(sheet), case_count, now)
+                             sha256_file(sheet), case_count, now, gold_key_sha256=gold_key_sha256)
 
 
 def record_bytes(model: BaseModel) -> bytes:

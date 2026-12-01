@@ -16,7 +16,7 @@ from annotation_autopsy.benchmark.tools.cli import run
 from annotation_autopsy.benchmark.tools.layout import LayoutName
 from annotation_autopsy.benchmark.tools.outputfolder import OutputFolder
 from annotation_autopsy.benchmark.vocab import Decision
-from tests.support.benchmark_build import locked_round
+from tests.support.benchmark_build import builder_argv, locked_round
 from tests.support.benchmark_fixture import BenchmarkFixture, benchmark_fixture  # noqa: F401
 
 NOW = datetime(2026, 12, 3, 8, 0, tzinfo=timezone.utc)
@@ -65,7 +65,7 @@ def test_property_40_round_invalidated_lines_leave_earlier_bytes_unchanged(earli
 
 
 def _run(f: BenchmarkFixture, *argv: str) -> int:
-    return run(lambda a: check_agreement.main(a, root=f.root, now=lambda: NOW), list(argv))
+    return run(lambda a: check_agreement.main(a, root=f.root, now=lambda: NOW, pins=f.pins, expected=f.expected), list(argv))
 
 
 def _adjudicate(f: BenchmarkFixture, out: Path, case_id: str, decision: str = "agreed_after_discussion", reason: str = "author wording fixed") -> int:
@@ -74,7 +74,7 @@ def _adjudicate(f: BenchmarkFixture, out: Path, case_id: str, decision: str = "a
 
 def _report(f: BenchmarkFixture, files: dict[str, Path], out: Path, *extra: str) -> int:
     return _run(f, "report", "--round", "1", "--authoring-file", str(files["authoring"]), "--selection-file", str(files["selection"]),
-                "--output-folder", str(out), *extra)
+                *builder_argv(files), "--output-folder", str(out), *extra)
 
 
 @pytest.fixture

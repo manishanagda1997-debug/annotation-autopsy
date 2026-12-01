@@ -43,7 +43,8 @@ def _round(tmp: Path) -> CommitmentPaths:
 
 
 def _commit(paths: CommitmentPaths, now: datetime = NOW) -> CommitmentRecord:
-    record = build_commitment(1, "dev", paths.authoring, paths.selection, paths.case_input, paths.answer_sheet, 20, lambda: now)
+    record = build_commitment(1, "dev", paths.authoring, paths.selection, paths.case_input, paths.answer_sheet, 20, lambda: now,
+                              gold_key_sha256="d" * 64)
     paths.record.write_bytes(record_bytes(record))
     return record
 
@@ -61,19 +62,22 @@ def test_the_record_holds_exactly_the_schema_fields_and_the_four_hashes(tmp_path
     record = _commit(paths)
     data = json.loads(paths.record.read_text(encoding="utf-8"))
     assert set(data) == {"schema_version", "kind", "round", "split", "authoring_file_sha256", "selection_file_sha256", "case_input_sha256",
-                         "answer_sheet_sha256", "case_count", "tool_version", "created_at_utc"}
+                         "answer_sheet_sha256", "gold_key_sha256", "case_count", "tool_version", "created_at_utc"}
     assert record.authoring_file_sha256 == sha256_file(paths.authoring) and record.selection_file_sha256 == sha256_file(paths.selection)
     assert record.case_input_sha256 == sha256_file(paths.case_input) and record.answer_sheet_sha256 == sha256_file(paths.answer_sheet)
+    assert record.gold_key_sha256 == "d" * 64
     assert record.case_count == 20 and GOLD_MARKER not in paths.record.read_text(encoding="utf-8")
 
 
 @given(minutes=st.integers(1, 10_000))
 def test_same_inputs_same_bytes_and_the_clock_changes_only_the_time(tmp_path_factory: pytest.TempPathFactory, minutes: int) -> None:
     paths = _round(tmp_path_factory.mktemp("c"))
-    first = record_bytes(build_commitment(1, "dev", paths.authoring, paths.selection, paths.case_input, paths.answer_sheet, 20, lambda: NOW))
-    again = record_bytes(build_commitment(1, "dev", paths.authoring, paths.selection, paths.case_input, paths.answer_sheet, 20, lambda: NOW))
+    first = record_bytes(build_commitment(1, "dev", paths.authoring, paths.selection, paths.case_input, paths.answer_sheet, 20, lambda: NOW,
+                                          gold_key_sha256="d" * 64))
+    again = record_bytes(build_commitment(1, "dev", paths.authoring, paths.selection, paths.case_input, paths.answer_sheet, 20, lambda: NOW,
+                                          gold_key_sha256="d" * 64))
     later = build_commitment(1, "dev", paths.authoring, paths.selection, paths.case_input, paths.answer_sheet, 20,
-                             lambda: NOW + timedelta(minutes=minutes))
+                             lambda: NOW + timedelta(minutes=minutes), gold_key_sha256="d" * 64)
     assert first == again
     a, b = json.loads(first), later.model_dump(mode="json")
     assert {k for k in a if a[k] != b[k]} == {"created_at_utc"}
@@ -82,7 +86,8 @@ def test_same_inputs_same_bytes_and_the_clock_changes_only_the_time(tmp_path_fac
 def test_a_clock_that_is_not_utc_is_refused(tmp_path: Path) -> None:
     paths = _round(tmp_path)
     with pytest.raises(ValueError):
-        build_commitment(1, "dev", paths.authoring, paths.selection, paths.case_input, paths.answer_sheet, 1, lambda: datetime(2026, 1, 1))
+        build_commitment(1, "dev", paths.authoring, paths.selection, paths.case_input, paths.answer_sheet, 1, lambda: datetime(2026, 1, 1),
+                         gold_key_sha256="d" * 64)
 
 
 def test_commitment_imports_only_vocab_and_tools_canonical() -> None:

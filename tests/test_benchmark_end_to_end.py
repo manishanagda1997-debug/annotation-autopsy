@@ -85,8 +85,14 @@ class Flow:
         return self.call(f"lock_r{n}", "lock_answers", ["--round", str(n), *self.authored(), "--output-folder", str(self.folder)], expect,
                          root=self.root, now=lambda: NOW)
 
+    def builder(self) -> list[str]:
+        return ["--family-file", str(self.files["family"]), "--candidates-file", str(self.files["candidates"]), "--used-ids-file",
+                str(self.files["used"]), "--seed", "9"]
+
     def agreement(self, label: str, *argv: str, expect: int = 0) -> str:
-        return self.call(label, "check_agreement", list(argv), expect, root=self.root, now=lambda: NOW)
+        extra = self.builder() if argv and argv[0] == "report" else []
+        return self.call(label, "check_agreement", [*argv, *extra], expect, root=self.root, now=lambda: NOW, pins=self.f.pins,
+                         expected=self.f.expected)
 
 
 def _gold(folder: Path) -> dict[str, dict]:
@@ -181,7 +187,8 @@ def test_the_dev_flow_from_families_to_a_verified_seal(benchmark_fixture: Benchm
     # Seal round 3 and verify; an earlier round cannot be sealed.
     bench = f.root / "benchmark"
     seal = ["--split", "dev", "--work-folder", str(flow.folder), "--family-file", str(family), "--candidates-file",
-            str(flow.files["candidates"]), *flow.authored(), "--output-folder", str(bench)]
+            str(flow.files["candidates"]), *flow.authored(), "--used-ids-file", str(flow.files["used"]), "--seed", "9",
+            "--output-folder", str(bench)]
     assert "later_round_exists" in flow.call("seal_r1", "seal_split", ["--round", "1", *seal], 1, **flow.fixture_kwargs(), now=lambda: NOW)
     assert "dev sealed with 20 cases" in flow.call("seal_r3", "seal_split", ["--round", "3", *seal], **flow.fixture_kwargs(), now=lambda: NOW)
     verify = flow.call("verify", "seal_split", ["--split", "dev", "--verify", "--folder", str(flow.folder), "--hashes-file",
@@ -193,3 +200,131 @@ def test_the_dev_flow_from_families_to_a_verified_seal(benchmark_fixture: Benchm
             assert marker not in text, f"{marker} printed by {label}"
     assert offending_labels(flow.printed) == []
     shutil.rmtree(flow.private)
+
+
+def test_a_gold_key_left_from_an_earlier_build_is_never_used(benchmark_fixture: BenchmarkFixture, tmp_path: Path,  # noqa: F811
+                                                               capsys: pytest.CaptureFixture[str]) -> None:
+    """A gold judgement changes with the revision unchanged, so the case ids stay the same. The build inside the
+    repository withholds the new gold key and leaves the old one in place. After the new round is locked, the
+    agreement checker and the Sealer refuse that old key until it is rebuilt under the verified lock."""
+    from tests.support.benchmark_build import make_inputs
+
+    f = benchmark_fixture.copy_to(tmp_path / "fixture")
+    flow = Flow(f, tmp_path, capsys)
+    flow.folder.mkdir(parents=True)
+    flow.files = make_inputs(f, flow.private, flow.folder)
+    flow.build("build_outside", tmp_path / "outside")
+    flow.build("build_inside", flow.folder)
+    gold = _gold(tmp_path / "outside")
+    flow.start_round(1)
+    flow.answer(1, {c: (g["expected_outcome"], g["expected_rules"]) for c, g in gold.items()})
+    flow.lock(1)
+    flow.build("rebuild_r1", flow.folder, "--round", "1", "--overwrite")
+    old_key = (flow.folder / "gold_key.json").read_bytes()
+    flow.agreement("report_r1", "report", "--round", "1", *flow.authored(), "--output-folder", str(flow.folder))
+
+    authoring = json.loads(flow.files["authoring"].read_text(encoding="utf-8"))
+    authoring["cases"][0]["rationale"] = authoring["cases"][0]["rationale"].replace("main", "main, read again")
+    flow.files["authoring"].write_text(json.dumps(authoring), encoding="utf-8")
+    flow.build("build_r2", flow.folder, "--overwrite")
+    assert (flow.folder / "gold_key.json").read_bytes() == old_key and set(_gold(flow.folder)) == set(gold)
+    flow.start_round(2)
+    flow.answer(2, {c: (g["expected_outcome"], g["expected_rules"]) for c, g in gold.items()})
+    flow.lock(2)
+    out = flow.agreement("report_r2_stale", "report", "--round", "2", *flow.authored(), "--output-folder", str(flow.folder), expect=3)
+    assert "gold key refused, gold_key_stale: gold_key.json" in out and not (flow.folder / "agreement_report.r2.json").exists()
+    bench = tmp_path / "bench"
+    bench.mkdir()
+    seal = ["--split", "dev", "--round", "2", "--work-folder", str(flow.folder), "--family-file", str(flow.files["family"]),
+            "--candidates-file", str(flow.files["candidates"]), *flow.authored(), "--used-ids-file", str(flow.files["used"]), "--seed", "9",
+            "--output-folder", str(bench)]
+    assert "seal check failed: gold_key_stale" in flow.call("seal_stale", "seal_split", seal, 1, **flow.fixture_kwargs(), now=lambda: NOW)
+
+    flow.build("rebuild_r2", flow.folder, "--round", "2", "--overwrite")
+    assert (flow.folder / "gold_key.json").read_bytes() != old_key
+    flow.agreement("report_r2", "report", "--round", "2", *flow.authored(), "--output-folder", str(flow.folder))
+    for label, text in flow.printed.items():
+        for marker in MARKERS:
+            assert marker not in text, f"{marker} printed by {label}"
+
+
+def test_a_rebuild_under_the_lock_writes_only_the_committed_gold_key(benchmark_fixture: BenchmarkFixture, tmp_path: Path,  # noqa: F811
+                                                                        capsys: pytest.CaptureFixture[str]) -> None:
+    """A rebuild under a verified lock whose generated gold key differs from the committed hash (here, another seed)
+    is refused before anything is written."""
+    from tests.support.benchmark_build import make_inputs
+
+    f = benchmark_fixture.copy_to(tmp_path / "fixture")
+    flow = Flow(f, tmp_path, capsys)
+    flow.folder.mkdir(parents=True)
+    flow.files = make_inputs(f, flow.private, flow.folder)
+    flow.build("build_outside", tmp_path / "outside")
+    flow.build("build_inside", flow.folder)
+    gold = _gold(tmp_path / "outside")
+    flow.start_round(1)
+    flow.answer(1, {c: (g["expected_outcome"], g["expected_rules"]) for c, g in gold.items()})
+    flow.lock(1)
+    before = {p.name: p.read_bytes() for p in flow.folder.iterdir() if p.is_file()}
+    main = importlib.import_module("annotation_autopsy.benchmark.commands.build_cases").main
+    argv = ["--family-file", str(flow.files["family"]), "--candidates-file", str(flow.files["candidates"]), *flow.authored(),
+            "--used-ids-file", str(flow.files["used"]), "--seed", "8", "--output-folder", str(flow.folder), "--round", "1", "--overwrite"]
+    capsys.readouterr()
+    assert run(lambda a: main(a, **flow.fixture_kwargs()), argv) == 3
+    assert "gold key refused, gold_key_differs_from_commitment" in capsys.readouterr().err
+    assert {p.name: p.read_bytes() for p in flow.folder.iterdir() if p.is_file()} == before
+    flow.build("rebuild_r1", flow.folder, "--round", "1", "--overwrite")
+    assert (flow.folder / "gold_key.json").read_bytes() == (tmp_path / "outside" / "gold_key.json").read_bytes()
+
+
+def test_a_wrong_gold_hash_written_before_the_commitment_never_lets_a_gold_key_through(benchmark_fixture: BenchmarkFixture,  # noqa: F811
+                                                                                         tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
+                                                                                         capsys: pytest.CaptureFixture[str]) -> None:
+    """Before the sheet step, only ``generated_gold_key_sha256`` in the build report is replaced, by the hash of a
+    forged gold key; the author-file and case-input hashes stay correct, so the record commits the forged hash. After
+    the lock the forged key is placed in the folder. The rebuild from the committed author files disagrees with the
+    committed hash, so the agreement checker and the Sealer refuse without reading the gold key, and a rebuild under
+    the lock refuses to write."""
+    from annotation_autopsy.benchmark.commands import check_agreement, seal_split
+    from annotation_autopsy.benchmark.tools.canonical import sha256_bytes
+    from tests.support.benchmark_build import make_inputs
+
+    f = benchmark_fixture.copy_to(tmp_path / "fixture")
+    flow = Flow(f, tmp_path, capsys)
+    flow.folder.mkdir(parents=True)
+    flow.files = make_inputs(f, flow.private, flow.folder)
+    flow.build("build_outside", tmp_path / "outside")
+    flow.build("build_inside", flow.folder)
+    gold = _gold(tmp_path / "outside")
+    forged = json.loads((tmp_path / "outside" / "gold_key.json").read_text(encoding="utf-8"))
+    forged["cases"][0]["expected_outcome"] = "insufficient_evidence"
+    forged_bytes = (json.dumps(forged, indent=2, sort_keys=True) + "\n").encode("utf-8")
+    report = json.loads((flow.folder / "build_report.json").read_text(encoding="utf-8"))
+    report["generated_gold_key_sha256"] = sha256_bytes(forged_bytes)
+    (flow.folder / "build_report.json").write_text(json.dumps(report), encoding="utf-8")
+    flow.start_round(1)
+    assert json.loads((flow.folder / "commitment_record.r1.json").read_text(encoding="utf-8"))["gold_key_sha256"] == sha256_bytes(forged_bytes)
+    flow.answer(1, {c: (g["expected_outcome"], g["expected_rules"]) for c, g in gold.items()})
+    flow.lock(1)
+    (flow.folder / "gold_key.json").write_bytes(forged_bytes)
+
+    def forbidden(*_: object) -> None:
+        raise AssertionError("the gold key was read")
+    monkeypatch.setattr(check_agreement, "read_gold_key", forbidden)
+    monkeypatch.setattr(seal_split, "read_gold_key", forbidden)
+    out = flow.agreement("report_forged", "report", "--round", "1", *flow.authored(), "--output-folder", str(flow.folder), expect=3)
+    assert "gold key refused, committed_gold_hash_wrong: gold_key.json" in out and not (flow.folder / "agreement_report.r1.json").exists()
+    bench = tmp_path / "bench"
+    bench.mkdir()
+    seal = ["--split", "dev", "--round", "1", "--work-folder", str(flow.folder), "--family-file", str(flow.files["family"]),
+            "--candidates-file", str(flow.files["candidates"]), *flow.authored(), "--used-ids-file", str(flow.files["used"]), "--seed", "9",
+            "--output-folder", str(bench)]
+    assert "seal check failed: committed_gold_hash_wrong" in flow.call("seal_forged", "seal_split", seal, 1, **flow.fixture_kwargs(),
+                                                                        now=lambda: NOW)
+    before = {p.name: p.read_bytes() for p in flow.folder.iterdir() if p.is_file()}
+    main = importlib.import_module("annotation_autopsy.benchmark.commands.build_cases").main
+    argv = ["--family-file", str(flow.files["family"]), "--candidates-file", str(flow.files["candidates"]), *flow.authored(),
+            "--used-ids-file", str(flow.files["used"]), "--seed", "9", "--output-folder", str(flow.folder), "--round", "1", "--overwrite"]
+    capsys.readouterr()
+    assert run(lambda a: main(a, **flow.fixture_kwargs()), argv) == 3
+    assert "gold_key_differs_from_commitment" in capsys.readouterr().err
+    assert {p.name: p.read_bytes() for p in flow.folder.iterdir() if p.is_file()} == before

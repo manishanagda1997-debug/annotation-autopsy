@@ -22,6 +22,7 @@ _TOKEN = object()
 @dataclass(frozen=True)
 class GoldPermit:
     basis: Literal["verified_lock", "outside_repository"]
+    committed_gold_key_sha256: str | None = None
     _token: object = field(repr=False, compare=False, default=None)
 
     def __post_init__(self) -> None:
@@ -44,11 +45,11 @@ class LockArgs:
 
 def permit_for_write(output_folder: Path, repo_root: Path, lock: LockArgs | None) -> GoldPermit | Withheld:
     if not is_under_repository(output_folder, repo_root):
-        return GoldPermit("outside_repository", _TOKEN)
+        return GoldPermit("outside_repository", None, _TOKEN)
     if lock is None:
         return Withheld()
     try:
-        verify_lock(lock.lock_path, lock.answers, lock.commitment, lock.round_number)
+        verified = verify_lock(lock.lock_path, lock.answers, lock.commitment, lock.round_number)
     except LockRefused:
         return Withheld()
-    return GoldPermit("verified_lock", _TOKEN)
+    return GoldPermit("verified_lock", verified.gold_key_sha256, _TOKEN)

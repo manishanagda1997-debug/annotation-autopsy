@@ -1,6 +1,9 @@
 """``check_agreement.py``: author-labeller agreement and the adjudication log of a round (Req 23, 24, 28.9, 28.10).
 
-``report`` verifies the lock (which runs the commitment chain again) before it opens the gold key; a refusal names
+``report`` verifies the lock (which runs the commitment chain again) and checks the gold key on disk against an
+in-memory rebuild from the committed author files and against the hash in the round's commitment record (so it takes
+the build inputs: ``--family-file``, ``--candidates-file``, ``--used-ids-file`` and ``--seed``) before it opens the
+gold key; a refusal names
 the condition and the file and reads nothing more (exit 3). It checks the answers again, then prints raw agreement,
 kappa and rule agreement per split and the adjudication status. It writes ``initial_disagreements.r<N>.json`` once
 (a list with other bytes is never written over, exit 3) and ``agreement_report.r<N>.json`` (the same bytes are kept;
@@ -18,10 +21,11 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from annotation_autopsy.benchmark.case.loader import CaseLoadError, load_cases
+from annotation_autopsy.benchmark.commands.build_cases import add_builder_args, regenerate
 from annotation_autopsy.benchmark.commands.lock_answers import commitment_paths, refused
 from annotation_autopsy.benchmark.commitment import LockRefused
 from annotation_autopsy.benchmark.gold.rules import GUIDELINE_PATH, rule_ids
-from annotation_autopsy.benchmark.gold.store import read_gold_key
+from annotation_autopsy.benchmark.gold.store import gold_key_problem, read_gold_key
 from annotation_autopsy.benchmark.lock import verify_lock
 from annotation_autopsy.benchmark.review import adjudication as log
 from annotation_autopsy.benchmark.review.agreement import (
@@ -33,7 +37,7 @@ from annotation_autopsy.benchmark.review.agreement import (
     statistic,
 )
 from annotation_autopsy.benchmark.review.answers import parse_answers
-from annotation_autopsy.benchmark.tools import cli
+from annotation_autopsy.benchmark.tools import cli, integrity
 from annotation_autopsy.benchmark.tools.canonical import canonical_json_bytes, sha256_bytes, sha256_file
 from annotation_autopsy.benchmark.tools.layout import LayoutName
 from annotation_autopsy.benchmark.tools.output import EXIT_CHECK_FAILED, EXIT_OK, BenchmarkError, Reporter
@@ -45,6 +49,7 @@ GOLD_KEY = LayoutName.fixed("gold_key.json")
 CASE_INPUT = LayoutName.fixed("case_input.json")
 
 
+
 def _parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="check_agreement.py", description="Author-labeller agreement and adjudication of a round.")
     commands = parser.add_subparsers(dest="command", required=True)
@@ -52,6 +57,7 @@ def _parser() -> argparse.ArgumentParser:
     report.add_argument("--round", type=int, required=True)
     report.add_argument("--authoring-file", type=Path, required=True)
     report.add_argument("--selection-file", type=Path, required=True)
+    add_builder_args(report)
     report.add_argument("--print", action="store_true", dest="print_only", help="read-only: print, write nothing (with --folder)")
     report.add_argument("--folder", type=Path, help="the round's folder, for --print only")
     report.add_argument("--output-folder", type=Path)
@@ -101,7 +107,7 @@ def _disagreement_ids(folder: OutputFolder, round_number: int) -> list[str] | No
         raise BenchmarkError(MsgId.CONFIG_INVALID, file=FileLabel(path.name)) from None
 
 
-def _report(args: argparse.Namespace, base: Path) -> int:
+def _report(args: argparse.Namespace, base: Path, pins: integrity.Pins | None = None, expected: integrity.Expectations | None = None) -> int:
     if args.print_only:
         if args.output_folder is not None or args.create_output_folder or args.overwrite or args.folder is None:
             raise BenchmarkError(MsgId.FOLDER_NOT_FOUND)
@@ -136,8 +142,9 @@ def _report(args: argparse.Namespace, base: Path) -> int:
         reporter.say(MsgId.CHECK_FAILED, file=FileLabel(answers_path.name), count=len(problems))
         return EXIT_CHECK_FAILED
     gold_path = folder.path_of(GOLD_KEY)
-    if not gold_path.is_file():
-        raise BenchmarkError(MsgId.INPUT_FILE_MISSING, file=FileLabel(str(GOLD_KEY)))
+    problem = gold_key_problem(lock, gold_path, paths.case_input, regenerate(args, base, pins, expected))
+    if problem is not None:
+        raise BenchmarkError(MsgId.GOLD_KEY_REFUSED, reason=CheckName(problem), file=FileLabel(str(GOLD_KEY)))
     try:
         gold = read_gold_key(gold_path, lock)
     except (ValueError, KeyError, TypeError, UnicodeDecodeError):
@@ -219,10 +226,11 @@ def _invalidate(args: argparse.Namespace, now: Callable[[], datetime]) -> int:
     return EXIT_OK
 
 
-def main(argv: Sequence[str] | None = None, root: Path | None = None, now: Callable[[], datetime] = _utc_now) -> int:
+def main(argv: Sequence[str] | None = None, root: Path | None = None, now: Callable[[], datetime] = _utc_now,
+         pins: integrity.Pins | None = None, expected: integrity.Expectations | None = None) -> int:
     args = _parser().parse_args(argv)
     if args.command == "report":
-        return _report(args, root if root is not None else repo_root())
+        return _report(args, root if root is not None else repo_root(), pins, expected)
     if args.command == "adjudicate":
         return _adjudicate(args, now)
     return _invalidate(args, now)

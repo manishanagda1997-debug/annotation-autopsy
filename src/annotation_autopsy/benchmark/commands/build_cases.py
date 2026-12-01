@@ -15,6 +15,7 @@ Exit codes: 0 built, 1 a check failed or a leak was found, 2 usage or input erro
 from __future__ import annotations
 
 import argparse
+import io
 import json
 import re
 import statistics
@@ -60,6 +61,23 @@ def _parser() -> argparse.ArgumentParser:
     return parser
 
 
+def add_builder_args(parser: argparse.ArgumentParser) -> None:
+    """The build inputs besides the two author files, for the steps that rebuild in memory to check a gold key."""
+    for name in ("--family-file", "--candidates-file", "--used-ids-file"):
+        parser.add_argument(name, type=Path, required=True)
+    parser.add_argument("--seed", type=int, required=True)
+
+
+def regenerate(args: argparse.Namespace, base: Path, pins: integrity.Pins | None, expected: integrity.Expectations | None) -> "tuple[bytes, bytes] | None":
+    """The case input bytes and gold key bytes the author files give, built in memory with nothing printed or
+    written, or None when the files no longer build."""
+    built = generate(args, base, pins, expected, Reporter(out=io.StringIO(), err=io.StringIO()))
+    if isinstance(built, int):
+        return None
+    cases, gold, _ = built
+    return case_input_bytes(cases), gold_key_bytes(gold)
+
+
 def _need(path: Path) -> Path:
     if not path.is_file():
         raise BenchmarkError(MsgId.INPUT_FILE_MISSING, file=FileLabel(path.name) if re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.\-]{0,127}", path.name)
@@ -75,8 +93,9 @@ def _conversation(value: str) -> ConversationId:
 
 
 def build_report(cases: Sequence[CaseInput], gold: Sequence[GoldKey], seed: int, authoring: Path, selection: Path, rules: frozenset[str],
-                 leak_status: str, gold_written: bool) -> dict[str, object]:
-    """Counts and shares per outcome; no case-level gold content."""
+                 leak_status: str, gold_written: bool, case_input_sha256: str, gold_key_sha256: str) -> dict[str, object]:
+    """Counts and shares per outcome; no case-level gold content. The SHA-256 of the case input and of the gold key
+    this build generated (written or withheld) tie a gold key on disk to the author files of this build."""
     reason_of = {c.case_id: c.qc_reason for c in cases}
     per: dict[str, object] = {}
     for outcome in Outcome:
@@ -91,13 +110,27 @@ def build_report(cases: Sequence[CaseInput], gold: Sequence[GoldKey], seed: int,
         }
     return {"kind": "build_report", "seeds": {"case_ids": seed}, "authoring_file_sha256": sha256_file(authoring),
             "selection_file_sha256": sha256_file(selection), "case_count": len(cases), "per_outcome": per,
-            "leak_check": leak_status, "gold_key": "written" if gold_written else "withheld"}
+            "leak_check": leak_status, "gold_key": "written" if gold_written else "withheld",
+            "case_input_sha256": case_input_sha256, "generated_gold_key_sha256": gold_key_sha256}
 
 
 def main(argv: Sequence[str] | None = None, root: Path | None = None, pins: integrity.Pins | None = None,
          expected: integrity.Expectations | None = None) -> int:
     args = _parser().parse_args(argv)
     base = root if root is not None else repo_root()
+    reporter = Reporter()
+    built = generate(args, base, pins, expected, reporter)
+    if isinstance(built, int):
+        return built
+    cases, gold, selection = built
+    return _write(args, base, cases, gold, rule_ids(base / GUIDELINE_PATH), selection, reporter)
+
+
+def generate(args: argparse.Namespace, base: Path, pins: integrity.Pins | None, expected: integrity.Expectations | None,
+             reporter: Reporter) -> "tuple[list[CaseInput], list[GoldKey], object] | int":
+    """The case input and the gold key in memory, from the author files and the frozen inputs, or an exit code after
+    the problems are reported. Deterministic: the same files and seed give the same records. ``args`` needs
+    ``family_file``, ``candidates_file``, ``selection_file``, ``authoring_file``, ``used_ids_file`` and ``seed``."""
     pins = pins if pins is not None else integrity.Pins.production(base)
     expected = expected if expected is not None else integrity.Expectations.production(base)
     paths = integrity.InputPaths.under(base, pins)
@@ -114,7 +147,6 @@ def main(argv: Sequence[str] | None = None, root: Path | None = None, pins: inte
     lists = {e["family_id"]: [c["conversation_id"] for c in e["candidates"]] for e in candidates["families"]}
     selection = load_selection_file(args.selection_file)
     authoring = load_authoring_file(args.authoring_file)
-    reporter = Reporter()
     checked = check_selection(selection, lists, {f: fam.planned_cases for f, fam in families.items()}, used_ids)
     for p in checked.problems:
         reporter.say(MsgId.SELECTION_PROBLEM, family=FamilyId(p.family_id), position=p.position, check=p.check)
@@ -124,11 +156,12 @@ def main(argv: Sequence[str] | None = None, root: Path | None = None, pins: inte
         reporter.say(MsgId.CONVERSATION_ALREADY_USED, conversation=_conversation(conversation))
     if not checked.passed:
         return EXIT_CHECK_FAILED
-    return _build(args, base, table, cohorts, families, families_file.split, selection, authoring, reporter)
+    built = _build(args, base, table, cohorts, families, families_file.split, selection, authoring, reporter)
+    return built if isinstance(built, int) else (*built, selection)
 
 
 def _build(args: argparse.Namespace, base: Path, table: pd.DataFrame, cohorts: integrity.Cohorts, families: dict, split, selection,  # noqa: ANN001
-           authoring: AuthoringFile, reporter: Reporter) -> int:
+           authoring: AuthoringFile, reporter: Reporter) -> "tuple[list[CaseInput], list[GoldKey]] | int":
     mapping_text = (base / MAPPING_PATH).read_text(encoding="utf-8")
     names = FieldNameMap.from_text(mapping_text)
     rules = rule_ids(base / GUIDELINE_PATH)
@@ -175,7 +208,7 @@ def _build(args: argparse.Namespace, base: Path, table: pd.DataFrame, cohorts: i
                             expected_rules=entry.expected_rules, acceptable_rules=entry.acceptable_rules, rationale=entry.rationale))
     if problems or no_rater:
         return EXIT_CHECK_FAILED
-    return _write(args, base, cases, gold, rules, selection, reporter)
+    return cases, gold
 
 
 def _write(args: argparse.Namespace, base: Path, cases: list[CaseInput], gold: list[GoldKey], rules: frozenset[str], selection,  # noqa: ANN001
@@ -197,10 +230,14 @@ def _write(args: argparse.Namespace, base: Path, cases: list[CaseInput], gold: l
     # The permit is decided before writing; a verified lock already requires case_input.json on disk with these bytes.
     permit = permit_for_write(folder.folder, base, lock)
     written = isinstance(permit, GoldPermit)
+    if written and permit.basis == "verified_lock" and sha256_bytes(gold_data) != permit.committed_gold_key_sha256:
+        # Under a verified lock the gold key written into the repository is exactly the one the record committed.
+        raise BenchmarkError(MsgId.GOLD_KEY_REFUSED, reason=CheckName("gold_key_differs_from_commitment"), file=FileLabel("gold_key.json"))
     status = "fail" if leaks else ("pass" if written else "deferred")
     leak_report = {"status": status, "case_input_sha256": sha256_bytes(data), "gold_key_sha256": sha256_bytes(gold_data) if written else None,
                    "failures": [{"case_id": leak.case_id, "field": str(leak.field)} for leak in leaks]}
-    report = build_report(cases, gold, args.seed, args.authoring_file, args.selection_file, rules, status, written)
+    report = build_report(cases, gold, args.seed, args.authoring_file, args.selection_file, rules, status, written, sha256_bytes(data),
+                          sha256_bytes(gold_data))
     outputs = [(case_name, data)] + ([(LayoutName.fixed("gold_key.json"), gold_data)] if written else []) + [
         (LayoutName.fixed("leak_check_report.json"), canonical_json_bytes(leak_report)),
         (LayoutName.fixed("build_report.json"), canonical_json_bytes(report)),

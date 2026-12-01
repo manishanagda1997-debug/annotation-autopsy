@@ -304,3 +304,4 @@ class MsgId(str, Enum):
     SEAL_WRITTEN = "seal_written"
     SEAL_MATCH = "seal_match"
     SEAL_MISSING = "seal_missing"
+    GOLD_KEY_REFUSED = "gold_key_refused"

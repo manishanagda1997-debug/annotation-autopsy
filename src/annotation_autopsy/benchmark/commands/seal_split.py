@@ -1,5 +1,8 @@
 """``seal_split.py``: seal a split, or verify a sealed one (Req 16.9, 25, 28.8; design "Sealer").
 
+The gold key is used only when an in-memory rebuild from the committed author files, the gold-key hash in the round's
+commitment record and the file on disk all agree; seal mode therefore also takes ``--used-ids-file`` and ``--seed``.
+
 Seal mode runs the input integrity chain first (any failure stops the run). It then runs every check of the
 Sealer table and lists each failure by name, writing nothing (exit 1): the family validator; the pool report
 (passed, current, every planned family); no artefact of any later round exists and the round is not logged invalid; the lock of that
@@ -20,10 +23,11 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from annotation_autopsy.benchmark.case.loader import CaseLoadError, load_cases
+from annotation_autopsy.benchmark.commands.build_cases import regenerate
 from annotation_autopsy.benchmark.commands.lock_answers import commitment_paths
 from annotation_autopsy.benchmark.commitment import LockRefused
 from annotation_autopsy.benchmark.gold.rules import GUIDELINE_PATH, rule_ids
-from annotation_autopsy.benchmark.gold.store import read_gold_key
+from annotation_autopsy.benchmark.gold.store import gold_key_problem, read_gold_key
 from annotation_autopsy.benchmark.lock import verify_lock
 from annotation_autopsy.benchmark.plan.families import FamilyVocabulary, load_family_file, validate_families
 from annotation_autopsy.benchmark.plan.planned_pool import POOL_PATH, load_pool, pool_problems
@@ -53,8 +57,9 @@ def _parser() -> argparse.ArgumentParser:
     parser.add_argument("--hashes-file", type=Path, help="for --verify: the split_hashes.md to compare with")
     parser.add_argument("--round", type=int)
     parser.add_argument("--work-folder", type=Path, help="the folder holding the case files and every round file (read only)")
-    for name in ("--family-file", "--candidates-file", "--authoring-file", "--selection-file"):
+    for name in ("--family-file", "--candidates-file", "--authoring-file", "--selection-file", "--used-ids-file"):
         parser.add_argument(name, type=Path)
+    parser.add_argument("--seed", type=int)
     parser.add_argument("--output-folder", type=Path)
     parser.add_argument("--create-output-folder", action="store_true")
     parser.add_argument("--overwrite", action="store_true")
@@ -83,7 +88,7 @@ def _rows(path: Path) -> list[SealRow]:
 def _verify(args: argparse.Namespace) -> int:
     if (args.output_folder is not None or args.create_output_folder or args.overwrite or args.folder is None or args.hashes_file is None
             or any(v is not None for v in (args.round, args.work_folder, args.family_file, args.candidates_file, args.authoring_file,
-                                            args.selection_file))):
+                                            args.selection_file, args.used_ids_file, args.seed))):
         raise BenchmarkError(MsgId.FOLDER_NOT_FOUND)
     if not args.folder.is_dir():
         raise BenchmarkError(MsgId.FOLDER_NOT_FOUND)
@@ -108,7 +113,8 @@ def main(argv: Sequence[str] | None = None, root: Path | None = None, pins: inte
     args = _parser().parse_args(argv)
     if args.verify:
         return _verify(args)
-    needed = (args.round, args.work_folder, args.family_file, args.candidates_file, args.authoring_file, args.selection_file)
+    needed = (args.round, args.work_folder, args.family_file, args.candidates_file, args.authoring_file, args.selection_file,
+              args.used_ids_file, args.seed)
     if any(v is None for v in needed) or args.folder is not None or args.hashes_file is not None:
         raise BenchmarkError(MsgId.OUTPUT_FOLDER_MISSING if args.output_folder is None else MsgId.FOLDER_NOT_FOUND)
     base = root if root is not None else repo_root()
@@ -123,7 +129,7 @@ def main(argv: Sequence[str] | None = None, root: Path | None = None, pins: inte
     output = OutputFolder.open(args)
     split = Split(args.split)
     work = OutputFolder(args.work_folder, overwrite=False)
-    failures = _checks(args, base, work, split, cohorts.flagged)
+    failures = _checks(args, base, work, split, cohorts.flagged, pins, expected)
     reporter = Reporter()
     if failures:
         for check in failures:
@@ -144,7 +150,8 @@ def main(argv: Sequence[str] | None = None, root: Path | None = None, pins: inte
     return EXIT_OK
 
 
-def _checks(args: argparse.Namespace, base: Path, work: OutputFolder, split: Split, flagged: frozenset[str]) -> list[str]:
+def _checks(args: argparse.Namespace, base: Path, work: OutputFolder, split: Split, flagged: frozenset[str], pins: integrity.Pins,
+            expected: integrity.Expectations) -> list[str]:
     failures: list[str] = []
     families = load_family_file(args.family_file)
     if families.split is not split:
@@ -186,8 +193,9 @@ def _checks(args: argparse.Namespace, base: Path, work: OutputFolder, split: Spl
         failures.append("agreement_report_stale")
     listed = _json(work.path_of(LayoutName.for_round("initial_disagreements", n)))
     gold_path = work.path_of(GOLD_KEY)
-    if not gold_path.is_file():
-        return [*failures, "gold_key_missing"]
+    problem = gold_key_problem(lock, gold_path, paths.case_input, regenerate(args, base, pins, expected))
+    if problem is not None:
+        return [*failures, problem]
     try:
         gold = read_gold_key(gold_path, lock)
     except (ValueError, KeyError, TypeError, UnicodeDecodeError):

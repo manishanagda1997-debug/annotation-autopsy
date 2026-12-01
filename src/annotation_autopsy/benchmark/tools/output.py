@@ -193,6 +193,8 @@ CATALOGUE: Mapping[MsgId, Template] = {
                                  EXIT_OK, False),
     MsgId.SEAL_MATCH: Template("{split}: {file} matches the sealed hash: {match}", {"split": CheckName, "file": FileLabel, "match": bool},
                                EXIT_OK, False),
+    MsgId.GOLD_KEY_REFUSED: Template("gold key refused, {reason}: {file}; rebuild with --round after the lock, from the committed author files", {"reason": CheckName, "file": FileLabel},
+                                     EXIT_REFUSED, True),
     MsgId.SEAL_MISSING: Template("{file} has no row for {split}", {"file": FileLabel, "split": CheckName}, EXIT_CHECK_FAILED, True),
 }
 SAFE_TYPES: tuple[type, ...] = (bool, int, CaseId, FamilyId, FieldName, FileLabel, ClassName, ColumnName, Sha256Hex, CheckName, FieldPath, RaterId,

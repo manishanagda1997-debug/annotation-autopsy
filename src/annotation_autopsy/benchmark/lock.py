@@ -44,6 +44,7 @@ class VerifiedLock:
     case_input_sha256: str
     commitment_record_sha256: str
     round: int
+    gold_key_sha256: str = ""
     _token: object = field(repr=False, compare=False, default=None)
 
     def __post_init__(self) -> None:
@@ -62,7 +63,7 @@ def make_lock_record(round_number: int, answers: Path, commitment: CommitmentPat
 
 
 def verify_lock(lock_path: Path, answers: Path, commitment: CommitmentPaths, round_number: int) -> VerifiedLock:
-    verify_commitment(commitment, round_number)
+    record = verify_commitment(commitment, round_number)
     if not lock_path.is_file():
         raise LockRefused("lock_missing", lock_path.name)
     try:
@@ -83,4 +84,5 @@ def verify_lock(lock_path: Path, answers: Path, commitment: CommitmentPaths, rou
         raise LockRefused("commitment_record_changed", commitment.record.name)
     if sha256_file(commitment.confirmation) != lock.commitment_confirmation_sha256:
         raise LockRefused("confirmation_mismatch", commitment.confirmation.name)
-    return VerifiedLock(lock.labeller_answers_sha256, lock.case_input_sha256, lock.commitment_record_sha256, round_number, _TOKEN)
+    return VerifiedLock(lock.labeller_answers_sha256, lock.case_input_sha256, lock.commitment_record_sha256, round_number,
+                        record.gold_key_sha256, _TOKEN)

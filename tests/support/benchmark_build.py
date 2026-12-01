@@ -65,6 +65,12 @@ def build_argv(files: dict[str, Path], out: Path, *extra: str) -> list[str]:
             "--output-folder", str(out), "--create-output-folder", *extra]
 
 
+def builder_argv(files: dict[str, Path], seed: str = "9") -> list[str]:
+    """The build inputs that the agreement checker and the Sealer take to rebuild a round in memory."""
+    return ["--family-file", str(files["family"]), "--candidates-file", str(files["candidates"]), "--used-ids-file", str(files["used"]),
+            "--seed", seed]
+
+
 def build(f: BenchmarkFixture, argv: list[str]) -> int:
     return run(lambda a: build_cases.main(a, root=f.root, pins=f.pins, expected=f.expected), argv)
 
@@ -202,8 +208,8 @@ def round_files(f: BenchmarkFixture, files: dict[str, Path], out: Path, now, fli
                 "--confirmed-by", "Manisha Nagda", "--output-folder", str(out)]) == 0
     gold_answers(out, flip)
     assert run(lambda a: lock_answers.main(a, root=f.root, now=lambda: now), ["--round", "1", *authored, "--output-folder", str(out)]) == 0
-    assert run(lambda a: check_agreement.main(a, root=f.root, now=lambda: now),
-               ["report", "--round", "1", *authored, "--output-folder", str(out)]) == 0
+    assert run(lambda a: check_agreement.main(a, root=f.root, now=lambda: now, pins=f.pins, expected=f.expected),
+               ["report", "--round", "1", *authored, *builder_argv(files), "--output-folder", str(out)]) == 0
 
 
 def sealable_round(f: BenchmarkFixture, tmp: Path, now, adjudicate: str | None = "agreed_after_discussion") -> tuple[dict[str, Path], Path]:  # noqa: ANN001
@@ -221,7 +227,7 @@ def sealable_round(f: BenchmarkFixture, tmp: Path, now, adjudicate: str | None =
     if adjudicate is not None:
         listed = json.loads((out / "initial_disagreements.r1.json").read_text(encoding="utf-8"))["disagreements"]
         for d in listed:
-            assert run(lambda a: check_agreement.main(a, root=f.root, now=lambda: now),
+            assert run(lambda a: check_agreement.main(a, root=f.root, now=lambda: now, pins=f.pins, expected=f.expected),
                        ["adjudicate", "--round", "1", "--case-id", d["case_id"], "--decision", adjudicate, "--reason", "talked it through",
                         "--output-folder", str(out)]) == 0
     return files, out

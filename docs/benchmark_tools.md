@@ -19,7 +19,7 @@ The benchmark tools turn a family plan and the author's files into a set of dev 
 | Write the gold key into the dev folder under the verified lock | Kiro runs the script | `build_cases.py --round N` |
 | Measure agreement, record each adjudication decision, seal | Kiro runs the scripts; each adjudication decision and reason is entered by a person | `check_agreement.py`, `seal_split.py` |
 
-Every script that writes takes `--output-folder`. Nothing is written without it, a missing folder is created only with `--create-output-folder`, and an existing file with other bytes is replaced only with `--overwrite`. Three read-only modes write nothing: `show_conversation.py`, `check_agreement.py report --print` (with its required folder argument) and `seal_split.py --verify` (with its required split, folder and hashes-file arguments). Exit codes: 0 done, 1 a check failed, 2 usage or input error, 3 refused, 70 internal error.
+Every script that writes takes `--output-folder`. Nothing is written without it, a missing folder is created only with `--create-output-folder`, and an existing file with other bytes is replaced only with `--overwrite`. Three read-only modes write nothing: `show_conversation.py`, `check_agreement.py report --print` (with its required folder, authoring/selection and builder-input arguments) and `seal_split.py --verify` (with its required split, folder and hashes-file arguments). Exit codes: 0 done, 1 a check failed, 2 usage or input error, 3 refused, 70 internal error.
 
 ## Working rules
 

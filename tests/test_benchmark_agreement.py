@@ -26,7 +26,7 @@ from annotation_autopsy.benchmark.tools.canonical import sha256_file
 from annotation_autopsy.benchmark.tools.cli import run
 from annotation_autopsy.benchmark.tools.output import Reporter
 from annotation_autopsy.benchmark.vocab import CaseId, Outcome
-from tests.support.benchmark_build import locked_round, ready_round
+from tests.support.benchmark_build import builder_argv, locked_round, ready_round
 from tests.support.benchmark_fixture import GOLD_MARKER, BenchmarkFixture, benchmark_fixture  # noqa: F401
 
 NOW = datetime(2026, 12, 3, 8, 0, tzinfo=timezone.utc)
@@ -92,8 +92,9 @@ def test_property_31_disagreements_are_exactly_the_differing_cases(pairs: list[t
 
 def _report(f: BenchmarkFixture, files: dict[str, Path], out: Path, *extra: str, folder_arg: bool = False) -> int:
     where = ["--print", "--folder", str(out)] if folder_arg else ["--output-folder", str(out)]
-    argv = ["report", "--round", "1", "--authoring-file", str(files["authoring"]), "--selection-file", str(files["selection"]), *where, *extra]
-    return run(lambda a: check_agreement.main(a, root=f.root, now=lambda: NOW), argv)
+    argv = ["report", "--round", "1", "--authoring-file", str(files["authoring"]), "--selection-file", str(files["selection"]),
+            *builder_argv(files), *where, *extra]
+    return run(lambda a: check_agreement.main(a, root=f.root, now=lambda: NOW, pins=f.pins, expected=f.expected), argv)
 
 
 def test_report_writes_the_list_and_the_report(benchmark_fixture: BenchmarkFixture, tmp_path: Path,  # noqa: F811
@@ -174,8 +175,8 @@ def test_a_stale_gold_key_is_refused(benchmark_fixture: BenchmarkFixture, tmp_pa
     gold["cases"] = gold["cases"][1:]
     (out / "gold_key.json").write_text(json.dumps(gold), encoding="utf-8")
     capsys.readouterr()
-    assert _report(benchmark_fixture, files, out) == 1
-    assert "1 cases of the case input have no record" in capsys.readouterr().err
+    assert _report(benchmark_fixture, files, out) == 3
+    assert "gold key refused, gold_key_stale: gold_key.json" in capsys.readouterr().err
     assert not (out / "agreement_report.r1.json").exists()
 
 
@@ -258,3 +259,24 @@ def test_a_folder_at_an_output_name_is_refused_before_anything_is_printed(benchm
     assert _report(benchmark_fixture, files, out, "--overwrite") == 2
     printed = capsys.readouterr()
     assert printed.out == "" and f"{name} already exists" in printed.err and (out / name).is_dir()
+
+
+def test_a_gold_key_edited_together_with_its_report_is_refused(benchmark_fixture: BenchmarkFixture, tmp_path: Path,  # noqa: F811
+                                                                monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]) -> None:
+    """Not a rebuild: the gold key changes and only the build report's generated hash is rewritten to match. The
+    commitment record still holds the committed hash, so the gold key is refused and never read."""
+    files, out = locked_round(benchmark_fixture, tmp_path, NOW)
+    gold = json.loads((out / "gold_key.json").read_text(encoding="utf-8"))
+    gold["cases"][0]["rationale"] = "changed after the commitment"
+    (out / "gold_key.json").write_text(json.dumps(gold), encoding="utf-8")
+    report = json.loads((out / "build_report.json").read_text(encoding="utf-8"))
+    report["generated_gold_key_sha256"] = sha256_file(out / "gold_key.json")
+    (out / "build_report.json").write_text(json.dumps(report), encoding="utf-8")
+
+    def forbidden(*_: object) -> None:
+        raise AssertionError("the gold key was read")
+    monkeypatch.setattr(check_agreement, "read_gold_key", forbidden)
+    capsys.readouterr()
+    assert _report(benchmark_fixture, files, out) == 3
+    printed = capsys.readouterr()
+    assert printed.out == "" and "gold key refused, gold_key_stale: gold_key.json" in printed.err

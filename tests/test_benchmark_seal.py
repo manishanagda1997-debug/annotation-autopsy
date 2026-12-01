@@ -15,8 +15,8 @@ from annotation_autopsy.benchmark.review.seal import DEV_COUNTS, HEADER, parse_r
 from annotation_autopsy.benchmark.tools.canonical import sha256_file
 from annotation_autopsy.benchmark.tools.cli import run
 from annotation_autopsy.benchmark.tools.outputfolder import OutputFolder
-from annotation_autopsy.benchmark.vocab import Outcome
-from tests.support.benchmark_build import gold_answers, locked_round, ready_round, sealable_round
+from annotation_autopsy.benchmark.vocab import Outcome, Split
+from tests.support.benchmark_build import builder_argv, gold_answers, locked_round, ready_round, sealable_round
 from tests.support.benchmark_fixture import GOLD_MARKER, BenchmarkFixture, benchmark_fixture  # noqa: F401
 
 NOW = datetime(2026, 12, 4, 8, 0, tzinfo=timezone.utc)
@@ -34,7 +34,8 @@ def sealable(sealable_base: Path, tmp_path: Path) -> tuple[dict[str, Path], Path
     for name in ("private", "work", "out"):
         shutil.copytree(sealable_base / name, tmp_path / name)
     files = {"family": tmp_path / "work" / "families_dev.json", "candidates": tmp_path / "work" / "candidates.json",
-             "selection": tmp_path / "private" / "selection.json", "authoring": tmp_path / "private" / "authoring.json"}
+             "selection": tmp_path / "private" / "selection.json", "authoring": tmp_path / "private" / "authoring.json",
+             "used": tmp_path / "private" / "used.txt"}
     bench = tmp_path / "benchmark"
     bench.mkdir()
     return files, tmp_path / "out", bench
@@ -43,7 +44,7 @@ def sealable(sealable_base: Path, tmp_path: Path) -> tuple[dict[str, Path], Path
 def _seal(f: BenchmarkFixture, files: dict[str, Path], out: Path, bench: Path, split: str = "dev") -> int:
     argv = ["--split", split, "--round", "1", "--work-folder", str(out), "--family-file", str(files["family"]), "--candidates-file",
             str(files["candidates"]), "--authoring-file", str(files["authoring"]), "--selection-file", str(files["selection"]),
-            "--output-folder", str(bench)]
+            "--used-ids-file", str(files["used"]), "--seed", "9", "--output-folder", str(bench)]
     return run(lambda a: seal_split.main(a, root=f.root, pins=f.pins, expected=f.expected, now=lambda: NOW), argv)
 
 
@@ -100,6 +101,13 @@ def _edit_json(path: Path, change) -> None:  # noqa: ANN001
     path.write_text(json.dumps(value), encoding="utf-8")
 
 
+def _paired_edit(out: Path, change) -> None:  # noqa: ANN001
+    """Not a rebuild: the gold key is edited and the build report's generated hash is rewritten to match it. The
+    commitment record still holds the committed hash, so every check must refuse this gold key."""
+    _edit_json(out / "gold_key.json", change)
+    _edit_json(out / "build_report.json", lambda v: v.update(generated_gold_key_sha256=sha256_file(out / "gold_key.json")))
+
+
 def _flagged(f: BenchmarkFixture) -> str:
     return str(json.loads(f.paths.cohort_file.read_text(encoding="utf-8"))["cohorts"]["removed_19"][0])
 
@@ -108,9 +116,10 @@ def _flagged(f: BenchmarkFixture) -> str:
     ("unresolved", "disagreement_unresolved"), ("rewritten", "new_round_needed"), ("pool_missing", "pool_report_missing"),
     ("pool_failed", "pool_report_failed"), ("pool_stale", "pool_report_stale"), ("leak_failed", "leak_report_failed_or_stale"),
     ("lock_missing", "lock_missing"), ("answers", "answers_differ"), ("agreement_stale", "agreement_report_stale"),
-    ("agreement_missing", "agreement_report_missing"), ("flagged", "flagged_rater_in_gold"), ("reused", "conversation_reused"),
-    ("counts", "dev_counts_differ"), ("later_round", "later_round_exists"), ("invalidated", "round_invalidated"),
-    ("split", "family_file_split_differs"), ("disagreements_missing", "disagreements_missing"),
+    ("agreement_missing", "agreement_report_missing"), ("flagged", "gold_key_stale"), ("reused", "gold_key_stale"),
+    ("counts", "gold_key_stale"), ("later_round", "later_round_exists"), ("invalidated", "round_invalidated"),
+    ("split", "family_file_split_differs"), ("gold_stale", "gold_key_stale"), ("gold_paired_edit", "gold_key_stale"),
+    ("disagreements_missing", "disagreements_missing"),
     ("round_three_only", "later_round_exists"), ("pool_duplicate_row", "pool_report_incomplete"),
     ("pool_malformed_row", "pool_report_incomplete"), ("pool_missing_family", "pool_report_incomplete"),
     ("pool_unhashable_value", "pool_report_incomplete"), ("pool_wrong_count", "pool_report_incomplete"),
@@ -143,11 +152,11 @@ def test_every_single_failed_condition_is_listed_and_nothing_is_written(benchmar
     elif change == "agreement_missing":
         (out / "agreement_report.r1.json").unlink()
     elif change == "flagged":
-        _edit_json(out / "gold_key.json", lambda v: v["cases"][0].update(rater_id=_flagged(benchmark_fixture)))
+        _paired_edit(out, lambda v: v["cases"][0].update(rater_id=_flagged(benchmark_fixture)))
     elif change == "reused":
-        _edit_json(out / "gold_key.json", lambda v: v["cases"][1].update(conversation_id=v["cases"][0]["conversation_id"]))
+        _paired_edit(out, lambda v: v["cases"][1].update(conversation_id=v["cases"][0]["conversation_id"]))
     elif change == "counts":
-        _edit_json(out / "gold_key.json", lambda v: v["cases"][0].update(
+        _paired_edit(out, lambda v: v["cases"][0].update(
             expected_outcome="supported" if v["cases"][0]["expected_outcome"] != "supported" else "contradicted"))
     elif change == "later_round":
         (out / "answer_sheet.r2.csv").write_text("case_id,outcome,rules\n", encoding="utf-8")
@@ -155,6 +164,10 @@ def test_every_single_failed_condition_is_listed_and_nothing_is_written(benchmar
         log.write_bytes(log.read_bytes() + b'{"entered_on": "2026-12-03", "kind": "round_invalidated", "reason": "edited"}\n')
     elif change == "split":
         split = "heldout"
+    elif change == "gold_stale":
+        _edit_json(out / "gold_key.json", lambda v: v["cases"][0].update(rationale="changed"))
+    elif change == "gold_paired_edit":
+        _paired_edit(out, lambda v: v["cases"][0].update(rationale="changed"))
     elif change == "round_three_only":
         (out / "commitment_record.r3.json").write_text("{}", encoding="utf-8")
     elif change == "pool_duplicate_row":
@@ -191,6 +204,40 @@ def test_only_later_rounds_count_as_later(tmp_path: Path) -> None:
 
     assert [round_of(n) for n in ("answer_sheet.r3.csv", "lock_record.r12.json", "case_input.json", "notes.r2.txt", "answer_sheet.r2.json")] \
         == [3, 12, None, None, None]
+
+
+def _gold_rows(n: int = 20) -> list:  # noqa: ANN202
+    from annotation_autopsy.benchmark.gold.schema import GoldKey
+    outcomes = [o for o in Outcome for _ in range(5)]
+    return [GoldKey(case_id="".join(chr(97 + (i // 26 ** k) % 26) for k in range(12)), split="dev", conversation_id=str(100 + i),
+                    rater_id=str(500 + i), qc_direction="missed_issue", scenario_family="f", reasoning_pattern="P1", topic_class="t",
+                    reason_template="r", expected_outcome=outcomes[i], expected_rules=(), acceptable_rules=(), rationale="x")
+            for i in range(n)]
+
+
+@pytest.mark.parametrize(("change", "check"), [("flagged", "flagged_rater_in_gold"), ("reused", "conversation_reused"),
+                                               ("counts", "dev_counts_differ"), ("split", "gold_split_differs"), ("ids", "key_cases_differ")])
+def test_the_gold_checks_name_each_problem(change: str, check: str) -> None:
+    """The gold checks themselves, on gold keys built directly: a genuine build cannot produce these keys, and an
+    edited gold key never reaches these checks after a lock (the commitment hash refuses it first)."""
+    from annotation_autopsy.benchmark.review.seal import gold_failures
+    from tests.support.benchmark_families import dev_file
+
+    rows = _gold_rows()
+    ids = [g.case_id for g in rows]
+    assert gold_failures(rows, ids, dev_file(), Split.DEV, frozenset()) == []
+    flagged: frozenset[str] = frozenset()
+    if change == "flagged":
+        flagged = frozenset({rows[3].rater_id})
+    elif change == "reused":
+        rows[1] = rows[1].model_copy(update={"conversation_id": rows[0].conversation_id})
+    elif change == "counts":
+        rows[0] = rows[0].model_copy(update={"expected_outcome": Outcome.CONTRADICTED})
+    elif change == "split":
+        rows[0] = rows[0].model_copy(update={"split": Split.HELDOUT})
+    else:
+        ids = ids[1:]
+    assert check in gold_failures(rows, ids, dev_file(), Split.DEV, flagged)
 
 
 def test_a_frozen_input_change_stops_the_sealer_first(benchmark_fixture: BenchmarkFixture, sealable, tmp_path: Path,  # noqa: ANN001, F811
@@ -255,8 +302,9 @@ def test_property_38_agreement_sealer_and_permit_refuse_each_change(benchmark_fi
     _no_gold_reads(monkeypatch)
     authored = ["--authoring-file", str(files["authoring"]), "--selection-file", str(files["selection"])]
     capsys.readouterr()
-    assert run(lambda a: check_agreement.main(a, root=benchmark_fixture.root, now=lambda: NOW),
-               ["report", "--round", "1", *authored, "--output-folder", str(out)]) == 3
+    assert run(lambda a: check_agreement.main(a, root=benchmark_fixture.root, now=lambda: NOW, pins=benchmark_fixture.pins,
+                                              expected=benchmark_fixture.expected),
+               ["report", "--round", "1", *authored, *builder_argv(files), "--output-folder", str(out)]) == 3
     assert f"lock refused, {reason}:" in capsys.readouterr().err
     bench = tmp_path / "bench"
     bench.mkdir()
