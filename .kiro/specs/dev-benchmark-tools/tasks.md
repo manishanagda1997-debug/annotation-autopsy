@@ -95,7 +95,7 @@ Rules for every task:
     - File `tests/test_protected_scan.py`.
     - **Validates: Requirements 4.5**
 
-- [ ] 7. Checkpoint - Ensure all tests pass
+- [x] 7. Checkpoint - Ensure all tests pass
   - Run the full suite. Ask the user if questions arise.
 
 - [x] 8. Fixture, field names, config files and input integrity
@@ -156,7 +156,7 @@ Rules for every task:
     - File `tests/test_benchmark_leak_check.py`, including a conversation id appearing as a number in free text.
     - **Validates: Requirements 16.2, 16.3, 16.4, 16.5, 16.7, 16.9**
 
-- [ ] 10. Checkpoint - Ensure all tests pass
+- [x] 10. Checkpoint - Ensure all tests pass
   - Run the full suite. Ask the user if questions arise.
 
 - [x] 11. Family file and validator
@@ -204,7 +204,7 @@ Rules for every task:
     - Covers the show-command part of **Property 33: No gold or demographic content in output**.
     - **Validates: Requirements 18.1, 18.2, 18.3, 18.4, 18.6**
 
-- [ ] 14. Checkpoint - Ensure all tests pass
+- [x] 14. Checkpoint - Ensure all tests pass
   - Run the full suite. Ask the user if questions arise.
 
 - [x] 15. Selection file, used IDs and authoring checks
@@ -268,7 +268,7 @@ Rules for every task:
     - File `tests/test_benchmark_build.py`. Add an example test that a build into a folder outside the fixture repository writes the gold key and one inside withholds it, and that the case input bytes are equal.
     - **Validates: Requirements 11.1, 11.3, 11.4, 11.8, 13.8, 14.8, 15.2, 15.3, 15.15, 15.16, 19.9**
 
-- [ ] 19. Checkpoint - Ensure all tests pass
+- [x] 19. Checkpoint - Ensure all tests pass
   - Run the full suite. Ask the user if questions arise.
 
 - [x] 20. Answer sheet and commitment scripts
@@ -341,7 +341,7 @@ Rules for every task:
     - Uses only synthetic fixture content. It does not create the real dev cases.
     - _Requirements: 16.8, 19.6, 19.7, 19.9, 20.6, 23.1, 24.7, 25.12, 28.8, 28.9_
 
-- [ ] 28. Final checkpoint - Ensure all tests pass
+- [x] 28. Final checkpoint - Ensure all tests pass
   - Run the full suite (`python -m pytest`). Ask the user if questions arise.
 
 ## Notes

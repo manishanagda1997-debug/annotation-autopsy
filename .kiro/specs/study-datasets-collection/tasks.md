@@ -1619,7 +1619,7 @@ Tasks in one wave are independent. The same lists are in the Task Dependency Gra
   - Approval: none
   - Run `python -m pytest`. Ensure all tests pass, ask the user if questions arise.
 
-- [ ] 24. Simulator core
+- [x] 24. Simulator core
   - Depends on: 23
   - Gates: G13-like plan approval (24.1 only)
   - Approval: APPROVAL REQUIRED: simulation plan parameters and seeds (where: 24.1) and the NOTICE credit for the research methods (where: 24.11)
@@ -1685,13 +1685,13 @@ Tasks in one wave are independent. The same lists are in the Task Dependency Gra
     - Approval: none
     - Create `tests/study/test_sim_isolation.py`: no simulator module imports a real loader or reads a path under `data/raw/` or a study processed folder; no output calls a real worker, including the 19 flagged DICES raters, a bot or an AI user.
     - _Requirements: 13.10, 13.11, 13.14_
-  - [ ] 24.10 Research methods text
+  - [x] 24.10 Research methods text
     - Depends on: 24.5
     - Gates: none
     - Approval: none (the NOTICE credit is the approval step 24.11)
     - Create `docs/study_methods.md` and `tests/study/test_methods_doc.py` (R17.6). The text describes: sampling by SHA-256 ordering, volume groups, split balancing, the timing registry, missing-code handling and the simulator patterns. It is written from the published papers and dataset cards, with a citation to the Author_Source for each method that comes from one. A method that is the project's own design (for example SHA-256 ordering) is labelled as such and is given no invented citation. The location `docs/study_methods.md` is a plan decision, not stated in the design (the `docs/` folder exists in `structure.md`); the owner can redirect it at 24.11. The test checks that the file exists, has one section per method above, and that each section has a `Source:` line or the label `project design`. It cannot judge whether a citation is correct.
     - _Requirements: 17.6_
-  - [ ] 24.11 Approval: NOTICE credit for the research methods
+  - [x] 24.11 Approval: NOTICE credit for the research methods
     - Depends on: 24.10
     - Gates: none
     - Approval: APPROVAL REQUIRED: the exact NOTICE credit text for the papers and dataset cards behind `docs/study_methods.md`, and its location; where: show the draft in chat, stop, edit `NOTICE` only after an explicit yes (like the dataset drafts, R18.2, R18.3, `tech.md`); a requested change means a REVISED draft is shown and any earlier approval is void (R18.6); the original NOTICE bytes stay unchanged and the new credit is only appended after them
@@ -1699,7 +1699,7 @@ Tasks in one wave are independent. The same lists are in the Task Dependency Gra
     - No NOTICE text is drafted until every R-marked source has been read in full and its status changed to C with the passage noted.
     - _Requirements: 17.6, 18.2, 18.3, 18.6, 18.8_
 
-- [ ] 25. Checkpoint - Simulator
+- [x] 25. Checkpoint - Simulator
   - Depends on: 24.1 to 24.11
   - Gates: none
   - Approval: none

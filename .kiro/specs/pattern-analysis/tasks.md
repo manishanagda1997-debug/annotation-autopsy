@@ -84,7 +84,7 @@ Stage 5. Tasks run in order. No task commits; the owner commits after each appro
   - Approval: APPROVAL REQUIRED: the owner runs the step once, after the test checkpoint on the repository.
   - _Requirements: 5.4, 7.3_
 
-- [ ] 5.16 Checkpoint and commit
+- [x] 5.16 Checkpoint and commit
   - Full suite passes. The three development-time tests of `test_evaluate.py` and `test_real_data.py` copy `data/pattern_analysis` without `freeze_record.json`, `evaluation_record.jsonl` and `predictions_evaluation.csv`, so they start from the state before the freeze. The owner commits the approved list of files.
 
 ## Not in Stage 5
