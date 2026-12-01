@@ -172,9 +172,31 @@ def _fake_loader(root: Path, seen: list[str]):  # noqa: ANN202
     return load
 
 
+def _after_join(root: Path) -> None:
+    assert _run(root, "predict") == 0
+    assert _run(root, "join") == 0
+
+
+@pytest.mark.parametrize("done", [[], ["predict"]])
+def test_real_is_refused_before_the_join_and_runs_after_it(root: Path, monkeypatch: pytest.MonkeyPatch,
+                                                           capsys: pytest.CaptureFixture[str], done: list[str]) -> None:
+    monkeypatch.setitem(script.LOADERS, "goemotions", _fake_loader(root, []))
+    for step in done:
+        assert _run(root, step) == 0
+    assert _run(root, "real", "goemotions") == 3
+    assert "run 'join' first" in capsys.readouterr().err
+    assert not (root / "results/pattern_analysis/real_goemotions_evaluation.json").exists()
+    assert [line["step"] for line in _lines(root)] == done
+    if done:
+        assert _run(root, "join") == 0
+        assert _run(root, "real", "goemotions") == 0
+        assert [line["step"] for line in _lines(root)] == ["predict", "join", "real_goemotions"]
+
+
 def test_real_evaluates_the_evaluation_group_once(root: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     seen: list[str] = []
     monkeypatch.setitem(script.LOADERS, "goemotions", _fake_loader(root, seen))
+    _after_join(root)
     freeze_before = (root / FREEZE_RECORD).read_bytes()
     assert _run(root, "real", "goemotions") == 0
     assert seen == ["evaluation"]
@@ -189,6 +211,7 @@ def test_real_evaluates_the_evaluation_group_once(root: Path, monkeypatch: pytes
 
 def test_real_does_not_touch_the_frozen_development_file(root: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setitem(script.LOADERS, "goemotions", _fake_loader(root, []))
+    _after_join(root)
     before = (root / "results/pattern_analysis/real_goemotions.json").read_bytes()
     assert _run(root, "real", "goemotions") == 0
     assert (root / "results/pattern_analysis/real_goemotions.json").read_bytes() == before

@@ -16,7 +16,8 @@ line exists. No step changes the Freeze_Record.
 ``join``             refused until the ``predict`` line exists. Reads the predictions file as written (its SHA-256
                      is checked first), then the ground truth, and writes the block report to
                      ``results/pattern_analysis/simulated_evaluation.json``.
-``real DATASET``     the applicable Detectors on the Evaluation_Group of one real dataset, with the frozen T3
+``real DATASET``     refused until the ``join`` line exists. The applicable Detectors on the Evaluation_Group of one
+                     real dataset, with the frozen T3
                      references. Writes ``results/pattern_analysis/real_<dataset>_evaluation.json`` (decision P11).
                      PrivacyAlign has no worker-level analysis (R6.2), so it is not a choice.
 
@@ -144,7 +145,7 @@ def join(root: Path) -> Path:
 
 def real(root: Path, dataset: str) -> Path:
     step = f"real_{dataset}"
-    _start(root, step)
+    _start(root, step, needs=JOIN_STEP)
     plan, _ = read_plan(root / PLAN_PATH)
     definitions = as_definitions(read_rules(root / RULES_PATH))
     data = LOADERS[dataset](root, group="evaluation")
