@@ -14,6 +14,10 @@ from annotation_autopsy.patterns import real_data as rd
 from annotation_autopsy.simulation.patterns import ACTIVITY_IDS, DEFINITION_IDS
 from tests.support.study_sim import ROOT
 
+# The committed freeze and evaluation files of the project. These development-time tests start from the state
+# before the freeze, so the copied folder leaves them out.
+FROZEN_STATE = ("freeze_record.json", "evaluation_record.jsonl", "predictions_evaluation.csv")
+
 SHARED = ["dataset_id", "worker_id", "task_id", "label_value", "timing_value", "timing_unit", "human_response", "original_record_id", "original_field_names"]
 
 
@@ -187,7 +191,7 @@ def test_the_applicability_record() -> None:
 
 def test_the_script_writes_counts_without_worker_ids(root: Path) -> None:
     shutil.copytree(ROOT / "data/simulated/plans", root / "data/simulated/plans")
-    shutil.copytree(ROOT / "data/pattern_analysis", root / "data/pattern_analysis", ignore=shutil.ignore_patterns("t3_reference_*"))
+    shutil.copytree(ROOT / "data/pattern_analysis", root / "data/pattern_analysis", ignore=shutil.ignore_patterns("t3_reference_*", *FROZEN_STATE))
     _crowdspeech(root, duplicate=False, repeated_pair=True)
     for dataset in ("dices350", "judgmentbench", "goemotions", "measuring_hate_speech", "crowdspeech", "privacyalign"):
         assert detect_patterns.main(["--real", dataset, "--root", str(root)]) == 0
@@ -204,7 +208,7 @@ def test_the_script_writes_counts_without_worker_ids(root: Path) -> None:
 
 def test_the_script_stops_with_exit_2_naming_the_file(root: Path, capsys: pytest.CaptureFixture[str]) -> None:
     shutil.copytree(ROOT / "data/simulated/plans", root / "data/simulated/plans")
-    shutil.copytree(ROOT / "data/pattern_analysis", root / "data/pattern_analysis", ignore=shutil.ignore_patterns("t3_reference_*"))
+    shutil.copytree(ROOT / "data/pattern_analysis", root / "data/pattern_analysis", ignore=shutil.ignore_patterns("t3_reference_*", *FROZEN_STATE))
     _crowdspeech(root, duplicate=True)
     assert detect_patterns.main(["--real", "crowdspeech", "--root", str(root)]) == 2
     err = capsys.readouterr().err

@@ -72,15 +72,20 @@ Stage 5. Tasks run in order. No task commits; the owner commits after each appro
   - The owner runs the DICES and Measuring Hate Speech split verification reruns, then `scripts/fairness_check.py`. Tests (written in 5.10): the script refuses on a changed frozen item or Evaluation_Record line, and appends exactly one line holding both output paths and hashes.
   - _Requirements: 8.2 to 8.12_
 
-- [ ] 5.14 Methods text and NOTICE (study tasks 24.10 and 24.11)
+- [x] 5.14 Methods text and NOTICE (study tasks 24.10 and 24.11)
   - Approval: APPROVAL REQUIRED: the NOTICE credit text, shown in chat first; every R-marked source read in full first.
 
 - [x] 5.15 Stage 5 report
   - Shown in chat, approved, then written to `results/pattern_analysis/report.md`, with a wording test for R1 and the statements of R10.2.
   - _Requirements: 10.1, 10.2_
 
+- [x] 5.17 Reason similarity (simulation plan, section 8)
+  - `src/annotation_autopsy/report/reason_similarity.py`, `scripts/reason_similarity.py`, design section 5, step 6. Tests (`tests/patterns/test_reason_similarity.py`): hand-computed identical, disjoint and partly overlapping word sets; words and punctuation; worker and pattern means with each worker counted once; reasons with no word and workers with fewer than two reasons counted apart; refused before `join`, a second time, with a result file but no line, with a changed generated Evaluation_Group, and when the stored code is not the running code; a later edit to the recorded code breaks the chain check; no frozen code imports the measure.
+  - Approval: APPROVAL REQUIRED: the owner runs the step once, after the test checkpoint on the repository.
+  - _Requirements: 5.4, 7.3_
+
 - [ ] 5.16 Checkpoint and commit
-  - Full suite passes. The owner commits the approved list of files.
+  - Full suite passes. The three development-time tests of `test_evaluate.py` and `test_real_data.py` copy `data/pattern_analysis` without `freeze_record.json`, `evaluation_record.jsonl` and `predictions_evaluation.csv`, so they start from the state before the freeze. The owner commits the approved list of files.
 
 ## Not in Stage 5
 

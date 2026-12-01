@@ -9,6 +9,10 @@ from annotation_autopsy.patterns.detectors import DOES_NOT_FIRE, FIRES, INSUFFIC
 from annotation_autopsy.patterns.evaluate import block_report, count, read_blocks, real_counts, wilson
 from tests.support.study_sim import plan
 
+# The committed freeze and evaluation files of the project. These development-time tests start from the state
+# before the freeze, so the copied folder leaves them out.
+FROZEN_STATE = ("freeze_record.json", "evaluation_record.jsonl", "predictions_evaluation.csv")
+
 
 @pytest.mark.parametrize(("hits", "total", "expected"), [(0, 52, (0.0, 0.0688)), (6, 6, (0.6097, 1.0)), (5, 10, (0.2366, 0.7634)), (2, 9, (0.0632, 0.5474))])
 def test_wilson_interval(hits: int, total: int, expected: tuple[float, float]) -> None:
@@ -61,7 +65,7 @@ def test_the_simulated_development_report_from_the_script(tmp_path: Path) -> Non
     from tests.support.study_sim import ROOT
 
     shutil.copytree(ROOT / "data/simulated/plans", tmp_path / "data/simulated/plans")
-    shutil.copytree(ROOT / "data/pattern_analysis", tmp_path / "data/pattern_analysis", ignore=shutil.ignore_patterns("t3_reference_*"))
+    shutil.copytree(ROOT / "data/pattern_analysis", tmp_path / "data/pattern_analysis", ignore=shutil.ignore_patterns("t3_reference_*", *FROZEN_STATE))
     write_group(plan(), generate_group(plan(), "development", per_block=1), tmp_path)
     assert detect_patterns.main(["--simulated", "development", "--root", str(tmp_path)]) == 0
     report = json.loads((tmp_path / "results/pattern_analysis/simulated_development.json").read_text(encoding="utf-8"))
