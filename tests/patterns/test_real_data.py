@@ -195,10 +195,10 @@ def test_the_script_writes_counts_without_worker_ids(root: Path) -> None:
     text += "".join(p.read_text(encoding="utf-8") for p in (root / "data/pattern_analysis").glob("t3_reference_*.json"))
     for worker in ("r1", "r2", "x9", "a1", "a2", "w0", "w1"):
         assert f'"{worker}"' not in text
-    dices = json.loads((root / "results/pattern_analysis/development_real_dices350.json").read_text(encoding="utf-8"))
-    assert set(dices["counts"]) == {"retained_104", "removed_19"} and "share of eligible real workers" in dices["note"]
-    crowd = json.loads((root / "results/pattern_analysis/development_real_crowdspeech.json").read_text(encoding="utf-8"))
-    w1 = crowd["counts"]["all"]["W1"]
+    dices = json.loads((root / "results/pattern_analysis/real_dices350.json").read_text(encoding="utf-8"))
+    assert set(dices["development"]["counts"]) == {"retained_104", "removed_19"} and "share of eligible real workers" in dices["note"]
+    crowd = json.loads((root / "results/pattern_analysis/real_crowdspeech.json").read_text(encoding="utf-8"))
+    w1 = crowd["development"]["counts"]["all"]["W1"]
     assert w1["eligible_workers"] == 2 and w1["firing_rate"]["of"] == 2 and w1["firing_rate"]["wilson95"] is not None
 
 

@@ -10,6 +10,7 @@ from annotation_autopsy.simulation.context import WorkerContext
 from annotation_autopsy.simulation.generate import _build, generate_group, public_ids, task_list, write_group
 from annotation_autopsy.simulation.patterns import met_definitions
 from annotation_autopsy.simulation.plan import SimulationPlan
+from tests.support.study_freeze import frozen_root
 from tests.support.study_sim import full_group, plan
 
 WORDS = re.compile(r"\b(alpha|bravo|charlie|delta)\b")
@@ -33,9 +34,7 @@ def test_one_percent_rule_holds_no_plain_control_needed_a_retry(group: str) -> N
 def test_same_seed_gives_byte_identical_output_in_separate_roots(tmp_path: Path) -> None:
     outputs = []
     for name in ("first", "second"):
-        (tmp_path / name / "data" / "pattern_analysis").mkdir(parents=True)
-        (tmp_path / name / "data" / "pattern_analysis" / "freeze_record.json").write_text("{}", encoding="utf-8")
-        folder = write_group(plan(), generate_group(plan(), "evaluation", per_block=2), tmp_path / name)
+        folder = write_group(plan(), generate_group(plan(), "evaluation", per_block=2), frozen_root(tmp_path / name))
         outputs.append({p.name: p.read_bytes() for p in sorted(folder.iterdir())})
     assert outputs[0] == outputs[1]
 

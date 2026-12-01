@@ -64,7 +64,7 @@ def test_the_simulated_development_report_from_the_script(tmp_path: Path) -> Non
     shutil.copytree(ROOT / "data/pattern_analysis", tmp_path / "data/pattern_analysis", ignore=shutil.ignore_patterns("t3_reference_*"))
     write_group(plan(), generate_group(plan(), "development", per_block=1), tmp_path)
     assert detect_patterns.main(["--simulated", "development", "--root", str(tmp_path)]) == 0
-    report = json.loads((tmp_path / "results/pattern_analysis/development_simulated.json").read_text(encoding="utf-8"))
+    report = json.loads((tmp_path / "results/pattern_analysis/simulated_development.json").read_text(encoding="utf-8"))
     assert "not real-world detection rates" in report["note"]
     assert report["detectors"]["T3"]["own_pattern"]["T3"]["count"] == 1 and report["detectors"]["T3"]["hard_cases"]["H1"]["count"] == 1
     assert all(v["count"] == 0 for d in report["detectors"].values() for v in d["controls"].values())

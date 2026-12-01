@@ -10,11 +10,13 @@ from __future__ import annotations
 
 import csv
 import json
+import tempfile
 from collections.abc import Sequence
 from dataclasses import dataclass
 from pathlib import Path
 
 from annotation_autopsy.activity.events import ActivityEvent, CaptureStatus, write_capture_status, write_events
+from annotation_autopsy.patterns.freeze import FreezeError, check_evaluation_step
 from annotation_autopsy.simulation.activity import capture_status, task_events
 from annotation_autopsy.simulation.context import DIMENSIONS, GenerationError, WorkerContext
 from annotation_autopsy.simulation.labels import generate_labels
@@ -34,7 +36,6 @@ from annotation_autopsy.simulation.writing import generate_reasons
 GENERATED_ROOT = Path("data") / "simulated" / "generated"
 # Pattern-analysis decisions P4 and P10: no evaluation record is written before the Stage 5 freeze. Until
 # task 5.11 builds the Freeze_Record checks, the gate is the record's presence; 5.11 replaces it with them.
-FREEZE_RECORD = Path("data") / "pattern_analysis" / "freeze_record.json"
 RECORD_FIELDS: tuple[str, ...] = ("dataset_id", "worker_id", "is_simulated", "task_id", "difficulty", "label", "reason", *TIMING_COLUMNS)
 VALUE_FIELD, UNIT_FIELD, MEANING_FIELD = TIMING_COLUMNS
 GROUND_TRUTH_FIELDS: tuple[str, ...] = ("worker_id", "group", "signals", "pattern_id", "params_json")
@@ -217,26 +218,49 @@ class BeforeFreezeError(GenerationError):
 
 
 def check_evaluation_allowed(root: Path, group: str) -> None:
-    """Refuse the evaluation group below ``root`` until the Freeze_Record exists (decisions P4 and P10)."""
-    if group == "evaluation" and not (root / FREEZE_RECORD).is_file():
-        raise BeforeFreezeError("the evaluation group is generated only after the Stage 5 freeze (no freeze record)")
+    """Refuse the evaluation group below ``root`` unless the Freeze_Record checks pass (decisions P4 and P10).
+
+    The checks are those every evaluation step runs (``patterns.freeze.check_evaluation_step``): the record
+    exists, no frozen item changed, went missing or was added, and every earlier Evaluation_Record line holds.
+    """
+    if group != "evaluation":
+        return
+    try:
+        check_evaluation_step(root)
+    except FreezeError as error:
+        raise BeforeFreezeError(f"the evaluation group is generated only after the Stage 5 freeze: {error}") from error
 
 
 def write_group(plan: SimulationPlan, group: SimulatedGroup, root: Path) -> Path:
     """Write the four files under ``<root>/data/simulated/generated/<group>/`` and nowhere else.
 
-    The evaluation group is refused before anything is written until the Freeze_Record exists.
+    The evaluation group is refused before anything is written unless the Freeze_Record checks pass.
     """
     check_evaluation_allowed(root, group.group)
     folder = root / GENERATED_ROOT / group.group
     folder.mkdir(parents=True, exist_ok=True)
+    _write_files(plan, group, folder)
+    return folder
+
+
+def group_bytes(plan: SimulationPlan, group: SimulatedGroup) -> dict[str, bytes]:
+    """The exact bytes ``write_group`` writes for ``group``, made in an OS temporary folder outside the repository.
+
+    The evaluation step compares them with the files on disk before it predicts (design section 5).
+    """
+    with tempfile.TemporaryDirectory(prefix="simulated_group_") as temporary:
+        folder = Path(temporary)
+        _write_files(plan, group, folder)
+        return {path.name: path.read_bytes() for path in sorted(folder.iterdir())}
+
+
+def _write_files(plan: SimulationPlan, group: SimulatedGroup, folder: Path) -> None:
     _write_csv(folder / "records.csv", RECORD_FIELDS, [r for w in group.workers for r in _record_rows(plan, w)])
     _write_csv(folder / "ground_truth.csv", GROUND_TRUTH_FIELDS, ground_truth_rows(group, plan))
     events: list[ActivityEvent] = [e for w in group.workers for t in w.data.tasks for e in w.data.events[t.task_id]]
     statuses: list[CaptureStatus] = [s for w in group.workers for t in w.data.tasks for s in w.data.statuses[t.task_id].values()]
     write_events(folder / "activity_events.csv", events)
     write_capture_status(folder / "activity_capture_status.csv", statuses)
-    return folder
 
 
 def _write_csv(path: Path, header: Sequence[str], rows: Sequence[Sequence[str]]) -> None:

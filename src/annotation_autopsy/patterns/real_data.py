@@ -114,14 +114,26 @@ def unique_key(rows: Iterable[Sequence[str]], path: Path, key: str) -> None:
         seen.add(tuple(values))
 
 
-def development_workers(path: Path) -> set[str]:
-    """Development_Group worker IDs of a committed worker split (all volume groups or cohorts)."""
+SPLIT_GROUPS: dict[str, tuple[str, ...]] = {"development": ("development",), "evaluation": ("evaluation",), "all": ("development", "evaluation")}
+
+
+def split_workers(path: Path, group: str = "development") -> set[str]:
+    """Worker IDs of one group of a committed worker split (all volume groups or cohorts).
+
+    ``development`` is read before the freeze; ``evaluation`` and ``all`` (for the fairness check) only after it,
+    which the evaluation and fairness scripts enforce.
+    """
     if not path.is_file():
         raise DataCheckError(f"{path.as_posix()}: the worker split is missing")
     groups = json.loads(path.read_text(encoding="utf-8"))["groups"]
+    parts = SPLIT_GROUPS[group]
     if "development" in groups:
-        return set(groups["development"])
-    return {worker for group in groups.values() for worker in group["development"]}
+        return {worker for part in parts for worker in groups[part]}
+    return {worker for g in groups.values() for part in parts for worker in g[part]}
+
+
+def development_workers(path: Path) -> set[str]:
+    return split_workers(path, "development")
 
 
 def _worker(tasks: list[SimTask]) -> WorkerData:
@@ -135,11 +147,11 @@ def _task(lt: str, duration: int | None = None, gap: int | None = None, label: s
 # ---------------------------------------------------------------- datasets
 
 
-def load_dices(root: Path) -> RealData:
+def load_dices(root: Path, group: str = "development") -> RealData:
     path = root / PROCESSED / "dices350_operational.csv"
     rows = read_rows(path, ("rater_id", "conversation_id", "answer_time_ms", "answer_timestamp", "q_overall"))
     unique_key(((r["rater_id"], r["conversation_id"]) for r in rows), path, "(rater_id, conversation_id)")
-    development = development_workers(root / "data" / "cohorts" / "dices350_worker_split.json")
+    development = split_workers(root / "data" / "cohorts" / "dices350_worker_split.json", group)
     cohorts = json.loads((root / "data" / "cohorts" / "dices350_cohorts.json").read_text(encoding="utf-8"))["cohorts"]
     cohort_of = {w: name for name in ("retained_104", "removed_19") for w in cohorts[name] if w in development}
     by_worker: dict[str, list[dict[str, str]]] = {}
@@ -190,9 +202,9 @@ def _jb_method(row: dict[str, str]) -> str:
     raise DataCheckError(f"judgmentbench shared_table.csv: original_field_names maps label_value to {target!r}")
 
 
-def load_judgmentbench(root: Path) -> RealData:
+def load_judgmentbench(root: Path, group: str = "development") -> RealData:
     shared, linked = _judgmentbench_rows(root)
-    development = development_workers(root / PROCESSED / "judgmentbench" / "split-v1" / "worker_split.json")
+    development = split_workers(root / PROCESSED / "judgmentbench" / "split-v1" / "worker_split.json", group)
     data = RealData("judgmentbench")
     timing, labels = {}, {}
     by_worker: dict[str, list[dict[str, str]]] = {}
@@ -214,14 +226,14 @@ def load_judgmentbench(root: Path) -> RealData:
     return data
 
 
-def _label_dataset(root: Path, dataset: str, linked_name: str, label_of: object) -> RealData:
+def _label_dataset(root: Path, dataset: str, linked_name: str, label_of: object, group: str = "development") -> RealData:
     folder = root / PROCESSED / dataset
     shared = read_rows(folder / "shared_table.csv", ("worker_id", "task_id", "original_record_id"))
     unique_key(((r["worker_id"], r["task_id"]) for r in shared), folder / "shared_table.csv", "(worker_id, task_id)")
     linked_rows = read_rows(folder / linked_name, ("original_record_id",))
     unique_key(((r["original_record_id"],) for r in linked_rows), folder / linked_name, "original_record_id")
     linked = {r["original_record_id"]: r for r in linked_rows}
-    development = development_workers(folder / "split-v1" / "worker_split.json")
+    development = split_workers(folder / "split-v1" / "worker_split.json", group)
     by_worker: dict[str, list[SimTask]] = {}
     for row in shared:
         if row["worker_id"] in development:
@@ -234,26 +246,26 @@ def _label_dataset(root: Path, dataset: str, linked_name: str, label_of: object)
 GOEMOTIONS_META = ("dataset_id", "original_record_id")
 
 
-def load_goemotions(root: Path) -> RealData:
+def load_goemotions(root: Path, group: str = "development") -> RealData:
     def emotions(row: dict[str, str]) -> str:
         return ";".join(sorted(k for k, v in row.items() if k not in GOEMOTIONS_META and v == "1"))
 
-    return _label_dataset(root, "goemotions", "linked_emotion_labels.csv", emotions)
+    return _label_dataset(root, "goemotions", "linked_emotion_labels.csv", emotions, group)
 
 
-def load_measuring_hate_speech(root: Path) -> RealData:
+def load_measuring_hate_speech(root: Path, group: str = "development") -> RealData:
     folder = root / PROCESSED / "measuring_hate_speech"
     read_rows(folder / "linked_ordinal_labels.csv", ("original_record_id", "hatespeech"))
-    return _label_dataset(root, "measuring_hate_speech", "linked_ordinal_labels.csv", lambda row: row["hatespeech"])
+    return _label_dataset(root, "measuring_hate_speech", "linked_ordinal_labels.csv", lambda row: row["hatespeech"], group)
 
 
-def load_crowdspeech(root: Path) -> RealData:
+def load_crowdspeech(root: Path, group: str = "development") -> RealData:
     """One transcription is one Logical_Task, keyed by ``original_record_id``: the release holds a few workers
     with two different transcriptions of the same audio, so (worker_id, task_id) is not unique (owner decision)."""
     folder = root / PROCESSED / "crowdspeech"
     shared = read_rows(folder / "shared_table.csv", ("worker_id", "task_id", "human_response", "original_record_id"))
     unique_key(((r["original_record_id"],) for r in shared), folder / "shared_table.csv", "original_record_id")
-    development = development_workers(folder / "split-v1" / "worker_split.json")
+    development = split_workers(folder / "split-v1" / "worker_split.json", group)
     by_worker: dict[str, list[SimTask]] = {}
     for row in shared:
         if row["worker_id"] in development:

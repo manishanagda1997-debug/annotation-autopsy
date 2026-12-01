@@ -2,17 +2,19 @@
 
 ``--simulated development`` reads ``data/simulated/generated/development/`` (records, activity events and
 capture status for the Detectors; the ground truth only afterwards, for the block report) and writes
-``results/pattern_analysis/development_simulated.json``.
+``results/pattern_analysis/simulated_development.json`` (design section 5).
 
 ``--real <dataset> --group development`` runs the data check and the applicable Detectors on the
-Development_Group of a real dataset and writes ``results/pattern_analysis/development_real_<dataset>.json``.
+Development_Group of a real dataset and writes the development section of
+``results/pattern_analysis/real_<dataset>.json``.
 For DICES-350 and JudgmentBench it also writes ``data/pattern_analysis/t3_reference_<dataset>.json`` (task
 keys and medians only). Every run rewrites ``results/pattern_analysis/applicability.json``.
 
-No output holds a worker ID. Before the freeze only the development group exists here.
+No output holds a worker ID. Before the freeze only the development group exists here. Once the
+Freeze_Record exists the development outputs are frozen, so the script refuses to rewrite them.
 
 Exit codes: 0 written; 2 an input or the rules are invalid, or the data check stopped (the message names
-the file and column).
+the file and column); 3 the Freeze_Record exists.
 """
 
 from __future__ import annotations
@@ -40,13 +42,14 @@ from annotation_autopsy.patterns.real_data import (  # noqa: E402
     view_for,
     with_t3_references,
 )
+from annotation_autopsy.patterns.freeze import FREEZE_RECORD  # noqa: E402
 from annotation_autopsy.patterns.rules import RULES_PATH, RulesError, as_definitions, read_rules  # noqa: E402
 from annotation_autopsy.simulation.patterns import DEFINITION_IDS  # noqa: E402
 from annotation_autopsy.simulation.plan import PLAN_PATH, PlanError, canonical_json, read_plan  # noqa: E402
 
 RESULTS = Path("results") / "pattern_analysis"
 DATA = Path("data") / "pattern_analysis"
-EXIT_OK, EXIT_FAILED = 0, 2
+EXIT_OK, EXIT_FAILED, EXIT_FROZEN = 0, 2, 3
 
 
 def _write(path: Path, value: object) -> None:
@@ -61,7 +64,7 @@ def run_simulated(root: Path) -> Path:
     results = detect_all(read_simulated_workers(folder), definitions, plan.common)
     report = {"group": "development", "rules_version": "rules-v1", "note": SIMULATED_NOTE,
               "detectors": block_report(results, read_blocks(folder), plan.common.signals)}
-    out = root / RESULTS / "development_simulated.json"
+    out = root / RESULTS / "simulated_development.json"
     _write(out, report)
     return out
 
@@ -72,8 +75,8 @@ def run_real(root: Path, dataset: str) -> list[Path]:
     written = [root / RESULTS / "applicability.json"]
     _write(written[0], applicability())
     if dataset == "privacyalign":
-        out = root / RESULTS / "development_real_privacyalign.json"
-        _write(out, {"dataset_id": dataset, "group": "development", "status": PRIVACYALIGN_REASON})
+        out = root / RESULTS / "real_privacyalign.json"
+        _write(out, {"dataset_id": dataset, "development": {"status": PRIVACYALIGN_REASON}})
         return [*written, out]
     data = LOADERS[dataset](root)
     if "timing" in data.views:
@@ -87,9 +90,9 @@ def run_real(root: Path, dataset: str) -> list[Path]:
         detect(definition, worker, data.views[view_for(definition)][worker], definitions, plan.common)
         for definition in which for worker in sorted(data.views[view_for(definition)])
     ]
-    out = root / RESULTS / f"development_real_{dataset}.json"
-    _write(out, {"dataset_id": dataset, "group": "development", "rules_version": "rules-v1", "note": REAL_NOTE,
-                 "counts": real_counts(results, data.cohort_of)})
+    out = root / RESULTS / f"real_{dataset}.json"
+    _write(out, {"dataset_id": dataset, "rules_version": "rules-v1", "note": REAL_NOTE,
+                 "development": {"counts": real_counts(results, data.cohort_of)}})
     return [*written, out]
 
 
@@ -108,6 +111,9 @@ def main(argv: Sequence[str] | None = None) -> int:
         args = _parser().parse_args(argv)
     except SystemExit as exc:
         return exc.code if isinstance(exc.code, int) else EXIT_FAILED
+    if (args.root / FREEZE_RECORD).exists():
+        print(f"ERROR {FREEZE_RECORD.as_posix()} exists: the development outputs are frozen and are not rewritten", file=sys.stderr)
+        return EXIT_FROZEN
     try:
         paths = [run_simulated(args.root)] if args.simulated else run_real(args.root, args.real)
     except (DataCheckError, RulesError, PlanError, OSError, ValueError) as error:

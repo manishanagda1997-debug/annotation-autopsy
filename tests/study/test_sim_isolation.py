@@ -12,7 +12,8 @@ from tests.support.study_sim import plan
 
 ROOT = Path(__file__).resolve().parents[2]
 SOURCES = sorted((ROOT / "src" / "annotation_autopsy" / "simulation").glob("*.py")) + [ROOT / "scripts" / "simulate_workers.py"]
-ALLOWED_IMPORTS = ("annotation_autopsy.simulation", "annotation_autopsy.activity")
+# patterns.freeze is the one exception (decision P10): the evaluation gate hashes frozen files and reads no value.
+ALLOWED_IMPORTS = ("annotation_autopsy.simulation", "annotation_autopsy.activity", "annotation_autopsy.patterns.freeze")
 FORBIDDEN_WORDS = re.compile(r"\b(bots?|cheaters?|cheating|spammers?|caught|ai users?|malicious)\b", re.IGNORECASE)
 FORBIDDEN_PATHS = ("data/raw", "data/processed", '"raw"', "'raw'", '"processed"', "'processed'")
 

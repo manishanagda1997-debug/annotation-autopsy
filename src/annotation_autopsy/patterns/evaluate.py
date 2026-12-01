@@ -4,21 +4,27 @@ Every count carries its denominator and a Wilson 95% interval. No overall accura
 and no ranking of workers is produced, and no worker ID appears in any output.
 
 The simulated report needs each worker's block, which only the ground-truth file holds. Before the freeze
-this module reads it for the Development_Group only; the Evaluation_Group join of Requirement 5.4 is
-built in task 5.12. The Detectors themselves never read it.
+this module reads it for the Development_Group only. The Evaluation_Group ground truth is read only by the
+join of Requirement 5.4 (``read_evaluation_blocks``): after the Freeze_Record checks pass and after the
+predictions are recorded in the Evaluation_Record. The Detectors themselves never read it.
 """
 
 from __future__ import annotations
 
 import csv
+import json
 import math
 from collections.abc import Iterable, Mapping, Sequence
 from pathlib import Path
 
-from annotation_autopsy.patterns.detectors import DOES_NOT_FIRE, FIRES, INSUFFICIENT, UNAVAILABLE, DetectorResult
+from annotation_autopsy.patterns.detectors import DOES_NOT_FIRE, FIRES, INSUFFICIENT, PREDICTION_FIELDS, UNAVAILABLE, DetectorResult
+from annotation_autopsy.patterns.freeze import FreezeError, check_evaluation_step, read_evaluation_record
 from annotation_autopsy.simulation.patterns import DEFINITION_IDS
 
 Z95 = 1.959963984540054
+PREDICT_STEP = "predict"
+EVALUATION_FOLDER = Path("data") / "simulated" / "generated" / "evaluation"
+PREDICTIONS = Path("data") / "pattern_analysis" / "predictions_evaluation.csv"
 SIMULATED_NOTE = (
     "Simulated results show whether the detectors find constructed patterns. They are not real-world detection "
     "rates, and simulated workers carry no demographic information."
@@ -44,12 +50,36 @@ def count(successes: int, total: int) -> dict[str, object]:
 # ---------------------------------------------------------------- simulated development
 
 
+def _blocks(path: Path) -> dict[str, str]:
+    with path.open(encoding="utf-8", newline="") as handle:
+        return {row["worker_id"]: row["pattern_id"] for row in csv.DictReader(handle)}
+
+
 def read_blocks(folder: Path) -> dict[str, str]:
     """Worker → block (``pattern_id``) from the Development_Group ground truth, for the report only."""
     if folder.name != "development":
         raise ValueError("before the freeze only the Development_Group ground truth is read")
-    with (folder / "ground_truth.csv").open(encoding="utf-8", newline="") as handle:
-        return {row["worker_id"]: row["pattern_id"] for row in csv.DictReader(handle)}
+    return _blocks(folder / "ground_truth.csv")
+
+
+def read_evaluation_blocks(root: Path) -> dict[str, str]:
+    """Worker → block from the Evaluation_Group ground truth, for the join only.
+
+    Refused unless the Freeze_Record checks pass and the predictions are already in the Evaluation_Record.
+    """
+    check_evaluation_step(root)
+    if not any(entry["step"] == PREDICT_STEP for entry in read_evaluation_record(root)):
+        raise FreezeError("the predictions are not recorded yet, so the evaluation ground truth stays unread")
+    return _blocks(root / EVALUATION_FOLDER / "ground_truth.csv")
+
+
+def read_predictions(path: Path) -> list[DetectorResult]:
+    """The rows of a predictions file, exactly as the predict step wrote them."""
+    with path.open(encoding="utf-8", newline="") as handle:
+        reader = csv.DictReader(handle)
+        if tuple(reader.fieldnames or ()) != PREDICTION_FIELDS:
+            raise ValueError(f"{path.name}: the columns are not {list(PREDICTION_FIELDS)}")
+        return [DetectorResult(r["worker_id"], r["definition"], r["status"], json.loads(r["values_json"]), r["reason"]) for r in reader]
 
 
 def block_report(results: Sequence[DetectorResult], blocks: Mapping[str, str], signals: Mapping[str, Sequence[str]]) -> dict[str, object]:

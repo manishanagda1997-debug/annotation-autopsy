@@ -135,6 +135,15 @@ def test_write_group_refuses_the_evaluation_group_before_the_freeze(tmp_path: Pa
     with pytest.raises(BeforeFreezeError, match="freeze"):
         write_group(plan(), group, tmp_path)
     assert not (tmp_path / "data").exists()
-    (tmp_path / "data" / "pattern_analysis").mkdir(parents=True)
-    (tmp_path / "data" / "pattern_analysis" / "freeze_record.json").write_text("{}", encoding="utf-8")
-    assert (write_group(plan(), group, tmp_path) / "records.csv").is_file()
+    from tests.support.study_freeze import frozen_root
+
+    assert (write_group(plan(), group, frozen_root(tmp_path)) / "records.csv").is_file()
+
+
+def test_group_bytes_equals_what_write_group_writes(tmp_path: Path) -> None:
+    from annotation_autopsy.simulation.generate import group_bytes
+
+    group = generate_group(plan(), "development", per_block=1)
+    folder = write_group(plan(), group, tmp_path)
+    assert group_bytes(plan(), group) == {p.name: p.read_bytes() for p in sorted(folder.iterdir())}
+    assert sorted(group_bytes(plan(), group)) == ["activity_capture_status.csv", "activity_events.csv", "ground_truth.csv", "records.csv"]

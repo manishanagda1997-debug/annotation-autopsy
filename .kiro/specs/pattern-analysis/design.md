@@ -84,19 +84,21 @@ Expected applicability, which only the data check can confirm or correct, and ne
 1. Development: `detect_patterns.py --simulated development` writes `results/pattern_analysis/simulated_development.json`, joined with the development ground truth, which is allowed because development results set nothing.
 2. Real development: one file per dataset (`results/pattern_analysis/real_<dataset_id>.json`, development section), the T3 reference files and the Applicability_Record.
 3. Freeze: `freeze_patterns.py` writes the Freeze_Record once. It refuses if any evaluation output or the Evaluation_Record exists, and it never overwrites an existing record.
-4. Evaluation: `simulate_workers.py --group evaluation`, then `evaluate_patterns.py predict` (records only; writes `data/pattern_analysis/predictions_evaluation.csv` and appends its SHA-256 to the Evaluation_Record), then `evaluate_patterns.py join` (reads ground truth, refuses changed predictions, appends its output hash), then the real evaluation sections (each appends its output hash).
-5. Fairness: the split verification reruns first, then `fairness_check.py`, which verifies the Freeze_Record and every Evaluation_Record line, writes `experiments/fairness_check/results/dices350.json` and `experiments/fairness_check/results/measuring_hate_speech.json`, and appends one Evaluation_Record line holding both paths and SHA-256 values.
+4. Evaluation: `simulate_workers.py --group evaluation`, then `evaluate_patterns.py predict` (records only; writes `data/pattern_analysis/predictions_evaluation.csv` and appends its SHA-256 to the Evaluation_Record), then `evaluate_patterns.py join` (reads ground truth, refuses changed predictions, appends its output hash), then the real evaluation sections, each written to its own file `results/pattern_analysis/real_<dataset_id>_evaluation.json` (each appends its output hash). The development file `real_<dataset_id>.json` is frozen and never rewritten.
+5. Fairness: `fairness_check.py verify-splits`, refused until `predict`, `join` and the five real evaluation steps are recorded, runs the split verification reruns first and records them as one Evaluation_Record line (step `split_verification`, holding the verified split files); then `fairness_check.py run`, which refuses until that line exists, verifies the Freeze_Record and every Evaluation_Record line, writes `experiments/fairness_check/results/dices350.json` and `experiments/fairness_check/results/measuring_hate_speech.json`, and appends one Evaluation_Record line holding both paths and SHA-256 values.
 
 **Freeze_Record contents.** SHA-256 of:
 
-- every `.py` file under `src/annotation_autopsy/activity/`, `src/annotation_autopsy/simulation/` and `src/annotation_autopsy/patterns/`, `src/annotation_autopsy/research/fairness_check.py`, and the scripts `simulate_workers.py`, `detect_patterns.py`, `evaluate_patterns.py`, `freeze_patterns.py` and `fairness_check.py`;
+- every `.py` file under `src/annotation_autopsy/activity/`, `src/annotation_autopsy/simulation/` and `src/annotation_autopsy/patterns/`, `src/annotation_autopsy/research/fairness_check.py`, and the scripts `simulate_workers.py`, `detect_patterns.py`, `evaluate_patterns.py`, `freeze_patterns.py` and `fairness_check.py`, together with every first-party module these files import, directly or not;
 - `requirements-lock.txt`;
 - `simulation_plan_v1_parameters.md` and `data/simulated/plans/simulation_plan_v1.json`;
 - `data/pattern_analysis/rules_v1.json`;
-- `data/cohorts/dices350_cohorts.json`, `data/cohorts/dices350_worker_split.json` and its generation record, and each `split-v1/worker_split.json` with the `hash_record.json` of its plan version;
-- every real source file of section 4;
+- `data/cohorts/dices350_cohorts.json`, `data/cohorts/dices350_worker_split.json` and its generation record, `results/dices_validation/dices350_validation_evidence.json` (an input of the DICES split rerun), and each `split-v1/worker_split.json` with the `hash_record.json` of its plan version;
+- every real source file of section 4, and the two research-only attribute files of section 6 (by the SHA-256 of their bytes only);
 - `experiments/fairness_check/protocol.md`;
-- every `t3_reference_<dataset_id>.json`, the Applicability_Record and every development output.
+- every `t3_reference_<dataset_id>.json`, the Applicability_Record and every development output, including the four files of the simulated Development_Group.
+
+Once the Freeze_Record exists, `detect_patterns.py` refuses to rewrite a development output, and each evaluation step is recorded once. Before it predicts, `predict` regenerates the simulated Evaluation_Group from the frozen plan in an OS temporary folder and compares all four files byte for byte with the files on disk, refusing on any difference or extra file; so the inputs and the ground truth are the simulator's own output when prediction begins. Its line then records the predictions and the four generated files, so none of them can change before the join. The detection path never parses the ground truth.
 
 Every evaluation step recomputes all of them first and names any changed item.
 
@@ -118,6 +120,7 @@ Every evaluation step recomputes all of them first and names any changed item.
 - Each group receives an opaque identifier, `G01` upward, in the order of the SHA-256 of `<dataset_id>|<attribute>|<value>`. Committed outputs hold the attribute name, the identifier and the counts only. The key from identifier to value is written to `data/processed/fairness_check/<dataset_id>_group_key.json`, which is gitignored, for the owner's reading.
 - One attribute at a time; a worker sits in exactly one group per attribute. Groups under 20 distinct Eligible_Workers get the status `too_small_to_assess`, report `group_size` and `status` only (every other count field empty), and are never merged.
 - Cohorts: DICES-350 `retained_104` (main) and `all_123` (sensitivity); Measuring Hate Speech `all`.
+- Worker sets: a worker of an attribute file with no pattern data stops the check before any result is written (the IDs go only to the gitignored folder). A pattern-data worker with no attribute row is in the missing group of every attribute.
 
 **Output.** `experiments/fairness_check/results/<dataset_id>.json` holds one row per cohort, attribute, group and Detector, with exactly these columns:
 
@@ -157,6 +160,9 @@ The file also states, once, that the results are descriptive and show only wheth
 | P8 | Measuring Hate Speech race is analysed column by column. | The release records race as several yes-or-no columns, so one worker can select several. |
 | P9 | Definition A1 means exactly one qualifying paste (at least 0.9·n characters); smaller pastes in the same task are permitted. | The plan's "one paste of at least 0.9·n" is read as one qualifying paste. Simulated A1 workers write a single paste of all n characters, so both readings agree on them; on real activity, smaller pastes may occur and do not disqualify the task. |
 | P10 | `simulate_workers.py` and `write_group` refuse the evaluation group until the Freeze_Record exists (task 5.11 replaces the presence check with the Freeze_Record checks), and the representative run measures the development group only. | Enforces P4 in code, on every write path. Plan section 27 asks for a representative run of each group; before the freeze only the development group may exist, and the evaluation group has the same size and generator. |
+| P11 | Real evaluation results go to `real_<dataset_id>_evaluation.json`, not into a section of the frozen development file. | The development file is fixed by its SHA-256 in the Freeze_Record; writing a section into it would change that hash and make every later check fail. |
+| P12 | The Freeze_Record also fixes every first-party module the frozen code imports, and the research-only attribute files by their bytes. | A change in an imported helper (for example the study timing registry or a research reader) or in an attribute file can change a result as much as a change in the listed folders. |
+| P13 | Each Evaluation_Record line holds `previous`, the SHA-256 of the Freeze_Record bytes followed by every earlier line, and each line is committed to git when written. The list of frozen data items lives in `scripts/freeze_patterns.py`; checking reads the list from the record. | The chain names an edited, removed or reordered earlier line; removing the last lines leaves no such trace, which the git commit covers. The record is append-only through the project scripts, not a cryptographic audit log. Keeping the data list in the script keeps research-only and record file names out of `src/`, as the separation tests require. |
 
 ## 9. What the results cannot show
 

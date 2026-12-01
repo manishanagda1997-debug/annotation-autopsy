@@ -7,6 +7,7 @@ from pathlib import Path
 import pytest
 
 import simulate_workers
+from tests.support.study_freeze import frozen_root
 from tests.support.study_sim import PLAN_FILE
 
 
@@ -15,19 +16,25 @@ def _root(tmp_path: Path, name: str, frozen: bool = False) -> Path:
     (root / "data" / "simulated" / "plans").mkdir(parents=True)
     shutil.copy(PLAN_FILE, root / "data" / "simulated" / "plans" / PLAN_FILE.name)
     if frozen:
-        (root / "data" / "pattern_analysis").mkdir(parents=True)
-        (root / "data" / "pattern_analysis" / "freeze_record.json").write_text("{}", encoding="utf-8")
+        frozen_root(root)
     return root
+
+
+def _files(root: Path) -> dict[str, bytes]:
+    return {p.relative_to(root).as_posix(): p.read_bytes() for p in sorted(root.rglob("*")) if p.is_file()}
 
 
 def test_byte_identical_output_in_two_separate_folders(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
     outputs = []
     for name in ("one", "two"):
         root = _root(tmp_path, name, frozen=True)
+        before = _files(root)
         assert simulate_workers.main(["--group", "evaluation", "--root", str(root)]) == 0
         folder = root / "data" / "simulated" / "generated" / "evaluation"
         outputs.append({p.name: p.read_bytes() for p in sorted(folder.iterdir())})
-        assert not (root / "data" / "raw").exists() and not (root / "data" / "processed").exists()
+        after = _files(root)
+        assert {k: v for k, v in after.items() if k in before} == before
+        assert all(k.startswith("data/simulated/generated/evaluation/") for k in set(after) - set(before))
     assert outputs[0] == outputs[1]
     out = capsys.readouterr().out
     assert "OK evaluation: 264 simulated workers" in out and "block | workers | with retry" in out

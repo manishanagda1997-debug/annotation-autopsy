@@ -9,11 +9,10 @@ makes no AI call and reads no real dataset. Output goes only to
 always printed.
 
 The evaluation group is generated only after the Stage 5 freeze (pattern-analysis decision P4): the script
-refuses ``--group evaluation`` (before anything is generated or written) until
-``data/pattern_analysis/freeze_record.json`` exists below ``--root``, so no evaluation record can exist
-while rules can still change. ``write_group`` applies the same check, so every write path respects it.
-Until Stage 5 task 5.11 builds the Freeze_Record checks, the gate is the record's presence; 5.11 replaces
-it with those checks.
+refuses ``--group evaluation`` (before anything is generated or written) unless the Freeze_Record checks
+of ``patterns.freeze`` pass below ``--root``: the record exists, no frozen item changed, went missing or was
+added, and every earlier Evaluation_Record line holds. So no evaluation record can exist while rules can
+still change. ``write_group`` applies the same checks, so every write path respects them.
 
 Command line
 ------------
