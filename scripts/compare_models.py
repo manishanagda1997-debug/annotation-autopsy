@@ -3,7 +3,9 @@
 Usage: python scripts/compare_models.py --run-id <run_id> --run-id <run_id> [--run-id ...]
 
 Every run must already be stored. The human evidence is read only after every run passes its checks. The table goes to
-``results/model_answers/model_agreement_<dataset_id>.json``. DICES-350 uses the ratings of all 123 raters. Only DICES-350
+``results/model_answers/model_agreement_<dataset_id>.json``. DICES-350 is compared once per rater cohort: the 104
+retained raters are the main reference, and the 19 flagged raters and all 123 raters are sensitivity tables, the same
+cohorts as the per-run comparison (Requirement 8, criterion 5.1). Only DICES-350
 and PrivacyAlign are supported. No row-level text, rater ID, demographic field, combined score or ranking is written.
 """
 from __future__ import annotations
@@ -19,11 +21,12 @@ sys.path.insert(0, str(REPO_ROOT / "src"))
 from annotation_autopsy.ingest.study.docs import DocumentError, read_document  # noqa: E402
 from annotation_autopsy.model_answers.compare import humans  # noqa: E402
 from annotation_autopsy.model_answers.compare.agreement import (  # noqa: E402
+    DICES_MAIN_COHORT,
     AgreementError,
     agreement_document,
     check_runs,
     coverage,
-    dices_agreement,
+    dices_cohort_agreement,
     matched_cases,
     privacyalign_agreement,
 )
@@ -32,7 +35,6 @@ from annotation_autopsy.model_answers.config import Plan  # noqa: E402
 
 RESULTS_DIR = "results/model_answers"
 TASKS = {"dices350": "safety_rating", "privacyalign": "pair_judgement"}
-DICES_COHORT = "all_123"
 
 
 def _dataset_of(run_id: str) -> str:
@@ -59,11 +61,13 @@ def compare(root: Path, run_ids: list[str]) -> Path:
     check_runs(runs)
     matched = matched_cases(*runs)
     if dataset == "dices350":
-        cohort = humans.dices_cohorts(root)[DICES_COHORT]
-        tables = dices_agreement(runs, humans.dices_ratings(root, keys, cohort), matched, seed)
+        ratings = {name: humans.dices_ratings(root, keys, members) for name, members in humans.dices_cohorts(root).items()}
+        tables = dices_cohort_agreement(runs, ratings, matched, seed)
+        main_cohort: str | None = DICES_MAIN_COHORT
     else:
         tables = privacyalign_agreement(runs, humans.privacyalign_ratings(root, keys), manifest["presented_order"], matched, seed)
-    document = agreement_document(runs, coverage(runs, len(keys), matched), tables, seed)
+        main_cohort = None
+    document = agreement_document(runs, coverage(runs, len(keys), matched), tables, seed, main_cohort)
     path = root / RESULTS_DIR / f"model_agreement_{dataset}.json"
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(document, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")

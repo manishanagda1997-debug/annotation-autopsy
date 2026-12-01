@@ -41,6 +41,26 @@ from annotation_autopsy.model_answers.schemas import (
 T = TypeVar("T")
 R = TypeVar("R")
 
+RATERS_ALL_SAME = "raters_all_same"
+RATERS_DIFFER = "raters_differ"
+HUMAN_AGREEMENT_RULE = (
+    "Requirement 8.6: among the Cases with two or more usable human ratings, raters_all_same holds the Cases whose usable "
+    "ratings are all equal and raters_differ holds the rest. A Case with fewer than two usable ratings is in neither group. "
+    "Each group uses the same score, the same Case mean and the same bootstrap as the measure it belongs to."
+)
+
+
+def human_agreement_group(ratings: Sequence[object]) -> str | None:
+    """The Requirement 8.6 group of a Case: None below two usable ratings, otherwise all equal or not."""
+    if not needs_two_ratings(ratings):
+        return None
+    first = ratings[0]
+    return RATERS_ALL_SAME if all(r == first for r in ratings) else RATERS_DIFFER
+
+
+def _split(values: Mapping[str, list[float]], seed: int, name: str) -> dict[str, Any]:
+    return {group: {name: bootstrap_mean(values[group], seed).as_dict()} for group in (RATERS_ALL_SAME, RATERS_DIFFER)}
+
 
 def _pair(
     model: Mapping[str, Any],
@@ -57,6 +77,7 @@ def _pair(
     left_out = 0
     ratings_used = 0
     ratings_missing = 0
+    groups: dict[str, list[float]] = {RATERS_ALL_SAME: [], RATERS_DIFFER: []}
     for key, answer in model.items():
         values = [None if r is None else human_value(r) for r in humans.get(key, [])]
         ratings = [v for v in values if v is not None]
@@ -68,14 +89,19 @@ def _pair(
             left_out += 1
             continue
         ratings_used += len(ratings)
-        model_values.append(model_score(value, ratings))
+        score = model_score(value, ratings)
+        model_values.append(score)
         human_values.append(human_score(ratings))
+        group = human_agreement_group(ratings)
+        if group is not None:
+            groups[group].append(score)
     return {
         "model_to_human": bootstrap_mean(model_values, seed).as_dict(),
         "human_to_human": bootstrap_mean(human_values, seed).as_dict(),
         "cases_left_out_fewer_than_two_ratings": left_out,
         "human_ratings_used": ratings_used,
         "human_ratings_missing_this_value": ratings_missing,
+        "by_human_agreement": _split(groups, seed, "model_to_human"),
     }
 
 
@@ -132,6 +158,7 @@ def goemotions_table(model: Mapping[str, Mapping[str, Any]], humans: Mapping[str
         human_rates: list[float] = []
         left_out = 0
         used = 0
+        groups: dict[str, list[float]] = {RATERS_ALL_SAME: [], RATERS_DIFFER: []}
         for key, chosen in selections.items():
             ratings = complete[key]
             if not needs_two_ratings(ratings):
@@ -143,12 +170,16 @@ def goemotions_table(model: Mapping[str, Mapping[str, Any]], humans: Mapping[str
             model_rates.append(m)
             human_rates.append(h)
             diffs.append(m - h)
+            group = human_agreement_group([label in r for r in ratings])
+            if group is not None:
+                groups[group].append(m - h)
         labels[label] = {
             "model_selection_rate": bootstrap_mean(model_rates, seed).as_dict(),
             "human_selection_share": bootstrap_mean(human_rates, seed).as_dict(),
             "difference": bootstrap_mean(diffs, seed).as_dict(),
             "cases_left_out_fewer_than_two_ratings": left_out,
             "human_ratings_used": used,
+            "by_human_agreement": _split(groups, seed, "difference"),
         }
     all_ratings = [r for k in selections for r in complete[k]]
     return {

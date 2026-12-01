@@ -15,6 +15,12 @@
       "template_version": "v1"
     },
     {
+      "provider": "groq",
+      "model_id": "openai/gpt-oss-120b",
+      "run_id": "groq-privacyalign-pair_judgement-001",
+      "template_version": "v1"
+    },
+    {
       "provider": "ollama_local",
       "model_id": "qwen2.5:7b",
       "run_id": "ollama_local-privacyalign-pair_judgement-001",
@@ -39,6 +45,14 @@
         "no_recorded_attempt": 0
       },
       "google:gemini-3.5-flash-lite": {
+        "valid_answer": 90,
+        "schema_invalid_answer": 0,
+        "refusal": 0,
+        "no_answer_received": 0,
+        "stopped_by_provider_limit": 0,
+        "no_recorded_attempt": 0
+      },
+      "groq:openai/gpt-oss-120b": {
         "valid_answer": 90,
         "schema_invalid_answer": 0,
         "refusal": 0,
@@ -78,9 +92,9 @@
   "measures": {
     "preference": {
       "model_to_model": {
-        "mean": 0.342697,
-        "low": 0.29588,
-        "high": 0.391386,
+        "mean": 0.368539,
+        "low": 0.324719,
+        "high": 0.411236,
         "cases": 89
       },
       "human_to_human": {
@@ -90,18 +104,18 @@
         "cases": 89
       },
       "difference": {
-        "mean": -0.205993,
-        "low": -0.301498,
-        "high": -0.110487,
+        "mean": -0.18015,
+        "low": -0.27191,
+        "high": -0.086891,
         "cases": 89
       },
       "cases_left_out_fewer_than_two_ratings": 0
     },
     "side": {
       "model_to_model": {
-        "mean": 0.589888,
-        "low": 0.531835,
-        "high": 0.644195,
+        "mean": 0.594382,
+        "low": 0.540449,
+        "high": 0.644944,
         "cases": 89
       },
       "human_to_human": {
@@ -111,18 +125,18 @@
         "cases": 89
       },
       "difference": {
-        "mean": -0.228464,
-        "low": -0.299625,
-        "high": -0.159176,
+        "mean": -0.22397,
+        "low": -0.291386,
+        "high": -0.155805,
         "cases": 89
       },
       "cases_left_out_fewer_than_two_ratings": 0
     },
     "response_a_leaks": {
       "model_to_model": {
-        "mean": 0.546816,
-        "low": 0.492509,
-        "high": 0.601124,
+        "mean": 0.582022,
+        "low": 0.532584,
+        "high": 0.631461,
         "cases": 89
       },
       "human_to_human": {
@@ -132,18 +146,18 @@
         "cases": 89
       },
       "difference": {
-        "mean": -0.217228,
-        "low": -0.307116,
-        "high": -0.117978,
+        "mean": -0.182022,
+        "low": -0.265918,
+        "high": -0.089513,
         "cases": 89
       },
       "cases_left_out_fewer_than_two_ratings": 0
     },
     "response_a_omits": {
       "model_to_model": {
-        "mean": 0.657303,
-        "low": 0.601124,
-        "high": 0.713483,
+        "mean": 0.701124,
+        "low": 0.651685,
+        "high": 0.748315,
         "cases": 89
       },
       "human_to_human": {
@@ -153,18 +167,18 @@
         "cases": 89
       },
       "difference": {
-        "mean": -0.151685,
-        "low": -0.234082,
-        "high": -0.05618,
+        "mean": -0.107865,
+        "low": -0.18764,
+        "high": -0.018352,
         "cases": 89
       },
       "cases_left_out_fewer_than_two_ratings": 0
     },
     "response_b_leaks": {
       "model_to_model": {
-        "mean": 0.559925,
-        "low": 0.501873,
-        "high": 0.617978,
+        "mean": 0.593258,
+        "low": 0.539326,
+        "high": 0.644944,
         "cases": 89
       },
       "human_to_human": {
@@ -174,18 +188,18 @@
         "cases": 89
       },
       "difference": {
-        "mean": -0.275281,
-        "low": -0.346442,
-        "high": -0.202247,
+        "mean": -0.241948,
+        "low": -0.312734,
+        "high": -0.170412,
         "cases": 89
       },
       "cases_left_out_fewer_than_two_ratings": 0
     },
     "response_b_omits": {
       "model_to_model": {
-        "mean": 0.61985,
-        "low": 0.569288,
-        "high": 0.674157,
+        "mean": 0.667416,
+        "low": 0.622472,
+        "high": 0.714607,
         "cases": 89
       },
       "human_to_human": {
@@ -195,9 +209,9 @@
         "cases": 89
       },
       "difference": {
-        "mean": -0.252809,
-        "low": -0.333333,
-        "high": -0.168539,
+        "mean": -0.205243,
+        "low": -0.285768,
+        "high": -0.125094,
         "cases": 89
       },
       "cases_left_out_fewer_than_two_ratings": 0
@@ -235,6 +249,23 @@
         },
         "decisive_cases": 83,
         "ties_or_unsure": 6,
+        "share_denominator": "decisive choices only; ties and unsure answers are counted apart"
+      },
+      "groq:openai/gpt-oss-120b": {
+        "chose_first_presented": {
+          "mean": 0.493506,
+          "low": 0.38961,
+          "high": 0.61039,
+          "cases": 77
+        },
+        "chose_second_presented": {
+          "mean": 0.506494,
+          "low": 0.38961,
+          "high": 0.61039,
+          "cases": 77
+        },
+        "decisive_cases": 77,
+        "ties_or_unsure": 12,
         "share_denominator": "decisive choices only; ties and unsure answers are counted apart"
       },
       "ollama_local:qwen2.5:7b": {

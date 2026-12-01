@@ -135,7 +135,7 @@ No live request, no network use, no key access and no commit happens in any task
     - _Requirements: 4.2 to 4.7, 6.8_
   - [x] 4.2 Checkpoint: run the full suite.
 
-- [ ] 5. Prompts and request builders
+- [x] 5. Prompts and request builders
   - Depends on: 3.1, 4.1
   - Gates: M1, M4
   - Approval: APPROVAL REQUIRED at 5.4, A5
@@ -197,7 +197,7 @@ No live request, no network use, no key access and no commit happens in any task
     - Done: manifests are committed-ready, same Cases for all providers, and no stage 1 file changed.
     - _Requirements: 6.1 to 6.8_
 
-- [ ] 7. Budget and dry run
+- [x] 7. Budget and dry run
   - Depends on: 5.1
   - Gates: M1, M6
   - Approval: APPROVAL REQUIRED at 7.4, A7
@@ -231,7 +231,7 @@ No live request, no network use, no key access and no commit happens in any task
     - Done: owner has approved the projected cost, or reduced the plan.
     - _Requirements: 9.3, 9.8, 11.1_
 
-- [ ] 8. Provider layer and run script
+- [x] 8. Provider layer and run script
   - Depends on: 7.1
   - Gates: M1, M2
   - Approval: APPROVAL REQUIRED at 8.2, A2
@@ -282,7 +282,7 @@ No live request, no network use, no key access and no commit happens in any task
     - Done: the run script runs a fake local provider end to end, and every refused form is refused.
     - _Requirements: 13.1 to 13.9, 3.9_
 
-- [ ] 9. Capability check
+- [x] 9. Capability check
   - Depends on: 8.4, 5.1
   - Gates: M1, M2, M3, M3R
   - Approval: APPROVAL REQUIRED at 9.1 and 9.4
@@ -314,11 +314,11 @@ No live request, no network use, no key access and no commit happens in any task
     - Done: `approvals/M3R.json` exists.
     - _Requirements: 2.3, 11.1_
 
-- [ ] 10. Comparison code
+- [x] 10. Comparison code
   - Depends on: 4.1, 8.4
   - Gates: M1
   - Approval: none
-  - [ ] 10.1 Metrics
+  - [x] 10.1 Metrics
     - Depends on: 4.1
     - Gates: M1
     - Approval: none
@@ -326,7 +326,7 @@ No live request, no network use, no key access and no commit happens in any task
     - Tested by: `test_metrics_*.py` on synthetic human distributions and model answers with hand-computed values (P19): every measure marked "Needs 2+" excludes a one-rating Case and reports the count left out; a one-rating Case stays in the Case list and the descriptive table; no output uses the words consensus, majority or gold for it; the first-position rate uses original identities.
     - Done: every metric has a hand-computed test and a test for exactly one human rating.
     - _Requirements: 8.1 to 8.6_
-  - [ ] 10.2 Comparison script and safe summaries
+  - [x] 10.2 Comparison script and safe summaries
     - Depends on: 8.4, 10.1
     - Gates: M1
     - Approval: none
@@ -335,48 +335,49 @@ No live request, no network use, no key access and no commit happens in any task
     - Done: runs on a fake run folder and a synthetic table.
     - _Requirements: 5.6, 8.7, 8.8, 1.6_
 
-- [ ] 11. Live runs
+- [x] 11. Live runs
   - Depends on: 7.4, 9.4, 6.2, 5.4, 10.2
   - Gates: M2 to M7
   - Approval: APPROVAL REQUIRED at 11.1 and before each stage, A8
   - Order of stages, cheapest first by prompt size: GoEmotions, Measuring Hate Speech, DICES-350, PrivacyAlign. Each stage runs three providers in a fixed order, one request at a time, and stops after the stage for the owner to see the status counts, the ledger state and the remaining budget in both buckets before the next stage starts.
-  - [ ] 11.1 Gate M7 and GoEmotions stage
+  - [x] 11.1 Gate M7 and GoEmotions stage
     - Depends on: 5.4, 6.2, 7.4, 9.4
     - Gates: M2 to M7
     - Approval: APPROVAL REQUIRED: owner confirms prompt set (M4), manifests (M5), model IDs (M3R), projected cost (M6), and starts the command in the owner's own separate terminal; stop after the stage
     - Done: stage summary shows counts, attempts, tokens, cost, remaining budget.
     - _Requirements: 9.1, 11.1_
-  - [ ] 11.2 Measuring Hate Speech stage
+  - [x] 11.2 Measuring Hate Speech stage
     - Depends on: 11.1
     - Gates: M7
     - Approval: APPROVAL REQUIRED: owner starts the stage in the owner's own terminal after reading 11.1 results; the stage records refusals and does not replace them
     - Done: stage summary written.
     - _Requirements: 2.4, 9.1_
-  - [ ] 11.3 DICES-350 stage
+  - [x] 11.3 DICES-350 stage
     - Depends on: 11.2
     - Gates: M7
     - Approval: APPROVAL REQUIRED: owner starts the stage in the owner's own terminal
     - Done: stage summary written.
     - _Requirements: 4.3, 9.1_
-  - [ ] 11.4 PrivacyAlign stage
+  - [x] 11.4 PrivacyAlign stage
     - Depends on: 11.3
     - Gates: M7
     - Approval: APPROVAL REQUIRED: owner starts the stage in the owner's own terminal; only the 90 development items are used
     - Done: stage summary written.
     - _Requirements: 4.4, 9.1, 1.8_
 
-- [ ] 12. Comparison, report and wrap-up
+- [x] 12. Comparison, report and wrap-up
   - Depends on: 11.4
   - Gates: none
   - Approval: APPROVAL REQUIRED at 12.3
-  - [ ] 12.1 Run the comparison
+  - [x] 12.1 Run the comparison
     - Depends on: 10.2, 11.4
     - Gates: none
     - Approval: none
     - Run the comparison script on the stored runs. Offline.
+    - Before the run: the R8.6 split of every model-to-human measure into Cases where the raters all agree and Cases where they differ, and the DICES-350 model-to-model table per cohort with `retained_104` as the main table (design, "Metrics"). Tested by `tests/model_answers/test_human_agreement_split.py`: one-rating, zero-rating and missing-value Cases, all four datasets, group counts, seeded reproducibility, the three cohorts with hand-computed baselines, and a missing or extra cohort refused.
     - Done: aggregates are written to `results/model_answers/`.
     - _Requirements: 8.1 to 8.8_
-  - [ ] 12.2 Write the report
+  - [x] 12.2 Write the report
     - Depends on: 12.1
     - Gates: none
     - Approval: none
@@ -384,7 +385,7 @@ No live request, no network use, no key access and no commit happens in any task
     - Tested by: a wording check of the report for the forbidden words of R12.3 and for the words consensus, majority and gold next to a single rating.
     - Done: report written.
     - _Requirements: 1.2, 1.3, 8.4, 12.1 to 12.4_
-  - [ ] 12.3 Commit approval
+  - [x] 12.3 Commit approval
     - Depends on: 12.2
     - Gates: M9
     - Approval: APPROVAL REQUIRED: list of files to commit (prompts, manifests, summaries, ledger, results, approvals); confirm no Run_Folder file, no Stage 4 table and no dataset text is in the list

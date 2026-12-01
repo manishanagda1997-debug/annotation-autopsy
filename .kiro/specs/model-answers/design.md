@@ -262,6 +262,10 @@ All metrics use only valid answers. Intervals are bootstrap over Cases with a fi
 
 Rater IDs are used only to separate one rater from another inside a metric. They appear in no output. The tables are never merged into one score.
 
+**Cases where humans agree and Cases where humans disagree (R8.6).** Every model-to-human measure, and the per-label difference of GoEmotions, is also reported in two groups, `raters_all_same` and `raters_differ`, under `by_human_agreement`. A Case is in a group only when it has two or more usable ratings for that measure; it is in `raters_all_same` when all its usable ratings for that measure are equal, and in `raters_differ` otherwise. A Case can be in `raters_all_same` for one question and in `raters_differ` for another. Each group uses the same score, Case mean and seeded bootstrap as the measure it belongs to, and no existing value changes. The groups are descriptive: a difference between them is not a statement that a model is better or worse.
+
+**Model-to-model agreement on DICES-350 (R12.5, R8.5.1).** The model-to-model table is built once per cohort, with the same cohorts and human ratings as the per-run comparison: `retained_104` is the main table (recorded as `main_cohort`), and `removed_19` and `all_123` are sensitivity tables.
+
 ## Correctness properties
 
 - P1 Canary: for every Task_Type, a fixture whose Forbidden_Fields carry unique canary strings produces Rendered_Prompts that contain no canary (R5.5).

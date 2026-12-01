@@ -24,7 +24,13 @@ from annotation_autopsy.model_answers.compare.answers import (  # noqa: E402
     load_manifest,
     load_run,
 )
-from annotation_autopsy.model_answers.compare.tables import dices_table, goemotions_table, mhs_table, privacyalign_table  # noqa: E402
+from annotation_autopsy.model_answers.compare.tables import (  # noqa: E402
+    HUMAN_AGREEMENT_RULE,
+    dices_table,
+    goemotions_table,
+    mhs_table,
+    privacyalign_table,
+)
 from annotation_autopsy.model_answers.config import Plan  # noqa: E402
 from annotation_autopsy.ingest.study.docs import read_document  # noqa: E402
 
@@ -78,7 +84,8 @@ def compare(root: Path, run_ids: list[str]) -> list[Path]:
     written = []
     for dataset, runs in sorted(by_dataset.items()):
         runs.sort(key=lambda r: (r["provider"], r["model_id"]))
-        document = {"dataset_id": dataset, "task_type": TASKS[dataset], "bootstrap": {"seed": seed, "unit": "Case", "interval": "95 percent percentile"}, "runs": runs}
+        document = {"dataset_id": dataset, "task_type": TASKS[dataset], "bootstrap": {"seed": seed, "unit": "Case", "interval": "95 percent percentile"},
+                    "human_agreement_split": HUMAN_AGREEMENT_RULE, "runs": runs}
         path = root / RESULTS_DIR / f"comparison_{dataset}.json"
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(json.dumps(document, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")

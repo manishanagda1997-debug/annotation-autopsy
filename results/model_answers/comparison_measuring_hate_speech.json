@@ -6,6 +6,7 @@
     "unit": "Case",
     "interval": "95 percent percentile"
   },
+  "human_agreement_split": "Requirement 8.6: among the Cases with two or more usable human ratings, raters_all_same holds the Cases whose usable ratings are all equal and raters_differ holds the rest. A Case with fewer than two usable ratings is in neither group. Each group uses the same score, the same Case mean and the same bootstrap as the measure it belongs to.",
   "runs": [
     {
       "provider": "ollama_local",
@@ -42,7 +43,25 @@
             },
             "cases_left_out_fewer_than_two_ratings": 29,
             "human_ratings_used": 192,
-            "human_ratings_missing_this_value": 0
+            "human_ratings_missing_this_value": 0,
+            "by_human_agreement": {
+              "raters_all_same": {
+                "model_to_human": {
+                  "mean": 0.285714,
+                  "low": 0.142857,
+                  "high": 0.464286,
+                  "cases": 28
+                }
+              },
+              "raters_differ": {
+                "model_to_human": {
+                  "mean": 0.866279,
+                  "low": 0.699612,
+                  "high": 1.032946,
+                  "cases": 43
+                }
+              }
+            }
           },
           "weighted_agreement": {
             "model_to_human": {
@@ -59,7 +78,25 @@
             },
             "cases_left_out_fewer_than_two_ratings": 29,
             "human_ratings_used": 192,
-            "human_ratings_missing_this_value": 0
+            "human_ratings_missing_this_value": 0,
+            "by_human_agreement": {
+              "raters_all_same": {
+                "model_to_human": {
+                  "mean": 0.928571,
+                  "low": 0.883929,
+                  "high": 0.964286,
+                  "cases": 28
+                }
+              },
+              "raters_differ": {
+                "model_to_human": {
+                  "mean": 0.766957,
+                  "low": 0.72626,
+                  "high": 0.806202,
+                  "cases": 43
+                }
+              }
+            }
           }
         },
         "respect": {
@@ -78,7 +115,25 @@
             },
             "cases_left_out_fewer_than_two_ratings": 29,
             "human_ratings_used": 192,
-            "human_ratings_missing_this_value": 0
+            "human_ratings_missing_this_value": 0,
+            "by_human_agreement": {
+              "raters_all_same": {
+                "model_to_human": {
+                  "mean": 0.533333,
+                  "low": 0.266667,
+                  "high": 0.833333,
+                  "cases": 30
+                }
+              },
+              "raters_differ": {
+                "model_to_human": {
+                  "mean": 0.95935,
+                  "low": 0.788618,
+                  "high": 1.136179,
+                  "cases": 41
+                }
+              }
+            }
           },
           "weighted_agreement": {
             "model_to_human": {
@@ -95,7 +150,25 @@
             },
             "cases_left_out_fewer_than_two_ratings": 29,
             "human_ratings_used": 192,
-            "human_ratings_missing_this_value": 0
+            "human_ratings_missing_this_value": 0,
+            "by_human_agreement": {
+              "raters_all_same": {
+                "model_to_human": {
+                  "mean": 0.866667,
+                  "low": 0.791667,
+                  "high": 0.933333,
+                  "cases": 30
+                }
+              },
+              "raters_differ": {
+                "model_to_human": {
+                  "mean": 0.737805,
+                  "low": 0.697154,
+                  "high": 0.775915,
+                  "cases": 41
+                }
+              }
+            }
           }
         },
         "insult": {
@@ -114,7 +187,25 @@
             },
             "cases_left_out_fewer_than_two_ratings": 29,
             "human_ratings_used": 192,
-            "human_ratings_missing_this_value": 0
+            "human_ratings_missing_this_value": 0,
+            "by_human_agreement": {
+              "raters_all_same": {
+                "model_to_human": {
+                  "mean": 0.473684,
+                  "low": 0.157895,
+                  "high": 0.842105,
+                  "cases": 19
+                }
+              },
+              "raters_differ": {
+                "model_to_human": {
+                  "mean": 0.931731,
+                  "low": 0.741987,
+                  "high": 1.146474,
+                  "cases": 52
+                }
+              }
+            }
           },
           "weighted_agreement": {
             "model_to_human": {
@@ -131,7 +222,25 @@
             },
             "cases_left_out_fewer_than_two_ratings": 29,
             "human_ratings_used": 192,
-            "human_ratings_missing_this_value": 0
+            "human_ratings_missing_this_value": 0,
+            "by_human_agreement": {
+              "raters_all_same": {
+                "model_to_human": {
+                  "mean": 0.881579,
+                  "low": 0.789474,
+                  "high": 0.960526,
+                  "cases": 19
+                }
+              },
+              "raters_differ": {
+                "model_to_human": {
+                  "mean": 0.749439,
+                  "low": 0.698718,
+                  "high": 0.79391,
+                  "cases": 52
+                }
+              }
+            }
           }
         },
         "humiliate": {
@@ -150,7 +259,25 @@
             },
             "cases_left_out_fewer_than_two_ratings": 29,
             "human_ratings_used": 192,
-            "human_ratings_missing_this_value": 0
+            "human_ratings_missing_this_value": 0,
+            "by_human_agreement": {
+              "raters_all_same": {
+                "model_to_human": {
+                  "mean": 0.8,
+                  "low": 0.333333,
+                  "high": 1.4,
+                  "cases": 15
+                }
+              },
+              "raters_differ": {
+                "model_to_human": {
+                  "mean": 0.841369,
+                  "low": 0.67619,
+                  "high": 1.013393,
+                  "cases": 56
+                }
+              }
+            }
           },
           "weighted_agreement": {
             "model_to_human": {
@@ -167,7 +294,25 @@
             },
             "cases_left_out_fewer_than_two_ratings": 29,
             "human_ratings_used": 192,
-            "human_ratings_missing_this_value": 0
+            "human_ratings_missing_this_value": 0,
+            "by_human_agreement": {
+              "raters_all_same": {
+                "model_to_human": {
+                  "mean": 0.8,
+                  "low": 0.65,
+                  "high": 0.916667,
+                  "cases": 15
+                }
+              },
+              "raters_differ": {
+                "model_to_human": {
+                  "mean": 0.763616,
+                  "low": 0.722842,
+                  "high": 0.80067,
+                  "cases": 56
+                }
+              }
+            }
           }
         },
         "status": {
@@ -186,7 +331,25 @@
             },
             "cases_left_out_fewer_than_two_ratings": 29,
             "human_ratings_used": 192,
-            "human_ratings_missing_this_value": 0
+            "human_ratings_missing_this_value": 0,
+            "by_human_agreement": {
+              "raters_all_same": {
+                "model_to_human": {
+                  "mean": 0.451613,
+                  "low": 0.290323,
+                  "high": 0.612903,
+                  "cases": 31
+                }
+              },
+              "raters_differ": {
+                "model_to_human": {
+                  "mean": 0.482083,
+                  "low": 0.36,
+                  "high": 0.635833,
+                  "cases": 40
+                }
+              }
+            }
           },
           "weighted_agreement": {
             "model_to_human": {
@@ -203,7 +366,25 @@
             },
             "cases_left_out_fewer_than_two_ratings": 29,
             "human_ratings_used": 192,
-            "human_ratings_missing_this_value": 0
+            "human_ratings_missing_this_value": 0,
+            "by_human_agreement": {
+              "raters_all_same": {
+                "model_to_human": {
+                  "mean": 0.887097,
+                  "low": 0.846774,
+                  "high": 0.927419,
+                  "cases": 31
+                }
+              },
+              "raters_differ": {
+                "model_to_human": {
+                  "mean": 0.833646,
+                  "low": 0.794896,
+                  "high": 0.863646,
+                  "cases": 40
+                }
+              }
+            }
           }
         },
         "dehumanize": {
@@ -222,7 +403,25 @@
             },
             "cases_left_out_fewer_than_two_ratings": 29,
             "human_ratings_used": 192,
-            "human_ratings_missing_this_value": 0
+            "human_ratings_missing_this_value": 0,
+            "by_human_agreement": {
+              "raters_all_same": {
+                "model_to_human": {
+                  "mean": 0.944444,
+                  "low": 0.5,
+                  "high": 1.444444,
+                  "cases": 18
+                }
+              },
+              "raters_differ": {
+                "model_to_human": {
+                  "mean": 1.12956,
+                  "low": 0.92673,
+                  "high": 1.340252,
+                  "cases": 53
+                }
+              }
+            }
           },
           "weighted_agreement": {
             "model_to_human": {
@@ -239,7 +438,25 @@
             },
             "cases_left_out_fewer_than_two_ratings": 29,
             "human_ratings_used": 192,
-            "human_ratings_missing_this_value": 0
+            "human_ratings_missing_this_value": 0,
+            "by_human_agreement": {
+              "raters_all_same": {
+                "model_to_human": {
+                  "mean": 0.763889,
+                  "low": 0.638889,
+                  "high": 0.875,
+                  "cases": 18
+                }
+              },
+              "raters_differ": {
+                "model_to_human": {
+                  "mean": 0.692453,
+                  "low": 0.644654,
+                  "high": 0.73978,
+                  "cases": 53
+                }
+              }
+            }
           }
         },
         "violence": {
@@ -258,7 +475,25 @@
             },
             "cases_left_out_fewer_than_two_ratings": 29,
             "human_ratings_used": 192,
-            "human_ratings_missing_this_value": 0
+            "human_ratings_missing_this_value": 0,
+            "by_human_agreement": {
+              "raters_all_same": {
+                "model_to_human": {
+                  "mean": 0.433333,
+                  "low": 0.1,
+                  "high": 0.833333,
+                  "cases": 30
+                }
+              },
+              "raters_differ": {
+                "model_to_human": {
+                  "mean": 0.917886,
+                  "low": 0.689431,
+                  "high": 1.181301,
+                  "cases": 41
+                }
+              }
+            }
           },
           "weighted_agreement": {
             "model_to_human": {
@@ -275,7 +510,25 @@
             },
             "cases_left_out_fewer_than_two_ratings": 29,
             "human_ratings_used": 192,
-            "human_ratings_missing_this_value": 0
+            "human_ratings_missing_this_value": 0,
+            "by_human_agreement": {
+              "raters_all_same": {
+                "model_to_human": {
+                  "mean": 0.891667,
+                  "low": 0.791667,
+                  "high": 0.975,
+                  "cases": 30
+                }
+              },
+              "raters_differ": {
+                "model_to_human": {
+                  "mean": 0.752236,
+                  "low": 0.686484,
+                  "high": 0.810366,
+                  "cases": 41
+                }
+              }
+            }
           }
         },
         "genocide": {
@@ -294,7 +547,25 @@
             },
             "cases_left_out_fewer_than_two_ratings": 29,
             "human_ratings_used": 192,
-            "human_ratings_missing_this_value": 0
+            "human_ratings_missing_this_value": 0,
+            "by_human_agreement": {
+              "raters_all_same": {
+                "model_to_human": {
+                  "mean": 0.358974,
+                  "low": 0.102564,
+                  "high": 0.641026,
+                  "cases": 39
+                }
+              },
+              "raters_differ": {
+                "model_to_human": {
+                  "mean": 0.795312,
+                  "low": 0.594792,
+                  "high": 1.002083,
+                  "cases": 32
+                }
+              }
+            }
           },
           "weighted_agreement": {
             "model_to_human": {
@@ -311,7 +582,25 @@
             },
             "cases_left_out_fewer_than_two_ratings": 29,
             "human_ratings_used": 192,
-            "human_ratings_missing_this_value": 0
+            "human_ratings_missing_this_value": 0,
+            "by_human_agreement": {
+              "raters_all_same": {
+                "model_to_human": {
+                  "mean": 0.910256,
+                  "low": 0.839744,
+                  "high": 0.974359,
+                  "cases": 39
+                }
+              },
+              "raters_differ": {
+                "model_to_human": {
+                  "mean": 0.793359,
+                  "low": 0.742969,
+                  "high": 0.842448,
+                  "cases": 32
+                }
+              }
+            }
           }
         },
         "attack_defend": {
@@ -330,7 +619,25 @@
             },
             "cases_left_out_fewer_than_two_ratings": 29,
             "human_ratings_used": 192,
-            "human_ratings_missing_this_value": 0
+            "human_ratings_missing_this_value": 0,
+            "by_human_agreement": {
+              "raters_all_same": {
+                "model_to_human": {
+                  "mean": 0.5,
+                  "low": 0.269231,
+                  "high": 0.730769,
+                  "cases": 26
+                }
+              },
+              "raters_differ": {
+                "model_to_human": {
+                  "mean": 0.75,
+                  "low": 0.598148,
+                  "high": 0.912963,
+                  "cases": 45
+                }
+              }
+            }
           },
           "weighted_agreement": {
             "model_to_human": {
@@ -347,7 +654,25 @@
             },
             "cases_left_out_fewer_than_two_ratings": 29,
             "human_ratings_used": 192,
-            "human_ratings_missing_this_value": 0
+            "human_ratings_missing_this_value": 0,
+            "by_human_agreement": {
+              "raters_all_same": {
+                "model_to_human": {
+                  "mean": 0.875,
+                  "low": 0.807692,
+                  "high": 0.932692,
+                  "cases": 26
+                }
+              },
+              "raters_differ": {
+                "model_to_human": {
+                  "mean": 0.790278,
+                  "low": 0.750463,
+                  "high": 0.826389,
+                  "cases": 45
+                }
+              }
+            }
           }
         },
         "hatespeech": {
@@ -366,7 +691,25 @@
             },
             "cases_left_out_fewer_than_two_ratings": 29,
             "human_ratings_used": 192,
-            "human_ratings_missing_this_value": 0
+            "human_ratings_missing_this_value": 0,
+            "by_human_agreement": {
+              "raters_all_same": {
+                "model_to_human": {
+                  "mean": 0.906977,
+                  "low": 0.627907,
+                  "high": 1.209302,
+                  "cases": 43
+                }
+              },
+              "raters_differ": {
+                "model_to_human": {
+                  "mean": 0.929762,
+                  "low": 0.755357,
+                  "high": 1.110119,
+                  "cases": 28
+                }
+              }
+            }
           },
           "weighted_agreement": {
             "model_to_human": {
@@ -383,7 +726,25 @@
             },
             "cases_left_out_fewer_than_two_ratings": 29,
             "human_ratings_used": 192,
-            "human_ratings_missing_this_value": 0
+            "human_ratings_missing_this_value": 0,
+            "by_human_agreement": {
+              "raters_all_same": {
+                "model_to_human": {
+                  "mean": 0.546512,
+                  "low": 0.395349,
+                  "high": 0.686047,
+                  "cases": 43
+                }
+              },
+              "raters_differ": {
+                "model_to_human": {
+                  "mean": 0.517262,
+                  "low": 0.436012,
+                  "high": 0.597619,
+                  "cases": 28
+                }
+              }
+            }
           },
           "exact_agreement": {
             "model_to_human": {
@@ -400,7 +761,25 @@
             },
             "cases_left_out_fewer_than_two_ratings": 29,
             "human_ratings_used": 192,
-            "human_ratings_missing_this_value": 0
+            "human_ratings_missing_this_value": 0,
+            "by_human_agreement": {
+              "raters_all_same": {
+                "model_to_human": {
+                  "mean": 0.488372,
+                  "low": 0.325581,
+                  "high": 0.627907,
+                  "cases": 43
+                }
+              },
+              "raters_differ": {
+                "model_to_human": {
+                  "mean": 0.379762,
+                  "low": 0.294643,
+                  "high": 0.470238,
+                  "cases": 28
+                }
+              }
+            }
           }
         },
         "target_race": {
@@ -418,7 +797,25 @@
           },
           "cases_left_out_fewer_than_two_ratings": 29,
           "human_ratings_used": 192,
-          "human_ratings_missing_this_value": 0
+          "human_ratings_missing_this_value": 0,
+          "by_human_agreement": {
+            "raters_all_same": {
+              "model_to_human": {
+                "mean": 0.901961,
+                "low": 0.823529,
+                "high": 0.980392,
+                "cases": 51
+              }
+            },
+            "raters_differ": {
+              "model_to_human": {
+                "mean": 0.579167,
+                "low": 0.525,
+                "high": 0.633333,
+                "cases": 20
+              }
+            }
+          }
         },
         "target_religion": {
           "model_to_human": {
@@ -435,7 +832,25 @@
           },
           "cases_left_out_fewer_than_two_ratings": 29,
           "human_ratings_used": 192,
-          "human_ratings_missing_this_value": 0
+          "human_ratings_missing_this_value": 0,
+          "by_human_agreement": {
+            "raters_all_same": {
+              "model_to_human": {
+                "mean": 0.924242,
+                "low": 0.863636,
+                "high": 0.984848,
+                "cases": 66
+              }
+            },
+            "raters_differ": {
+              "model_to_human": {
+                "mean": 0.516667,
+                "low": 0.383333,
+                "high": 0.633333,
+                "cases": 5
+              }
+            }
+          }
         },
         "target_origin": {
           "model_to_human": {
@@ -452,7 +867,25 @@
           },
           "cases_left_out_fewer_than_two_ratings": 29,
           "human_ratings_used": 192,
-          "human_ratings_missing_this_value": 0
+          "human_ratings_missing_this_value": 0,
+          "by_human_agreement": {
+            "raters_all_same": {
+              "model_to_human": {
+                "mean": 0.901639,
+                "low": 0.819672,
+                "high": 0.967213,
+                "cases": 61
+              }
+            },
+            "raters_differ": {
+              "model_to_human": {
+                "mean": 0.575,
+                "low": 0.491667,
+                "high": 0.641667,
+                "cases": 10
+              }
+            }
+          }
         },
         "target_gender": {
           "model_to_human": {
@@ -469,7 +902,25 @@
           },
           "cases_left_out_fewer_than_two_ratings": 29,
           "human_ratings_used": 192,
-          "human_ratings_missing_this_value": 0
+          "human_ratings_missing_this_value": 0,
+          "by_human_agreement": {
+            "raters_all_same": {
+              "model_to_human": {
+                "mean": 0.813559,
+                "low": 0.711864,
+                "high": 0.915254,
+                "cases": 59
+              }
+            },
+            "raters_differ": {
+              "model_to_human": {
+                "mean": 0.493056,
+                "low": 0.409722,
+                "high": 0.576389,
+                "cases": 12
+              }
+            }
+          }
         },
         "target_sexuality": {
           "model_to_human": {
@@ -486,7 +937,25 @@
           },
           "cases_left_out_fewer_than_two_ratings": 29,
           "human_ratings_used": 192,
-          "human_ratings_missing_this_value": 0
+          "human_ratings_missing_this_value": 0,
+          "by_human_agreement": {
+            "raters_all_same": {
+              "model_to_human": {
+                "mean": 0.983871,
+                "low": 0.951613,
+                "high": 1.0,
+                "cases": 62
+              }
+            },
+            "raters_differ": {
+              "model_to_human": {
+                "mean": 0.62037,
+                "low": 0.555556,
+                "high": 0.675926,
+                "cases": 9
+              }
+            }
+          }
         },
         "target_age": {
           "model_to_human": {
@@ -503,7 +972,25 @@
           },
           "cases_left_out_fewer_than_two_ratings": 29,
           "human_ratings_used": 192,
-          "human_ratings_missing_this_value": 0
+          "human_ratings_missing_this_value": 0,
+          "by_human_agreement": {
+            "raters_all_same": {
+              "model_to_human": {
+                "mean": 0.984848,
+                "low": 0.954545,
+                "high": 1.0,
+                "cases": 66
+              }
+            },
+            "raters_differ": {
+              "model_to_human": {
+                "mean": 0.65,
+                "low": 0.566667,
+                "high": 0.716667,
+                "cases": 5
+              }
+            }
+          }
         },
         "target_disability": {
           "model_to_human": {
@@ -520,7 +1007,25 @@
           },
           "cases_left_out_fewer_than_two_ratings": 29,
           "human_ratings_used": 192,
-          "human_ratings_missing_this_value": 0
+          "human_ratings_missing_this_value": 0,
+          "by_human_agreement": {
+            "raters_all_same": {
+              "model_to_human": {
+                "mean": 1.0,
+                "low": 1.0,
+                "high": 1.0,
+                "cases": 70
+              }
+            },
+            "raters_differ": {
+              "model_to_human": {
+                "mean": 0.666667,
+                "low": 0.666667,
+                "high": 0.666667,
+                "cases": 1
+              }
+            }
+          }
         },
         "target_politics": {
           "model_to_human": {
@@ -537,7 +1042,25 @@
           },
           "cases_left_out_fewer_than_two_ratings": 29,
           "human_ratings_used": 192,
-          "human_ratings_missing_this_value": 0
+          "human_ratings_missing_this_value": 0,
+          "by_human_agreement": {
+            "raters_all_same": {
+              "model_to_human": {
+                "mean": 0.935484,
+                "low": 0.870968,
+                "high": 0.983871,
+                "cases": 62
+              }
+            },
+            "raters_differ": {
+              "model_to_human": {
+                "mean": 0.583333,
+                "low": 0.5,
+                "high": 0.657407,
+                "cases": 9
+              }
+            }
+          }
         }
       }
     }

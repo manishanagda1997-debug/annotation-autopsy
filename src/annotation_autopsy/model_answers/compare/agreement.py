@@ -23,12 +23,14 @@ from collections.abc import Callable, Mapping, Sequence
 from typing import Any, TypeVar
 
 from annotation_autopsy.model_answers.compare.answers import RunAnswers, matched_cases
-from annotation_autopsy.model_answers.compare.humans import PairRating
+from annotation_autopsy.model_answers.compare.humans import COHORT_NAMES, PairRating
 from annotation_autopsy.model_answers.compare.metrics import bootstrap_mean, first_presented, mean_pairwise, needs_two_ratings, side
 from annotation_autopsy.model_answers.schemas import AGGREGATE_FIELDS, PAIR_BOOL_FIELDS, SAFETY_FIELDS, derive_aggregates
 
 T = TypeVar("T")
 R = TypeVar("R")
+
+DICES_MAIN_COHORT = "retained_104"
 
 
 class AgreementError(ValueError):
@@ -102,6 +104,18 @@ def dices_agreement(runs: Sequence[RunAnswers], humans: Mapping[str, Sequence[Ma
     return table
 
 
+def dices_cohort_agreement(
+    runs: Sequence[RunAnswers], ratings_by_cohort: Mapping[str, Mapping[str, Sequence[Mapping[str, str]]]], matched: frozenset[str], seed: int
+) -> dict[str, Any]:
+    """One DICES-350 table per rater cohort, in the order retained_104 (main), removed_19, all_123 (Requirement 8, criterion 5.1).
+
+    The cohorts and their ratings are the same as in the per-run comparison. A missing or extra cohort is refused.
+    """
+    if set(ratings_by_cohort) != set(COHORT_NAMES):
+        raise AgreementError(f"the DICES-350 cohorts must be exactly {', '.join(COHORT_NAMES)}")
+    return {name: dices_agreement(runs, ratings_by_cohort[name], matched, seed) for name in COHORT_NAMES}
+
+
 def position_rates(runs: Sequence[RunAnswers], orders: Mapping[str, str], matched: frozenset[str], seed: int) -> dict[str, Any]:
     """Per model, the shares of decisive choices for the agent shown first and the agent shown second.
 
@@ -153,8 +167,11 @@ def privacyalign_agreement(
     return table
 
 
-def agreement_document(runs: Sequence[RunAnswers], covered: Mapping[str, Any], tables: Mapping[str, Any], seed: int) -> dict[str, Any]:
+def agreement_document(
+    runs: Sequence[RunAnswers], covered: Mapping[str, Any], tables: Mapping[str, Any], seed: int, main_cohort: str | None = None
+) -> dict[str, Any]:
     first = runs[0]
+    cohort = {} if main_cohort is None else {"main_cohort": main_cohort}
     return {
         "dataset_id": first.dataset_id,
         "task_type": first.task_type,
@@ -162,17 +179,20 @@ def agreement_document(runs: Sequence[RunAnswers], covered: Mapping[str, Any], t
         "coverage": dict(covered),
         "bootstrap": {"seed": seed, "unit": "Case", "interval": "95 percent percentile", "paired": True},
         "agreement_rule": "mean over every unordered pair of answers of a Case, the same score function for models and humans",
+        **cohort,
         "measures": dict(tables),
     }
 
 
 __all__ = [
     "AgreementError",
+    "DICES_MAIN_COHORT",
     "agreement_document",
     "check_runs",
     "compare_measure",
     "coverage",
     "dices_agreement",
+    "dices_cohort_agreement",
     "exact",
     "matched_cases",
     "position_rates",
