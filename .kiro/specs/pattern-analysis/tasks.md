@@ -53,29 +53,29 @@ Stage 5. Tasks run in order. No task commits; the owner commits after each appro
   - The owner runs the development commands. The results are shown in chat.
   - _Requirements: 5.1 to 5.3, 6.1 to 6.8, 6.10, 9.1 to 9.3_
 
-- [ ] 5.10 Fairness code (written before the freeze, run after it)
+- [x] 5.10 Fairness code (written before the freeze, run after it)
   - Approval: APPROVAL REQUIRED: `experiments/fairness_check/protocol.md` (the method of R8 and design section 6), shown in chat before it is written.
   - `research/fairness_check.py`, `scripts/fairness_check.py`. Tests on synthetic attribute tables: the exact output columns of design section 6; a `too_small_to_assess` row has only `group_size` and `status` filled; opaque identifiers and no category value in the committed output; the key only in the gitignored folder; missing values as their own group; the Measuring Hate Speech age bands; race columns with selected, not selected and missing groups; a duplicate worker row or conflicting value stops the check with no output, and the message holds no worker ID; a worker with no attribute row falls into the missing groups; one attribute at a time; groups under 20 with size and status only; Eligible_Worker denominators and insufficient-data counts; DICES `retained_104` and `all_123`; only the named columns; no author-derived value; the descriptive statement present; a static test that only the script imports the module.
   - _Requirements: 8.1 to 8.7, 8.10, 8.12_
 
-- [ ] 5.11 Freeze
+- [x] 5.11 Freeze
   - `patterns/freeze.py`, `scripts/freeze_patterns.py`. The evaluation gate of `simulation/generate.py` (`check_evaluation_allowed`, decision P10) changes from the Freeze_Record's presence to the Freeze_Record checks built here. Tests: refused when an evaluation output or the Evaluation_Record exists; never overwritten; every item of design section 5 is in the record, including the fairness files; evaluation scripts and the fairness script name each changed frozen item and refuse; a changed earlier Evaluation_Record line is refused.
   - Approval: APPROVAL REQUIRED: the owner runs the freeze after reviewing the 5.9 results.
   - _Requirements: 7.1 to 7.4_
 
-- [ ] 5.12 Evaluation
+- [x] 5.12 Evaluation
   - `scripts/evaluate_patterns.py`. Tests: the predict step writes no ground-truth value and appends the predictions hash to the Evaluation_Record; `test_join_refuses_changed_predictions`; the Freeze_Record is byte-identical before and after every evaluation step.
   - The owner generates the simulated Evaluation_Group, runs predict, join and the real evaluation sections once.
   - _Requirements: 3.4, 5.4, 6.9_
 
-- [ ] 5.13 Fairness run
+- [x] 5.13 Fairness run
   - The owner runs the DICES and Measuring Hate Speech split verification reruns, then `scripts/fairness_check.py`. Tests (written in 5.10): the script refuses on a changed frozen item or Evaluation_Record line, and appends exactly one line holding both output paths and hashes.
   - _Requirements: 8.2 to 8.12_
 
 - [ ] 5.14 Methods text and NOTICE (study tasks 24.10 and 24.11)
   - Approval: APPROVAL REQUIRED: the NOTICE credit text, shown in chat first; every R-marked source read in full first.
 
-- [ ] 5.15 Stage 5 report
+- [x] 5.15 Stage 5 report
   - Shown in chat, approved, then written to `results/pattern_analysis/report.md`, with a wording test for R1 and the statements of R10.2.
   - _Requirements: 10.1, 10.2_
 
