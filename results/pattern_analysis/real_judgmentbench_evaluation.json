@@ -1,0 +1,76 @@
+{
+  "dataset_id": "judgmentbench",
+  "evaluation": {
+    "counts": {
+      "all": {
+        "L1": {
+          "eligible_workers": 19,
+          "firing_rate": {
+            "count": 0,
+            "of": 19,
+            "wilson95": [
+              0.0,
+              0.1682
+            ]
+          },
+          "insufficient_data": 6,
+          "unavailable": 0
+        },
+        "L3": {
+          "eligible_workers": 19,
+          "firing_rate": {
+            "count": 0,
+            "of": 19,
+            "wilson95": [
+              0.0,
+              0.1682
+            ]
+          },
+          "insufficient_data": 6,
+          "unavailable": 0
+        },
+        "T1": {
+          "eligible_workers": 21,
+          "firing_rate": {
+            "count": 0,
+            "of": 21,
+            "wilson95": [
+              0.0,
+              0.1546
+            ]
+          },
+          "insufficient_data": 4,
+          "unavailable": 0
+        },
+        "T2": {
+          "eligible_workers": 21,
+          "firing_rate": {
+            "count": 0,
+            "of": 21,
+            "wilson95": [
+              0.0,
+              0.1546
+            ]
+          },
+          "insufficient_data": 4,
+          "unavailable": 0
+        },
+        "T3": {
+          "eligible_workers": 21,
+          "firing_rate": {
+            "count": 0,
+            "of": 21,
+            "wilson95": [
+              0.0,
+              0.1546
+            ]
+          },
+          "insufficient_data": 4,
+          "unavailable": 0
+        }
+      }
+    }
+  },
+  "note": "A firing rate is the share of eligible real workers on whom the detector fires. It is not a detection rate or a false-alert rate.",
+  "rules_version": "rules-v1"
+}
