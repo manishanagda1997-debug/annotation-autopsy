@@ -47,8 +47,8 @@
   },
   "licence_entries": [
     {
-      "attribution": "HelpSteer3 dataset (nvidia/HelpSteer3), published at https://huggingface.co/datasets/nvidia/HelpSteer3 under CC BY 4.0 according to its dataset card. Preference paper: HelpSteer3-Preference, arXiv:2505.11475.",
-      "checked_on": null,
+      "attribution": "HelpSteer3 dataset (nvidia/HelpSteer3) by Zhilin Wang, Jiaqi Zeng, Olivier Delalleau and others at NVIDIA, published at https://huggingface.co/datasets/nvidia/HelpSteer3 under CC BY 4.0 according to its dataset card. Preference paper: \"HelpSteer3-Preference: Open Human-Annotated Preference Data across Diverse Tasks and Languages\", arXiv:2505.11475.",
+      "checked_on": "2026-12-02",
       "covers": [
         "preference/train.jsonl.gz",
         "preference/validation.jsonl.gz"
@@ -56,10 +56,10 @@
       "entry_id": "helpsteer3-preference",
       "licence_id": "CC-BY-4.0",
       "permits_redistribution": null,
-      "recorded_by": null,
-      "recorded_on": null,
+      "recorded_by": "Manisha Nagda",
+      "recorded_on": "2026-12-02",
       "source_url": "https://huggingface.co/datasets/nvidia/HelpSteer3",
-      "status": "unconfirmed"
+      "status": "confirmed"
     }
   ],
   "missing_reasons": [

@@ -1292,7 +1292,7 @@ Tasks in one wave are independent. The same lists are in the Task Dependency Gra
     - Record annotators per sample, released annotations per sample and the "released subset selected by the authors" statement, each with source or as an uncertainty. One shared row per released judgement, the aggregate label in a task-grain linked table. `required_output_labels` carries the subset label. Catalogue `checks/helpsteer3.py` (`released_subset_label`). Fixture and `tests/study/test_helpsteer3.py`.
     - Dataset_Record statements (S1, each with its source, read at this step): all-missing Shared_Table fields with reason (expected: the worker field if no IDs are published, and timing if none exists); route decision with Worker_ID_Basis if IDs exist (Hash_Only default), else the Group_Level_Dataset statement; `human_reasons` value (`unconfirmed` unless the dataset card says); instructions `original` or `reconstructed`, and if reconstructed the source list and the parts taken from each (R2.5, R17.6).
     - _Requirements: 2.5, 2.12, 2.17, 6.8, 8.6, 8.7, 14.14, 17.6, 21.3, 22.1 to 22.5_
-  - [ ] 17.2 HelpSteer3 S2: licence approval
+  - [x] 17.2 HelpSteer3 S2: licence approval
     - Depends on: 17.1
     - Gates: G5 (this task clears it)
     - Approval: APPROVAL REQUIRED: licence identifier (card believed CC BY 4.0), source URL, checked date, attribution text; where: explicit approval message before `confirmed`; a requested change means a REVISED draft is shown and any earlier approval is void (R18.6)
