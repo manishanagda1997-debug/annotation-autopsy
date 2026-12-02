@@ -18,7 +18,7 @@ from __future__ import annotations
 import hashlib
 import json
 import re
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 
 import pytest
@@ -35,7 +35,8 @@ from annotation_autopsy.ingest.study.checks.summarize_from_feedback import (
 from annotation_autopsy.ingest.study.classes import target_kind
 from annotation_autopsy.ingest.study.docs import DatasetRecord, PinFile, ScopeDecision, dumps_document, read_document
 from annotation_autopsy.ingest.study.pinning import pin_digest
-from annotation_autopsy.ingest.study.field_mapping import StudyMapping, read_study_mapping
+from annotation_autopsy.ingest.study.loader import content_task_id
+from annotation_autopsy.ingest.study.field_mapping import StudyMapping, TaskIdRule, read_study_mapping
 from annotation_autopsy.ingest.study.licence import decide_route, gate_files, is_complete_confirmed
 from annotation_autopsy.ingest.study.paths import StudyPaths
 from annotation_autopsy.ingest.study.tables import SHARED_COLUMNS, read_shared_table, read_table
@@ -69,8 +70,9 @@ TABLE_COLUMNS: dict[str, tuple[str, ...]] = {
     PAIR_TABLE: ("dataset_id", "original_record_id", "summaries"),
     COMPARISON_TABLE: ("dataset_id", "original_record_id", "batch", "author_split", "extra"),
 }
-FILLED = {"dataset_id", "dataset_version", "worker_id", "label_value", "original_record_id", "original_field_names"}
-ALL_MISSING = {"task_id", "task_type", "instructions_ref", "human_response", "label_type", "reason", *TIMING_FIELDS}
+FILLED = {"dataset_id", "dataset_version", "worker_id", "task_id", "label_value", "original_record_id",
+          "original_field_names"}
+ALL_MISSING = {"task_type", "instructions_ref", "human_response", "label_type", "reason", *TIMING_FIELDS}
 
 
 @pytest.fixture(scope="module")
@@ -207,7 +209,7 @@ def test_mapping_routes_worker_and_choice_and_keeps_the_rest_linked(mapping: Stu
     assert by["split"].internal_name == "author_split"
 
 
-def test_mapping_has_no_reason_task_id_model_input_timing_or_research_column(mapping: StudyMapping) -> None:
+def test_mapping_has_no_reason_model_input_timing_or_research_column(mapping: StudyMapping) -> None:
     columns = mapping.groups["comparisons"].columns
     targets = [c.target for c in columns]
     assert "shared.reason" not in targets and "shared.task_id" not in targets
@@ -217,6 +219,7 @@ def test_mapping_has_no_reason_task_id_model_input_timing_or_research_column(map
     assert all(c.missing_codes == () and c.missing_code_source == "none documented" for c in columns)
     group = mapping.groups["comparisons"]
     assert group.judgement_list is None and group.shared_rows is None and group.records is None
+    assert group.task_id_rule == TaskIdRule("content_hash", ("info.id", "summaries[0].text", "summaries[1].text"))
     assert {name: t.grain for name, t in mapping.linked_tables.items()} == {
         "post": "record", "summary_pair": "record", "comparison": "record"}
 
@@ -227,12 +230,11 @@ def test_mapping_says_the_notes_are_not_reasons(mapping: StudyMapping) -> None:
     assert "Whether the notes are Human_Reasons is unconfirmed" in MAPPING_PATH.read_text(encoding="utf-8")
 
 
-def test_mapping_states_the_status_and_the_missing_task_id() -> None:
+def test_mapping_states_the_status_and_the_task_id_rule() -> None:
     text = MAPPING_PATH.read_text(encoding="utf-8")
     assert "pinned in the Pin_File summarize-v1 and downloaded. Tasks 15.6 to 15.12 are open." in text
-    assert "The Shared_Table task ID is a Missing_Value." in text
-    assert "the loader reads only top-level fields" in text and "names a post rather than one comparison" in text
-    assert "No task ID is derived from the post ID" in text
+    assert "The task ID is the Content_Task_ID" in text and "Repeated judgements of the same item share one task ID" in text
+    assert "The same two summaries shown in the other order are another item" in text
     lowered = text.lower()
     assert "collected files" not in lowered and "downloaded files" not in lowered
     assert "draft" not in lowered and "owner" not in lowered and "open decision" not in lowered
@@ -291,9 +293,10 @@ def test_record_worker_route_reasons_and_missing_fields(record: DatasetRecord) -
     assert record.timing == []
     timing = next(m for m in record.missing_reasons if m.field == TIMING_FIELDS[0])
     assert "no annotation timing recorded" in timing.reason.lower()
-    task = next(m for m in record.missing_reasons if m.field == "task_id")
-    assert "the loader reads only top-level fields" in task.reason
-    assert "names a post rather than one comparison" in task.reason and "not derived from the post ID" in task.reason
+    basis = next(u for u in record.uncertainties if u.id == "task-id-basis").text
+    for part in ("140,804 items", "6,000 items are judged more than once", "41,851 comparisons",
+                 "5,992 of them by two or more workers", "3,091", "145 summary pairs appear in both orders"):
+        assert part in basis, part
 
 
 def test_record_states_the_status_in_plain_terms(record: DatasetRecord) -> None:
@@ -315,7 +318,7 @@ def test_record_instructions_are_reconstructed_with_sources(record: DatasetRecor
 
 def test_record_lists_the_open_questions_and_the_visible_context(record: DatasetRecord) -> None:
     ids = {u.id for u in record.uncertainties}
-    assert {"task-id-is-nested", "notes-are-interpretations", "note-may-be-null", "excluded-comparison-files",
+    assert {"task-id-basis", "notes-are-interpretations", "note-may-be-null", "excluded-comparison-files",
             "record-keys", "worker-id-meaning", "licence-split", "tldr-content-in-comparisons",
             "reddit-content-rights", "annotator_visible_context"} <= ids
     context = next(u for u in record.uncertainties if u.id == "annotator_visible_context")
@@ -360,9 +363,44 @@ def test_each_comparison_gives_one_shared_row_with_worker_and_choice(loaded: Loa
     assert [r["original_record_id"] for r in shared] == [f"{p}#{n}" for p, n, _ in expected]
     assert [r["worker_id"] for r in shared] == [c.worker for _, _, c in expected]
     assert [r["label_value"] for r in shared] == [str(c.choice) for _, _, c in expected]
+    assert [r["task_id"] for r in shared] == [content_task_id([c.post_id, *c.texts]) for _, _, c in expected]
     for row in shared:
         assert row["original_field_names"] == '{"label_value": "choice"}'
         assert all(row[c] is None for c in SHARED_COLUMNS if c not in FILLED), row
+
+
+def _texts_with(*extra: tuple[str, sx.Comparison]) -> dict[str, str]:
+    rows = {path: list(sx.COMPARISONS[path]) for path in sx.FILES_IN_ORDER}
+    for path, comparison in extra:
+        rows[path].append(comparison)
+    return {path: sx.jsonl_text(tuple(items)) for path, items in rows.items()}
+
+
+def test_a_repeated_item_shares_one_task_id_and_keeps_one_row_per_judgement(
+    tmp_path: Path, scope: ScopeDecision, mapping: StudyMapping
+) -> None:
+    first = sx.COMPARISONS[sx.FILES_IN_ORDER[0]][0]
+    again = replace(first, worker="synworker09", choice=1 - first.choice)
+    result = load_into(tmp_path, scope, mapping, _texts_with((sx.FILES_IN_ORDER[1], again)))
+    rows = result.rows(SHARED)
+    item = content_task_id([first.post_id, *first.texts])
+    same = [r for r in rows if r["task_id"] == item]
+    assert len(rows) == 6 and len(same) == 2
+    assert {r["worker_id"] for r in same} == {first.worker, "synworker09"}
+    assert len({r["original_record_id"] for r in rows}) == 6
+    checks = json.loads((result.out / "load_checks.json").read_text(encoding="utf-8"))
+    assert checks["task_id_basis"] == {"comparisons": "content_hash"}
+
+
+def test_the_same_summaries_in_the_other_order_are_another_task(
+    tmp_path: Path, scope: ScopeDecision, mapping: StudyMapping
+) -> None:
+    first = sx.COMPARISONS[sx.FILES_IN_ORDER[0]][0]
+    swapped = replace(first, texts=(first.texts[1], first.texts[0]), notes=(first.notes[1], first.notes[0]))
+    rows = load_into(tmp_path, scope, mapping, _texts_with((sx.FILES_IN_ORDER[0], swapped))).rows(SHARED)
+    ids = {r["task_id"] for r in rows}
+    assert content_task_id([first.post_id, *first.texts]) in ids
+    assert content_task_id([first.post_id, *swapped.texts]) in ids and len(ids) == 6
 
 
 def test_linked_tables_keep_the_nested_fields_as_compact_json(loaded: Loaded) -> None:
@@ -464,3 +502,24 @@ def test_two_licences_check_fails_on_each_planted_defect(loaded: Loaded, record:
                                                          label: str, edit, expected: str) -> None:  # type: ignore[no-untyped-def]
     (result,) = check_two_licences_recorded(_context(loaded, record=edit(record), scope=scope))
     assert result.status == "fail" and any(expected in p for p in _problems(result)), (label, _problems(result))
+
+
+@pytest.mark.parametrize(
+    ("old", "new", "problem"),
+    [
+        ('"id": "synpost01"', '"id": 7', "is not a JSON string"),
+        ('"id": "synpost01"', '"id": " "', "is empty or whitespace-only"),
+        ('"id": "synpost01", ', '', "is missing"),
+    ],
+)
+def test_a_record_without_a_usable_task_id_value_stops_the_load(
+    tmp_path: Path, scope: ScopeDecision, mapping: StudyMapping, old: str, new: str, problem: str
+) -> None:
+    texts = sx.files()
+    first = sx.FILES_IN_ORDER[0]
+    assert old in texts[first]
+    texts[first] = texts[first].replace(old, new, 1)
+    out = tmp_path / "data" / "processed" / sx.DATASET_ID
+    with pytest.raises(LoadError, match=problem):
+        build(tmp_path, scope, mapping, texts).load(output_dir=out, attributes_path=out / ATTRIBUTES_NAME)
+    assert not out.exists()

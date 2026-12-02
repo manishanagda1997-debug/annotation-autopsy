@@ -17,7 +17,7 @@ import pytest
 
 from annotation_autopsy.ingest.study.docs import DatasetRecord, PinFile, ScopeDecision, read_document
 from annotation_autopsy.ingest.study.field_mapping import read_study_mapping
-from annotation_autopsy.ingest.study.loader import load_dataset
+from annotation_autopsy.ingest.study.loader import content_task_id, load_dataset
 from annotation_autopsy.ingest.study.paths import StudyPaths
 from annotation_autopsy.ingest.study.pinning import raw_root
 from annotation_autopsy.ingest.study.tables import read_table
@@ -28,6 +28,8 @@ DATASET_ID = "summarize_from_feedback"
 ROOT = Path(__file__).resolve().parents[2]
 FOLDER = ROOT / "data" / "study_datasets" / DATASET_ID
 EXPECTED_RECORDS = 176655
+EXPECTED_TASKS = 140804
+EXPECTED_REPEATED_TASKS, EXPECTED_ROWS_IN_REPEATED = 6000, 41851
 EXPECTED_SPLITS = {"train": 92858, "valid1": 33082, "valid2": 50715}
 EXPECTED_CHOICES = {0: 87514, 1: 89141}
 EXPECTED_NULL_NOTES = 50432
@@ -113,7 +115,12 @@ def test_the_shared_table_has_one_row_per_comparison_in_order(
         assert row[col["original_record_id"]] == f"{path}#{n}"
         assert row[col["label_value"]] == str(record["choice"])
         assert row[col["worker_id"]] == record["worker"]
-    assert {row[col["task_id"]] for row in rows} == {None}
+        assert row[col["task_id"]] == content_task_id(
+            [record["info"]["id"], record["summaries"][0]["text"], record["summaries"][1]["text"]])
+    tasks = Counter(row[col["task_id"]] for row in rows)
+    assert len(tasks) == EXPECTED_TASKS
+    repeated = [n for n in tasks.values() if n > 1]
+    assert (len(repeated), sum(repeated)) == (EXPECTED_REPEATED_TASKS, EXPECTED_ROWS_IN_REPEATED)
     assert {row[col["dataset_version"]] for row in rows} == {pin.revision}
 
 
@@ -127,5 +134,6 @@ def test_every_linked_table_has_one_row_per_comparison(loaded: Path, table: str)
 def test_load_checks_record_the_snapshot_revision(loaded: Path, pin: PinFile) -> None:
     checks = json.loads((loaded / "load_checks.json").read_text(encoding="utf-8"))
     assert checks["revision"] == {"kind": "content_pinned", "value": pin.revision}
+    assert checks["task_id_basis"] == {"comparisons": "content_hash"}
     assert checks["counts"]["shared_rows"] == EXPECTED_RECORDS
     assert {c["id"]: c["status"] for c in checks["checks"]}["raw_files_match_pin"] == "pass"

@@ -44,22 +44,23 @@ MIN_RAW_TEXT_LENGTH = 12
 DATASETS = sorted(p.parent.name for p in (ROOT / "data" / "study_datasets").glob("*/pin_file.json"))
 
 CS, GE, JB, MHS, PA = "crowdspeech", "goemotions", "judgmentbench", "measuring_hate_speech", "privacyalign"
+SF = "summarize_from_feedback"
 _PHRASE = "a common English phrase; in the raw files it sits inside longer, unrelated free text"
 RAW_COLLISIONS_EXPLAINED: dict[str, tuple[tuple[str, ...], str]] = {
-    "cannot reach": ((JB,), f"first part of a planted network error in test_error_text.py; {_PHRASE}"),
+    "cannot reach": ((JB, SF), f"first part of a planted network error in test_error_text.py; {_PHRASE}"),
     "cannot resolve": ((JB,), f"message of a planted path error in the path-safety tests; {_PHRASE}"),
     "failed verification": ((PA,), f"expected wording of the project's own verification error; {_PHRASE}"),
     "source unavailable": ((PA,), f"message of a planted timeout in test_content_pinned_download.py; {_PHRASE}"),
     "user information": ((PA,), f"expected wording of the project's URL rule (a URL with user information); {_PHRASE}"),
-    "has no effect": ((GE,), f"expected wording of the project's opt-in check message; {_PHRASE}"),
-    "more than once": ((CS, GE, JB, MHS, PA), f"expected wording of the project's file-order check message; {_PHRASE}"),
-    "does not follow": ((CS, GE, JB, PA), f"expected wording of the project's file-order check message; {_PHRASE}"),
-    "different order": ((CS,), f"expected wording of the project's file-order check message; {_PHRASE}"),
-    "no statement": ((JB,), f"name of a parametrize case in test_helpsteer3.py; {_PHRASE}"),
+    "has no effect": ((GE, SF), f"expected wording of the project's opt-in check message; {_PHRASE}"),
+    "more than once": ((CS, GE, JB, MHS, PA, SF), f"expected wording of the project's file-order check message; {_PHRASE}"),
+    "does not follow": ((CS, GE, JB, PA, SF), f"expected wording of the project's file-order check message; {_PHRASE}"),
+    "different order": ((CS, SF), f"expected wording of the project's file-order check message; {_PHRASE}"),
+    "no statement": ((JB, SF), f"name of a parametrize case in test_helpsteer3.py; {_PHRASE}"),
     "single entry": ((JB,), f"name of a parametrize case in test_summarize_from_feedback.py; {_PHRASE}"),
     "table header": ((JB,), f"expected wording of the project's mapping-parser error; {_PHRASE}"),
     "code repository": ((PA,), f"expected wording of the project's licence-record check message; {_PHRASE}"),
-    "specific reason": ((GE, JB, PA), f"placeholder justification text in the route tests; {_PHRASE}"),
+    "specific reason": ((GE, JB, PA, SF), f"placeholder justification text in the route tests; {_PHRASE}"),
     "not collected": ((PA,), f"placeholder reason value in the evidence and check tests; {_PHRASE}"),
     "integrity check": ((PA,), f"expected wording of the download script's module docstring; {_PHRASE}"),
     "elapsed time": ((JB,), f"part of the project's recorded timing meaning for JudgmentBench; {_PHRASE}"),
@@ -68,8 +69,13 @@ RAW_COLLISIONS_EXPLAINED: dict[str, tuple[tuple[str, ...], str]] = {
     "evaluation b": ((JB, PA), f"a spelling variant in the held-out-name word list of the separation test; {_PHRASE}"),
     "import pandas": ((PA,), "a planted source line for the import scan in test_static_scans.py; in the raw files it is "
                              "a line of a code sample inside a conversation"),
-    "-" * 72: ((PA,), "a separator line of 72 hyphens in the notice text that test_notice_and_docs_unchanged.py "
+    "-" * 72: ((PA, SF), "a separator line of 72 hyphens in the notice text that test_notice_and_docs_unchanged.py "
                       "expects; in the raw files it is part of a longer separator line in a table inside free text"),
+    "three to five": ((SF,), f"expected wording of the released-subset statement in the project's HelpSteer3 record; {_PHRASE}"),
+    "the text read": ((SF,), f"expected wording in test_privacyalign.py about the text the project reads; {_PHRASE}"),
+    "network used": ((SF,), f"expected wording of the download script's report in test_download_study.py; {_PHRASE}"),
+    "in a different order": ((SF,), f"wording of a scan message in the study scan helpers; {_PHRASE}"),
+    "very long text": ((SF,), f"name of the very-long-text rule of the Dataset_Record harness; {_PHRASE}"),
     "Data subject": ((PA,), "a role name of the PrivacyAlign task, quoted from its public documentation in the project's record; "
                             "in the raw files it is the same role name inside free text"),
 }

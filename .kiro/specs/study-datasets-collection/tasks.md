@@ -1174,6 +1174,14 @@ Tasks in one wave are independent. The same lists are in the Task Dependency Gra
     - Create `tests/study/test_real_summarize_from_feedback.py` (`real_data`, `study_dataset("summarize_from_feedback")`): raw hashes unchanged, row counts, worker keys present where the field exists.
     - Review item (not testable): S6 R17.6 check, mapping and loader code written from the paper, dataset card or README, none copied from a repository without an open-source licence.
     - _Requirements: 4.12, 9.5, 17.6_
+  - [x] 15.6a Loader: Content_Task_ID for Summarize from Feedback
+    - Depends on: 15.6
+    - Gates: none
+    - Approval: APPROVAL REQUIRED: the task ID choice (owner and reviewer); where: before any loader edit
+    - A Loader_Baseline is captured from the unchanged code first (R6.22), and `compare_loader_baseline.py` reports every existing case the same after the edit.
+    - `field_mapping.py`: the `### Task ID` sub-section and its refusals. `loader.py`: `content_task_id`, the stand-in task column, `content_hash` in `task_id_basis`. The Summarize Field_Mapping declares `info.id; summaries[0].text; summaries[1].text`.
+    - Tested by: `tests/study/test_derived_task_id.py` (the ID form, equal values one ID, another order another ID, every mapping refusal), `tests/study/test_summarize_from_feedback.py` (a task ID on every row, a repeated item shares one task ID with one row per judgement, the swapped order is another task, a missing, non-text or empty value stops the load with no output), `tests/study/test_real_summarize_from_feedback.py` (140,804 tasks; 6,000 repeated items in 41,851 rows).
+    - _Requirements: 5.17, 6.22, 8.7, 11.1_
   - [ ] 15.7 Summarize S7: validate and Evidence_Summary
     - Depends on: 15.6, 7.7
     - Gates: none
@@ -1821,7 +1829,7 @@ Every new or changed criterion of the amendment appears in at least one task. "M
     { "id": 13, "tasks": ["12.3", "13.3", "14.3", "15.3", "16.3", "17.3", "18.3", "19.3", "5.14", "5.15"] },
     { "id": 14, "tasks": ["12.4", "13.4", "14.4", "15.4", "16.4", "16.13", "17.4", "18.4", "19.4", "5.16"] },
     { "id": 15, "tasks": ["12.5", "13.5", "14.5", "15.5", "16.5", "17.5", "18.5", "19.5"] },
-    { "id": 16, "tasks": ["12.6", "13.6", "14.6", "15.6", "16.6", "17.5a", "17.6", "18.6", "19.6"] },
+    { "id": 16, "tasks": ["12.6", "13.6", "14.6", "15.6", "15.6a", "16.6", "17.5a", "17.6", "18.6", "19.6"] },
     { "id": 17, "tasks": ["12.7", "12.8", "13.7", "13.8", "14.7", "14.8", "15.7", "15.8", "16.7", "16.8", "17.7", "17.8", "18.7", "19.7", "19.8"] },
     { "id": 18, "tasks": ["12.9", "12.10", "13.9", "13.10", "14.9", "14.10", "15.9", "15.10", "16.9", "16.10", "17.9", "17.10", "18.8", "19.9", "19.10"] },
     { "id": 19, "tasks": ["12.11", "14.11", "15.11", "16.11", "16.12", "17.11", "18.9", "19.11"] },

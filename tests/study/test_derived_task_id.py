@@ -132,3 +132,50 @@ def test_a_bad_crc_is_a_load_error(tmp_path: Path) -> None:
 def test_an_unknown_kind_is_refused(tmp_path: Path) -> None:
     with pytest.raises(ValueError):
         list(read_json_records(tmp_path / "f", "gz"))  # type: ignore[arg-type]
+
+
+# ------------------------------------------------------------------ the Content_Task_ID (### Task ID rule)
+
+SFF_MAPPING = ROOT / "data" / "study_datasets" / "summarize_from_feedback" / "field_mapping.md"
+FIELDS_ROW = "| fields | info.id; summaries[0].text; summaries[1].text | | |\n"
+
+
+def _sff_text() -> str:
+    return SFF_MAPPING.read_text(encoding="utf-8")
+
+
+def test_the_content_task_id_is_the_first_value_and_a_sha256_of_all_values() -> None:
+    from annotation_autopsy.ingest.study.loader import content_task_id
+
+    one = content_task_id(["p1", "a", "b"])
+    assert one.startswith("p1#") and len(one.rpartition("#")[2]) == 64
+    assert one == content_task_id(["p1", "a", "b"])  # equal values, one ID
+    assert one != content_task_id(["p1", "b", "a"])  # the order of the values counts
+    assert content_task_id(["p1", "a,b", ""]) != content_task_id(["p1", "a", "b"])  # values are not joined as text
+    with pytest.raises(ValueError):
+        content_task_id([" ", "a"])
+
+
+def test_the_committed_task_id_rule_parses() -> None:
+    rule = parse_study_mapping(_sff_text()).groups["comparisons"].task_id_rule
+    assert rule is not None and rule.fields == ("info.id", "summaries[0].text", "summaries[1].text")
+
+
+@pytest.mark.parametrize(
+    ("old", "new", "problem"),
+    [
+        ("| basis | content_hash | | |\n", "| basis | position | | |\n", "basis must be 'content_hash'"),
+        (FIELDS_ROW, "| fields | info.id; info.id | | |\n", "must not repeat"),
+        (FIELDS_ROW, "| fields | info..id | | |\n", "must be paths"),
+        (FIELDS_ROW, "| fields | worker | | |\n", "must name a value inside an object or list column"),
+        (FIELDS_ROW, "| fields | unknown.id | | |\n", "does not start with a mapped source column"),
+        (FIELDS_ROW, "| fields | info.id | synthetic-source | |\n", "takes a value only"),
+        (FIELDS_ROW, FIELDS_ROW * 2, "appears twice"),
+        ("| choice | choice | shared | shared.label_value |", "| choice | choice | shared | shared.task_id |",
+         "cannot target shared.task_id"),
+    ],
+)
+def test_a_wrong_task_id_rule_is_refused(old: str, new: str, problem: str) -> None:
+    text = _sff_text()
+    assert old in text
+    assert problem in _problems(text.replace(old, new, 1))

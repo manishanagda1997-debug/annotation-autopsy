@@ -37,10 +37,11 @@ writer is called. Every other group takes the code path described above unchange
 
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 from collections.abc import Callable, Collection, Iterable, Iterator, Mapping, Sequence
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 from typing import Any
 
@@ -50,6 +51,7 @@ from annotation_autopsy.ingest.study.classes import derived_target_forbidden, ta
 from annotation_autopsy.ingest.study.docs import DatasetRecord, PinFile, ScopeDecision, ScopeFile
 from annotation_autopsy.ingest.study.field_mapping import (
     MODEL_EVALUATION_GROUP_ID,
+    TASK_ID_BASIS_CONTENT_HASH,
     TASK_ID_BASIS_RECORD_POSITION,
     TASK_ID_TARGET,
     GroupMapping,
@@ -61,8 +63,11 @@ from annotation_autopsy.ingest.study.field_mapping import (
     element_parts,
     model_input_key,
     RecordRules,
+    TaskIdRule,
+    field_path_parts,
     records_problems,
     shared_rows_problems,
+    task_id_rule_problems,
 )
 from annotation_autopsy.ingest.study.parquet import read_parquet_header, read_parquet_records
 from annotation_autopsy.ingest.study.paths import StudyPaths
@@ -112,6 +117,8 @@ JUDGEMENT_FORMATS: tuple[str, ...] = ("json", "jsonl", "jsonl.gz")
 # Stands in for the task ID column of a Judgement_List group whose task ID basis is "record_position". The source
 # has no task ID; the value is the Derived_Task_ID ``<canonical_path>#<1-based record number>`` of the parent record.
 RECORD_POSITION_SOURCE = "<record position>"
+# Stands in for the task ID column of a flat group with a ``### Task ID`` rule: the Content_Task_ID of the record.
+CONTENT_TASK_SOURCE = "<content task id>"
 ORIGINAL_RECORD_ID_FIELD = "original_record_id"
 BASIS_SOURCE = "source"
 BASIS_DERIVED = "derived_position"
@@ -155,6 +162,18 @@ def derived_task_id(canonical_path: str, record_number: int) -> str:
     if record_number < 1:
         raise ValueError("a record number starts at 1")
     return f"{canonical_path}#{record_number}"
+
+
+def content_task_id(values: Sequence[str]) -> str:
+    """Content_Task_ID: the first value, ``#``, and the SHA-256 of the compact JSON array of all the values.
+
+    The array keeps the order of the rule's fields, so the same values in another order give another ID. Equal
+    values give the same ID, so repeated judgements of one item share one task ID.
+    """
+    if not values or values[0].strip() == "":
+        raise ValueError("the first value of a Content_Task_ID must be a non-empty text")
+    encoded = json.dumps(list(values), ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+    return f"{values[0]}#{hashlib.sha256(encoded).hexdigest()}"
 
 
 def derived_annotation_id(task_id: str, position: int) -> str:
@@ -249,6 +268,8 @@ class _Group:
     """Source column of each position of a headerless file, in file order; empty when the files have a header."""
     required_links: tuple[tuple[str, str], ...] = ()
     """(link name, source column) of every key each record must carry (R8.4)."""
+    task_rule: TaskIdRule | None = None
+    """The ``### Task ID`` rule of a flat JSON group: the task ID is the Content_Task_ID of each record."""
 
 
 @dataclass(frozen=True)
@@ -377,6 +398,7 @@ def _build_group(
     judgement: JudgementList | None = None,
     key_only_rows: bool = False,
     records: RecordRules | None = None,
+    task_rule: TaskIdRule | None = None,
 ) -> _Group:
     id_column = _element_id_column(columns, judgement)
     shared: dict[str, MappedColumn] = {}
@@ -421,6 +443,9 @@ def _build_group(
         raise _fail(f"group {group_id}: research-only columns need a shared.worker_id column to key them")
     if judgement is not None and judgement.task_id_basis == TASK_ID_BASIS_RECORD_POSITION:
         shared["task_id"] = _record_position_column()
+    if task_rule is not None:
+        shared["task_id"] = replace(_record_position_column(), source_column=CONTENT_TASK_SOURCE,
+                                    source_location="Task ID rule", note="Content_Task_ID: <first value>#<SHA-256>")
     makes_shared = key_only_rows or any(name not in KEY_ONLY_FIELDS for name in shared)
     parents = tuple(c for c in columns if judgement is not None and element_parts(c.source_column) is None)
     elements = tuple(c for c in columns if judgement is not None and element_parts(c.source_column) is not None)
@@ -430,6 +455,7 @@ def _build_group(
         {t: tuple(c) for t, c in linked.items()}, evals, tuple(expls), inputs, tuple(research),
         makes_shared, units, judgement, parents, elements, id_column, key_only_rows,
         records_declared=records is not None, positions=records.positions if records else (), required_links=links,
+        task_rule=task_rule,
     )
 
 
@@ -514,8 +540,10 @@ def _build_plan(mapping: StudyMapping, scope: ScopeDecision, record: DatasetReco
                 raise _fail("; ".join(refused))
         if mapped.records is not None:
             _check_records(group_id, mapped, files)
+        if mapped.task_id_rule is not None:
+            _check_task_rule(group_id, mapped, files)
         groups.append(_build_group(group_id, mapped.columns, files, record, mapped.judgement_list,
-                                   mapped.shared_rows is not None, mapped.records))
+                                   mapped.shared_rows is not None, mapped.records, mapped.task_id_rule))
     linked = _linked_schema(mapping, groups)
     for group in groups:
         for table, mapped_columns in group.linked.items():
@@ -812,9 +840,54 @@ def _check_links(group: _Group, file: ScopeFile, number: int, values: Mapping[st
             )
 
 
+def _check_task_rule(group_id: str, mapped: GroupMapping, files: Sequence[ScopeFile]) -> None:
+    """A ``### Task ID`` rule is checked again for a mapping built in code, and needs JSON files only."""
+    rule = mapped.task_id_rule
+    if rule is None:
+        return
+    refused = task_id_rule_problems(group_id, mapped.columns, mapped.judgement_list, rule)
+    wrong = sorted(f"{f.path} ({f.format})" for f in files if f.format not in JUDGEMENT_FORMATS)
+    if wrong:
+        refused.append(f"group {group_id}: a Task ID rule needs json, jsonl or jsonl.gz files only; refused: " + ", ".join(wrong))
+    if refused:
+        raise _fail("; ".join(refused))
+
+
+def _content_value(cells: Mapping[str, str | None], path: str, where: str) -> str:
+    """The JSON string at ``path`` of a record whose nested cells hold compact JSON text. Names the path, never a value."""
+    parts = field_path_parts(path)
+    text = cells.get(str(parts[0]))
+    try:
+        value: Any = parse_json_text(text) if text is not None else None
+    except ValueError:
+        raise _fail(f"{where}: Task ID field {path!r}: column {parts[0]!r} is not JSON") from None
+    for part in parts[1:]:
+        if isinstance(part, int) and isinstance(value, list) and part < len(value):
+            value = value[part]
+        elif isinstance(part, str) and isinstance(value, dict) and part in value:
+            value = value[part]
+        else:
+            raise _fail(f"{where}: Task ID field {path!r} is missing")
+    if type(value) is not str:  # a number literal is kept as a str subclass by the reader and is refused here
+        raise _fail(f"{where}: Task ID field {path!r} is not a JSON string")
+    return value
+
+
+def _content_task(group: _Group, cells: Mapping[str, str | None], where: str) -> str:
+    rule = group.task_rule
+    if rule is None:
+        raise _fail(f"group {group.group_id}: no Task ID rule is declared")
+    try:
+        return content_task_id([_content_value(cells, path, where) for path in rule.fields])
+    except ValueError:
+        raise _fail(f"{where}: Task ID field {rule.fields[0]!r} is empty or whitespace-only") from None
+
+
 def _route(plan: _Plan, group: _Group, file: ScopeFile, number: int, cells: Mapping[str, str]) -> _Routed:
     rec_id = f"{file.path}#{number}"
     values = _values(group, cells, f"{file.path}: record {number}")
+    if group.task_rule is not None:
+        values[CONTENT_TASK_SOURCE] = _content_task(group, cells, f"{file.path}: record {number}")
     _check_links(group, file, number, values)
     routed = _Routed(source_file=file.path)
     if file.format in ("json", "jsonl", "jsonl.gz"):
@@ -1201,12 +1274,12 @@ def _checks_document(
     if stats.judgement is not None:  # the two keys exist only for a dataset with a Judgement_List (R9.12, R9.15)
         document["annotation_id_basis"] = stats.judgement.basis
         document["judgement_counts"] = dict(stats.judgement.counts)
-    positional = sorted(
-        g.group_id for g in plan.groups
+    bases = {
+        g.group_id: TASK_ID_BASIS_RECORD_POSITION for g in plan.groups
         if g.judgement is not None and g.judgement.task_id_basis == TASK_ID_BASIS_RECORD_POSITION
-    )
-    if positional:  # written only for Derived_Task_ID groups, so every other dataset keeps its bytes (R9.15)
-        document["task_id_basis"] = {group: TASK_ID_BASIS_RECORD_POSITION for group in positional}
+    } | {g.group_id: TASK_ID_BASIS_CONTENT_HASH for g in plan.groups if g.task_rule is not None}
+    if bases:  # written only for derived task IDs, so every other dataset keeps its bytes (R9.15)
+        document["task_id_basis"] = dict(sorted(bases.items()))
     enabled = sorted(g.group_id for g in plan.groups if g.key_only_rows)
     if enabled:  # written only when a group opted in, so every other dataset keeps its bytes (R9.15)
         document["key_only_shared_rows"] = enabled

@@ -71,6 +71,13 @@ SHARED_ROWS_VALUE = "true"
 # Optional record rules of a group (``### Records``): a headerless file layout with declared column positions, and the
 # shared keys every record must carry (R8.4). Off unless the sub-section is present; no header is ever detected.
 RECORDS_HEADING = "### Records"
+# Optional task ID rule of a flat JSON group (``### Task ID``). The source has no task ID field; the task ID is the
+# Content_Task_ID: the text of the first named value, ``#``, and the SHA-256 of the named values (design C4, C5).
+TASK_ID_HEADING = "### Task ID"
+TASK_ID_COLUMNS: tuple[str, ...] = ("key", "value", "author_source", "location")
+TASK_ID_KEYS: tuple[str, ...] = ("basis", "fields")
+TASK_ID_BASIS_CONTENT_HASH = "content_hash"
+_FIELD_PATH = re.compile(r"[A-Za-z_][A-Za-z0-9_]*(\[(0|[1-9][0-9]*)\])?(\.[A-Za-z_][A-Za-z0-9_]*(\[(0|[1-9][0-9]*)\])?)*")
 RECORDS_COLUMNS: tuple[str, ...] = JUDGEMENT_COLUMNS
 RECORDS_HEADER_KEY = "header_row"
 RECORDS_HEADER_ABSENT = "absent"
@@ -180,6 +187,19 @@ class GroupMapping:
     judgement_list: JudgementList | None = None
     shared_rows: SharedRows | None = None
     records: RecordRules | None = None
+    task_id_rule: TaskIdRule | None = None
+
+
+@dataclass(frozen=True)
+class TaskIdRule:
+    """Content_Task_ID rule of a flat JSON group: ``<first value>#<SHA-256 of the named values>``.
+
+    ``fields`` are paths into a source record: a mapped top-level source column, then object keys after ``.`` and
+    zero-based list positions in ``[]``, for example ``summaries[0].text``. Every named value must be a JSON string.
+    """
+
+    basis: str
+    fields: tuple[str, ...]
 
 
 @dataclass(frozen=True)
@@ -681,10 +701,77 @@ def records_problems(
     return problems
 
 
+def _task_id_rule_from_rows(where: str, rows: Sequence[Sequence[str]], problems: list[str]) -> TaskIdRule | None:
+    """Build a TaskIdRule from the ``### Task ID`` rows; None (with problems added) when a row is wrong."""
+    start = len(problems)
+    by_key: dict[str, Sequence[str]] = {}
+    for row in rows:
+        if row[0] not in TASK_ID_KEYS:
+            problems.append(f"{where}: Task ID has an unknown key {row[0]!r}")
+        elif row[0] in by_key:
+            problems.append(f"{where}: Task ID key {row[0]!r} appears twice")
+        else:
+            by_key[row[0]] = row
+    for key in TASK_ID_KEYS:
+        if key not in by_key:
+            problems.append(f"{where}: Task ID has no row for key {key!r}")
+    if len(problems) > start:
+        return None
+    for key in TASK_ID_KEYS:
+        if by_key[key][2] or by_key[key][3]:
+            problems.append(f"{where}: Task ID key {key!r} takes a value only; author_source and location must be empty")
+    if by_key["basis"][1] != TASK_ID_BASIS_CONTENT_HASH:
+        problems.append(f"{where}: Task ID basis must be {TASK_ID_BASIS_CONTENT_HASH!r}")
+    fields = tuple(part.strip() for part in by_key["fields"][1].split(";"))
+    if not fields or any(not _FIELD_PATH.fullmatch(f) for f in fields):
+        problems.append(f"{where}: Task ID fields must be paths such as info.id or summaries[0].text, separated by ';'")
+    elif len(set(fields)) != len(fields):
+        problems.append(f"{where}: Task ID fields must not repeat")
+    if len(problems) > start:
+        return None
+    return TaskIdRule(TASK_ID_BASIS_CONTENT_HASH, fields)
+
+
+def field_path_parts(path: str) -> list[str | int]:
+    """``summaries[0].text`` -> ``["summaries", 0, "text"]``. The path must match the Task ID field syntax."""
+    parts: list[str | int] = []
+    for segment in path.split("."):
+        name, _, index = segment.partition("[")
+        parts.append(name)
+        if index:
+            parts.append(int(index.rstrip("]")))
+    return parts
+
+
+def task_id_rule_problems(
+    group_id: str, columns: Sequence[MappedColumn], judgement: JudgementList | None, rule: TaskIdRule
+) -> list[str]:
+    """Refusals of a ``### Task ID`` declaration. Names the group and fields only, never a value."""
+    where = f"Group {group_id}"
+    problems: list[str] = []
+    if judgement is not None:
+        problems.append(f"{where}: Task ID cannot be combined with a Judgement list")
+    sources = {c.source_column for c in columns if element_parts(c.source_column) is None}
+    for path in rule.fields:
+        parts = field_path_parts(path)
+        if len(parts) < 2:
+            problems.append(f"{where}: Task ID field {path!r} must name a value inside an object or list column")
+        top = parts[0]
+        if top not in sources:
+            problems.append(f"{where}: Task ID field {path!r} does not start with a mapped source column")
+    for column in columns:
+        if column.target == TASK_ID_TARGET:
+            problems.append(f"{where}: column {column.source_column!r} cannot target {TASK_ID_TARGET} with a Task ID rule")
+    if group_id == MODEL_EVALUATION_GROUP_ID or any(target_kind(c.target) in MODEL_TARGET_KINDS for c in columns):
+        problems.append(f"{where}: a model-evaluation group cannot declare a Task ID rule")
+    return problems
+
+
 _SUBSECTIONS: dict[str, tuple[str, tuple[str, ...]]] = {
     JUDGEMENT_HEADING: ("Judgement list", JUDGEMENT_COLUMNS),
     SHARED_ROWS_HEADING: ("Shared rows", SHARED_ROWS_COLUMNS),
     RECORDS_HEADING: ("Records", RECORDS_COLUMNS),
+    TASK_ID_HEADING: ("Task ID", TASK_ID_COLUMNS),
 }
 
 
@@ -854,7 +941,13 @@ def _build_group(group_id: str, rows: list[list[str]], scan: _Scan, tables: dict
         records = _records_from_rows(f"Group {group_id}", scan.sub_rows[RECORDS_HEADING][group_id], problems)
         if records is not None:
             problems.extend(records_problems(group_id, columns, judgement, records))
-    return GroupMapping(group_id, tuple(columns), judgement, shared_rows, records)
+    # The Task ID sub-section is read the same way: absent means the task ID comes from a column, as before.
+    task_id_rule: TaskIdRule | None = None
+    if group_id in scan.sub_rows[TASK_ID_HEADING]:
+        task_id_rule = _task_id_rule_from_rows(f"Group {group_id}", scan.sub_rows[TASK_ID_HEADING][group_id], problems)
+        if task_id_rule is not None:
+            problems.extend(task_id_rule_problems(group_id, columns, judgement, task_id_rule))
+    return GroupMapping(group_id, tuple(columns), judgement, shared_rows, records, task_id_rule)
 
 
 def parse_study_mapping(text: str) -> StudyMapping:

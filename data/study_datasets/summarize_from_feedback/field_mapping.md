@@ -10,7 +10,7 @@ Record layout. The README example of one comparison has seven top-level keys: in
 
 Shared_Table rows. Each line is one comparison by one worker, so each record gives one Shared_Table row: worker is the worker ID and choice is the label value. The original_record_id is the flat-file form of the loader: the Canonical_Path of the file, a hash sign and the 1-based record number, for example comparisons/batch3.json#1. It is valid only within one Revision. No column is mapped to shared.reason.
 
-Task ID. The Shared_Table task ID is a Missing_Value. The post ID is the key id inside info, and the loader reads only top-level fields. A post ID also names a post rather than one comparison. No task ID is derived from the post ID (Dataset_Record uncertainty task-id-is-nested).
+Task ID. No field identifies one compared item. A task is one item: a post and its two summaries in their shown order. The task ID is the Content_Task_ID: the post ID, #, and the SHA-256 of the post ID and the two summary texts in that order (Task ID rule below). Repeated judgements of the same item share one task ID, so one task can hold several Shared_Table rows, one per comparison. The same two summaries shown in the other order are another item, because choice names a position (Dataset_Record uncertainty task-id-basis).
 
 Worker IDs. The README shows a worker field and does not describe it. The paper says each labeler created a separate profile on the authors' website (Appendix C.4). The Worker_Key is the exact worker text, with no trimming and no change. The classification is unknown, so the Hash_Only_Route applies.
 
@@ -26,13 +26,20 @@ Timing. No source documents a duration or a timestamp of a comparison, so no Tim
 
 | source_column | internal_name | field_class | target | derived | source_location | missing_codes | missing_code_source | marker | note |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| info | info | linked | linked.post | false | dataset/README.md, section Comparisons (example record) | [] | none documented |  | Object with the post ID, the post text, the title and the subreddit of a Reddit TL;DR post (README example). Kept whole as JSON text. The post ID inside it is not the Shared_Table task ID: the loader reads only top-level fields, and a post ID names a post rather than one comparison. The post text is TL;DR content (Dataset_Record uncertainty tldr-content-in-comparisons). |
+| info | info | linked | linked.post | false | dataset/README.md, section Comparisons (example record) | [] | none documented |  | Object with the post ID, the post text, the title and the subreddit of a Reddit TL;DR post (README example). Kept whole as JSON text. The post ID inside it starts the task ID, together with the two summary texts (Task ID rule). The post text is TL;DR content (Dataset_Record uncertainty tldr-content-in-comparisons). |
 | summaries | summaries | linked | linked.summary_pair | false | dataset/README.md, section Comparisons (example record and the note sentence) | [] | none documented |  | List of the two compared summaries, each with text, policy and note (README example). Kept whole as JSON text. The note is the worker's naive interpretation written before seeing the post, possibly edited afterwards, and may be null (README). It is not a reason for the choice and not a Model_Input. The policy names the source of a summary and is never a worker. |
 | choice | choice | shared | shared.label_value | false | dataset/README.md, section Comparisons (example record); paper Section 3.1, Step 1 | [] | none documented |  | The worker's selection of the better summary (paper Section 3.1). The README does not say whether it is a zero-based position in summaries. Kept as the exact text and never recoded. |
 | worker | worker | shared | shared.worker_id | false | dataset/README.md, section Comparisons (example record); paper Appendix C.4 | [] | none documented |  | The worker field of a comparison. Not described by the README. Kept as the exact text. Classification unknown, Hash_Only_Route. It is the Shared_Table worker ID and appears in no other output table. |
 | batch | batch | linked | linked.comparison | false | dataset/README.md, section Comparisons (example record and the sentence on batch3 to batch10) | [] | none documented |  | Batch name of the comparison. The README says the training data for sup4 is in batch3 to batch10 and later batches are primarily evaluation. Context only. |
 | split | author_split | linked | linked.comparison | false | dataset/README.md, section Comparisons (the split sentence) | [] | none documented |  | Author split: always train, valid1 or valid2 (README). valid1 posts were used to select models during training, and final evaluations used valid2 labels. Kept unchanged. |
 | extra | extra | linked | linked.comparison | false | dataset/README.md, section Comparisons (example record); paper Appendix C.1, Step 2 | [] | none documented |  | Object holding confidence in the README example. The paper describes a 9-point confidence scale. Its coding is not documented. Kept whole as JSON text. |
+
+### Task ID
+
+| key | value | author_source | location |
+|---|---|---|---|
+| basis | content_hash | | |
+| fields | info.id; summaries[0].text; summaries[1].text | | |
 
 ## Tables
 
