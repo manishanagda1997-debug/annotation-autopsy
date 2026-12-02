@@ -1,6 +1,6 @@
 # Field_Mapping: summarize_from_feedback
 
-Status. This dataset is recorded but not collected. The documents of task 15.1 exist, and tasks 15.2 to 15.12 are open. None of the 19 in-scope source files is downloaded, and no Pin_File, Raw_File or processed table exists. Every statement below about loaded rows and tables describes what the loader does with this mapping; no load has taken place.
+Status. This dataset is recorded but not collected. The documents of task 15.1 exist, the licence entries are confirmed, and tasks 15.3 to 15.12 are open. None of the 19 in-scope source files is downloaded, and no Pin_File, Raw_File or processed table exists. Every statement below about loaded rows and tables describes what the loader does with this mapping; no load has taken place.
 
 Sources: dataset/README.md on the blob host (https://openaipublic.blob.core.windows.net/summarize-from-feedback/dataset/README.md, section Comparisons), README.md of openai/summarize-from-feedback read at branch master (section Human feedback data, Comparisons), the container listing of dataset/comparisons/, and the paper arXiv:2009.01325v3 (Sections 3.1 to 3.3, Appendices C.1, C.4 and C.5). Read in task 15.1. No data file is downloaded or read.
 

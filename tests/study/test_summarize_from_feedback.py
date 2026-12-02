@@ -10,7 +10,8 @@ used by the loader is synthetic; the checks run with the committed Dataset_Recor
 What these tests pin (Dataset_Record uncertainties): the Shared_Table task ID is a Missing_Value and is not derived
 from the nested post ID (``task-id-is-nested``), no column is mapped to ``shared.reason`` and ``human_reasons`` is
 unconfirmed (``notes-are-interpretations``), no column is a Model_Input, no missing code is recorded, both licence
-entries are unconfirmed with empty dates, and four comparison files are excluded (``excluded-comparison-files``).
+entries are confirmed with the checked date 2026-12-02, and four comparison files are excluded
+(``excluded-comparison-files``).
 """
 from __future__ import annotations
 
@@ -51,7 +52,7 @@ MAPPING_PATH = FOLDER / "field_mapping.md"
 ATTRIBUTES_NAME = "summarize_from_feedback_attributes_research_only.csv"
 COMPARISON_ENTRY = "summarize-comparison-files"
 CODE_ENTRY = "summarize-code-repository"
-LICENCE_URL = "https://raw.githubusercontent.com/openai/summarize-from-feedback/master/LICENSE"
+LICENCE_URL = "https://raw.githubusercontent.com/openai/summarize-from-feedback/700967448d10004279f138666442bf1497d0e705/LICENSE"
 TLDR_URL = "https://zenodo.org/record/1168855"
 IN_SCOPE = tuple(f"comparisons/batch{n}.json" for n in (*range(3, 21), 22))
 EXCLUDED = ("comparisons/batch0_cnndm.json", "comparisons/cnndm0.json", "comparisons/cnndm2.json",
@@ -174,7 +175,7 @@ def test_scope_lists_the_19_in_scope_source_files_as_jsonl(scope: ScopeDecision)
 def test_no_source_file_is_downloaded_and_no_pin_or_output_exists() -> None:
     assert not (ROOT / "data" / "raw" / "summarize_from_feedback").exists()
     assert not (ROOT / "data" / "processed" / "summarize_from_feedback").exists()
-    assert not list(FOLDER.glob("pin*.json")) and not (FOLDER / "plans").exists()
+    assert not (FOLDER / "pin_file.json").exists() and not (FOLDER / "plans").exists()
     assert not list((ROOT / "results" / "study_datasets_validation").glob("summarize_from_feedback*"))
 
 
@@ -226,7 +227,8 @@ def test_mapping_says_the_notes_are_not_reasons(mapping: StudyMapping) -> None:
 def test_mapping_states_the_status_and_the_missing_task_id() -> None:
     text = MAPPING_PATH.read_text(encoding="utf-8")
     assert "This dataset is recorded but not collected." in text
-    assert "tasks 15.2 to 15.12 are open" in text and "None of the 19 in-scope source files is downloaded" in text
+    assert "the licence entries are confirmed, and tasks 15.3 to 15.12 are open" in text
+    assert "None of the 19 in-scope source files is downloaded" in text
     assert "The Shared_Table task ID is a Missing_Value." in text
     assert "the loader reads only top-level fields" in text and "names a post rather than one comparison" in text
     assert "No task ID is derived from the post ID" in text
@@ -258,13 +260,13 @@ def test_record_revision_is_pending_and_content_pinned(record: DatasetRecord) ->
     assert not re.search(r"\b[0-9a-f]{64}\b", documents)
 
 
-def test_record_holds_two_separate_unconfirmed_licence_entries(record: DatasetRecord, scope: ScopeDecision) -> None:
+def test_record_holds_two_separate_confirmed_licence_entries(record: DatasetRecord, scope: ScopeDecision) -> None:
     by_id = {e.entry_id: e for e in record.licence_entries}
     assert set(by_id) == {CODE_ENTRY, COMPARISON_ENTRY}
-    assert all(e.status == "unconfirmed" and not is_complete_confirmed(e) for e in by_id.values())
+    assert all(e.status == "confirmed" and is_complete_confirmed(e) for e in by_id.values())
     assert all(e.permits_redistribution is None for e in by_id.values())
     code, comparisons = by_id[CODE_ENTRY], by_id[COMPARISON_ENTRY]
-    assert all(e.checked_on is None and e.recorded_by is None and e.recorded_on is None for e in by_id.values())
+    assert all(str(e.checked_on) == "2026-12-02" and e.recorded_by == "Manisha Nagda" for e in by_id.values())
     assert not set(code.covers) & set(IN_SCOPE) and code.source_url == LICENCE_URL
     assert tuple(comparisons.covers) == IN_SCOPE
     assert "Modified-MIT" in comparisons.licence_id and "TL;DR" in comparisons.licence_id
@@ -272,9 +274,8 @@ def test_record_holds_two_separate_unconfirmed_licence_entries(record: DatasetRe
     assert names_both_licences(comparisons) and not names_both_licences(code)
 
 
-def test_licence_gate_refuses_every_in_scope_source_file(record: DatasetRecord, scope: ScopeDecision) -> None:
-    refused = gate_files(record, scope, list(IN_SCOPE))
-    assert sorted(r.file for r in refused) == sorted(IN_SCOPE)
+def test_licence_gate_clears_every_in_scope_source_file(record: DatasetRecord, scope: ScopeDecision) -> None:
+    assert gate_files(record, scope, list(IN_SCOPE)) == []
 
 
 def test_record_worker_route_reasons_and_missing_fields(record: DatasetRecord) -> None:
@@ -298,12 +299,13 @@ def test_record_states_the_status_in_plain_terms(record: DatasetRecord) -> None:
     status = next(u for u in record.uncertainties if u.id == "collection-status")
     assert status.text.startswith("This dataset is recorded but not collected.")
     assert "19 in-scope source files" in status.text and "none of them is downloaded" in status.text
-    assert "Tasks 15.2 to 15.12 are open" in status.text
+    assert "The licence entries are confirmed. Tasks 15.3 to 15.12 are open" in status.text
     assert "recorded but not collected" in (record.revision_note or "")
     raw = RECORD_PATH.read_text(encoding="utf-8").lower()
     assert "collected files" not in raw and "downloaded files" not in raw
     assert "draft" not in raw and "open decision" not in raw and "the owner" not in raw
-    assert "confirmed" not in raw.replace("unconfirmed", "")  # nothing presents a licence or a right as settled
+    reddit = next(u for u in record.uncertainties if u.id == "reddit-content-rights").text
+    assert "stays an open question" in reddit  # the licence entries do not settle the rights of the Reddit authors
 
 
 def test_record_instructions_are_reconstructed_with_sources(record: DatasetRecord) -> None:

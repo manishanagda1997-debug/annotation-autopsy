@@ -1147,7 +1147,7 @@ Tasks in one wave are independent. The same lists are in the Task Dependency Gra
     - Scope: comparison files on the blob host (source type `openai_blob`, URLs and file names read at this step), revision kind `content_pinned` with the reason (R3.16). Separate Licence_Entries for the code repository and the comparison files; the comparison entry names both the repository licence and the Reddit TL;DR licence with source URLs (R2.13). Mapping: worker field to worker ID; reasons only if an Author_Source says human-written. Catalogue `checks/summarize_from_feedback.py` (`two_licences_recorded`). Fixture and `tests/study/test_summarize_from_feedback.py`.
     - Dataset_Record statements (S1, each with its source, read at this step): all-missing Shared_Table fields with reason (the list as read, for example timing if no timing field exists, or "none"); route decision with Worker_ID_Basis for the worker field (Hash_Only default); `human_reasons` value (`unconfirmed` unless an Author_Source says the text is human-written); instructions `original` or `reconstructed`, and if reconstructed the source list and the parts taken from each (R2.5, R17.6).
     - _Requirements: 2.5, 2.13, 2.17, 3.15, 3.16, 5.1, 6.8, 10.1, 14.14, 17.6, 21.3_
-  - [ ] 15.2 Summarize S2: licence approval (both entries)
+  - [x] 15.2 Summarize S2: licence approval (both entries)
     - Depends on: 15.1
     - Gates: G5 (this task clears it)
     - Approval: APPROVAL REQUIRED: each Licence_Entry (repository, comparison files naming both licences) with identifier, source URL, checked date, attribution text; where: one explicit approval message per entry before `confirmed`; a requested change means a REVISED draft is shown and any earlier approval is void (R18.6)
@@ -1344,12 +1344,12 @@ Tasks in one wave are independent. The same lists are in the Task Dependency Gra
     - Approval: APPROVAL REQUIRED: commit of plan and generated files; where: plan committed before the run
     - Every sample file carries the subset label.
     - _Requirements: 11.1 to 11.7, 22.3_
-  - [ ] 17.10 HelpSteer3 S10: conditional Worker_Sample
+  - [x] 17.10 HelpSteer3 S10: conditional Worker_Sample
     - Depends on: 17.6, 17.8, 8.14
     - Gates: G13 (blocks start); G4 (committed-route branch only)
     - Approval: optional: APPROVAL REQUIRED only for the Committed_ID_Route (G4, R18.9). If no Usable_Worker_ID exists, record "No usable individual worker IDs are available in the collected source files." and write nothing.
     - _Requirements: 12.8, 22.6_
-  - [ ] 17.11 HelpSteer3 S11: conditional split
+  - [x] 17.11 HelpSteer3 S11: conditional split
     - Depends on: 17.10, 8.14
     - Gates: G13 (blocks start); G4 (committed-route branch only)
     - Approval: optional: same as 17.10. Applies only if IDs exist; otherwise report Group_Level_Dataset.

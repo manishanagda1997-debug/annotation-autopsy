@@ -47,22 +47,22 @@
   },
   "licence_entries": [
     {
-      "attribution": "summarize-from-feedback, code for the paper \"Learning to summarize from human feedback\" by Nisan Stiennon, Long Ouyang, Jeff Wu, Daniel M. Ziegler, Ryan Lowe, Chelsea Voss, Alec Radford, Dario Amodei and Paul Christiano (NeurIPS 2020, arXiv:2009.01325). Repository https://github.com/openai/summarize-from-feedback. Licence text: Modified MIT License, Software and Datasets Copyright (c) 2020 OpenAI.",
-      "checked_on": null,
+      "attribution": "summarize-from-feedback, code for the paper \"Learning to summarize from human feedback\" by Nisan Stiennon, Long Ouyang, Jeff Wu, Daniel M. Ziegler, Ryan Lowe, Chelsea Voss, Alec Radford, Dario Amodei and Paul Christiano (NeurIPS 2020, arXiv:2009.01325). Repository https://github.com/openai/summarize-from-feedback. Licence text: Modified MIT License, Software and Datasets Copyright (c) 2020 OpenAI. LICENSE read at commit 700967448d10004279f138666442bf1497d0e705.",
+      "checked_on": "2026-12-02",
       "covers": [
         "code of the repository openai/summarize-from-feedback (not collected)"
       ],
       "entry_id": "summarize-code-repository",
       "licence_id": "LicenseRef-OpenAI-Modified-MIT",
       "permits_redistribution": null,
-      "recorded_by": null,
-      "recorded_on": null,
-      "source_url": "https://raw.githubusercontent.com/openai/summarize-from-feedback/master/LICENSE",
-      "status": "unconfirmed"
+      "recorded_by": "Manisha Nagda",
+      "recorded_on": "2026-12-02",
+      "source_url": "https://raw.githubusercontent.com/openai/summarize-from-feedback/700967448d10004279f138666442bf1497d0e705/LICENSE",
+      "status": "confirmed"
     },
     {
-      "attribution": "Human feedback dataset of \"Learning to summarize from human feedback\" by Nisan Stiennon, Long Ouyang, Jeff Wu, Daniel M. Ziegler, Ryan Lowe, Chelsea Voss, Alec Radford, Dario Amodei and Paul Christiano (NeurIPS 2020, arXiv:2009.01325), stored at https://openaipublic.blob.core.windows.net/summarize-from-feedback/dataset/. Licence 1, for the feedback dataset: Modified MIT License, Software and Datasets Copyright (c) 2020 OpenAI, source https://raw.githubusercontent.com/openai/summarize-from-feedback/master/LICENSE. Licence 2, for the Reddit TL;DR dataset whose posts the comparisons contain: CC BY 4.0, Syed, Shahbaz; Voelske, Michael; Potthast, Martin; Stein, Benno (2018), Dataset for generating TL;DR, Zenodo, doi:10.5281/zenodo.1168855, source https://zenodo.org/record/1168855.",
-      "checked_on": null,
+      "attribution": "Human feedback dataset of \"Learning to summarize from human feedback\" by Nisan Stiennon, Long Ouyang, Jeff Wu, Daniel M. Ziegler, Ryan Lowe, Chelsea Voss, Alec Radford, Dario Amodei and Paul Christiano (NeurIPS 2020, arXiv:2009.01325), stored at https://openaipublic.blob.core.windows.net/summarize-from-feedback/dataset/. Licence 1, for the feedback dataset: Modified MIT License, Software and Datasets Copyright (c) 2020 OpenAI, source https://raw.githubusercontent.com/openai/summarize-from-feedback/700967448d10004279f138666442bf1497d0e705/LICENSE. Licence 2, for the Reddit TL;DR dataset whose posts the comparisons contain: CC BY 4.0, Syed, Shahbaz; Voelske, Michael; Potthast, Martin; Stein, Benno (2018), Dataset for generating TL;DR, Zenodo, doi:10.5281/zenodo.1168855, source https://zenodo.org/record/1168855.",
+      "checked_on": "2026-12-02",
       "covers": [
         "comparisons/batch3.json",
         "comparisons/batch4.json",
@@ -87,10 +87,10 @@
       "entry_id": "summarize-comparison-files",
       "licence_id": "LicenseRef-OpenAI-Modified-MIT (feedback dataset) and CC-BY-4.0 (Reddit TL;DR dataset)",
       "permits_redistribution": null,
-      "recorded_by": null,
-      "recorded_on": null,
-      "source_url": "https://raw.githubusercontent.com/openai/summarize-from-feedback/master/LICENSE",
-      "status": "unconfirmed"
+      "recorded_by": "Manisha Nagda",
+      "recorded_on": "2026-12-02",
+      "source_url": "https://raw.githubusercontent.com/openai/summarize-from-feedback/700967448d10004279f138666442bf1497d0e705/LICENSE",
+      "status": "confirmed"
     }
   ],
   "missing_reasons": [
@@ -165,7 +165,7 @@
       "acknowledged": null,
       "id": "collection-status",
       "item": "collection",
-      "text": "This dataset is recorded but not collected. The Scope_Decision lists 19 in-scope source files, and none of them is downloaded. No Pin_File, Raw_File, processed table, Validation_Report or Evidence_Summary exists for this dataset. The documents of task 15.1 exist. Tasks 15.2 to 15.12 are open, so the licence approval, the pin, the download, the load and the validation have not taken place."
+      "text": "This dataset is recorded but not collected. The Scope_Decision lists 19 in-scope source files, and none of them is downloaded. No Pin_File, Raw_File, processed table, Validation_Report or Evidence_Summary exists for this dataset. The documents of task 15.1 exist. The licence entries are confirmed. Tasks 15.3 to 15.12 are open, so the pin, the download, the load and the validation have not taken place."
     },
     {
       "acknowledged": null,
@@ -273,7 +273,7 @@
       "acknowledged": null,
       "id": "licence-split",
       "item": "licence_entries",
-      "text": "The repository LICENSE is a Modified MIT License, Software and Datasets Copyright (c) 2020 OpenAI. Its note says it applies to the code in the repository and the feedback dataset at the dataset/ folder of the blob host, and does not apply to the authors' processed version of the Reddit TL;DR dataset, for which it points to https://zenodo.org/record/1168855. The README says the original TL;DR dataset by Syed et al. 2018 is licensed under CC BY 4.0. The Zenodo record 10.5281/zenodo.1168855 gives the licence id cc-by-4.0. Both entries stay unconfirmed."
+      "text": "The repository LICENSE is a Modified MIT License, Software and Datasets Copyright (c) 2020 OpenAI. Its note says it applies to the code in the repository and the feedback dataset at the dataset/ folder of the blob host, and does not apply to the authors' processed version of the Reddit TL;DR dataset, for which it points to https://zenodo.org/record/1168855. The README says the original TL;DR dataset by Syed et al. 2018 is licensed under CC BY 4.0. The Zenodo record 10.5281/zenodo.1168855 gives the licence id cc-by-4.0. Both entries are confirmed with the checked date 2026-12-02, and the redistribution value of each stays empty."
     },
     {
       "acknowledged": null,
@@ -291,7 +291,7 @@
       "acknowledged": null,
       "id": "licence-read-at-branch",
       "item": "licence_entries",
-      "text": "The LICENSE and README were read at branch master in task 15.1. The latest commit listed by the GitHub API at that time was 700967448d10004279f138666442bf1497d0e705 (2023-09-05, Merge pull request #23, Update model_card.md). The licence should be re-read at that exact commit before approval in task 15.2."
+      "text": "The LICENSE and README are read again on 2026-12-02 at commit 700967448d10004279f138666442bf1497d0e705, the latest commit of branch master (2023-09-05, Merge pull request #23, Update model_card.md). The LICENSE is a Modified MIT License: its one change from the MIT License is that the notice need not be included with content created by the Software. README line 129 gives CC BY 4.0 for the original TL;DR dataset."
     },
     {
       "acknowledged": null,
