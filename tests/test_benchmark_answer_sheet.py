@@ -31,7 +31,7 @@ def built(benchmark_fixture: BenchmarkFixture, tmp_path: Path) -> tuple[dict[str
 
 def _sheet(f: BenchmarkFixture, files: dict[str, Path], out: Path, round_number: int = 1, *extra: str) -> int:
     argv = ["--round", str(round_number), "--split", "dev", "--authoring-file", str(files["authoring"]), "--selection-file",
-            str(files["selection"]), "--labeller-name", "Manisha Nagda", "--labelled-on", "2026-12-02", "--output-folder", str(out), *extra]
+            str(files["selection"]), "--labeller-name", "Annotator A", "--labelled-on", "2026-12-02", "--output-folder", str(out), *extra]
     return run(lambda a: make_answer_sheet.main(a, root=f.root, now=lambda: NOW), argv)
 
 
@@ -48,7 +48,7 @@ def test_the_sheet_has_one_row_per_case_and_empty_answer_columns(benchmark_fixtu
     assert [r["case_id"] for r in rows] == sorted(cases)
     for row in rows:
         case = cases[row["case_id"]]
-        assert row["outcome"] == "" and row["rules"] == "" and row["labeller_name"] == "Manisha Nagda"
+        assert row["outcome"] == "" and row["rules"] == "" and row["labeller_name"] == "Annotator A"
         assert (row["qc_reason"], row["bot_response"], row["disputed_field"]) == (case["qc_reason"], case["bot_response"], case["disputed_field"])
         assert json.loads(row["annotation"]) == case["annotation"]
     sheet = (out / "answer_sheet.r1.csv").read_text(encoding="utf-8")

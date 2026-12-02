@@ -1,6 +1,6 @@
 # Benchmark tools for the dev split
 
-The benchmark tools turn a family plan and the author's files into a set of dev cases, keep the gold answers away from the second labeller until her answers are locked, measure author–labeller agreement, record adjudication, and seal the split. Writing the cases themselves is outside the scope of these tools: the tools check what the author writes and never generate, suggest or change a judgement.
+The benchmark tools turn a family plan and the author's files into a set of dev cases, keep the gold answers away from the second labeller until the labeller's answers are locked, measure author–labeller agreement, record adjudication, and seal the split. Writing the cases themselves is outside the scope of these tools: the tools check what the author writes and never generate, suggest or change a judgement.
 
 ## The dev workflow
 
@@ -14,8 +14,8 @@ The benchmark tools turn a family plan and the author's files into a set of dev 
 | Build the case input and the gold key | The engine developer runs the script | `build_cases.py` |
 | Make the blank answer sheet and the commitment record, in one run | The engine developer runs the script | `make_answer_sheet.py` |
 | Commit and push the commitment record, the blank sheet and the case input before labelling starts | Manisha Nagda, with Git | outside the tools |
-| Label every case blind on the sheet and save the completed sheet as `labeller_answers.r<N>.csv` in the output folder | Manisha Nagda (second labeller, not the author) | the sheet only |
-| Check with Git that the pushed record is unchanged, then record the confirmation | Manisha Nagda checks; the script records her values | `confirm_commitment.py` |
+| Label every case blind on the sheet and save the completed sheet as `labeller_answers.r<N>.csv` in the output folder | A separate annotator (the second labeller, not the author) | the sheet only |
+| Check with Git that the pushed record is unchanged, then record the confirmation | Manisha Nagda checks; the script records the values she enters | `confirm_commitment.py` |
 | Validate the saved answers and make the lock record | The engine developer runs the script | `lock_answers.py` |
 | Write the gold key into the dev folder under the verified lock | The engine developer runs the script | `build_cases.py --round N` |
 | Measure agreement, record each adjudication decision, seal | The engine developer runs the scripts; each adjudication decision and reason is entered by a person | `check_agreement.py`, `seal_split.py` |

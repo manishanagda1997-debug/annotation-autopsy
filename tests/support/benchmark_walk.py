@@ -103,7 +103,7 @@ STEPS: tuple[Step, ...] = (
          lambda w: ["--family-file", str(w.files["family"]), "--candidates-file", str(w.files["candidates"]), *w.authored(),
                     "--used-ids-file", str(w.files["used"]), "--seed", "9", "--output-folder", str(w.out)]),
     Step("make_answer_sheet", "make_answer_sheet", ("root", "now"),
-         lambda w: ["--round", "1", "--split", "dev", *w.authored(), "--labeller-name", "Manisha Nagda", "--labelled-on", "2026-12-02",
+         lambda w: ["--round", "1", "--split", "dev", *w.authored(), "--labeller-name", "Annotator A", "--labelled-on", "2026-12-02",
                     "--output-folder", str(w.out)]),
     Step("confirm_commitment", "confirm_commitment", ("now",),
          lambda w: ["--round", "1", "--pushed-record-sha256", sha256_file(w.out / "commitment_record.r1.json"), "--pushed-commit-id",

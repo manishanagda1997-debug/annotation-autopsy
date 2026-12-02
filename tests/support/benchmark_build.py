@@ -85,7 +85,7 @@ def ready_round(f: BenchmarkFixture, tmp: Path, now) -> tuple[dict[str, Path], P
     assert build(f, build_argv(files, out)) == 0
     assert run(lambda a: make_answer_sheet.main(a, root=f.root, now=lambda: now),
                ["--round", "1", "--split", "dev", "--authoring-file", str(files["authoring"]), "--selection-file", str(files["selection"]),
-                "--labeller-name", "Manisha Nagda", "--labelled-on", "2026-12-02", "--output-folder", str(out)]) == 0
+                "--labeller-name", "Annotator A", "--labelled-on", "2026-12-02", "--output-folder", str(out)]) == 0
     assert run(lambda a: confirm_commitment.main(a, now=lambda: now),
                ["--round", "1", "--pushed-record-sha256", sha256_file(out / "commitment_record.r1.json"), "--pushed-commit-id", "e" * 40,
                 "--confirmed-by", "Manisha Nagda", "--output-folder", str(out)]) == 0
@@ -201,7 +201,7 @@ def round_files(f: BenchmarkFixture, files: dict[str, Path], out: Path, now, fli
 
     authored = ["--authoring-file", str(files["authoring"]), "--selection-file", str(files["selection"])]
     assert run(lambda a: make_answer_sheet.main(a, root=f.root, now=lambda: now),
-               ["--round", "1", "--split", split, *authored, "--labeller-name", "Manisha Nagda", "--labelled-on", "2026-12-02",
+               ["--round", "1", "--split", split, *authored, "--labeller-name", "Annotator A", "--labelled-on", "2026-12-02",
                 "--output-folder", str(out)]) == 0
     assert run(lambda a: confirm_commitment.main(a, now=lambda: now),
                ["--round", "1", "--pushed-record-sha256", sha256_file(out / "commitment_record.r1.json"), "--pushed-commit-id", "e" * 40,

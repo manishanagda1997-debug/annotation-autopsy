@@ -63,7 +63,7 @@ class Flow:
 
     def start_round(self, n: int) -> None:
         self.call(f"sheet_r{n}", "make_answer_sheet", ["--round", str(n), "--split", "dev", *self.authored(), "--labeller-name",
-                                                       "Manisha Nagda", "--labelled-on", "2026-12-02", "--output-folder", str(self.folder)],
+                                                       "Annotator A", "--labelled-on", "2026-12-02", "--output-folder", str(self.folder)],
                   root=self.root, now=lambda: NOW)
         record = sha256_file(self.folder / f"commitment_record.r{n}.json")
         self.call(f"confirm_r{n}", "confirm_commitment", ["--round", str(n), "--pushed-record-sha256", record, "--pushed-commit-id", "e" * 40,

@@ -176,10 +176,10 @@ To stop the engine from guessing the outcome from surface features:
 | Role | Dev split | Held-out split |
 |---|---|---|
 | Case author | Engine developer | Manisha Nagda |
-| Second labeller | Manisha Nagda | AI reviewer (a separate AI model session) |
+| Second labeller | A separate annotator, who is neither the case author nor the engine developer | A separate AI labelling session |
 | Engine developer access | Full | None until after the single held-out run |
 
-The held-out second labeller is an AI model, not an independent human expert. Held-out agreement is reported as author–AI reviewer agreement, and is never described as independent expert validation.
+The dev second labeller is a separate human annotator with no access to the family plan, the candidate lists, the author files or the gold key before the lock. The held-out second labeller is an AI model session, not an independent human expert. Agreement is reported as author–annotator agreement for dev and author–AI labeller agreement for held-out, and is never described as independent expert validation.
 
 ### Steps
 
@@ -260,3 +260,9 @@ Tests: the split gives 117 and 233 and places every id once; it repeats exactly 
 Limit: the reserves keep the same conversation out of both splits. They do not show that two different conversations share no similar content.
 
 Everything else in this protocol is unchanged, including the outcome definitions, the allocation of 20 dev and 40 held-out cases, the roles and the held-out protection.
+
+### 2026-12-02: dev second labeller
+
+Reason: the dev cases are labelled blind by a person who has no part in planning or writing them.
+
+Change: the dev second labeller is a separate annotator, who is neither the case author nor the engine developer. The annotator sees only the blank answer sheet, guideline v1.0 and the outcome definitions in section 4, never the family plan, the candidate lists, the author files or the gold key before the lock. Manisha Nagda remains the held-out case author and keeps the Git, commitment and adjudication steps. The held-out second labeller stays a separate AI labelling session. Everything else in this protocol is unchanged.

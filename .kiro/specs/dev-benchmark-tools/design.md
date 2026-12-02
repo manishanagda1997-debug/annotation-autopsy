@@ -401,7 +401,7 @@ A message that needs two values of the wrong kind (for example a `case_id` and a
 | Build case input, gold key (withheld inside the repository), reports | Agent runs the script | `build_cases.py` |
 | Generate the blank answer sheet and the commitment record, in the same run | Agent runs the script | `make_answer_sheet.py` |
 | Commit the commitment record, blank sheet and case input, and push them to GitHub before the sheet goes to the labeller | The owner (Manisha Nagda), with Git. The tools never run Git. | outside the tools |
-| Label the cases blind from the sheet | Manisha Nagda (second labeller, a human who is not the author). The name is passed as a command-line value, not stored in code. | answer sheet only |
+| Label the cases blind from the sheet | A separate annotator (the second labeller, a human who is neither the case author nor the engine developer). The name is passed as a command-line value, not stored in code. | answer sheet only |
 | Check with Git that the commitment record is unchanged since the push, then record the confirmation | The owner checks. The agent runs the script with the values the owner gives. | `confirm_commitment.py` |
 | Lock the answers | Agent runs the script | `lock_answers.py` |
 | Agreement check, adjudication entries, seal | Agent runs the scripts. The adjudication decision and reason are entered by a human (Req 24.8). | `check_agreement.py`, `seal_split.py` |
@@ -627,7 +627,7 @@ If either author file changed after the commitment record was made, or the recor
 #### Honest limits
 
 - The tools cannot see Git and never run it. They check files and hashes only.
-- The anchor works only if the owner pushes before labelling starts and checks afterwards. Nothing in the tools can detect a late push or a skipped check. The owner is also the labeller in dev, so the order of the two roles matters: push, then open the sheet.
+- The anchor works only if the owner pushes before labelling starts and checks afterwards. Nothing in the tools can detect a late push or a skipped check. The owner pushes before the sheet goes to the separate annotator.
 - The agent is the author in dev. The commitment prevents silent after-the-fact edits of the authoring and selection files. It does not prove what was authored before the record was made, or that the judgements were written independently of the engine.
 - The Authoring_File and Selection_File stay outside the repository, and their content is not published until after the lock. The committed record holds hashes only. Until the files are published, a reader of the repository cannot recompute the two hashes. After publication, anyone can.
 - The commitment covers the whole Authoring_File, so the tools cannot prove that any single case is unchanged. For that reason an invalid round is never partly reused: every case is labelled again in the next round.
