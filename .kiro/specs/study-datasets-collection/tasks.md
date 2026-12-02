@@ -1328,12 +1328,12 @@ Tasks in one wave are independent. The same lists are in the Task Dependency Gra
     - Create `tests/study/test_real_helpsteer3.py` (`real_data`, `study_dataset("helpsteer3")`): raw hashes unchanged, worker field is a Missing_Value in every row if no IDs are published, subset label present in report.
     - Review item (not testable): S6 R17.6 check, mapping and loader code written from the paper, dataset card or README, none copied from a repository without an open-source licence.
     - _Requirements: 4.12, 8.6, 17.6, 22.3_
-  - [ ] 17.7 HelpSteer3 S7: validate and Evidence_Summary
+  - [x] 17.7 HelpSteer3 S7: validate and Evidence_Summary
     - Depends on: 17.6, 7.7
     - Gates: none
     - Approval: APPROVAL REQUIRED: commit of the Evidence_Summary files; where: after a clean full pass
     - _Requirements: 10.12 to 10.15, 22.3_
-  - [ ] 17.8 HelpSteer3 S8: plan parameters approval
+  - [x] 17.8 HelpSteer3 S8: plan parameters approval
     - Depends on: 17.6
     - Gates: G13 (this task clears it)
     - Approval: APPROVAL REQUIRED: sampling plan parameters (and split plan only if IDs exist); where: before plan files are committed

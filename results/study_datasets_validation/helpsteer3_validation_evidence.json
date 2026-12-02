@@ -1,0 +1,191 @@
+{
+  "schema_version": 1,
+  "dataset_id": "helpsteer3",
+  "revision": "f6d145777bcbde96137596340fab89793acd1031",
+  "raw_files": [
+    {
+      "name": "preference/train.jsonl.gz",
+      "size": 106484475,
+      "sha256": "32b52e1d378f8dab1e4c9ae549da49a5d6fc0875aeafe3f9139e6053beb906bb"
+    },
+    {
+      "name": "preference/validation.jsonl.gz",
+      "size": 5487516,
+      "sha256": "cd0d8b6efd7869a44c1b5ff91701232062555829b3c838abfd770d7dab6c7861"
+    }
+  ],
+  "required_output_labels": [
+    "released subset selected by the authors: the released judgements do not represent the full original disagreement",
+    "released judgements are not the complete annotator responses, and their number is not the number of annotators"
+  ],
+  "validated_at_utc": "2026-12-02T08:49:57Z",
+  "project_revision": "b4bad7d4d1251d7430dc35923a69da45a5c8192c",
+  "summary": {
+    "total": 13,
+    "pass": 13,
+    "reported_difference": 0,
+    "not_verifiable": 0,
+    "fail": 0
+  },
+  "reported_differences": [],
+  "not_verifiable": [],
+  "checks": [
+    {
+      "name": "files.present",
+      "requirements": [
+        "10.1",
+        "10.2"
+      ],
+      "status": "pass",
+      "expected": 2,
+      "observed": 2,
+      "author_sources": []
+    },
+    {
+      "name": "files.pins_match",
+      "requirements": [
+        "10.1",
+        "10.2"
+      ],
+      "status": "pass",
+      "expected": 2,
+      "observed": 2,
+      "author_sources": []
+    },
+    {
+      "name": "mapping.complete",
+      "requirements": [
+        "5.1",
+        "10.11"
+      ],
+      "status": "pass",
+      "expected": 11,
+      "observed": 11,
+      "author_sources": []
+    },
+    {
+      "name": "header.matches_mapping",
+      "requirements": [
+        "5.3",
+        "10.11"
+      ],
+      "status": "pass",
+      "expected": 0,
+      "observed": 0,
+      "author_sources": []
+    },
+    {
+      "name": "rows.source_count",
+      "requirements": [
+        "10.1",
+        "10.2",
+        "10.3"
+      ],
+      "status": "pass",
+      "expected": 40476,
+      "observed": 40476,
+      "author_sources": [
+        "Card, section Preference: HelpSteer3 contains 40,476 preference samples. Paper arXiv:2505.11475, section 2.2: 40476 samples."
+      ]
+    },
+    {
+      "name": "tables.row_counts",
+      "requirements": [
+        "10.1",
+        "10.11"
+      ],
+      "status": "pass",
+      "expected": 360676,
+      "observed": 360676,
+      "author_sources": []
+    },
+    {
+      "name": "missing.counts_by_field",
+      "requirements": [
+        "6.9",
+        "10.11"
+      ],
+      "status": "pass",
+      "expected": null,
+      "observed": {},
+      "author_sources": []
+    },
+    {
+      "name": "missing.reason_recorded",
+      "requirements": [
+        "6.8",
+        "10.11"
+      ],
+      "status": "pass",
+      "expected": 8,
+      "observed": 8,
+      "author_sources": []
+    },
+    {
+      "name": "timing.rules",
+      "requirements": [
+        "7.1",
+        "7.3",
+        "7.4",
+        "10.11"
+      ],
+      "status": "pass",
+      "expected": 0,
+      "observed": 0,
+      "author_sources": []
+    },
+    {
+      "name": "research.consistent_per_worker",
+      "requirements": [
+        "5.7",
+        "10.11"
+      ],
+      "status": "pass",
+      "expected": 0,
+      "observed": 0,
+      "author_sources": []
+    },
+    {
+      "name": "worker_ids.counts",
+      "requirements": [
+        "10.11",
+        "20.18"
+      ],
+      "status": "pass",
+      "expected": null,
+      "observed": {
+        "total_rows": 119624,
+        "usable_rows": 0,
+        "missing_rows": 119624,
+        "unique_usable_workers": 0,
+        "included_rows": 0,
+        "excluded_rows": 119624
+      },
+      "author_sources": []
+    },
+    {
+      "name": "quality.model_rows_not_workers",
+      "requirements": [
+        "8.1",
+        "10.11"
+      ],
+      "status": "pass",
+      "expected": 0,
+      "observed": 0,
+      "author_sources": []
+    },
+    {
+      "name": "helpsteer3.released_subset_label",
+      "requirements": [
+        "22.2",
+        "22.3",
+        "22.4",
+        "10.1"
+      ],
+      "status": "pass",
+      "expected": 0,
+      "observed": 0,
+      "author_sources": []
+    }
+  ]
+}

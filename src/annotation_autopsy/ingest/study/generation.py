@@ -41,6 +41,7 @@ from annotation_autopsy.ingest.study.docs import (
     read_document,
 )
 from annotation_autopsy.ingest.study.download import PinEntry, verify_raw
+from annotation_autopsy.ingest.study.evidence import HELPSTEER3_LABEL
 from annotation_autopsy.ingest.study.field_mapping import StudyMapping, StudyMappingError, read_study_mapping
 from annotation_autopsy.ingest.study.guard import GuardError, GuardSpec, existing_paths, guarded_changes
 from annotation_autopsy.ingest.study.licence import decide_route
@@ -420,6 +421,39 @@ def _mapping_check_passed(processed: Path) -> bool:
     return _check_status(_read_json_object(path), "name", _MAPPING_CHECK_NAME)
 
 
+# R22.3: every sample file of helpsteer3 carries this label. Other datasets' sample files are unchanged.
+SAMPLE_FILE_LABELS: Mapping[str, str] = {"helpsteer3": HELPSTEER3_LABEL}
+
+
+def sample_identity(processed: Path, dataset_id: str) -> dict[str, Any]:
+    """Extra keys of a Task_Sample whose task IDs are Derived_Task_IDs, and the label a dataset requires.
+
+    Empty for every dataset whose load uses source task IDs and needs no label, so their sample files keep their
+    bytes. A Derived_Task_ID is valid only within one Revision (R6.14), so such a sample also names the Revision and
+    the task ID basis; ``check_sample_revision`` refuses it against a Pin_File of another Revision.
+    """
+    extra: dict[str, Any] = {}
+    if dataset_id in SAMPLE_FILE_LABELS:
+        extra["label"] = SAMPLE_FILE_LABELS[dataset_id]
+    report = _read_json_object(processed / _LOAD_CHECKS_FILE)
+    bases = report.get("task_id_basis")
+    if bases:
+        revision = report.get("revision")
+        value = revision.get("value") if isinstance(revision, dict) else None
+        if not isinstance(value, str) or not value:
+            raise GenerationError("the load records Derived_Task_IDs but no Revision")
+        extra["revision"] = value
+        extra["task_id_basis"] = bases
+    return extra
+
+
+def check_sample_revision(sample: Mapping[str, Any], pin_revision: str) -> None:
+    """Refuse a Task_Sample that names a Revision other than the Pin_File's (R6.14)."""
+    named = sample.get("revision")
+    if named is not None and named != pin_revision:
+        raise GenerationError(f"the sample names Revision {named!r}, but the Pin_File has {pin_revision!r}")
+
+
 def _require_verified_load(processed: Path, dataset_id: str) -> None:
     if not _raw_files_verified(processed, dataset_id):
         raise GenerationError("the Raw_Files are not recorded as verified against the Pin_File by the loader")
@@ -520,6 +554,7 @@ def generate_task_sample(
             TASK_SAMPLE_FILE: _json_bytes(
                 {
                     **meta,
+                    **sample_identity(_processed_dir(layout, dataset_id), dataset_id),
                     "seed": plan.task_sample.seed,
                     "sample_size": plan.task_sample.sample_size,
                     "allocation": plan.task_sample.allocation,
