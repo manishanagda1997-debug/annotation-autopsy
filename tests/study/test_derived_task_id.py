@@ -137,7 +137,7 @@ def test_an_unknown_kind_is_refused(tmp_path: Path) -> None:
 # ------------------------------------------------------------------ the Content_Task_ID (### Task ID rule)
 
 SFF_MAPPING = ROOT / "data" / "study_datasets" / "summarize_from_feedback" / "field_mapping.md"
-FIELDS_ROW = "| fields | info.id; summaries[0].text; summaries[1].text | | |\n"
+FIELDS_ROW = "| fields | info.id; info.post; summaries[0].text; summaries[1].text | | |\n"
 
 
 def _sff_text() -> str:
@@ -158,7 +158,7 @@ def test_the_content_task_id_is_the_first_value_and_a_sha256_of_all_values() -> 
 
 def test_the_committed_task_id_rule_parses() -> None:
     rule = parse_study_mapping(_sff_text()).groups["comparisons"].task_id_rule
-    assert rule is not None and rule.fields == ("info.id", "summaries[0].text", "summaries[1].text")
+    assert rule is not None and rule.fields == ("info.id", "info.post", "summaries[0].text", "summaries[1].text")
 
 
 @pytest.mark.parametrize(

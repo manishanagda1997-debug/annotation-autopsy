@@ -116,11 +116,15 @@ def test_the_shared_table_has_one_row_per_comparison_in_order(
         assert row[col["label_value"]] == str(record["choice"])
         assert row[col["worker_id"]] == record["worker"]
         assert row[col["task_id"]] == content_task_id(
-            [record["info"]["id"], record["summaries"][0]["text"], record["summaries"][1]["text"]])
+            [record["info"]["id"], record["info"]["post"], record["summaries"][0]["text"], record["summaries"][1]["text"]])
     tasks = Counter(row[col["task_id"]] for row in rows)
     assert len(tasks) == EXPECTED_TASKS
     repeated = [n for n in tasks.values() if n > 1]
     assert (len(repeated), sum(repeated)) == (EXPECTED_REPEATED_TASKS, EXPECTED_ROWS_IN_REPEATED)
+    splits = {}
+    for row, (_, _, record) in zip(rows, records, strict=True):
+        splits.setdefault(row[col["task_id"]], set()).add(record["split"])
+    assert not [t for t, names in splits.items() if len(names) > 1]  # no item crosses the author splits
     assert {row[col["dataset_version"]] for row in rows} == {pin.revision}
 
 

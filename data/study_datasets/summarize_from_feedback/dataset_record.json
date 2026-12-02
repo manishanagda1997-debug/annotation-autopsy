@@ -214,7 +214,7 @@
       "acknowledged": null,
       "id": "task-id-basis",
       "item": "shared_table.task_id",
-      "text": "No field identifies one compared item. A task is one item: a post and its two summaries in their shown order. The task ID is the Content_Task_ID: the post ID (the key id inside info), #, and the SHA-256 of the post ID and the two summary texts in that order. In the pinned snapshot, the 176,655 comparisons hold 140,804 items. 6,000 items are judged more than once, in 41,851 comparisons; 5,992 of them by two or more workers, and the choices differ in 3,091. 145 summary pairs appear in both orders, and each order counts as a separate task, because choice names a position. The post ID alone names a post rather than one item, so it is not the task ID."
+      "text": "No field identifies one compared item. A task is one item: a post and its two summaries in their shown order. The task ID is the Content_Task_ID: the post ID (the key id inside info), #, and the SHA-256 of the post ID, the post text and the two summary texts in that order. The post text is included because 27 of the 20,985 post IDs carry more than one post text; in the pinned snapshot the count of items is the same with or without it. In the pinned snapshot, the 176,655 comparisons hold 140,804 items. 6,000 items are judged more than once, in 41,851 comparisons; 5,992 of them by two or more workers, and the choices differ in 3,091. 145 summary pairs appear in both orders, and each order counts as a separate task, because choice names a position. No item appears in more than one author split. Each comparison keeps its own original_record_id, the file path and the record number."
     },
     {
       "acknowledged": null,
@@ -311,6 +311,12 @@
       "id": "sources-not-read",
       "item": "instructions",
       "text": "Not read for this record: the full text of Table 6 and Table 7 beyond the excerpt, Figure 9, Appendices A and C.6 in full, model_card.md of the repository, the dataset website named in the README, the axis_evals folder and the filtered TL;DR files."
+    },
+    {
+      "acknowledged": null,
+      "id": "empty-summaries",
+      "item": "summaries",
+      "text": "In the pinned snapshot, 14 summary texts are empty and 9 are whitespace only. They are kept as written: a pair with an empty summary is still a compared item, and its comparison stays in every table."
     }
   ],
   "worker_id_basis": {

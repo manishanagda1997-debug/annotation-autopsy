@@ -219,7 +219,7 @@ def test_mapping_has_no_reason_model_input_timing_or_research_column(mapping: St
     assert all(c.missing_codes == () and c.missing_code_source == "none documented" for c in columns)
     group = mapping.groups["comparisons"]
     assert group.judgement_list is None and group.shared_rows is None and group.records is None
-    assert group.task_id_rule == TaskIdRule("content_hash", ("info.id", "summaries[0].text", "summaries[1].text"))
+    assert group.task_id_rule == TaskIdRule("content_hash", ("info.id", "info.post", "summaries[0].text", "summaries[1].text"))
     assert {name: t.grain for name, t in mapping.linked_tables.items()} == {
         "post": "record", "summary_pair": "record", "comparison": "record"}
 
@@ -294,7 +294,8 @@ def test_record_worker_route_reasons_and_missing_fields(record: DatasetRecord) -
     timing = next(m for m in record.missing_reasons if m.field == TIMING_FIELDS[0])
     assert "no annotation timing recorded" in timing.reason.lower()
     basis = next(u for u in record.uncertainties if u.id == "task-id-basis").text
-    for part in ("140,804 items", "6,000 items are judged more than once", "41,851 comparisons",
+    for part in ("140,804 items", "6,000 items are judged more than once", "41,851 comparisons", "27 of the 20,985 post IDs",
+                 "No item appears in more than one author split",
                  "5,992 of them by two or more workers", "3,091", "145 summary pairs appear in both orders"):
         assert part in basis, part
 
@@ -363,7 +364,7 @@ def test_each_comparison_gives_one_shared_row_with_worker_and_choice(loaded: Loa
     assert [r["original_record_id"] for r in shared] == [f"{p}#{n}" for p, n, _ in expected]
     assert [r["worker_id"] for r in shared] == [c.worker for _, _, c in expected]
     assert [r["label_value"] for r in shared] == [str(c.choice) for _, _, c in expected]
-    assert [r["task_id"] for r in shared] == [content_task_id([c.post_id, *c.texts]) for _, _, c in expected]
+    assert [r["task_id"] for r in shared] == [content_task_id([c.post_id, c.post, *c.texts]) for _, _, c in expected]
     for row in shared:
         assert row["original_field_names"] == '{"label_value": "choice"}'
         assert all(row[c] is None for c in SHARED_COLUMNS if c not in FILLED), row
@@ -383,13 +384,43 @@ def test_a_repeated_item_shares_one_task_id_and_keeps_one_row_per_judgement(
     again = replace(first, worker="synworker09", choice=1 - first.choice)
     result = load_into(tmp_path, scope, mapping, _texts_with((sx.FILES_IN_ORDER[1], again)))
     rows = result.rows(SHARED)
-    item = content_task_id([first.post_id, *first.texts])
+    item = content_task_id([first.post_id, first.post, *first.texts])
     same = [r for r in rows if r["task_id"] == item]
     assert len(rows) == 6 and len(same) == 2
     assert {r["worker_id"] for r in same} == {first.worker, "synworker09"}
     assert len({r["original_record_id"] for r in rows}) == 6
     checks = json.loads((result.out / "load_checks.json").read_text(encoding="utf-8"))
     assert checks["task_id_basis"] == {"comparisons": "content_hash"}
+
+
+def test_identical_comparisons_at_two_positions_share_the_task_and_keep_two_record_ids(
+    tmp_path: Path, scope: ScopeDecision, mapping: StudyMapping
+) -> None:
+    first = sx.COMPARISONS[sx.FILES_IN_ORDER[0]][0]  # the same record again: same worker, same choice
+    rows = load_into(tmp_path, scope, mapping, _texts_with((sx.FILES_IN_ORDER[0], first))).rows(SHARED)
+    item = content_task_id([first.post_id, first.post, *first.texts])
+    same = [r for r in rows if r["task_id"] == item]
+    assert len(same) == 2 and len({r["original_record_id"] for r in same}) == 2
+    assert {r["worker_id"] for r in same} == {first.worker} and {r["label_value"] for r in same} == {str(first.choice)}
+
+
+def test_the_same_post_id_with_another_post_text_is_another_task(
+    tmp_path: Path, scope: ScopeDecision, mapping: StudyMapping
+) -> None:
+    first = sx.COMPARISONS[sx.FILES_IN_ORDER[0]][0]
+    edited = replace(first, post="Synthetic post one, edited")
+    rows = load_into(tmp_path, scope, mapping, _texts_with((sx.FILES_IN_ORDER[1], edited))).rows(SHARED)
+    assert len({r["task_id"] for r in rows}) == 6
+
+
+def test_an_empty_summary_text_is_kept_and_gives_its_own_task(
+    tmp_path: Path, scope: ScopeDecision, mapping: StudyMapping
+) -> None:
+    first = sx.COMPARISONS[sx.FILES_IN_ORDER[0]][0]
+    empty = replace(first, texts=("", first.texts[1]))
+    rows = load_into(tmp_path, scope, mapping, _texts_with((sx.FILES_IN_ORDER[1], empty))).rows(SHARED)
+    assert content_task_id([first.post_id, first.post, "", first.texts[1]]) in {r["task_id"] for r in rows}
+    assert len(rows) == 6
 
 
 def test_the_same_summaries_in_the_other_order_are_another_task(
@@ -399,8 +430,8 @@ def test_the_same_summaries_in_the_other_order_are_another_task(
     swapped = replace(first, texts=(first.texts[1], first.texts[0]), notes=(first.notes[1], first.notes[0]))
     rows = load_into(tmp_path, scope, mapping, _texts_with((sx.FILES_IN_ORDER[0], swapped))).rows(SHARED)
     ids = {r["task_id"] for r in rows}
-    assert content_task_id([first.post_id, *first.texts]) in ids
-    assert content_task_id([first.post_id, *swapped.texts]) in ids and len(ids) == 6
+    assert content_task_id([first.post_id, first.post, *first.texts]) in ids
+    assert content_task_id([first.post_id, first.post, *swapped.texts]) in ids and len(ids) == 6
 
 
 def test_linked_tables_keep_the_nested_fields_as_compact_json(loaded: Loaded) -> None:

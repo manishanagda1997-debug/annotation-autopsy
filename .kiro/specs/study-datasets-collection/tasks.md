@@ -1179,7 +1179,7 @@ Tasks in one wave are independent. The same lists are in the Task Dependency Gra
     - Gates: none
     - Approval: APPROVAL REQUIRED: the task ID choice (owner and reviewer); where: before any loader edit
     - A Loader_Baseline is captured from the unchanged code first (R6.22), and `compare_loader_baseline.py` reports every existing case the same after the edit.
-    - `field_mapping.py`: the `### Task ID` sub-section and its refusals. `loader.py`: `content_task_id`, the stand-in task column, `content_hash` in `task_id_basis`. The Summarize Field_Mapping declares `info.id; summaries[0].text; summaries[1].text`.
+    - `field_mapping.py`: the `### Task ID` sub-section and its refusals. `loader.py`: `content_task_id`, the stand-in task column, `content_hash` in `task_id_basis`. The Summarize Field_Mapping declares `info.id; info.post; summaries[0].text; summaries[1].text`.
     - Tested by: `tests/study/test_derived_task_id.py` (the ID form, equal values one ID, another order another ID, every mapping refusal), `tests/study/test_summarize_from_feedback.py` (a task ID on every row, a repeated item shares one task ID with one row per judgement, the swapped order is another task, a missing, non-text or empty value stops the load with no output), `tests/study/test_real_summarize_from_feedback.py` (140,804 tasks; 6,000 repeated items in 41,851 rows).
     - _Requirements: 5.17, 6.22, 8.7, 11.1_
   - [ ] 15.7 Summarize S7: validate and Evidence_Summary
