@@ -1182,7 +1182,7 @@ Tasks in one wave are independent. The same lists are in the Task Dependency Gra
     - `field_mapping.py`: the `### Task ID` sub-section and its refusals. `loader.py`: `content_task_id`, the stand-in task column, `content_hash` in `task_id_basis`. The Summarize Field_Mapping declares `info.id; info.post; summaries[0].text; summaries[1].text`.
     - Tested by: `tests/study/test_derived_task_id.py` (the ID form, equal values one ID, another order another ID, every mapping refusal), `tests/study/test_summarize_from_feedback.py` (a task ID on every row, a repeated item shares one task ID with one row per judgement, the swapped order is another task, a missing, non-text or empty value stops the load with no output), `tests/study/test_real_summarize_from_feedback.py` (140,804 tasks; 6,000 repeated items in 41,851 rows).
     - _Requirements: 5.17, 6.22, 8.7, 11.1_
-  - [ ] 15.7 Summarize S7: validate and Evidence_Summary
+  - [x] 15.7 Summarize S7: validate and Evidence_Summary
     - Depends on: 15.6, 7.7
     - Gates: none
     - Approval: APPROVAL REQUIRED: commit of the Evidence_Summary files; where: after a clean full pass
