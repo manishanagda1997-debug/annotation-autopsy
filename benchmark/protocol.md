@@ -271,4 +271,4 @@ Change: the dev second labeller is a separate annotator, who is neither the case
 
 Reason: the engine has a configuration that uses an external model and a configuration that uses a local model, so that it can run without any external service.
 
-Change: `engine-v1` freezes both configurations, with their configuration hash, before the held-out run. The held-out set is run once with each frozen configuration, and both results are reported. No configuration is chosen, dropped or rerun after any held-out result exists. Everything else in section 9 is unchanged.
+Change: `engine-v1` freezes both configurations, with their configuration hash, before the held-out run. In section 9, "one run" means one execution per frozen configuration, two executions in total, each with its own output, cache and record folders inside the held-out folder. Both results are reported. No configuration is chosen, dropped or rerun after any held-out result exists. Everything else in section 9 is unchanged.
