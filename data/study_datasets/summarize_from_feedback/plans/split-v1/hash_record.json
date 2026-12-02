@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "dataset_id": "summarize_from_feedback",
+  "plan_version": "split-v1",
+  "plan_sha256": "6f0e717be49aee0d06f187ad169643beaf4f9cc16cc2ca580f58eb98af66c753",
+  "generation_base_revision": "79ca4aa6ed3f938812447ca324832bd2c17439cf",
+  "generated_at_utc": "2026-12-02T11:42:10Z",
+  "entries": [
+    {
+      "file": "worker_split.json",
+      "sha256": "458d357cb034f869244a0ab0fdffb41e4b863e42a82394b7a4ab70fa35c029e0",
+      "seed": 20261202
+    }
+  ]
+}

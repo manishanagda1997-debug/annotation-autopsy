@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "dataset_id": "summarize_from_feedback",
+  "plan_version": "sampling-v1",
+  "plan_sha256": "075cab1e39f5bfea11dce7de197e3a6de760b722b13c5943303803125cf39360",
+  "generation_base_revision": "79ca4aa6ed3f938812447ca324832bd2c17439cf",
+  "generated_at_utc": "2026-12-02T11:41:34Z",
+  "entries": [
+    {
+      "file": "task_sample.json",
+      "sha256": "e0b3912ca8d3462c88a012f81bf3e5f0821e973629fa4cd2a3754d90d9b2d132",
+      "seed": 20261202
+    }
+  ]
+}

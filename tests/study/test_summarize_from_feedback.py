@@ -303,7 +303,7 @@ def test_record_worker_route_reasons_and_missing_fields(record: DatasetRecord) -
 def test_record_states_the_status_in_plain_terms(record: DatasetRecord) -> None:
     status = next(u for u in record.uncertainties if u.id == "collection-status")
     assert "19 in-scope source files are captured, pinned in the Pin_File summarize-v1 and downloaded" in status.text
-    assert "The licence entries are confirmed. Tasks 15.7 to 15.12 are open." in status.text
+    assert "The licence entries are confirmed. Task 15.12 is open." in status.text
     raw = RECORD_PATH.read_text(encoding="utf-8").lower()
     assert "collected files" not in raw and "downloaded files" not in raw
     assert "draft" not in raw and "open decision" not in raw and "the owner" not in raw

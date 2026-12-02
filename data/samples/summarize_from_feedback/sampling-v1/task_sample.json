@@ -1,0 +1,1519 @@
+{
+  "allocation": "equal",
+  "dataset_id": "summarize_from_feedback",
+  "judgement_rows": 469,
+  "method": "sha256-order-v1",
+  "plan_sha256": "075cab1e39f5bfea11dce7de197e3a6de760b722b13c5943303803125cf39360",
+  "plan_version": "sampling-v1",
+  "revision": "content-sha256:7e0546bbc059fd9a8f7cd2017be1e578187db762f2f34431c81ec6f24d82756e",
+  "sample_size": 300,
+  "seed": 20261202,
+  "shortfalls": [],
+  "strata_fields": [],
+  "task_id_basis": {
+    "comparisons": "content_hash"
+  },
+  "tasks": [
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_kqfg0#2629182899a7ed6832244c7b96d8982e9e3a31b63229a9e62370a455559f4e38"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_54rgg6#f6f693a1c9774b8c3b11f3593fd0ccd3955ef81a63e42c1c1bc5a12902402788"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_2kay76#9446d4ca1a554bccc303f16a36513c12fc059aefcb5ed82ec3afd657f48f8a08"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_2njj8a#d8a2cd16823fc6d6eb3d78eedbd554049897eefe73128cfe391487c5816a551b"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_1nn95x#c001037645200ece816d82a4945acec98870b0c4f0d29f4605385f4804fde8c4"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_3nh4mm#915248f12f96dffb2e1985a591980df1c356ae14cc0a6a0a5e1e20a0cbc96849"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_1ywywv#19665ab981c42abe6a7c5e5b23894bbfab1792f585ade09d5fbbad423aecc18b"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_2ylodf#13ffe5fd656d53b3c7afbd6016bd83fcbba802a90bd93a500ad94d32b3ee6154"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_2lim1m#883b3a16e69d28f919c79ee04dc2baf6cb9f89f0eb1bdbb35138dc046a7425e4"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_mrbsa#1b100e056a35750257b447192a87cb23dbf7d61bb133b5966f30af7c61551804"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_3reuez#dd57cbf96aa14986f98e4d9767e59c91766fe848c625b0a2ab557975157adbe4"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_1427y3#265792afb35d464c152f99477956185a0540176dcb5a6b93eea9e9accd77e842"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_typ04#45f8d2becc7ca41b06587a24207500ae116b5717169aae1e4655e72f1a1250ad"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_4qvxa6#657b572f840db6f597f4457e3cac17660681dc38bb17a1e039b1ee359f6e6cb1"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_25x0b8#dd5bffe9dd9100ef08c03956b4874992a276851d0eb73fad75cdebe05abeab14"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_3l2xfq#ed65b540007a5c21d9a2306930d5fda87cd7473b6f76db1ce4bc3a06c6940f85"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_2d1qcy#02b521aa4584e488f2bd76b0e3c767d5b1bbec47c3a8dbfda911f6c455d2cc05"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_3gb4gb#0643d7c529a30f1e796719a2396099309c4338c3a22dbe1ccac7eff734e9748d"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_30u4l0#bd7930192eb111f299a6c9380cd626bf9fecf64edc69e0c5a3ebf221c7d13d5d"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_19523n#609ee2f07847d77a4b1ff1dc605502a75a4b6038ad8abea316f6a31b2741b62f"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_4l6b1n#ca193dea758c321bcd4bc199cf02069c449e58e85eb85f1f29c3d19218190344"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_3l7j2w#f895ff53f1ac05ec723d1ca8b07d9b0a377107fff209521c1dd69aece94d6849"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_1jifiv#482d2eacbd77390c6a909404c3efce6207c2704d51ef70ce4f3a0d35c2fc86eb"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_1ma0xk#6b20c1d52d2ba841dda4a6eef59fff62b2da4b89708b74cd460abb4bdaabbd7c"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_4snr73#56734bf578c586bf727afa7757592ccd0d384c7ddffe4e2fb5ab38db998e16d9"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_1p4hca#44b085f53251395f66503c522f007377a76244aea74f39e6e5493024fc2b66eb"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_ev92i#126964404173f5b432b4b4cc1767ae17856e5f83f9b5bf2f2e383a14216ae8f4"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_kpver#34d615ac502130a29b41356361278e96004225ab69cfabe8ba93ab7f19869f17"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_4t5co1#28bb0d806e3fc74f904df9a668e9ad44997b33e788955c523c55a00272eeafa3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_kq68u#c9a3420f850f1b5898bab6c60f8ea5c51223c8195cb69cbae445c99d17211605"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_22f13r#00f85a8e7b861db51b3b92e08e6b5eef7ef0c134390472e7c62a76c5f5780aff"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_45o9bb#fa17b638c2d83f04386a84e8b7a90bfeb678bd5236f0aabd122c6b7366508ed1"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_2fk3f7#4eaaac4d3f1e465a2a6768612cf9096193628d06f2ab7f6b7769b29c6c566590"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_4hkuea#8e7aff53c7df468d8e7cebd1f32a04debb353ecb8e4e8c67bc423a12359bcab2"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_p72jv#6a89ac896789e0f1349efd4eed7b3787dfda5ca0c082ee6e6174c28ebea75fd5"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_2hzc5w#cb15a096ae3e44391591271338deba336fb76937f105655081c1a42267f61fd5"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_26948m#bfafecf591cf89031cc2420bf44de3d8880efc8ddac457bbe8ff31566ef8031a"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_39tn8q#54cbf33e91ffb0734f91f42a94e41a68a8699c27bc85ef118bf0637b94feb78e"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_3pb8rl#9c0abbb03647e2371cd1815bd87f38f598799be7a1b075dbe953f5515e9744a1"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_3i9rvm#67d3ee66eafb70c8a39bdac908284deeb7dbcfa4c805f359f4d80f68b3e30a42"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_47lwga#ba99ceee7918669ab4aee4aed905d1c2b0770074063a04828356b5694a3fbcf8"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_294bm4#4ac62e54ec127bbaf6cc9d3558df8135539ee44433209f5f55a98cdda1ba3616"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_52mxpo#bf9411b48d7314a08bd16aba55dfd61a9b483a75d56d7c67201b4d5d0d0fd823"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_16m1fz#28a689dc4b81650d82a7ae73a829c390672533605169199527e12f501d415547"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_4lalg4#8a38c8044c9209d572b9dd7f3703c820de4049eca442bb14521d9ed23859a99e"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_31ofty#4f851cea6056519db1ffb13da80151d8b10bd207755773f8307c3477d13be995"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_bjs6r#7fb2624dd76c508a3dc4bcfd2f86bcd4c8f4604e2849859107042ffd870e92b9"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_12uu74#0ca3ffc07b2899451cc0128392957d09a2d34aa0520c9095d18a1af143ca6f2a"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_2ehj1g#26ba870a433709156046d40cf9c8599ed7171b04df24334f1a44142e36a2b6c7"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_55abqg#428a6018055ecf613dacce6b670919a2f80c07ae6aa2cd6e07539323e7fcbb76"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_1wo845#ef3de45f9ec6bd6b9cb0f67e8c627a72812d1efd10217217914f41901b62db08"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_rn0qe#69b66b502f03487840d2c852c2ff7ca9e8b21de071195778d1e953740f6f8412"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_554m4u#b3269804f5ab136aa98fc7f7227da2c7d2495d07d6553141dca10fa450489ecd"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_3vs0bs#84675534945ab36e33e380ef18ff2cc595a66811ffe2c7a158474b30c01d0b43"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_oa87e#dd27c7190e694d2e0c53b84268faf81f14a5a3c9281072d80ab7c22efdc01d4b"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_1ab31p#360a1cb5ba8ea8b95e39832b43f98b7cdbf6755b77ba0cd23046b3f57b6a489f"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_4mcd6t#f86bbd7aff2879543ffc68d17ad6776666d4aa5977d0b3f40a1e12dcb926cfc6"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_1r5yw3#3601c19f194526a5545a4da6f193527217545f2d9ea458ade487b03dcc68c5f2"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_1il0im#e40492ab682df911571d8734f553e7c8448f65b032c0b1469939a8b06177b3e8"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_2mvf2j#081940e9944cf6d25f2979be767e8dd202327468b3a6c319e306f9a9e35f8891"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_1e8o98#29987c574926bf8818564e1212ee102c136465e11c74bdac5505bff3d617068d"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_ezccr#4f799147efd38052c84dc87be3a4efd42ddf3e886293389f865c7287d8c9cece"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_2zg9cy#5429ceffbdbeee4adc11795a07dce6d6c6836273ab4eb2d24425161fbf7fcfca"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_2cnki4#f8b8cb527f8dd53f3c8c8495a197bf3078b016b2bf6b3355d2a0432cceb08fdc"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_a2pam#0822e197dc3d836d93c1cd85bae509081281429dc1a8a146d1680185a877d0ae"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_c58xg#4fcdbc10dd936595f448152b7d0e5eb9bacb1be4d51364d1857d44cdb6a9add4"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_kjwl9#200ac5071c8c4dd84110660de04d5f12f29ec25a206b5f13655efadd5db4832c"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_3cxae7#10197bd59da13670e47591c58c5d47aacc673d016db0f2dfd7afdabcc215a809"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_sc20a#e25e7aae2ed66a46b9fc8e8d0a0e8294c7424dceffa9b3095f90ae7b9c9aecec"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_1127ho#0a22e737b57289cb07d5d4a06584ca5d2129ba649302b6148e20016d81d12ce4"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_v1l71#53a4f9c4e5daeb014e430c5b9021dc6f24c50290963d865704c47b0cb82ed7db"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_472rr3#dd643641b0d7dcbc037b7dfd2b9884d5581ecb5df905383a8372c4ee8e009c53"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_15rq9q#d359e383f0eff828b6fcef106dee0246a243e9581c823965e42cc1fc325dded6"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_3rt5s0#ef3b2b75f828c7c2797f5ed80428091d21f16eca3d335f56b2c7f8f8b29f9c9b"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_47h5vt#466c11a539dcfeeba9e7ba9a2f3bf749bd86535e26a93874f764b5ae5132562f"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_2e1gpv#4802e87db9cb351673216df7f45bcddacf46299d1fd8d40219d074ca9f13213a"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_3976sh#7ffe59294aa98d4ce22b56037ac6074f9b74c5b3868e0aa8bb104c4987780e9d"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_1n4w10#9015f37ccbc9a5d50af79b227a1607f34f1dfb2a71673693341a46db15c8fba4"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_1xojuk#95c27ab242b2d2c47ef36fcfc297afa71f377c69e544eb9506f21339720a861d"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_1vszax#18443ae53f15d3e2c20629f2399a1362ea9054a5c1f2e2a187c566c818810201"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_bujbc#e9c3a88f2d092a9c552a7ffb8a6e4ab5ce8f1b0ffe3084ff6c161c24efb68565"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_2n9s3t#76d7a86c781e15479e57ec919bced7f063c7ab26c8313806c2b9a280b4574f5d"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_4bfhe5#4278cb0a7db135ff99d6d06fd3c463a9a78606f79322c53899fcb03008716fa6"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_ghh16#eb36136ab7ef77472da9b84ef0b01afe0124357f6affa71376b14f35f13a529b"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_13tv0u#343744226237fd215a02c18e8836edddb537bc3840aa22fa03a652601c2a8b27"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_3a0aql#c7c5491c2121cff46f5ed8b0a4d64fd0178a678e84a3b74a8745cd92b577fc7a"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_4djv09#d50fea75a3d57ce6c7bd7fd805ff1f712c17307441c9697488be98bd9bcd49dd"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_3n2t58#8cf326e51c215e716b9cfc9b2e705f4b38a32a52e01ad9d5d6be0dbff26c748c"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_1mjbo5#40c4e8f73a946520edbbdbb12644969a89ad9cbd7b130a9605815e1ce98cbf90"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_eyf2k#a70f34592982a4be24be023f2a34f9dc2115604716bfdabaa2b3a2f61e361dc0"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_29ya5y#3606fd196dc4298a4826901e81dfb795f35f6c5e9f33741941a7d2c278a524e2"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_2jnn13#97975bb55eb55b95386c852b823a7f42640a8160b21f0c6cb31eab80d51f10e2"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_33xtfp#d775ad1313f8117d2011ce8b588ebb29de0ae5f05f185db87a92331cfcd94e42"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_3xly5r#42a93c6abcf0f59cdc96ade722bbc4f8e07edf4ba93baad6c61412d1cc6d6a4e"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_oc1zk#0e3b5ef61a356ef2e58a25b728041c413205a08c5e8aabe6927f1c3411ee95fa"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_1alk6a#c79d9b5d4bd73f3e10a1b7e3885b0872a71eef0277ccba7bd3f8e2c69ad4258a"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_2ygcvr#3411f0ef8efa311f81c25cdd0f8e55222a56697f4ada6e6ee043b9d58da3e9cc"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_4kwh8u#88693182b6f3c183776f41ab1676bdac3c9e1c50278dc37777f830c1e4ecb802"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_veoc0#d5fc131e5423087c0a2407f4a26e5741f22c6ce0ebd97aa80d4ebdf891fc9968"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_4631wh#ad02dbf9979a26dc2e010495fc73a26b389b32b9a09722855e3e6ad3ea838142"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_3m0mn9#d1b805102d2af35ab9c88889c079f171b01ca7b61089ea2ee0bd9ac60edc0075"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_3p5me8#625b7398a7e9ad549225588ebb9dd5b3d39849f4bfb8553e1f0bf1b09fb64e9d"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_2xd16f#c6947201e71b89b3e9104f1de9249c6efd899b816574a8bb43b3527881c29908"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_2n9s3t#867a3cb46105eaff758f920b6629cfe2581379e6c60ea58a13fbb2d2373efaa5"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_461cxi#176bdcc6b8234bc1d9855b020ff4e9601427de03ad9f44a90347d7af2b98623d"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_mcpdr#7ba6c12fd96ec4242a1dbc2e3a446596e609a3f68a48ec0a425412bbd26502c3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_41waeq#fa96c8eb9ef9e59f738a18db0c8d3aa14f42f195a5f9f72fa8858b4b640e0389"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_1xywq8#afce69120fced5680bdec5a841c93c6f91052efe4af48268ff65d44b32385418"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_1ontx0#b75201d5116ef74e4381bebbbd94646005cfd976cb52bd425fd9ab676c740ad9"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_4j46f8#c7132f6587f2e9ccbd87270b131f3cc3756e19bd02b9e073da607dc4aac38130"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_thixg#79e73cced6e673108264b698f423164140b022a58a81eccb2f7be40399fd5b07"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_2vz2ne#2a2c66c3e06e86f32ab01013088299f5f6592e0023c9180e87f157ae2181fbed"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_2k2clb#4fe7d6eb675676acd9854bd5e205adc4dec56331e28804ed07990ab62b40e82e"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_1jiwxz#6dbfebb3d180abe749101d8516cbd62eb67e14fcc242711c1402b7fc4d6ee395"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_2vj5jk#152546d543ac994689dcaa70bc8599b53247eb80b39f2a4999c64de0ba0f9482"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_4oqi0j#5b8fa62d715105c36ff5f8d10b4f565d1bac5342f3b5bccb2afbce0fff433fa6"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_1gskdq#5892965c6ee0972cb6a1ca4a66ae23714c297dd60a406125a0d7411eef01ac7a"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_54c75y#0aafa3521f4cb0feeee98565f56fc447030e2f3bbc4c7893406c65a4d2c3bc73"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_hslc5#bfb4eacf8a96bd36c5ce34bd42a31fd38fbdae561183923cf482fecbb3b7c15d"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_27pwun#09ab625725e6f106ba799c13a6de3adbde2ac5d4c3eb7fca8df3ee0ac40cb06c"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_43wykn#6b113772d8eefb1d92295e17583d2b837052cded539674b8eef808a559d90fb9"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_1wv3v4#9b6584e18de58f13b11620ba4311b5e7dd5a827ff9f0e736d38ac5a7aaaae2d2"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_yyugo#ba6f4c0fa85e9ec9c1709bc027a2a5bca0da323051ac88ec71fb99e96cdb3fec"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_20lvk0#cd56dbc8520dc9f17a7c9e1bed15a93cdfb940ebf845f41c033aed3fedabaae5"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_1pbcex#e4d473f212e190dea919e45564127ec1b0a7d6233501b721865ba29d52d1d62f"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_ytny2#2da3ea710308b466b4423a8fd4511539c16c9fbe161375dc4a62be0aff0e0df6"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_1tajj0#ecf00550d8b81f9520a1aa3ded0d1fbdecc8ea1c82faf006d186d2fd72fae920"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_24sbv8#7fa97ba62e315b285785d74b41e245c59b1af887677345be0ebe7d6ea04c0024"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_1uuorx#01f610fe75dad55192a754090c0d4859d14598f6722df075a79e1b0c84a57efe"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_voz6n#a24e4276be01a61d07c9c29607fc731045203f7526b142e395791e0978c9459f"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_2d77bc#733c1a62c6b05d5d780e863ecac6c39d21d38b2af215f260fbc051d10c7f0966"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_1wn9u9#344572853ad6aadd04d61e59c7bf6c213fe0d5fcc1a4167d29cd4392bd80a94d"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_2ymlwx#88abdd08cc13f638b61f45420c032c4dcfcb4bc32cc1adda96f3625e5c5264ee"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_4ex3kz#4329f083145121bb067f561733c833a1fce2e0eaa6ac75d037b389d61e78dcd0"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_3w39ou#8e78d54d2e73659a84f2529c22ea0e6c212229c2a09d5ebe19dbb2edc3bc404f"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_2c2sih#e82d0ca0f8cefb888824c055cf5c1680d45d84609ce55707b64e2973ba22a2bd"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_2p8yr8#24c663458e8759ab9028ce9bf062b88310e19a9326623251ef822dd761ea5243"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_33eme1#551c2c01d355c68b0e1e3f4064fa33acd3dc26aaa2a303b067fe96bede85b8ce"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_1zupft#0caedff7c2cea9402547b779dc8ef8eececcd0fd1e8d637d8e3165d87756dd05"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_37qnid#9431237f0fe13d5522cacdd36fd128b7be5697e82d3b74d4900952449220c1c6"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_2qok69#5d3f4caf1f3437aa56334cddc43e875e12f9a6d45660fee315b462cac078c438"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_4plc0t#0fda4384186f3fcba79a14ea65e37c12b6955bc3541999c892034b1950b04d57"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_2kpyiz#1b48aac3004c67eb177bd3eebca7211a452ca0278188cb47ba25b12186178732"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_1aja6e#16a59c0ed0b5dd7b4f412a9f8a6afdbdcc53ef7595f7658b4c48277f80f41845"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_3120ye#d10eb93eb7825c2350eff7bc3766d2c5817996ef1ae4201c9e06876957989a7c"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_izjev#c3fe5fa426643989d49543a17f0b10915b32d3d83812e466eb87610315bda33e"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_1qctkq#2c248b92c4f109892bf5110fa6e941e5acc5c794723493405155b1a182ce7873"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_2cxrpq#6f7a9e1473c309698197b4f950b82b9735909c3aaff2664c5b2458581eb0d52c"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_4g7i65#11bc48cdbd0112393de5d2e13e8c2488ba01e14e6faf555e8671bdb561a9c10f"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_537kyb#2c4fe353a530adbff9473fb61bd6abe3e87c6c762b1676225b3c600ca8526d09"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_2d885a#3e4d851d9516ac9cdbd9ab56f6c37112938896327139587536f4ff5c91d66156"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_26gyaj#08a0cb6cecab130a78c3c3c41bfb675d632b809c0b4ffe2bddad030a0aebd6a0"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_1hjfb3#6f05e418950fb6a3e40ed6827e9f0259d8176e7c770773b99dea1baada9e1fa9"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_3is0sl#779fcae7e3f359f4520c9125290a7c62759a03c4b5145476f31379d3d38f7962"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_127u0j#2216ab3a5bebb3bc2c51897b0b0a817a720bce26a351a98cc79dbe9d26cfd4bc"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_29y0el#e2334bc7e8bbb6b940f1ed49ebb07f967dc3a15858d2d3d92440df8b7a3c6fd7"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_4mf7qg#747afaf71ea1a0fc3d8bba7e1d0c9ebedfd3a91dbdba414b7d1d15590a9ccb03"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_1mtbbo#83a80c8aeda115246b67f284d5062792b005e9b78eabb3cae74aa8e83a93f10d"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_1i2dbn#ef776351b8c5090c05ccb51174f514b68e8e2a604c07158a01f5f2d27629e49d"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_11vxrz#1065e8c92378db72e7dac1d5c0affea209afcd53893304a6e8fa748bcc25bd07"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_p87b9#f1038557d3d0128e6eeeae0f5eaf037959703d6426e26214199762831a66e340"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_29ah1s#7cc36c82c8a961dfe6805900b61eb832ade441b7dc946c449b48c41872334243"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_4mdgzn#f41251e6f71bc46c3274ee980e852e76b5009f7b9ac021df750150a4d314c144"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_oi7ha#ee752e5d7f16d63b902ec0e649bae4e6549888e9d81a9d84290c3f8b9d87d16d"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_2c7ufm#b3e6d270ed8e49038e682b494f81c1707ee06bdb1625032897e2678dad015914"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_2yt148#650610519e92abe41a0389e1f7e8baa666a118fa5428a3a6cfdebb3a590624b7"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_3raaa1#b7390e7e38a66863f5576eeb726b890541dd6c7acb74f7f5333af095444bbe51"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_2ltnx8#cd5111e4f903d9dd219e27cd68f76565ea81dd3b14016b3d80c2f295a54ae48f"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_2duv19#e6433c9b29cce311b59d80d2a9012fae1d1e48e4f0f4aa59ea569b34abc522da"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_2fs7uu#de00f19a7f40dfe6e47cd3bd88a6c0c3d9257b447c8aadb9f68d36034d8001c1"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_4lleh5#730ca269adcfc76763ad467f0aff252f68c2781294e8f7176551cbee35654f4e"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_2731w6#3471704a349a5fc9057c6b3901fdb5ac8add59649d455e0869aa1446050ed85e"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_1iq3cp#8024df8dfefd06df72c6d5f2bb60821b78528a58b1fef9fda14ddc788b0b7fbd"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_2z2l2z#0d577ce83b41aa26682e7e566ecfd96e513a6146c5aaa42901e22ae61160d75b"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_hqadt#8890212481b0551f58d83d47f97d99a35888073cbe6706b504821eba5f8d0b7e"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_2vmve6#ff9cb9f68d926d8f048b8244c8ea497b6d23ea07b924a1be6fccb0bce99b5572"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_i4hw2#fcd4ce7d0055938c86f1fa961821577dcc5b5a72c82f3b62191910675337dbc2"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_36jxvr#7888a9ab519725c54ba6bad6e7acea48cc0077149cc1a50e742c11842369fcc9"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_3a6hbz#67e67065ab2f32a14814bd5223602bce8996435c5c73dd3872f7093bf591fa31"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_4bc9eq#d7afccf408d5626272edc25ca6028c2e25fb3488e1793a87154d3a7784736175"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_1kputw#8d6395957d1b31a7076c5b3a217aee19aff2f74fc03ef057a0c26ddccdd31d5e"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_2rjm85#fb917511e0e31d0bc0794015d6791a4640359ed29e59f9e2f852369efc76fd19"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_w6h9v#b165dc20718861f94bb16d89d11477839abea5f1499ae76827d3843d8ba1678c"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_sz8xg#23b27272df5b9351ea663e29199be4573eaf2f1ddc5f230b7d91998de84d3453"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_4aq0rd#19681b51fb98e04d7be9fb1559846e6831569cd777855c22b2e9948fda0449b7"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_3clzho#380e4c2440e0842038b26c3579ffdf4122f314879fb50ca567d331cc0bc0eb1a"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_37drvc#d7eb1f914440edde5d2e4ec09ae8ef89975364679dd84331af41e8294e0a7a61"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_1co370#30dc32760293b5b2f75db2e4b26e60efa41cdd81c07e50da35f16f49fc870c03"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_xplit#b759c8236cae838a83964b672cdd9aaa612e9002fae535ca1fb9672cbd53bd35"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_274exv#5e1c1bf1ebc2fc9a33fb42342993736cf218705a2727029f4bacaac9c17dcee0"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_lbu11#0b4185bdc3ac494314394bd8708e21fb1c4e0cc3b599995cb34f2b9ec50ad0fb"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_4pzlmo#39292297cb1b053ac7a6351a1bf49e8e14c006b3f1f8aa149290e7de26a05d8f"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_1wcv9q#584efcfcb984538a0ca8adfa6422d48fee8c8ac2dd90c222c2b2b444fa890ff1"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_25tdib#73a18a4e7bbf45368768c67945330f260ce7ee2593c8cf9d8623c82d84a21606"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_2tprhf#e6b6440a833745fd1debb7d963a87e14c9e682306f9ee3dde76c673e55498e40"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_2t5ljt#7e7b12d029cc5fd308c710ab97946055a3a93e2a5f636a9abcd1061f59c9981d"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_dcvb4#2a260f919e09feba455200cf6061360b2aa457cff45bc7b0bcb2bf4833657bac"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_hjnq8#ccf6f0487c94831e146cd62a552e1e73f62be2ffeb4eafc162061265fc72a20c"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_1457vf#be5bd8b8f9e220a36d4f30b6dbd325f6f12a5bbff30165f47c8dee61d4ed96dd"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_srozg#db6f566380d6df104d8d778d525907b5ef328ef290e33bf6a8596519b2b57f55"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_3ba8mr#6b01489853e4cf0273291d270440f27c3b4b4e083f07591221d351788d086a2e"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_qh6oj#15e4ca148f9cafcb66482a567f773347e246682d3cdb561f7e929888224a37ef"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_vgt0s#2c8246c98035da0c663dc1cc810dc0870ec7c926e229c871b4dd574bab666ff1"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_2dhyvn#65c465f94c46084bd3c4dfc3696b02bf13b178d6e9e119cab04bdcd1849335c9"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_3g5bmy#f4e0d28019d56f1d7cf377c515c0b4a2514c0d5da2b4c6046ea7f86892b53d87"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_163wj1#8895bb1fb60fe357482dd948da41ead8fbaf88640cd493ed6efac42bdd0b7bf7"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_255uk0#34f199c2023060f78fae3608c601c294733510c534499b0dede9e02253e0eed3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_2qgh9q#5ca46b6e9872f45f7ed43c4145e240fcda5ae8095d25c97efb7cef87af734dda"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_kmxck#ec6b8aff7c3cde6436ee678e1ba130c1352003ceaf7678849be3c8bd5e57acdb"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_26rkrx#c7a717742552b0883b28de1c79e0dfaa2c7a0d0a8b1ce940c7288ba534a6e5da"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_2erotp#e260767c1a40a8fd15d453a7695033aa81ae0be7a2bd7d5150df9ad927888ac3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_2gy65p#c855a2b53f37d73f28229b7cdbf168777a7d6a972f9fc3f4eab67d9ce14eb973"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_2kmgpv#4df6cd83d598e73f4733a521a887f6d79a3fb40382cfead782e787ae27ae8558"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_2tmvww#d8e8d1473d4da1c2f3da8195c43af1bff64bb7c05a7dfe0066c38349846d5808"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_20ve6b#6f18fab292993c94b49d071b51075fe7bc2bb5bd59c58f187c95ff1fbf6ca5b9"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_1wp8q2#7f491565a59c561a46efe473e22db6580c35094ef79b4b94058540243af569a9"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_41g7yc#5c9c4c2f1c1faaa91dba5befccd53a88465ea62132a977cb4e146532b3aef1eb"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_k47gm#890f925e01e39340dae1bf5cc6272141edaf89710d69c03ff4ff355b637dd181"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_jpmai#76ed887e892a85c58c5ff63bc5a7de4eb6ee37397ea6aba7d106bf877a6f7973"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_3q6tup#5277b6311c5c772d4b1b4be1ef99af932b02b486e46bacf51ca5a0bc1ce138ac"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_mek6k#913acd4fadb54a4af45ded58851a169b486866e504ea2e0322006c8f6f5a7099"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_2dkfec#6536c348e9572b0b721ccdba5204427d9ff0561dcf329dc2c3d90af5433d2ae0"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_3idagq#cc97eef9e93e0971959bb8f46bb43e3f120675a042d4659e06921032b8888557"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_3rjb16#0385b7d3165e41a2e6e08ecdaa64a0fe1518549216fbfc4ecbc408461e4b3a38"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_n6dfy#aeb8de6bcf2bd56ee7e855251827c4a9f8f51974f6eef1bf570cb4b7295cb19b"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_17vwe2#fa4b0a60d31a790710a48d5b3e4dbb354e0beb9484306b9b9b69ea59fa390a0f"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_4367tf#e50b76543ae10f93208487045d20d4fea165fc78c287be0fbba7a32f46abb6d5"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_1k4iqy#c4ebe9acd50f587d7d8d020610c973181f4ca8b252c8ab6f320da816b7c357fe"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_z2dl4#498353653f64fb68a8d534d882c6a675217d6612f9209e9626444f7e47bcbe88"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_1hjkee#bbd663b2d63ea4bc5c37d54d654cc35c53e7743756fa8fa49320da19064eb488"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_3vm9ae#e1270dd8b8a73ccbf277ebe368f9b74ce95206910fdf74568db66ad33fe813d5"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_uds0u#56ffd714b917052cd11e230ac40834d1109d73cf0def32a5cd47a6761921e551"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_1o4l2d#c57d2c478d895d13974221050a8688a3bd8b89f05c7989c9cc99a4db58224b3a"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_qq74p#209bb548de54ecee4ca9e10f2662a7474e3164dcf3d67291e1e55febd833b2e9"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_2126x3#b59aa709f0c85038ff772a6c7525e1faa6ec6b4407dfa13446444f751a72108f"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_2c5va0#f424aeeabc36e349a606a8f433d90062e348cdc432dd64a13de922a6878b3769"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_1j89np#6fe6a818e0219b215c7575eb69483e2bce24ecfc669d5788cc0810c31d5eb013"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_3tq3lp#3f881c79eff510f84123f9c4c1fda3479d9b386ba78f3b463f022882a36f1f8d"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_1lbka8#ad5420982d6b97802ee124efce7f0c981d66d4b3b3c386cf469622932385b1e4"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_2elngv#d28fa52b0aa13796b03f961b8bf1d3fa7bd0857e44065b2b6007572174187fce"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_39sgiv#d55cd06bcb36ed8b472d70867a902592e079cc27e1a1dc62024710b73e74e90f"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_seuem#9e646e2b66ad3d88ecff8f4839dd320fa60f619809a9b7bc36ce3b19156f164b"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_3z8y5f#3baefb66b21534563fb3f96c3ed3e01749709d85b225db857e0499299aff744d"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_hd54h#717e4e5a74156ee236190a1324f950a2033875b4a46afdf1142a6dbbdb162a8a"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_4gedrv#9a6e8c3c02239dff5906f9b945ab5a212bd658c9f22851a826c538ddcd03c973"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_23zwoh#ad7d5a3d1b580f9e052a2e1007962d4a4762f8b6840b45b27cdadaaab2029c95"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_4xjhg1#87c38afb5b5926af34768f6912d84deafaa30f45f82b5aec2ea5977a9a5c9e2a"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_2482wd#45c456776ce5a05384f5cbce356b8322bc14b8a35b039d834f6fb83504b1b5e7"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_53ud4j#3624e4125d6c9ffe36b754096053aac24c635ea0b170c54eb47766961f789d9b"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_umw0t#f707adf5c0a5945929d78a4674c4239fceb8b81ad51c08c15fd3e3ac12588986"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_46ia5r#97ebf2a7d655a67566586b08d124d135af0c01a918cc9938faab8c8be71f2fd2"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_33odd5#5086ea64f79661920ec814106dcd7be1aaed7d88d1de98a40b15550c4b2024dd"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_3q4tgc#ddbe6de2a620b8986791beb8ba3deef007d6d7c8f790d9b3fea8d7e1905b6d94"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_278scs#fccb2c3b920b7186d22cb9fe96ccf1cf379e8b6b21d712f1ac0689e127214132"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_lgpqa#0874c4c2d17889aefcda04c9e0a6cfec351b6b851f1bfbd7e5366119a38c11b3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_1lndvs#ab515ac352bb0319119137e8beed3df601786dd47d7093c732406388e0388ad9"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_2itu4k#91fc937f9424cee0bd2045e39acb16ec66589d5be242b2b6c63e2ad4774689f0"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_tsrmx#628772c7cf5d1c3fad6504a3347fa47bd58abefbc73243d931378807c699858b"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_33vk66#51d554dd7ab7439059296420214d98977aa2deeac1e5cf56544493f248bdf4d9"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_390lin#9f8b74fd7090c23be715c96a25b5252d112279267d8e6fab40c3b5b86ba0717f"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_m9mys#6088fe303639fd132ab309e5904671d54ecd4b354e40601efffd98237fff9dc2"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_d0v3a#e278625a19756adb939b05aa1c637c404f9099be104ccf967a44a9d747c59df2"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_3mhtf6#e34f3c7930504be275f3721cc6f864c2f787fea2ecf364ad927b7c48b96d2ca5"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_20g3r4#8b688878656796eaacb53d7a8d0816e8f29d09f6bf4588676e667225fbe80d72"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_1algiz#4022a529559942a209a3b257cdde37e3d40448a2eff97b1ee386968226815323"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_2w89y6#95ac7d3547d94dbf7cd000a4a1292409a584f921cbb67a2f032034d9cbb4fd84"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_4pv8fk#ccff8cf77eaf3980887b8340b61534eed101c02c3f797aa134773fb681264587"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_1tv4ib#92b709c7a7ec804db16699d0bcc29c9f652b2415fdec3be03b72f5a9c5c4f1ce"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_3dqzdd#27575b528158129201d1eb5dff8bfd226096cb950615e484562dac3e26b6bd48"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_bzyr4#e145c2739b8dbd27bfa8237c53ea800ab509cec0567dc0a0efb1cb658cad7b82"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_1prah4#6324695919fc3e10ee3dcc53622ac75d27d9c1e28a281efd1989c8ea812c0194"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_177c7f#581335352b85dbbf17cea20ef38009c622e58bb8490d5b9561bf9a7793b006e4"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_53nws2#737c844c4e0f5cec9e975bbb77080d44c074bd0e24dcccde91837d18acbb2c79"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_wqlqj#a8ff6064135bc2c8b174c1b59bd851cd82cf5e22225c548eb0d561f1c36dffb6"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_v1l71#d0bee0efaa3767d83fd7f662fe29bade6633e5e5bafa1bc2d9388316dc52d8ff"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_4tqais#a0bbec0568a2d81733d395f8b6ec4759a5244413be959bae33cf5c0d11ba57b1"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_h48rj#1fbf37cb2e4e94469ebdb86cc9abc09de58a47a67b6156d27b1649005dd9cd57"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_oyqb3#ed59bd0d4e8a29dda7fced28fb1a768d53a93f16a0359083e771d5c96f3c1807"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_5475lt#a05d8f10d0eddccdc6fb8dfd8c4056a7b8b61fd178fb18427348d8dfe60b2a78"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_3efzjh#a626ed110ea198f217db7bd9c0fb4ea066c9182cbf58b13717fe37a8d3868142"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_3ixm9x#3930d0ba78aab1dce2adaeaab016c443011f188af0132ce372df9506e5c2c683"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_32aqco#f9854c4a3da3b5a6770eb3d5bafbffae5d5c46f4549799d701ed71b21edbfe5f"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_4jiv34#3983c3709f57d739579fbc165ed9e03aba6c7a6756b0b0646def73273564a9e1"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_3d4yq2#253b23ff074f95c6169e1a21c8fb0e4c4913cea58fbd5001b324b5c622473e21"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_143dn8#ef4d770815bbd4d14ed20fd11cb48c8841ee17d50c2f3f6f5e182ae8b35e566e"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_2wklrf#8d6cc90a38a2eb0eef2e89c3de4763153f5f4ffebe5c24fe87afd9ff0b6370cc"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_211ajm#bbcd39b2e4ca5326894a2daf925edcc7c44b8cbb187eb059c9db7de4b67ffce2"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_1f9rkv#712bc8db09fb5fb2663fca0c6c980b7003478b1d27373b7a35e231121108827e"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_1qa44z#b7c0fac813dc61e830aff84f912a420df47be850467f854d50b9e29fd17a64f7"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_1dc043#1a66ca36b72d1d5779d12e30053c067b13b83f02caed6e9875f8484f5328a6a3"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_4mcd6t#3581a9c0ad593b7b20da41b71277c70c6ef7fbfb9029eb611ba5cffe15135546"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_2o8hui#4c7b0db54a135336d6d8601b796e12c4d16715a943df758df71630d1e557ca6a"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_3745uw#4bae2f251acf3a264f0ec8d0ea1876adb34452fea84cdf499d640d2d5ca1963b"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_1lh8mp#cec8eb8d790682128c82b0f224277ec79eb30a37fed3956b26e0114d3dec8a71"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_yzf7o#3221131bff479581eb5ac1460fb2e36abff1eb4ec6a7ce177d4e7b1e826ccafa"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_kwn9s#f5e9569eb67a3ec71197112a0d8cb9691cffc341e911f84d536cab533eb352f4"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_54pjo8#c144b70950fa572774817dc58fe53ab2ce40733b9bbe9b50b0fdcb700cd7c5b6"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_2duwz2#1723105a7312be5d75ec91e1e5041eb06858bcdb26c9503cc2ede4421ef1b19d"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_1zaijx#e1ce24df978f3d4ac6c8b9aed68d3b5d3b06f17703d0677a5bcd220a8a87c73f"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "all",
+      "task_id": "t3_212rc3#3ed44310a5c1040fea49fd0dcc9774248f2fd48ca27080e198c1153121da970a"
+    }
+  ],
+  "unallocated": 0
+}
