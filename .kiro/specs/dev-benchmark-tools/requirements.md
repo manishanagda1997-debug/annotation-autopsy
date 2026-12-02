@@ -18,7 +18,7 @@ Five properties hold across all tools. Candidates and annotations come only from
 
 The tools read the checked operational table `data/processed/dices350_operational.csv`, which has no demographic columns. Case files carry the original DICES field names, translated from the internal names through the frozen field mapping.
 
-The case author writes the gold-key judgements, the selections and the skip reasons. In the `dev` split the case author is the development agent (Kiro). It writes the Selection_File and the Authoring_File with its own file tools in a Private_Working_Folder outside the repository, whose path the user supplies as a command-line argument. In the `heldout` split the agent never opens, creates, edits or copies those files. The tools validate these inputs and never generate, choose, rank, suggest or default them.
+The case author writes the gold-key judgements, the selections and the skip reasons. In the `dev` split the case author is the development agent that builds the engine, which the protocol calls the engine developer. It writes the Selection_File and the Authoring_File with its own file tools in a Private_Working_Folder outside the repository, whose path the user supplies as a command-line argument. In the `heldout` split the agent never opens, creates, edits or copies those files. The tools validate these inputs and never generate, choose, rank, suggest or default them.
 
 For the `dev` split, the working files that hold no gold content are committed to the repository so that the benchmark can be inspected and rerun. The gold key is committed only after the labeller's answers are submitted and locked. The Selection_File and the Authoring_File stay in the Private_Working_Folder until a Verified_Lock exists. After that a person may copy them into `benchmark/dev` and commit them. Anything the user writes to a folder outside the repository stays outside it. The tools never decide this: every script that writes files takes an explicit output folder.
 
@@ -67,9 +67,11 @@ In the `dev` split the author and the engine developer are the same agent. The b
 - **Output_Folder**: The folder path supplied by the user on the command line for one script run.
 - **Repository_Root**: The folder that contains the `scripts/` folder and the `src/annotation_autopsy/` package of the Benchmark_Tools. The tools determine it from their own installed location and not from Git.
 - **Candidate_List**: A shuffled list of candidate conversations for one family, written by the Candidate_Finder.
+- **Reserve_File**: `benchmark/conversation_reserves.json`, written by `make_reserves.py`, which splits every conversation id of the Operational_Table into the Dev_Reserve and the Heldout_Reserve. It holds only the seed, the algorithm, the two counts, the SHA-256 of the Operational_Table and of its sorted conversation-id list, and the two id lists.
+- **Dev_Reserve** and **Heldout_Reserve**: the two disjoint sets of conversation ids in the Reserve_File. Candidates of a `dev` family come only from the Dev_Reserve, and candidates of a `heldout` family only from the Heldout_Reserve.
 - **Selection_File**: An author-prepared file that lists, per family, the candidates the author uses and the candidates the author skips. Each entry gives the conversation identifier and the Candidate_List position. Each skip also gives a one-line reason. The file pairs conversations with families, and a family fixes the Outcome, so the file is gold-bearing like the Authoring_File.
 - **Authoring_File**: An author-prepared file that holds, per selected case, the QC reason, the reason template identifier, the revision number and the gold judgements. It contains Gold_Key_Content before a Verified_Lock exists.
-- **Case_Author**: The person or agent that writes the Selection_File and the Authoring_File. In the `dev` split the Case_Author is the development agent (Kiro). In the `heldout` split it is a person, and the development agent has no access to the files.
+- **Case_Author**: The person or agent that writes the Selection_File and the Authoring_File. In the `dev` split the Case_Author is the development agent that builds the engine (the protocol's engine developer). In the `heldout` split it is a person, and the development agent has no access to the files.
 - **Owner**: The project owner, Manisha Nagda. The Owner commits and pushes the Commitment_Record with Git, checks the pushed record afterwards, and in the `dev` split also acts as the second labeller. The tools never use Git.
 - **Private_Working_Folder**: A folder outside the repository, supplied by the user as a command-line argument, that holds the Selection_File and the Authoring_File until a Verified_Lock exists. No code, message, default or document names it.
 - **Revision**: A non-negative integer in each Authoring_File entry. The Case_Author raises it when a case is rewritten, which gives the case a new `case_id`.
@@ -605,9 +607,32 @@ The commitment works as follows. The tools write a hash-only Commitment_Record t
 12. THE project documentation SHALL state that the tools cannot see Git or GitHub, that the anchor works only if the Owner pushes before labelling begins and checks afterwards, that the Commitment_Record does not prove what was authored before it was made, and that an invalid Round is never partly reused: every case is labelled again in the next Round.
 13. IF the SHA-256 of the Authoring_File or the Selection_File differs from the hash recorded in the build report of the Case_Builder, THEN THE Answer_Sheet_Generator SHALL write nothing, SHALL report the condition `build_stale` and SHALL exit with status 3.
 
+### Requirement 29: Conversation reserves
+
+**User Story:** As the project owner, I want every conversation assigned to the dev split or the held-out split before any family is planned, so that the two splits can never draw on the same conversation and a held-out pool cannot shrink because of dev choices.
+
+The split is made over the full set of conversation ids in the Operational_Table, never over the candidates of a family, so it does not depend on any planned scenario. The committed Reserve_File is the record of the split. Its seed and algorithm let anyone rebuild and check it.
+
+#### Acceptance Criteria
+
+1. WHEN the user runs `make_reserves.py` with a seed and a dev count, THE script SHALL run the `table` integrity level first and SHALL split the distinct conversation ids of the Operational_Table, used exactly as the table holds them, into the Dev_Reserve and the Heldout_Reserve.
+2. THE split SHALL order the ids by the SHA-256 of the UTF-8 text `<seed>|<id>`, written as 64 lowercase hexadecimal characters, then by the id as a number, and SHALL put the first `dev count` ids in the Dev_Reserve and every other id in the Heldout_Reserve.
+3. IF the dev count is not at least 1 and less than the number of conversations, THEN THE script SHALL write nothing and SHALL exit with status 2.
+4. THE Reserve_File SHALL hold the schema version, the kind, the algorithm name `sha256-seed-id-v1`, the seed, both counts, the SHA-256 of the Operational_Table, the conversation count, the SHA-256 of the canonical JSON list of the ids in numeric order, and the two id lists in numeric order, and nothing else.
+5. FOR ALL id sets, seeds and dev counts, THE split SHALL place every id in exactly one reserve, SHALL give the stated counts, and SHALL give byte-identical Reserve_Files for the same inputs in any input order.
+6. THE script SHALL print only the two counts and the pass line, and SHALL NOT print a conversation id.
+7. THE Candidate_Finder SHALL require `--reserves-file` and `--reserve`, SHALL refuse when `--reserve` differs from the Family_File's split, and SHALL never fall back to the whole Operational_Table.
+8. WHEN the Candidate_Finder starts, THE Candidate_Finder SHALL check the Reserve_File and SHALL refuse, naming each failed check and writing nothing, if an id is invalid or repeated, the reserves overlap, a count does not match its list or the source, the split cannot be rebuilt from the seed and the dev count, the Operational_Table hash differs, or the set of conversation ids differs from the table.
+9. THE Candidate_Finder SHALL propose only conversations of the reserve of the Family_File's split, and SHALL record the reserve and the SHA-256 of the Reserve_File in the candidate file.
+10. THE Pool_Checker SHALL require `--reserves-file`, SHALL refuse a candidate file whose recorded reserve or split differs from the Family_File's split or whose recorded Reserve_File hash differs, and SHALL fail, writing no passing report, when any candidate lies outside the reserve of the split.
+11. WHEN the pool check passes, THE pool report SHALL record the reserve and the SHA-256 of the Reserve_File. THE Sealer SHALL require `--reserves-file`, SHALL fail with `pool_report_no_reserve` when the pool report does not record the reserve of the split, SHALL fail with `pool_report_stale` when the recorded hash differs from the SHA-256 of the Reserve_File on disk, and SHALL fail with `reserve_file_invalid` when the Reserve_File fails any check of criterion 8, including the Operational_Table hash and the set of conversation ids checked against the current table.
+12. THE Pool_Checker SHALL keep the minimum of three candidates per planned case for each split on its own.
+13. THE Case_Builder SHALL keep rejecting a conversation listed in the Used_IDs_File, so that a held-out selection still skips every conversation used in dev as a final check.
+14. THE production Reserve_File SHALL use the seed 20261202 and the dev count 117, giving 117 dev and 233 held-out conversations of the 350, and SHALL be committed before any Family_File of either split.
+
 ## Working Rules for the Development Agent and the Owner
 
-These rules are process constraints. They apply to the Kiro development agent that acts as the Case_Author in the `dev` split, and to the Owner. The tools cannot enforce them, because the user sees the chat and only the Owner can run Git.
+These rules are process constraints. They apply to the development agent that acts as the Case_Author in the `dev` split, and to the Owner. The tools cannot enforce them, because the user sees the chat and only the Owner can run Git.
 
 1. WHILE no Verified_Lock exists, the development agent SHALL NOT show Gold_Key_Content in any chat reply, including expected outcomes, expected rules, acceptable rules, rationales, scenario families, reasoning patterns, topic classes and reason templates paired with a case or a conversation.
 2. The development agent SHALL report tool results to the user as counts, `case_id` values and pass or fail status.

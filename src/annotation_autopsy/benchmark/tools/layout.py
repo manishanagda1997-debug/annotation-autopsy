@@ -18,6 +18,7 @@ FIXED_NAMES: frozenset[str] = frozenset({
     "leak_check_report.json",
     "answer_sheet_instructions.md",
     "split_hashes.md",
+    "conversation_reserves.json",
 })
 # Base name -> extension of every artefact that belongs to a labelling round.
 ROUND_NAMES: dict[str, str] = {

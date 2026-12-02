@@ -43,7 +43,7 @@ def sealable(sealable_base: Path, tmp_path: Path) -> tuple[dict[str, Path], Path
 
 def _seal(f: BenchmarkFixture, files: dict[str, Path], out: Path, bench: Path, split: str = "dev") -> int:
     argv = ["--split", split, "--round", "1", "--work-folder", str(out), "--family-file", str(files["family"]), "--candidates-file",
-            str(files["candidates"]), "--authoring-file", str(files["authoring"]), "--selection-file", str(files["selection"]),
+            str(files["candidates"]), "--reserves-file", str(f.reserves_file), "--authoring-file", str(files["authoring"]), "--selection-file", str(files["selection"]),
             "--used-ids-file", str(files["used"]), "--seed", "9", "--output-folder", str(bench)]
     return run(lambda a: seal_split.main(a, root=f.root, pins=f.pins, expected=f.expected, now=lambda: NOW), argv)
 

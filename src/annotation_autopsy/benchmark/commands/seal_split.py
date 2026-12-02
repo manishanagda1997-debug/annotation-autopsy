@@ -5,7 +5,7 @@ commitment record and the file on disk all agree; seal mode therefore also takes
 
 Seal mode runs the input integrity chain first (any failure stops the run). It then runs every check of the
 Sealer table and lists each failure by name, writing nothing (exit 1): the family validator; the pool report
-(passed, current, every planned family); no artefact of any later round exists and the round is not logged invalid; the lock of that
+(passed, current for the Family_File, the candidate file and the Reserve_File, recording the reserve of the split, every planned family) and a Reserve_File that passes its structure checks and matches the current Operational_Table; no artefact of any later round exists and the round is not logged invalid; the lock of that
 round, including the commitment chain; complete answers; the agreement report records the current lock and
 commitment record; every initial disagreement is agreed after discussion (a rewritten or replaced case needs a
 new round); and, read only after the lock verifies, the gold key: the case join, planned counts per outcome (for
@@ -31,6 +31,7 @@ from annotation_autopsy.benchmark.gold.store import gold_key_problem, read_gold_
 from annotation_autopsy.benchmark.lock import verify_lock
 from annotation_autopsy.benchmark.plan.families import FamilyVocabulary, load_family_file, validate_families
 from annotation_autopsy.benchmark.plan.planned_pool import POOL_PATH, load_pool, pool_problems
+from annotation_autopsy.benchmark.plan.reserves import load_reserves, source_ids, structure_problems, table_problems
 from annotation_autopsy.benchmark.review import adjudication as log
 from annotation_autopsy.benchmark.review.agreement import initial_disagreements
 from annotation_autopsy.benchmark.review.answers import parse_answers
@@ -57,7 +58,7 @@ def _parser() -> argparse.ArgumentParser:
     parser.add_argument("--hashes-file", type=Path, help="for --verify: the split_hashes.md to compare with")
     parser.add_argument("--round", type=int)
     parser.add_argument("--work-folder", type=Path, help="the folder holding the case files and every round file (read only)")
-    for name in ("--family-file", "--candidates-file", "--authoring-file", "--selection-file", "--used-ids-file"):
+    for name in ("--family-file", "--candidates-file", "--reserves-file", "--authoring-file", "--selection-file", "--used-ids-file"):
         parser.add_argument(name, type=Path)
     parser.add_argument("--seed", type=int)
     parser.add_argument("--output-folder", type=Path)
@@ -87,8 +88,8 @@ def _rows(path: Path) -> list[SealRow]:
 
 def _verify(args: argparse.Namespace) -> int:
     if (args.output_folder is not None or args.create_output_folder or args.overwrite or args.folder is None or args.hashes_file is None
-            or any(v is not None for v in (args.round, args.work_folder, args.family_file, args.candidates_file, args.authoring_file,
-                                            args.selection_file, args.used_ids_file, args.seed))):
+            or any(v is not None for v in (args.round, args.work_folder, args.family_file, args.candidates_file, args.reserves_file,
+                                            args.authoring_file, args.selection_file, args.used_ids_file, args.seed))):
         raise BenchmarkError(MsgId.FOLDER_NOT_FOUND)
     if not args.folder.is_dir():
         raise BenchmarkError(MsgId.FOLDER_NOT_FOUND)
@@ -113,23 +114,27 @@ def main(argv: Sequence[str] | None = None, root: Path | None = None, pins: inte
     args = _parser().parse_args(argv)
     if args.verify:
         return _verify(args)
-    needed = (args.round, args.work_folder, args.family_file, args.candidates_file, args.authoring_file, args.selection_file,
-              args.used_ids_file, args.seed)
+    needed = (args.round, args.work_folder, args.family_file, args.candidates_file, args.reserves_file, args.authoring_file,
+              args.selection_file, args.used_ids_file, args.seed)
     if any(v is None for v in needed) or args.folder is not None or args.hashes_file is not None:
         raise BenchmarkError(MsgId.OUTPUT_FOLDER_MISSING if args.output_folder is None else MsgId.FOLDER_NOT_FOUND)
     base = root if root is not None else repo_root()
     pins = pins if pins is not None else integrity.Pins.production(base)
     expected = expected if expected is not None else integrity.Expectations.production(base)
-    _, cohorts = integrity.check_table_and_cohorts(integrity.InputPaths.under(base, pins), pins, expected)
+    paths = integrity.InputPaths.under(base, pins)
+    table, cohorts = integrity.check_table_and_cohorts(paths, pins, expected)
     if not args.work_folder.is_dir():
         raise BenchmarkError(MsgId.FOLDER_NOT_FOUND)
-    for role, path in (("family_file", args.family_file), ("candidates_file", args.candidates_file)):
+    for role, path in (("family_file", args.family_file), ("candidates_file", args.candidates_file), ("reserves_file", args.reserves_file)):
         if not path.is_file():
             raise BenchmarkError(MsgId.INPUT_FILE_MISSING, file=FileLabel(role))
     output = OutputFolder.open(args)
     split = Split(args.split)
     work = OutputFolder(args.work_folder, overwrite=False)
     failures = _checks(args, base, work, split, cohorts.flagged, pins, expected)
+    reserves = load_reserves(args.reserves_file)
+    if structure_problems(reserves) or table_problems(reserves, source_ids(table["conversation_id"]), sha256_file(paths.table)):
+        failures.append("reserve_file_invalid")
     reporter = Reporter()
     if failures:
         for check in failures:
@@ -160,7 +165,7 @@ def _checks(args: argparse.Namespace, base: Path, work: OutputFolder, split: Spl
     if validate_families(families, pool, rule_ids(base / GUIDELINE_PATH), vocabulary=FamilyVocabulary.from_root(base)) or pool_problems(pool):
         failures.append("family_validation_failed")
     failures += pool_failures(_json(work.path_of(LayoutName.fixed("pool_report.json"))), sha256_file(args.family_file),
-                              sha256_file(args.candidates_file), families)
+                              sha256_file(args.candidates_file), families, sha256_file(args.reserves_file))
     n = args.round
     if any((r := round_of(p.name)) is not None and r > n for p in work.folder.iterdir()):
         failures.append("later_round_exists")

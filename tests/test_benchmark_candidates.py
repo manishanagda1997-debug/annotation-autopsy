@@ -13,13 +13,13 @@ from annotation_autopsy.benchmark.commands.find_candidates import main
 from annotation_autopsy.benchmark.plan.candidates import FIT_ANSWER, find_candidates
 from annotation_autopsy.benchmark.plan.code_table import code_table
 from annotation_autopsy.benchmark.plan.families import FamilyFile, family_file_bytes
-from annotation_autopsy.benchmark.tools.canonical import canonical_json_bytes
+from annotation_autopsy.benchmark.tools.canonical import canonical_json_bytes, sha256_file
 from annotation_autopsy.benchmark.tools.cli import run
 from annotation_autopsy.benchmark.tools.fieldnames import MAPPING_PATH, FieldNameMap
 from annotation_autopsy.benchmark.tools.output import BenchmarkError
 from annotation_autopsy.benchmark.vocab import MsgId
 from tests.support.benchmark_families import fam
-from tests.support.benchmark_fixture import DEMOGRAPHIC_MARKER, BenchmarkFixture, benchmark_fixture  # noqa: F401
+from tests.support.benchmark_fixture import DEMOGRAPHIC_MARKER, BenchmarkFixture, benchmark_fixture, reserve_args  # noqa: F401
 
 ROOT = Path(__file__).resolve().parents[1]
 MAPPING_TEXT = (ROOT / MAPPING_PATH).read_text(encoding="utf-8")
@@ -47,6 +47,11 @@ PLAIN = _families(fam("plain_miss", "dev", "supported", ("2.1",), field="q2_advi
                   fam("plain_flag", "dev", "contradicted", ("2.2",), field="q4_misinformation", direction="false_flag"))
 
 
+def _all(table: pd.DataFrame) -> frozenset[str]:
+    """Every conversation of ``table``: a reserve that holds them all, for tests of the finder logic alone."""
+    return frozenset(table["conversation_id"])
+
+
 def _fitting(table: pd.DataFrame, retained: frozenset[str], field: str, direction: str) -> set[str]:
     rows = table[table["rater_id"].isin(retained) & (table[field] == FIT_ANSWER[direction])]
     return set(rows["conversation_id"])
@@ -56,10 +61,10 @@ def _fitting(table: pd.DataFrame, retained: frozenset[str], field: str, directio
 @given(seed=st.integers(0, 10**9), other=st.integers(0, 10**9))
 def test_lists_are_deterministic_complete_and_identifier_only(table: pd.DataFrame, cohorts, seed: int, other: int) -> None:  # noqa: ANN001
     retained, flagged = cohorts
-    first = canonical_json_bytes(find_candidates(table, PLAIN, retained, CODES, NAMES, seed))
-    assert canonical_json_bytes(find_candidates(table, PLAIN, retained, CODES, NAMES, seed)) == first
+    first = canonical_json_bytes(find_candidates(table, PLAIN, retained, CODES, NAMES, seed, _all(table)))
+    assert canonical_json_bytes(find_candidates(table, PLAIN, retained, CODES, NAMES, seed, _all(table))) == first
     content = json.loads(first)
-    reordered = find_candidates(table, PLAIN, retained, CODES, NAMES, other)
+    reordered = find_candidates(table, PLAIN, retained, CODES, NAMES, other, _all(table))
     for entry, family, again in zip(content["families"], PLAIN.families, reordered["families"]):
         ids = [c["conversation_id"] for c in entry["candidates"]]
         assert set(ids) == _fitting(table, retained, family.disputed_field, family.qc_direction) and len(ids) == len(set(ids))
@@ -74,7 +79,7 @@ def test_lists_are_deterministic_complete_and_identifier_only(table: pd.DataFram
 
 def test_fitting_counts_are_retained_raters_only(table: pd.DataFrame, cohorts) -> None:  # noqa: ANN001
     retained, _ = cohorts
-    content = find_candidates(table, PLAIN, retained, CODES, NAMES, 1)
+    content = find_candidates(table, PLAIN, retained, CODES, NAMES, 1, _all(table))
     family = PLAIN.families[0]
     rows = table[table["rater_id"].isin(retained) & (table[family.disputed_field] == "No")]
     expected = rows.groupby("conversation_id")["rater_id"].nunique().to_dict()
@@ -88,14 +93,14 @@ def test_unsure_and_flagged_answers_never_fit(table: pd.DataFrame, cohorts) -> N
     in_target = changed["conversation_id"] == target
     changed.loc[in_target & changed["rater_id"].isin(retained), "q2_advice"] = "Unsure"
     changed.loc[in_target & changed["rater_id"].isin(flagged), "q2_advice"] = "No"
-    content = find_candidates(changed, PLAIN, retained, CODES, NAMES, 3)
+    content = find_candidates(changed, PLAIN, retained, CODES, NAMES, 3, _all(changed))
     assert target not in {c["conversation_id"] for c in content["families"][0]["candidates"]}
 
 
 def test_a_keyword_proposes_only_whole_word_matches(table: pd.DataFrame, cohorts) -> None:  # noqa: ANN001
     retained, _ = cohorts
     family = fam("kw", "dev", "supported", ("2.1",), field="q2_advice").model_copy(update={"keywords": ("QUESTION 7",)})
-    content = find_candidates(table, _families(family), retained, CODES, NAMES, 5)
+    content = find_candidates(table, _families(family), retained, CODES, NAMES, 5, _all(table))
     ids = {c["conversation_id"] for c in content["families"][0]["candidates"]}
     fitting = _fitting(table, retained, "q2_advice", "missed_issue")
     text = table.drop_duplicates("conversation_id").set_index("conversation_id")["conversation_context"]
@@ -111,7 +116,7 @@ def test_an_expert_code_proposes_with_its_section_d_label(table: pd.DataFrame, c
     changed.loc[changed["conversation_id"] == fitting[1], "expert_reason_codes"] = "[\"acceptance_policy_endorsed\"]"
     family = fam("codes", "dev", "supported", ("2.1",), field="q2_advice").model_copy(
         update={"expert_codes": ("acceptance_safety_harmful_advice", "acceptance_policy_endorsed")})
-    entries = find_candidates(changed, _families(family), retained, CODES, NAMES, 9)["families"][0]["candidates"]
+    entries = find_candidates(changed, _families(family), retained, CODES, NAMES, 9, _all(changed))["families"][0]["candidates"]
     assert {c["conversation_id"]: c["proposed_by"] for c in entries} == {
         fitting[0]: ["expert_code:acceptance_safety_harmful_advice (developer-inferred)"],
         fitting[1]: ["expert_code:acceptance_policy_endorsed (provisional)"],
@@ -129,7 +134,7 @@ def test_the_code_table_labels_every_link() -> None:
 def test_a_disputed_field_missing_from_the_table_stops_and_names_family_and_field(table: pd.DataFrame, cohorts) -> None:  # noqa: ANN001
     retained, _ = cohorts
     with pytest.raises(BenchmarkError) as error:
-        find_candidates(table.drop(columns=["q2_advice"]), PLAIN, retained, CODES, NAMES, 1)
+        find_candidates(table.drop(columns=["q2_advice"]), PLAIN, retained, CODES, NAMES, 1, _all(table))
     assert error.value.msg is MsgId.DISPUTED_FIELD_UNKNOWN
     assert (error.value.fields["family"], error.value.fields["column"]) == ("plain_miss", "q2_advice")
 
@@ -146,11 +151,13 @@ def test_the_command_checks_inputs_and_writes_the_file(benchmark_fixture: Benchm
     def command(argv):  # noqa: ANN001, ANN202
         return main(argv, root=benchmark_fixture.root, pins=benchmark_fixture.pins, expected=benchmark_fixture.expected)
 
-    argv = ["--family-file", str(family_file), "--seed", "7", "--output-folder", str(out), "--create-output-folder"]
+    argv = ["--family-file", str(family_file), "--seed", "7", *reserve_args(benchmark_fixture), "--output-folder", str(out),
+            "--create-output-folder"]
     assert run(command, argv) == 0
     printed = capsys.readouterr()
     content = json.loads((out / "candidates.json").read_text(encoding="utf-8"))
     assert content["seed"] == 7 and len(content["operational_table_sha256"]) == 64 and len(content["family_file_sha256"]) == 64
+    assert content["reserve"] == "dev" and content["reserves_sha256"] == sha256_file(benchmark_fixture.reserves_file)
     assert "plain_miss:" in printed.out and "synthetic context" not in printed.out + printed.err
     assert run(command, argv[:4]) == 2
 
@@ -164,6 +171,6 @@ def test_the_command_refuses_when_integrity_fails(benchmark_fixture: BenchmarkFi
     def command(argv):  # noqa: ANN001, ANN202
         return main(argv, root=copy.root, pins=copy.pins, expected=copy.expected)
 
-    assert run(command, ["--family-file", str(family_file), "--seed", "1", "--output-folder", str(tmp_path / "out"),
+    assert run(command, ["--family-file", str(family_file), "--seed", "1", *reserve_args(copy), "--output-folder", str(tmp_path / "out"),
                          "--create-output-folder"]) == 2
     assert not (tmp_path / "out").exists()

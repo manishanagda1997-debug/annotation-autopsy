@@ -4,7 +4,7 @@
 
 The plan builds the benchmark tools in the order of the design: package scaffold, the pydantic pin and the validator change (early, because later tasks depend on the report fields), the shared output-safe infrastructure, the extended protected-name scan, config files and input integrity, case input and gold schemas with the loader and leak checker, families, candidates and pool check, the show command, selection and authoring validation, annotation choice, commitment and lock libraries, the case builder, the answer sheet and commitment scripts, the lock step, the agreement checker and adjudication, the sealer, cross-script safety tests, documentation, and one end-to-end test on a synthetic fixture.
 
-The language is Python 3.13 (the design uses Python). The project convention is that every property from the design (Properties 1 to 41) has its own required property-based test sub-task, so test sub-tasks are not marked optional. Each implementation task is followed by the tests of the code it adds.
+The language is Python 3.13 (the design uses Python). The project convention is that every property from the design (Properties 1 to 42) has its own required property-based test sub-task, so test sub-tasks are not marked optional. Each implementation task is followed by the tests of the code it adds.
 
 Rules for every task:
 - Use only synthetic data in tests and fixtures. No real DICES rows, and no real dev case content, in any committed file.
@@ -344,9 +344,27 @@ Rules for every task:
 - [x] 28. Final checkpoint - Ensure all tests pass
   - Run the full suite (`python -m pytest`). Ask the user if questions arise.
 
+- [ ] 30. Conversation reserves
+  - [x] 30.1 Implement `plan/reserves.py` and `commands/make_reserves.py` with `scripts/make_reserves.py`
+    - The seeded SHA-256 split, the Reserve_File model, the structure and table checks, and the count of ids outside a reserve. Add `conversation_reserves.json` to the fixed layout names and the three reserve messages to the catalogue.
+    - _Requirements: 29.1 to 29.6_
+  - [x] 30.2 Require the reserve in the Candidate_Finder, the Pool_Checker and the Sealer
+    - `find_candidates.py` takes `--reserves-file` and `--reserve`, refuses a reserve that differs from the Family_File's split and filters candidates to it. `check_pool.py` takes `--reserves-file` and fails on any candidate outside the reserve. The pool report records the reserve and the Reserve_File hash. The Sealer takes `--reserves-file`, checks the file and fails on a missing reserve or a hash that differs from the file on disk.
+    - Update the synthetic fixture with a Reserve_File, and the build helpers, the walk and the end-to-end test with the new arguments.
+    - _Requirements: 29.7 to 29.13_
+  - [x] 30.3 Write property and unit tests for the reserves
+    - **Property 42: Reserves are a disjoint, reproducible split and candidates stay inside theirs**
+    - File `tests/test_benchmark_reserves.py`, with reserve tests added to `tests/test_benchmark_pool_check.py`: 350 ids give 117 and 233; every id once; the same bytes for any input order; duplicate, missing, unexpected and overlapping ids; a changed table or population; no fallback without a reserve; a candidate outside its reserve; the Sealer refusing a pool report without the reserve, sealing failing when the Reserve_File changes after the pool report, and sealing failing when a consistent Reserve_File no longer matches the table hash or the conversation population.
+    - **Validates: Requirements 29.1 to 29.13**
+  - [x] 30.4 Generate and commit the production Reserve_File (owner step)
+    - The owner runs `python scripts/make_reserves.py --seed 20261202 --dev-count 117 --output-folder benchmark` and commits `benchmark/conversation_reserves.json` before any Family_File of either split. `test_the_committed_split_holds_117_dev_and_233_heldout_conversations` checks the committed file.
+    - _Requirements: 29.14_
+  - [ ] 30.5 Checkpoint - Ensure all tests pass
+    - Run the full suite (`python -m pytest`).
+
 ## Notes
 
-- Property tests are required sub-tasks here, following the dices-data-foundation convention. Each property from the design has a test: Properties 1 to 41 are covered by tasks 2.3, 2.4, 5.4, 6.2, 8.3, 8.6, 9.2, 9.4, 9.7, 11.2, 11.3, 12.2, 12.4, 15.2, 15.4, 16.2, 17.3, 18.2, 18.4, 20.3, 22.2, 23.3, 24.2 and 25.1.
+- Property tests are required sub-tasks here, following the dices-data-foundation convention. Each property from the design has a test: Properties 1 to 42 are covered by tasks 2.3, 2.4, 5.4, 6.2, 8.3, 8.6, 9.2, 9.4, 9.7, 11.2, 11.3, 12.2, 12.4, 15.2, 15.4, 16.2, 17.3, 18.2, 18.4, 20.3, 22.2, 23.3, 24.2, 25.1 and 30.3.
 - The user will run the tasks in groups, one checkpoint at a time. The agent stops at each checkpoint.
 - Human-step task 3 and checkpoints have no sub-tasks and are not in the dependency graph.
 - Task numbers 21 and 29 are intentionally unused (the former human steps moved here). Other task numbers are unchanged.
@@ -384,7 +402,10 @@ Rules for every task:
     { "id": 22, "tasks": ["23.3", "24.1"] },
     { "id": 23, "tasks": ["24.2", "25.1"] },
     { "id": 24, "tasks": ["26.1"] },
-    { "id": 25, "tasks": ["27.1"] }
+    { "id": 25, "tasks": ["27.1"] },
+    { "id": 26, "tasks": ["30.1"] },
+    { "id": 27, "tasks": ["30.2"] },
+    { "id": 28, "tasks": ["30.3"] }
   ]
 }
 ```

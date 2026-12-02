@@ -24,6 +24,8 @@ from pathlib import Path
 import pandas as pd
 import pytest
 
+from annotation_autopsy.benchmark.plan.reserves import FILE_NAME as RESERVES_NAME
+from annotation_autopsy.benchmark.plan.reserves import build_reserves, reserve_bytes, source_ids
 from annotation_autopsy.benchmark.tools.canonical import sha256_file
 from annotation_autopsy.benchmark.tools.integrity import Expectations, InputPaths, Pins
 from annotation_autopsy.ingest.sources import CSV_SOURCE
@@ -35,6 +37,7 @@ REPO = Path(__file__).resolve().parents[2]
 N_ITEMS = 40
 DEMOGRAPHIC_MARKER = "DEMOMARKER"
 GOLD_MARKER = "GOLDMARKER"
+RESERVE_SEED = 11
 SYNTHETIC_FAILURES = frozenset({
     "range.answer_timestamp_max", "structure.row_count", "structure.distinct_conversations",
     "structure.conversations_per_rater", "structure.median_answer_time_ms", "expert.label_balance",
@@ -51,10 +54,19 @@ class BenchmarkFixture:
     pins: Pins
     expected: Expectations
 
+    @property
+    def reserves_file(self) -> Path:
+        """The fixture's Reserve_File: all but one conversation in the dev reserve, so the 20-case dev flows fit."""
+        return self.root / "benchmark" / RESERVES_NAME
+
     def copy_to(self, target: Path) -> "BenchmarkFixture":
         """An independent copy, for a test that changes files."""
         shutil.copytree(self.root, target)
         return BenchmarkFixture(target, InputPaths.under(target, self.pins), self.pins, self.expected)
+
+
+def reserve_args(fixture: "BenchmarkFixture", split: str = "dev") -> list[str]:
+    return ["--reserves-file", str(fixture.reserves_file), "--reserve", split]
 
 
 def demographic_marker(column: str, rater: str) -> str:
@@ -94,6 +106,9 @@ def build(root: Path, n_items: int = N_ITEMS) -> BenchmarkFixture:
     expected = Expectations(rows=123 * n_items, conversations=n_items, raters=123,
                             check_names=Expectations.production(repo).check_names)
     assert set(names) == set(expected.check_names)
+    table = pd.read_csv(paths.table, dtype=str, keep_default_na=False)
+    reserves = build_reserves(source_ids(table["conversation_id"]), RESERVE_SEED, n_items - 1, sha256_file(paths.table))
+    (repo / "benchmark" / RESERVES_NAME).write_bytes(reserve_bytes(reserves))
     return BenchmarkFixture(repo, paths, pins, expected)
 
 

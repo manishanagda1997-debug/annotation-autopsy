@@ -6,7 +6,7 @@ This design covers the tools that take the case author from a family file to sea
 
 The tools do not decide anything about a case. The author writes families, selections, QC reasons and gold judgements. The tools validate those inputs, choose raters by a seeded rule, write two separate files, and enforce the order: build, commitment record, anchoring by the owner in Git, blind labelling, confirmation, lock, gold key, agreement, seal.
 
-For the dev split the author is the development agent (Kiro). It writes and edits the Selection_File and the Authoring_File with its own file tools, in a private folder outside the repository. The user supplies that folder as a command-line argument, and the design never names it. The agent does not display the content of those files in chat. The second labeller, Manisha Nagda, sees only the case input. For the held-out split nothing changes: the agent never opens or touches those files. The section "Who does what in the dev split" under Mechanism 3 gives the details and the honest limit of this arrangement.
+For the dev split the author is the development agent that builds the engine, the protocol's engine developer. It writes and edits the Selection_File and the Authoring_File with its own file tools, in a private folder outside the repository. The user supplies that folder as a command-line argument, and the design never names it. The agent does not display the content of those files in chat. The second labeller, Manisha Nagda, sees only the case input. For the held-out split nothing changes: the agent never opens or touches those files. The section "Who does what in the dev split" under Mechanism 3 gives the details and the honest limit of this arrangement.
 
 Five properties drive the design. Each has its own section under Architecture.
 
@@ -683,6 +683,7 @@ Each component lists its requirement group. Signatures show intent. Everything i
 | Family model and validator | `plan/families.py`, `plan/planned_pool.py` | Parse Family_File with pydantic. Derive the family key. Check protocol sections 5 and 7. Report every violation with family id and protocol section. | 1, 2 |
 | Planned_Pool | `benchmark/config/planned_pool.json` | Data mirror of protocol section 5, with the `insufficient_evidence` basis classification. | 2.15–2.17 |
 | Candidate finder | `plan/candidates.py`, `plan/code_table.py` | Retained-cohort-only candidates, seeded shuffle, identifier-only lists, proposal rules, developer-inferred labels. | 5, 8 |
+| Conversation reserves | `plan/reserves.py`, `commands/make_reserves.py`, `review/seal.py` | Split every conversation id into the Dev_Reserve and the Heldout_Reserve with a seeded SHA-256 order, write the Reserve_File, check it against the table, count candidates outside a reserve. | 29 |
 | Pool checker | `plan/pool_check.py` | Count per family, flag fewer than 3 per planned case, overlap and distinct-conversation feasibility, write passing report only on pass. | 9 |
 | Selection | `plan/selection.py`, `plan/used_ids.py` | Validate Selection_File, enforce candidate order, build Skip_Log, check Used_IDs_File. | 10, 12 |
 | Authoring | `gold/authoring.py`, `gold/rules.py`, `gold/rationale.py`, `gold/empty_rules.py` | Validate author judgements. Never generate or edit them. | 11, 15 |
@@ -882,6 +883,10 @@ This changes the glossary text that lists "style or length cases that rest on a 
 ### Candidate file (`candidates.json`)
 
 `schema_version`, `kind`, `seed`, `operational_table_sha256`, `family_file_sha256`, and per family: `disputed_field` (original name), `qc_direction`, and `candidates`: `position` (1-based), `conversation_id`, `proposed_by` (list such as `rater_answer_fit`, `keyword`, `expert_code:acceptance_… (developer-inferred)`), `fitting_raters` (int), `status: "unreviewed"`.
+
+### Reserve_File (`benchmark/conversation_reserves.json`)
+
+Written by `make_reserves.py`, committed before any Family_File. Fields: `schema_version` (1), `kind` (`conversation_reserves`), `algorithm` (`sha256-seed-id-v1`), `seed`, `dev_count`, `heldout_count`, `source` (`operational_table_sha256`, `conversation_count`, `conversation_ids_sha256`: the SHA-256 of the canonical JSON list of every id in numeric order) and the lists `dev` and `heldout`, each in numeric order. The order key of an id is the SHA-256 of `<seed>|<id>` in UTF-8, then the id as a number; the first `dev_count` ids are the Dev_Reserve. Canonical JSON bytes, so a rebuild from the same table, seed and dev count gives the same bytes. The candidate file records `reserve` and `reserves_sha256`, and the pool report records both again. The Sealer takes `--reserves-file`, compares the recorded hash with the file on disk and rejects a mismatch as a stale pool report.
 
 ### Selection_File (author-written, in a private folder outside the repository)
 
@@ -1198,6 +1203,12 @@ Reflection. Criteria that share one generator and one oracle were merged: 1.3 an
 
 **Validates: Requirements 28.13**
 
+### Property 42: Reserves are a disjoint, reproducible split and candidates stay inside theirs
+
+*For any* set of distinct conversation ids, seed and dev count between 1 and the id count minus 1, the split places every id in exactly one reserve with the stated counts, gives byte-identical files for any input order, and is rebuilt exactly from the recorded seed and dev count. A candidate file never holds an id of the other reserve, and the Pool_Checker fails on one that does.
+
+**Validates: Requirements 29.1 to 29.12**
+
 ## Error Handling
 
 Exit codes, shared by all new scripts through `tools/cli.py`:
@@ -1321,6 +1332,7 @@ Property-based testing does not apply to: the environment-free and Git-free rule
 | 26 Engineering | pins, scans, fixture | static scans |
 | 27 Validator change | `scripts/validate_dices.py`, `ingest/report.py` | 34, 35 |
 | 28 Author commitment | `commitment.py`, `commands/make_answer_sheet.py`, `commands/confirm_commitment.py`, `lock.py` | 37, 38, 39, 40, 41 |
+| 29 Conversation reserves | `plan/reserves.py`, `commands/make_reserves.py`, `commands/find_candidates.py`, `commands/check_pool.py`, `review/seal.py` | 42 |
 | Working rules | Mechanism 3 tables (who does what, working rule, file locations), optional hook | 33 (code side only) |
 
 ## Decisions Recorded from Earlier Open Points

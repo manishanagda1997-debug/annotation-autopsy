@@ -142,6 +142,11 @@ CATALOGUE: Mapping[MsgId, Template] = {
     MsgId.LOCK_EXISTS: Template("{file} exists and is never replaced: its SHA-256 is {existing}, the new record would be {new}",
                                 {"file": FileLabel, "existing": Sha256Hex, "new": Sha256Hex}, EXIT_REFUSED, True),
     MsgId.POOL_ASSIGNABLE: Template("distinct conversations for every planned case: {possible}", {"possible": bool}, EXIT_OK, False),
+    MsgId.RESERVE_PROBLEM: Template("{file}: {check}", {"file": FileLabel, "check": CheckName}, EXIT_USAGE, True),
+    MsgId.RESERVE_OUTSIDE: Template("{family}: {count} candidates are outside the reserve of its split",
+                                    {"family": FamilyId, "count": int}, EXIT_CHECK_FAILED, True),
+    MsgId.RESERVE_COUNTS: Template("{file}: {dev} dev and {heldout} held-out conversations",
+                                   {"file": FileLabel, "dev": int, "heldout": int}, EXIT_OK, False),
     MsgId.CHECK_NAMES_DIFFER: Template(
         "check names differ: {file} lists {distinct} distinct names, {unexpected} not in the catalogue and {absent} catalogue checks "
         "missing; rerun scripts/validate_dices.py",

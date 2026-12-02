@@ -45,6 +45,13 @@ class Walk:
     def bench(self) -> Path:
         return self.tmp / "benchmark"
 
+    @property
+    def reserves_file(self) -> Path:
+        return self.bench / "conversation_reserves.json"
+
+    def reserve(self) -> list[str]:
+        return ["--reserves-file", str(self.reserves_file), "--reserve", "dev"]
+
     def authored(self) -> list[str]:
         return ["--authoring-file", str(self.files["authoring"]), "--selection-file", str(self.files["selection"])]
 
@@ -81,13 +88,16 @@ def _authors(w: Walk) -> None:
 
 
 STEPS: tuple[Step, ...] = (
+    Step("make_reserves", "make_reserves", ("root", "pins", "expected"),
+         lambda w: ["--seed", "11", "--dev-count", str(w.f.expected.conversations - 1), "--output-folder", str(w.bench)]),
     Step("validate_families", "validate_families", ("root",),
          lambda w: ["--family-file", str(w.files["family"]), "--output-folder", str(w.work)]),
     Step("find_candidates", "find_candidates", ("root", "pins", "expected"),
-         lambda w: ["--family-file", str(w.files["family"]), "--seed", "5", "--output-folder", str(w.work)], after=_authors),
+         lambda w: ["--family-file", str(w.files["family"]), "--seed", "5", *w.reserve(), "--output-folder", str(w.work)],
+         after=_authors),
     Step("check_pool", "check_pool", ("now",),
-         lambda w: ["--family-file", str(w.files["family"]), "--candidates-file", str(w.files["candidates"]), "--output-folder", str(w.out),
-                    "--create-output-folder"]),
+         lambda w: ["--family-file", str(w.files["family"]), "--candidates-file", str(w.files["candidates"]),
+                    "--reserves-file", str(w.reserves_file), "--output-folder", str(w.out), "--create-output-folder"]),
     Step("show", "show", ("root", "pins", "expected"), lambda w: ["--conversation-id", w.first_conversation()], read_only=True),
     Step("build_cases", "build_cases", ("root", "pins", "expected"),
          lambda w: ["--family-file", str(w.files["family"]), "--candidates-file", str(w.files["candidates"]), *w.authored(),
@@ -112,8 +122,8 @@ STEPS: tuple[Step, ...] = (
                     "talked it through", "--output-folder", str(w.out)]),
     Step("seal_split", "seal_split", ("root", "pins", "expected", "now"),
          lambda w: ["--split", "dev", "--round", "1", "--work-folder", str(w.out), "--family-file", str(w.files["family"]),
-                    "--candidates-file", str(w.files["candidates"]), *w.authored(), "--used-ids-file", str(w.files["used"]), "--seed", "9",
-                    "--output-folder", str(w.bench)]),
+                    "--candidates-file", str(w.files["candidates"]), "--reserves-file", str(w.reserves_file), *w.authored(),
+                    "--used-ids-file", str(w.files["used"]), "--seed", "9", "--output-folder", str(w.bench)]),
     Step("seal_verify", "seal_split", (),
          lambda w: ["--split", "dev", "--verify", "--folder", str(w.out), "--hashes-file", str(w.bench / "split_hashes.md")], read_only=True),
 )

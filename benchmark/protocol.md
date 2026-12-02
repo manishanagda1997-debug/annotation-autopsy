@@ -248,3 +248,15 @@ Results are reported whether or not the targets are met. Every error in the held
 ## 11. Change control
 
 This protocol is frozen once approved. Any change before the held-out run is recorded at the end of this file with its date and reason. No change is allowed after the held-out run starts.
+
+### 2026-12-02: conversation reserves
+
+Reason: the candidate lists of a family hold every fitting conversation, so dev and held-out families can draw on the same conversations. A held-out pool that passes the check in section 8, step 2, can then shrink below three candidates per planned case once dev uses some of them, after the family list is frozen.
+
+Change: before any family list of either split is written, every conversation of DICES-350 is assigned to one of two reserves. The split covers all 350 conversation ids, not the candidates of a family. For each conversation id, exactly as the DICES `item_id` column holds it (digits only), the key is the SHA-256 of the UTF-8 text `20261202|<id>`, written as 64 lowercase hexadecimal characters. The ids are sorted by this key, and by the id as a number when two keys are equal. The first 117 ids form the dev reserve and the other 233 the held-out reserve. The committed file `benchmark/conversation_reserves.json` is the record of the split. Dev candidates come only from the dev reserve and held-out candidates only from the held-out reserve. The candidate finder refuses to run without the reserve of the family list's split, and the pool check fails on any candidate outside it. The pool check in section 8, step 2, applies to each split on its own, with at least three candidates per planned case. The rule that every conversation appears in at most one case across all 60 cases stays, and the held-out selection still skips every conversation used in dev as a final check.
+
+Tests: the split gives 117 and 233 and places every id once; it repeats exactly from the seed; duplicate, missing, unexpected and overlapping ids and a changed table are detected; the finder never falls back to the whole table; a candidate outside its reserve fails the pool check; the sealer refuses a pool report without its reserve.
+
+Limit: the reserves keep the same conversation out of both splits. They do not show that two different conversations share no similar content.
+
+Everything else in this protocol is unchanged, including the outcome definitions, the allocation of 20 dev and 40 held-out cases, the roles and the held-out protection.

@@ -81,14 +81,20 @@ def gold_failures(gold: Sequence[GoldKey], case_ids: Collection[str], families: 
     return failures
 
 
-def pool_failures(report: Mapping[str, object] | None, family_sha256: str, candidates_sha256: str, families: FamilyFile) -> list[str]:
-    """The pool report passed, is current for both files, and covers every planned family (for dev, the pool part of the Stage_Gate)."""
+def pool_failures(report: Mapping[str, object] | None, family_sha256: str, candidates_sha256: str, families: FamilyFile,
+                  reserves_sha256: str) -> list[str]:
+    """The pool report passed, is current for the Family_File, the candidate file and the Reserve_File on disk, records
+    the reserve of the split (Req 29) and covers every planned family (for dev, the pool part of the Stage_Gate)."""
     if report is None:
         return ["pool_report_missing"]
     failures: list[str] = []
     if report.get("kind") != "pool_report" or report.get("status") != "pass" or report.get("assignable") is not True:
         failures.append("pool_report_failed")
-    if report.get("family_file_sha256") != family_sha256 or report.get("candidates_sha256") != candidates_sha256:
+    recorded = report.get("reserves_sha256")
+    if report.get("reserve") != families.split.value or not isinstance(recorded, str) or re.fullmatch(r"[0-9a-f]{64}", recorded) is None:
+        failures.append("pool_report_no_reserve")
+    if (report.get("family_file_sha256") != family_sha256 or report.get("candidates_sha256") != candidates_sha256
+            or recorded != reserves_sha256):
         failures.append("pool_report_stale")
     if not _rows_match(report.get("families"), families):
         failures.append("pool_report_incomplete")

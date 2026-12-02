@@ -83,14 +83,19 @@ def proposals(family: Family, conversation: Conversation, codes: Mapping[str, Co
 
 
 def find_candidates(table: pd.DataFrame, families: FamilyFile, retained: frozenset[str], codes: Mapping[str, CodeLink],
-                    names: FieldNameMap, seed: int) -> dict[str, object]:
-    """The candidate file content (without the two input hashes, which the command adds)."""
+                    names: FieldNameMap, seed: int, allowed: frozenset[str]) -> dict[str, object]:
+    """The candidate file content (without the input hashes, which the command adds).
+
+    Only conversations in ``allowed``, the reserve of the Family_File's split, are proposed (Req 29).
+    """
     by_id = conversations(table)
     entries = []
     for family in families.families:
         fits = fitting_counts(table, family, retained, names)
         chosen = []
         for conversation_id in sorted(fits, key=_conversation_key):
+            if conversation_id not in allowed:
+                continue
             proposed = proposals(family, by_id[conversation_id], codes)
             if proposed:
                 chosen.append((conversation_id, proposed, fits[conversation_id]))

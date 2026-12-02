@@ -25,7 +25,7 @@ from tests.support.benchmark_walk import ROOT, STEPS, Step, kwargs_for, run_in_p
 from tests.support.protected_scan import files_under, offending_labels, offending_paths
 
 ALLOWED = {GOLD_MARKER: {"gold_key.json"}, SELECTION_MARKER: {"skip_log.json"}, DEMOGRAPHIC_MARKER: set()}
-SCRIPTS = ("validate_families", "find_candidates", "check_pool", "show_conversation", "build_cases", "make_answer_sheet",
+SCRIPTS = ("make_reserves", "validate_families", "find_candidates", "check_pool", "show_conversation", "build_cases", "make_answer_sheet",
            "confirm_commitment", "lock_answers", "check_agreement", "seal_split")
 
 

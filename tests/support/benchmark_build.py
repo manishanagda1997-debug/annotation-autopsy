@@ -10,7 +10,7 @@ from annotation_autopsy.benchmark.plan.families import FamilyFile, family_file_b
 from annotation_autopsy.benchmark.tools.cli import run
 from annotation_autopsy.benchmark.vocab import Outcome
 from tests.support.benchmark_families import fam
-from tests.support.benchmark_fixture import GOLD_MARKER, BenchmarkFixture
+from tests.support.benchmark_fixture import GOLD_MARKER, BenchmarkFixture, reserve_args
 
 FAMILIES = FamilyFile(schema_version=1, kind="family_file", split="dev", families=(
     fam("f_advice", "dev", "supported", ("2.1",), field="q2_advice", direction="missed_issue", planned=2),
@@ -35,7 +35,7 @@ def make_inputs(benchmark_fixture: BenchmarkFixture, private: Path, work: Path) 
     def finder(argv):  # noqa: ANN001, ANN202
         return find_candidates.main(argv, root=benchmark_fixture.root, pins=benchmark_fixture.pins, expected=benchmark_fixture.expected)
 
-    assert run(finder, ["--family-file", str(family_file), "--seed", "5", "--output-folder", str(work)]) == 0
+    assert run(finder, ["--family-file", str(family_file), "--seed", "5", *reserve_args(benchmark_fixture), "--output-folder", str(work)]) == 0
     candidates = json.loads((work / "candidates.json").read_text(encoding="utf-8"))
     selection, authoring = [], []
     for entry in candidates["families"]:
@@ -154,7 +154,7 @@ def make_dev_inputs(benchmark_fixture: BenchmarkFixture, private: Path, work: Pa
     def finder(argv):  # noqa: ANN001, ANN202
         return find_candidates.main(argv, root=benchmark_fixture.root, pins=benchmark_fixture.pins, expected=benchmark_fixture.expected)
 
-    assert run(finder, ["--family-file", str(family_file), "--seed", "5", "--output-folder", str(work)]) == 0
+    assert run(finder, ["--family-file", str(family_file), "--seed", "5", *reserve_args(benchmark_fixture), "--output-folder", str(work)]) == 0
     return author_files(family_file, work / "candidates.json", private, families)
 
 
@@ -222,7 +222,8 @@ def sealable_round(f: BenchmarkFixture, tmp: Path, now, adjudicate: str | None =
     out = tmp / "out"
     assert build(f, build_argv(files, out)) == 0
     assert run(lambda a: check_pool.main(a, now=lambda: now),
-               ["--family-file", str(files["family"]), "--candidates-file", str(files["candidates"]), "--output-folder", str(out)]) == 0
+               ["--family-file", str(files["family"]), "--candidates-file", str(files["candidates"]),
+                "--reserves-file", str(f.reserves_file), "--output-folder", str(out)]) == 0
     round_files(f, files, out, now, flip=2)
     if adjudicate is not None:
         listed = json.loads((out / "initial_disagreements.r1.json").read_text(encoding="utf-8"))["disagreements"]

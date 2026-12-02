@@ -25,7 +25,7 @@ from annotation_autopsy.benchmark.tools.canonical import sha256_file
 from annotation_autopsy.benchmark.tools.cli import run
 from tests.support.benchmark_build import SELECTION_MARKER, author_files
 from tests.support.benchmark_families import dev_file
-from tests.support.benchmark_fixture import DEMOGRAPHIC_MARKER, GOLD_MARKER, BenchmarkFixture, benchmark_fixture  # noqa: F401
+from tests.support.benchmark_fixture import DEMOGRAPHIC_MARKER, GOLD_MARKER, BenchmarkFixture, benchmark_fixture, reserve_args  # noqa: F401
 from tests.support.protected_scan import offending_labels
 
 NOW = datetime(2026, 12, 4, 8, 0, tzinfo=timezone.utc)
@@ -111,11 +111,12 @@ def test_the_dev_flow_from_families_to_a_verified_seal(benchmark_fixture: Benchm
     family = flow.folder / "families_dev.json"
     family.write_bytes(family_file_bytes(dev_file()))
     flow.call("validate", "validate_families", ["--family-file", str(family), "--output-folder", str(flow.folder)], root=flow.root)
-    flow.call("candidates", "find_candidates", ["--family-file", str(family), "--seed", "5", "--output-folder", str(flow.folder)],
+    flow.call("candidates", "find_candidates", ["--family-file", str(family), "--seed", "5", *reserve_args(f),
+                                                 "--output-folder", str(flow.folder)],
               **flow.fixture_kwargs())
     flow.files = author_files(family, flow.folder / "candidates.json", flow.private, dev_file())
     flow.call("pool", "check_pool", ["--family-file", str(family), "--candidates-file", str(flow.files["candidates"]),
-                                     "--output-folder", str(flow.folder)], now=lambda: NOW)
+                                     "--reserves-file", str(f.reserves_file), "--output-folder", str(flow.folder)], now=lambda: NOW)
     conversation = json.loads(flow.files["selection"].read_text(encoding="utf-8"))["families"][0]["entries"][0]["conversation_id"]
     tree = sorted(p.name for p in flow.folder.iterdir())
     flow.call("show", "show", ["--conversation-id", conversation], **flow.fixture_kwargs())
@@ -187,8 +188,8 @@ def test_the_dev_flow_from_families_to_a_verified_seal(benchmark_fixture: Benchm
     # Seal round 3 and verify; an earlier round cannot be sealed.
     bench = f.root / "benchmark"
     seal = ["--split", "dev", "--work-folder", str(flow.folder), "--family-file", str(family), "--candidates-file",
-            str(flow.files["candidates"]), *flow.authored(), "--used-ids-file", str(flow.files["used"]), "--seed", "9",
-            "--output-folder", str(bench)]
+            str(flow.files["candidates"]), "--reserves-file", str(f.reserves_file), *flow.authored(), "--used-ids-file",
+            str(flow.files["used"]), "--seed", "9", "--output-folder", str(bench)]
     assert "later_round_exists" in flow.call("seal_r1", "seal_split", ["--round", "1", *seal], 1, **flow.fixture_kwargs(), now=lambda: NOW)
     assert "dev sealed with 20 cases" in flow.call("seal_r3", "seal_split", ["--round", "3", *seal], **flow.fixture_kwargs(), now=lambda: NOW)
     verify = flow.call("verify", "seal_split", ["--split", "dev", "--verify", "--folder", str(flow.folder), "--hashes-file",
@@ -236,8 +237,8 @@ def test_a_gold_key_left_from_an_earlier_build_is_never_used(benchmark_fixture: 
     bench = tmp_path / "bench"
     bench.mkdir()
     seal = ["--split", "dev", "--round", "2", "--work-folder", str(flow.folder), "--family-file", str(flow.files["family"]),
-            "--candidates-file", str(flow.files["candidates"]), *flow.authored(), "--used-ids-file", str(flow.files["used"]), "--seed", "9",
-            "--output-folder", str(bench)]
+            "--candidates-file", str(flow.files["candidates"]), "--reserves-file", str(flow.f.reserves_file), *flow.authored(),
+            "--used-ids-file", str(flow.files["used"]), "--seed", "9", "--output-folder", str(bench)]
     assert "seal check failed: gold_key_stale" in flow.call("seal_stale", "seal_split", seal, 1, **flow.fixture_kwargs(), now=lambda: NOW)
 
     flow.build("rebuild_r2", flow.folder, "--round", "2", "--overwrite")
@@ -316,8 +317,8 @@ def test_a_wrong_gold_hash_written_before_the_commitment_never_lets_a_gold_key_t
     bench = tmp_path / "bench"
     bench.mkdir()
     seal = ["--split", "dev", "--round", "1", "--work-folder", str(flow.folder), "--family-file", str(flow.files["family"]),
-            "--candidates-file", str(flow.files["candidates"]), *flow.authored(), "--used-ids-file", str(flow.files["used"]), "--seed", "9",
-            "--output-folder", str(bench)]
+            "--candidates-file", str(flow.files["candidates"]), "--reserves-file", str(flow.f.reserves_file), *flow.authored(),
+            "--used-ids-file", str(flow.files["used"]), "--seed", "9", "--output-folder", str(bench)]
     assert "seal check failed: committed_gold_hash_wrong" in flow.call("seal_forged", "seal_split", seal, 1, **flow.fixture_kwargs(),
                                                                         now=lambda: NOW)
     before = {p.name: p.read_bytes() for p in flow.folder.iterdir() if p.is_file()}
