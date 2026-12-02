@@ -149,23 +149,23 @@
     "comparison choices as made by individual labelers, not verified ground truth",
     "note texts are labelers' naive interpretations of summaries, not reasons for the choice"
   ],
-  "revision": "pending-content-pin",
-  "revision_note": "Revision kind: content_pinned. This dataset is recorded but not collected, and no Pin_File exists. In the sources read, the comparison files are available only as blobs in the Azure Blob Storage container openaipublic/summarize-from-feedback. The GitHub repository holds a README that links to them and no copy, and no commit hash, Hugging Face revision or Zenodo DOI identifies these files. A Revision would be content-sha256: followed by the SHA-256 of the canonical Snapshot_Manifest of the 19 in-scope source files, set at pin approval (task 15.4, open). It identifies a snapshot captured by this project, not an official release or a version published by the dataset authors. No SHA-256 of any file is known. The ETag, Last-Modified and Content-MD5 values in the listing-identifiers uncertainties are not SHA-256 values.",
+  "revision": "content-sha256:7e0546bbc059fd9a8f7cd2017be1e578187db762f2f34431c81ec6f24d82756e",
+  "revision_note": "Revision kind: content_pinned. In the sources read, the comparison files are available only as blobs in the Azure Blob Storage container openaipublic/summarize-from-feedback. The GitHub repository holds a README that links to them and no copy, and no commit hash, Hugging Face revision or Zenodo DOI identifies these files. The Revision is content-sha256: followed by the SHA-256 of the canonical Snapshot_Manifest of the 19 in-scope source files, as approved in the Pin_File summarize-v1 on 2026-12-02. It identifies a snapshot captured by this project, not an official release or a version published by the dataset authors. The SHA-256 of each file is computed at capture in task 15.3. The ETag, Last-Modified and Content-MD5 values in the listing-identifiers uncertainties are additional identifiers and not SHA-256 values.",
   "screenshots": null,
   "strata_forbidden": [],
   "timing": [],
   "uncertainties": [
     {
       "acknowledged": null,
-      "id": "revision-pending",
+      "id": "revision-set",
       "item": "revision",
-      "text": "The Revision is not known. It can be set only from an approved Snapshot_Manifest, after the pin capture of task 15.3 and the pin approval of task 15.4. Both tasks are open."
+      "text": "The Revision is set on 2026-12-02 from the approved Snapshot_Manifest of the Pin_File summarize-v1, after the capture of task 15.3. A new capture of the same blobs gives a new Revision only if a file changes."
     },
     {
       "acknowledged": null,
       "id": "collection-status",
       "item": "collection",
-      "text": "This dataset is recorded but not collected. The Scope_Decision lists 19 in-scope source files, and none of them is downloaded. No Pin_File, Raw_File, processed table, Validation_Report or Evidence_Summary exists for this dataset. The documents of task 15.1 exist. The licence entries are confirmed. Tasks 15.3 to 15.12 are open, so the pin, the download, the load and the validation have not taken place."
+      "text": "The 19 in-scope source files are captured, pinned in the Pin_File summarize-v1 and downloaded into the snapshot folder of the Revision. The licence entries are confirmed. Tasks 15.6 to 15.12 are open."
     },
     {
       "acknowledged": null,
@@ -195,7 +195,7 @@
       "acknowledged": null,
       "id": "file-format",
       "item": "scope_decision",
-      "text": "The README says the comparisons are jsonl files, where each line represents a single comparison. The file names end in .json and the listing gives the content type application/json. The Scope_Decision records the format jsonl on the strength of the README. Whether every file is one JSON object per line is not known, because no file is downloaded or read."
+      "text": "The README says the comparisons are jsonl files, where each line represents a single comparison. The file names end in .json. In the 19 files of the pinned snapshot, every line is one JSON object and each file ends with a line feed, so the Scope_Decision format jsonl matches the files."
     },
     {
       "acknowledged": null,
@@ -213,7 +213,7 @@
       "acknowledged": null,
       "id": "record-keys",
       "item": "field_mapping",
-      "text": "The README example has the keys info, summaries, choice, worker, batch, split and extra, with extra holding confidence. No source says that every record has exactly these keys or that extra always holds confidence only. The loader refuses a record whose key set differs from the mapping, so a difference would stop a load. No load has taken place."
+      "text": "In the 19 files of the pinned snapshot, every record has exactly the keys info, summaries, choice, worker, batch, split and extra. The info object holds id, post, subreddit and title. Each element of summaries holds text, policy and note. The extra object holds confidence in 128,506 records and is empty in 48,149 records. The loader refuses a record whose key set differs from the mapping."
     },
     {
       "acknowledged": null,
@@ -243,13 +243,13 @@
       "acknowledged": null,
       "id": "note-may-be-null",
       "item": "missing_codes",
-      "text": "The README says a note may be null. The note is a key inside each element of the summaries list, not a top-level field, so the flat loader keeps the whole list as JSON text and a null note stays the text null inside it. No source documents a missing code for any top-level column, and no Documented_Missing_Code is recorded."
+      "text": "The README says a note may be null. The note is a key inside each element of the summaries list, not a top-level field, so the flat loader keeps the whole list as JSON text and a null note stays the text null inside it. No source documents a missing code for any top-level column, and no Documented_Missing_Code is recorded. In the pinned snapshot, 50,432 of the 353,310 notes are null."
     },
     {
       "acknowledged": null,
       "id": "choice-meaning",
       "item": "label_value",
-      "text": "The README example has choice 1 and two summaries, but does not say whether choice is a zero-based position in the summaries list. The paper says labelers gave a 9-point confidence value for summary A against summary B. The choice text is kept unchanged as the label value and is not recoded."
+      "text": "The README example has choice 1 and two summaries, but does not say whether choice is a zero-based position in the summaries list. The paper says labelers gave a 9-point confidence value for summary A against summary B. The choice text is kept unchanged as the label value and is not recoded. In the pinned snapshot, choice is 0 in 87,514 records and 1 in 89,141 records, and every record holds exactly two summaries."
     },
     {
       "acknowledged": null,

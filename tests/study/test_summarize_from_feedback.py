@@ -33,7 +33,8 @@ from annotation_autopsy.ingest.study.checks.summarize_from_feedback import (
     names_both_licences,
 )
 from annotation_autopsy.ingest.study.classes import target_kind
-from annotation_autopsy.ingest.study.docs import DatasetRecord, ScopeDecision, dumps_document, read_document
+from annotation_autopsy.ingest.study.docs import DatasetRecord, PinFile, ScopeDecision, dumps_document, read_document
+from annotation_autopsy.ingest.study.pinning import pin_digest
 from annotation_autopsy.ingest.study.field_mapping import StudyMapping, read_study_mapping
 from annotation_autopsy.ingest.study.licence import decide_route, gate_files, is_complete_confirmed
 from annotation_autopsy.ingest.study.paths import StudyPaths
@@ -172,11 +173,13 @@ def test_scope_lists_the_19_in_scope_source_files_as_jsonl(scope: ScopeDecision)
     assert set(sx.FILES_IN_ORDER) <= set(IN_SCOPE)
 
 
-def test_no_source_file_is_downloaded_and_no_pin_or_output_exists() -> None:
-    assert not (ROOT / "data" / "raw" / "summarize_from_feedback").exists()
-    assert not (ROOT / "data" / "processed" / "summarize_from_feedback").exists()
-    assert not (FOLDER / "pin_file.json").exists() and not (FOLDER / "plans").exists()
-    assert not list((ROOT / "results" / "study_datasets_validation").glob("summarize_from_feedback*"))
+def test_the_pin_file_is_approved_as_a_content_snapshot(record: DatasetRecord, scope: ScopeDecision) -> None:
+    pin = read_document(FOLDER / "pin_file.json", PinFile)
+    assert pin.status == "approved" and pin.revision_kind == "content_pinned" and pin.revision == record.revision
+    assert pin.pin_version == "summarize-v1" and pin.scope_version == scope.scope_version
+    assert tuple(e.path for e in pin.entries) == IN_SCOPE
+    assert pin.approval.approved_revision == pin.revision and pin.approval.by == "Manisha Nagda"
+    assert pin.approval.approved_pin_sha256 == pin_digest(pin)
 
 
 def test_scope_excludes_the_other_files_with_a_reason(scope: ScopeDecision) -> None:
@@ -226,9 +229,7 @@ def test_mapping_says_the_notes_are_not_reasons(mapping: StudyMapping) -> None:
 
 def test_mapping_states_the_status_and_the_missing_task_id() -> None:
     text = MAPPING_PATH.read_text(encoding="utf-8")
-    assert "This dataset is recorded but not collected." in text
-    assert "the licence entries are confirmed, and tasks 15.3 to 15.12 are open" in text
-    assert "None of the 19 in-scope source files is downloaded" in text
+    assert "pinned in the Pin_File summarize-v1 and downloaded. Tasks 15.6 to 15.12 are open." in text
     assert "The Shared_Table task ID is a Missing_Value." in text
     assert "the loader reads only top-level fields" in text and "names a post rather than one comparison" in text
     assert "No task ID is derived from the post ID" in text
@@ -249,15 +250,15 @@ def test_record_passes_the_dataset_record_harness() -> None:
     assert check_record_file(RECORD_PATH) == []
 
 
-def test_record_revision_is_pending_and_content_pinned(record: DatasetRecord) -> None:
-    assert record.dataset_id == "summarize_from_feedback" and record.revision == "pending-content-pin"
-    assert "revision-pending" in {u.id for u in record.uncertainties}
+def test_record_revision_is_the_approved_content_snapshot(record: DatasetRecord) -> None:
+    assert record.dataset_id == "summarize_from_feedback"
+    assert re.fullmatch(r"content-sha256:[0-9a-f]{64}", record.revision)
+    assert "revision-set" in {u.id for u in record.uncertainties}
     note = record.revision_note or ""
     assert "Revision kind: content_pinned" in note
     assert "snapshot captured by this project, not an official release or a version published by the dataset authors" in note
     assert "no commit hash, Hugging Face revision or Zenodo DOI identifies these files" in note
-    documents = "".join(p.read_text(encoding="utf-8") for p in (RECORD_PATH, SCOPE_PATH, MAPPING_PATH))
-    assert not re.search(r"\b[0-9a-f]{64}\b", documents)
+    assert "as approved in the Pin_File summarize-v1" in note
 
 
 def test_record_holds_two_separate_confirmed_licence_entries(record: DatasetRecord, scope: ScopeDecision) -> None:
@@ -297,10 +298,8 @@ def test_record_worker_route_reasons_and_missing_fields(record: DatasetRecord) -
 
 def test_record_states_the_status_in_plain_terms(record: DatasetRecord) -> None:
     status = next(u for u in record.uncertainties if u.id == "collection-status")
-    assert status.text.startswith("This dataset is recorded but not collected.")
-    assert "19 in-scope source files" in status.text and "none of them is downloaded" in status.text
-    assert "The licence entries are confirmed. Tasks 15.3 to 15.12 are open" in status.text
-    assert "recorded but not collected" in (record.revision_note or "")
+    assert "19 in-scope source files are captured, pinned in the Pin_File summarize-v1 and downloaded" in status.text
+    assert "The licence entries are confirmed. Tasks 15.6 to 15.12 are open." in status.text
     raw = RECORD_PATH.read_text(encoding="utf-8").lower()
     assert "collected files" not in raw and "downloaded files" not in raw
     assert "draft" not in raw and "open decision" not in raw and "the owner" not in raw

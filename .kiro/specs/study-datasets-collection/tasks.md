@@ -1162,12 +1162,12 @@ Tasks in one wave are independent. The same lists are in the Task Dependency Gra
     - Gates: G6 (this task clears it)
     - Approval: APPROVAL REQUIRED: committed Pin_File with `approved_revision`, `confirmed_query_urls` and URL check result; where: owner commits `status: approved`
     - _Requirements: 3.21, 3.26_
-  - [ ] 15.5 Summarize S5: download into the snapshot folder
+  - [x] 15.5 Summarize S5: download into the snapshot folder
     - Depends on: 15.4, 5.7
     - Gates: G5, G6 (block start)
     - Approval: APPROVAL REQUIRED: network yes; where: before `download_study.py` runs
     - _Requirements: 3.22 to 3.24, 4.1 to 4.9_
-  - [ ] 15.6 Summarize S6: load and real-data test
+  - [x] 15.6 Summarize S6: load and real-data test
     - Depends on: 15.5, 6.18
     - Gates: none direct
     - Approval: none
