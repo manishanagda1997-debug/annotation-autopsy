@@ -3,14 +3,15 @@
 Every value is invented. There is no real prompt, response, reasoning or annotator, and no line copies a record of
 the dataset. The layout follows the field list of the dataset card (section Preference): seven top-level keys,
 ``domain``, ``language``, ``context``, ``response1``, ``response2``, ``overall_preference`` and
-``individual_preference``. Each entry of ``individual_preference`` holds ``score`` and ``reasoning`` only.
+``individual_preference``. Each entry of ``individual_preference`` holds ``score``, ``reasoning``, ``feedback1`` and
+``feedback2``, the four keys of the files at the pinned revision (the card's Preference section lists the first two).
 
 As in the card, no key identifies a sample or an annotator, so the fixture holds no ID of any kind. The three samples
 hold three, two and one released judgements: the released judgements are a subset selected by the authors, and their
 number is not the number of annotators. Every reasoning starts with ``REASONING_SENTINEL``.
 
 ``files()`` gives JSON Lines text with LF line ends. ``gzip_files()`` gives the same text gzip-compressed with a fixed
-modification time, the form of the two in-scope files, which the loader does not read.
+modification time, the form of the two in-scope files (format jsonl.gz), which the loader reads through gzip.
 """
 from __future__ import annotations
 
@@ -24,13 +25,19 @@ FILES_IN_ORDER: tuple[str, ...] = (TRAIN, VALIDATION)
 KEYS: tuple[str, ...] = (
     "domain", "language", "context", "response1", "response2", "overall_preference", "individual_preference",
 )
-ENTRY_KEYS: tuple[str, ...] = ("score", "reasoning")
+ENTRY_KEYS: tuple[str, ...] = ("score", "reasoning", "feedback1", "feedback2")
 REASONING_SENTINEL = "SYNTHETIC_REASONING"
+FEEDBACK_SENTINEL = "SYNTHETIC_FEEDBACK"
 RESPONSE_SENTINEL = "SYNTHETIC_RESPONSE"
 
 
 def _entry(score: int, text: str) -> dict[str, Any]:
-    return {"score": score, "reasoning": f"{REASONING_SENTINEL} {text}"}
+    return {
+        "score": score,
+        "reasoning": f"{REASONING_SENTINEL} {text}",
+        "feedback1": f"{FEEDBACK_SENTINEL} on response one, {text}",
+        "feedback2": f"{FEEDBACK_SENTINEL} on response two, {text}",
+    }
 
 
 def _sample(domain: str, language: str, turns: int, overall: int, entries: list[dict[str, Any]]) -> dict[str, Any]:

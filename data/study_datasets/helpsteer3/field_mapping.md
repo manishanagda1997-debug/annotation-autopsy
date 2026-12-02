@@ -1,20 +1,22 @@
 # Field_Mapping: helpsteer3
 
-Status. This dataset is identified but not collected. The two Preference files, preference/train.jsonl.gz and preference/validation.jsonl.gz, are in scope but not downloaded. No Pin_File, Raw_File or processed table exists, and tasks 17.3 to 17.12 are open. Every statement below about tables describes what this mapping declares. No load takes place.
+Status. The two Preference files, preference/train.jsonl.gz and preference/validation.jsonl.gz, are in scope, and their licence entry is confirmed. Tasks 17.5 to 17.12 are open.
 
-Sources: the dataset card at https://huggingface.co/datasets/nvidia/HelpSteer3 (sections Preference, Annotation process and Ethical statement), the dataset viewer of the Preference subset on the same page, the Hugging Face API entry of nvidia/HelpSteer3 at commit f6d145777bcbde96137596340fab89793acd1031, and the paper arXiv:2505.11475 (section 2.1). No data file is downloaded or read.
+Sources: the dataset card at https://huggingface.co/datasets/nvidia/HelpSteer3 (sections Preference, Annotation process and Ethical statement), the dataset viewer of the Preference subset on the same page, the Hugging Face API entry of nvidia/HelpSteer3 at commit f6d145777bcbde96137596340fab89793acd1031, and the paper arXiv:2505.11475 (section 2.1).
 
-Two things block collection. First, the two files are gzip-compressed JSON lines, and the loader reads plain text only, so the files have the format jsonl.gz, which the loader does not read. Second, the samples carry no publisher-provided sample ID and no annotator ID. A task ID would have to be derived by the project, and no task ID is derived (Dataset_Record uncertainties blocked-gzip and blocked-no-ids).
+Format. The two files are gzip-compressed JSON lines, with the format jsonl.gz. The loader reads them through gzip under the same rules as plain JSON lines. The SHA-256 check applies to the compressed files exactly as downloaded.
 
-Two grains. A sample is one line of a file: one context, two responses, one overall_preference and one list individual_preference. A released judgement is one entry of that list: a score and a reasoning. One sample holds one to three released judgements. Every table below has the grain of one sample. No table has the grain of one released judgement, and no Shared_Table row exists, because one row per released judgement needs a task ID.
+Two grains. A sample is one line of a file: one context, two responses, one overall_preference and one list individual_preference. A released judgement is one entry of that list: a score, a reasoning, and two feedback texts, feedback1 and feedback2. One sample holds one to three released judgements. The Judgement list below gives one Shared_Table row per released judgement, in the original list order. Every table below has the grain of one sample and holds one row per sample, except released_feedback, which holds one row per released judgement.
+
+Task ID. No field identifies a sample. The task ID is the Derived_Task_ID: the canonical path, #, and the record number, for example preference/train.jsonl.gz#12. The record number counts the records of the file from 1, in their original order, before any sampling. It is valid only within the pinned Revision, so a sample is identified by the dataset ID, the Revision and the task ID together. Each released judgement has the Derived_Annotation_ID: the task ID, #, and the position of the entry in individual_preference, counted from 0 in the original list order, for example preference/train.jsonl.gz#12#0.
 
 Released subset. Each sample first receives judgements from three to five annotators, and only the most agreeing ones are released (card and paper). The released judgements are a subset selected by the authors. They do not represent the full original disagreement, and their number is not the number of annotators.
 
-Worker IDs. No field identifies an annotator. No Worker_Key and no other ID is created, the worker ID is a Missing_Value, and the dataset uses the group-level dataset statement. Analysis at the level of one annotator is not possible with these fields.
+Worker IDs. No field identifies an annotator. No Worker_Key and no other ID is created, the worker ID is a Missing_Value in every Shared_Table row, and the dataset uses the group-level dataset statement. Analysis at the level of one annotator is not possible with these fields.
 
-Task ID. No field identifies a sample, so the task ID is a Missing_Value. The task-grain tables below are keyed by the task ID, so the loader refuses them while no task ID exists. The Judgement list sub-section is absent, because it needs a parent column with the target shared.task_id.
+Reasoning. The reasoning of each released judgement is human-written: the card and the paper say each annotator writes a justification of one to two sentences. It goes to shared.reason. Whether the released text is unchanged from what the annotators wrote is not established (Dataset_Record uncertainty reasoning-unchanged).
 
-Reasoning. The reasoning of each released judgement is human-written: the card and the paper say each annotator writes a justification of one to two sentences. Whether the released text is unchanged from what the annotators wrote is not established (Dataset_Record uncertainty reasoning-unchanged). The reasoning stays inside individual_preference and is not mapped to shared.reason.
+Feedback texts. Every released judgement in the files also holds feedback1 and feedback2. The Preference section of the card lists score and reasoning only. The card describes feedback texts of this form, one per response and starting with "The response is", for its Feedback subset, where annotators write them. For the Preference entries, who writes them is not established (Dataset_Record uncertainty feedback-fields). They stay in the record-grain table released_feedback, kept as written, and are not mapped to shared.reason.
 
 Missing codes. No source documents a missing code for any field, and none is assumed. Timing. No source documents a duration or a timestamp, so no Timing_Value exists.
 
@@ -28,7 +30,22 @@ Missing codes. No source documents a missing code for any field, and none is ass
 | response1 | response1 | linked | linked.conversation | false | card, section Preference; paper section 2.1 | [] | none documented | | Response 1, written by one of the response models. The sample names no model. Model text, never a worker. The dataset viewer shows lengths from 0, so an empty text is possible; an empty text is kept as written. |
 | response2 | response2 | linked | linked.conversation | false | card, section Preference; paper section 2.1 | [] | none documented | | Response 2, written by a different response model than Response 1 (card). Model text, never a worker. An empty text is kept as written. |
 | overall_preference | overall_preference | linked | linked.authors_aggregate | true | card, section Preference (Preference Score); paper section 2.1 (Preference Post-Processing) | [] | none documented | | Aggregate made by the authors: the average of the most agreeing scores, rounded to the nearest integer (paper). It is not a judgement and not a label value. The value 0 can occur. |
-| individual_preference | individual_preference | linked | linked.released_judgements | false | card, section Preference (examples); paper section 2.1 | [] | none documented | | The released judgements of one sample, kept whole as JSON text. Each entry holds score (-3 to 3) and reasoning (one to two sentences, human-written). The list holds one to three entries. It is a subset selected by the authors by agreement, not the complete annotator responses. No entry names an annotator. |
+| individual_preference[].score | score | shared | shared.label_value | false | card, section Preference (Preference Score); paper section 2.1 | [] | none documented | | The score of one released judgement, from -3 to 3, kept as written with its sign. Negative values favour Response 1 and positive values favour Response 2 (card). One released judgement of a subset selected by the authors, not the complete annotator responses. |
+| individual_preference[].reasoning | reasoning | shared | shared.reason | false | card, section Preference (examples); paper section 2.1 | [] | none documented | | The human-written justification of one released judgement, one to two sentences (card and paper). No entry names an annotator. |
+| individual_preference[].feedback1 | feedback1 | linked | linked.released_feedback | false | data files at commit f6d145777bcbde96137596340fab89793acd1031; card, section Feedback | [] | none documented | | Feedback text on Response 1 within one released judgement, kept as written. Not listed in the Preference section of the card (Dataset_Record uncertainty feedback-fields). |
+| individual_preference[].feedback2 | feedback2 | linked | linked.released_feedback | false | data files at commit f6d145777bcbde96137596340fab89793acd1031; card, section Feedback | [] | none documented | | Feedback text on Response 2 within one released judgement, kept as written. Not listed in the Preference section of the card (Dataset_Record uncertainty feedback-fields). |
+
+### Judgement list
+
+| key | value | author_source | location |
+|---|---|---|---|
+| list_field | individual_preference | | |
+| task_id_field | | | |
+| element_id_field | | | |
+| allow_missing | | | |
+| allow_null | | | |
+| allow_non_list | | | |
+| task_id_basis | record_position | | |
 
 ## Tables
 
@@ -37,4 +54,4 @@ Missing codes. No source documents a missing code for any field, and none is ass
 | sample | task |
 | conversation | task |
 | authors_aggregate | task |
-| released_judgements | task |
+| released_feedback | record |

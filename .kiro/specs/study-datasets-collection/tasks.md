@@ -1307,13 +1307,22 @@ Tasks in one wave are independent. The same lists are in the Task Dependency Gra
     - Gates: G6 (this task clears it)
     - Approval: APPROVAL REQUIRED: approval of the committed Pin_File; where: owner commits `status: approved`
     - _Requirements: 3.7_
-  - [ ] 17.5 HelpSteer3 S5: download
+  - [x] 17.5 HelpSteer3 S5: download
     - Depends on: 17.4, 5.7
     - Gates: G5, G6 (block start)
     - Approval: APPROVAL REQUIRED: network yes; where: before `download_study.py` runs
     - _Requirements: 4.1 to 4.9_
-  - [ ] 17.6 HelpSteer3 S6: load and real-data test
-    - Depends on: 17.5, 6.18
+  - [x] 17.5a Loader: jsonl.gz and Derived_Task_ID
+    - Depends on: 17.4
+    - Gates: none
+    - Approval: APPROVAL REQUIRED: the plan (owner and reviewer); where: before any loader edit
+    - Before any edit, a Loader_Baseline is captured from the unchanged code (R6.22); after the edit, `compare_loader_baseline.py` reports every existing case the same.
+    - `tabular.py`: `json_kind` and the `jsonl.gz` reader kind; a damaged gzip stream is a `LoadError`. `field_mapping.py`: the optional Judgement list row `task_id_basis` with the value `record_position`. `loader.py`: the Derived_Task_ID, `jsonl.gz` in the tabular and judgement formats, and `task_id_basis` in `load_checks.json` only when used. `checks/generic.py`: row counts through `json_kind`. The archive-library scan allows `gzip` and `zlib` in `tabular.py` only.
+    - The HelpSteer3 Field_Mapping declares the Judgement list over `individual_preference` with `task_id_basis` `record_position`: score to `shared.label_value`, reasoning to `shared.reason`, feedback1 and feedback2 to the record-grain table `released_feedback`.
+    - Tested by: `tests/study/test_derived_task_id.py` (the ID form, every mapping refusal, `jsonl.gz` read exactly like `jsonl`, a non-gzip, truncated, bad-CRC, bad UTF-8, malformed JSON and empty stream each a `LoadError`), `tests/study/test_helpsteer3.py` (one Shared_Table row per released judgement with the expected count computed from the list lengths, original order, Annotation_IDs unique and decodable, one row per task in every Task_Grain table, a Missing_Value worker, the score sign kept, the same pinned files giving the same bytes, identical samples at different positions giving different task IDs, two Revisions giving different effective keys, a damaged gzip file leaving no output), `tests/study/test_static_scans.py`.
+    - _Requirements: 5.17, 6.13, 6.14, 6.22, 8.7, 15.9, 22.5_
+  - [x] 17.6 HelpSteer3 S6: load and real-data test
+    - Depends on: 17.5, 17.5a, 6.18
     - Gates: none direct
     - Approval: none
     - Create `tests/study/test_real_helpsteer3.py` (`real_data`, `study_dataset("helpsteer3")`): raw hashes unchanged, worker field is a Missing_Value in every row if no IDs are published, subset label present in report.
@@ -1812,7 +1821,7 @@ Every new or changed criterion of the amendment appears in at least one task. "M
     { "id": 13, "tasks": ["12.3", "13.3", "14.3", "15.3", "16.3", "17.3", "18.3", "19.3", "5.14", "5.15"] },
     { "id": 14, "tasks": ["12.4", "13.4", "14.4", "15.4", "16.4", "16.13", "17.4", "18.4", "19.4", "5.16"] },
     { "id": 15, "tasks": ["12.5", "13.5", "14.5", "15.5", "16.5", "17.5", "18.5", "19.5"] },
-    { "id": 16, "tasks": ["12.6", "13.6", "14.6", "15.6", "16.6", "17.6", "18.6", "19.6"] },
+    { "id": 16, "tasks": ["12.6", "13.6", "14.6", "15.6", "16.6", "17.5a", "17.6", "18.6", "19.6"] },
     { "id": 17, "tasks": ["12.7", "12.8", "13.7", "13.8", "14.7", "14.8", "15.7", "15.8", "16.7", "16.8", "17.7", "17.8", "18.7", "19.7", "19.8"] },
     { "id": 18, "tasks": ["12.9", "12.10", "13.9", "13.10", "14.9", "14.10", "15.9", "15.10", "16.9", "16.10", "17.9", "17.10", "18.8", "19.9", "19.10"] },
     { "id": 19, "tasks": ["12.11", "14.11", "15.11", "16.11", "16.12", "17.11", "18.9", "19.11"] },

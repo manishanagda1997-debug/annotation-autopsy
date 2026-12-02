@@ -10,11 +10,13 @@ file and the reason.
 from __future__ import annotations
 
 import csv
+import gzip
 import json
+import zlib
 from collections import Counter
 from collections.abc import Iterator, Sequence
 from pathlib import Path
-from typing import Any, Literal
+from typing import IO, Any, Literal
 
 from annotation_autopsy.ingest.loader import LoadError
 
@@ -29,6 +31,28 @@ class _Number(str):
 
 def _fail(path: Path, reason: str) -> LoadError:
     return LoadError(f"{path.name}: {reason}")
+
+
+JsonKind = Literal["jsonl", "json", "jsonl.gz"]
+JSON_KINDS: tuple[str, ...] = ("jsonl", "json", "jsonl.gz")
+GZIP_ERRORS = (gzip.BadGzipFile, EOFError, zlib.error)
+"""Errors of a damaged gzip stream: a bad header or CRC, a stream cut short, or corrupt compressed data."""
+
+
+def json_kind(file_format: str) -> JsonKind:
+    """Reader kind of a JSON source format of the Scope_Decision: ``json``, ``jsonl.gz`` or ``jsonl``."""
+    if file_format == "json":
+        return "json"
+    if file_format == "jsonl.gz":
+        return "jsonl.gz"
+    return "jsonl"
+
+
+def _open_json_text(path: Path, kind: str) -> IO[str]:
+    """Open a JSON source as UTF-8 text. ``jsonl.gz`` is read through gzip; the file bytes are never rewritten."""
+    if kind == "jsonl.gz":
+        return gzip.open(path, "rt", encoding=_ENCODING, newline="")
+    return path.open("r", encoding=_ENCODING, newline="")
 
 
 def _check_delimiter(delimiter: str) -> None:
@@ -230,18 +254,20 @@ def _select(path: Path, document: Any, record_path: str | None) -> list[Any]:
 
 
 def read_json_records(
-    path: Path, kind: Literal["jsonl", "json"], record_path: str | None = None
+    path: Path, kind: JsonKind, record_path: str | None = None
 ) -> Iterator[dict[str, JsonText]]:
     """Yield each JSON record of ``path`` as a dict of texts, in file order.
 
     Number literals keep their exact text. Booleans become ``true`` and ``false``, a JSON
     ``null`` becomes the text ``null`` and a nested list or object becomes compact JSON text.
     ``record_path`` is a dotted key path to the list of records, used for ``json`` only.
+    ``jsonl.gz`` is gzip-compressed JSON lines, read through gzip under the same rules; a damaged
+    gzip stream raises ``LoadError``.
     """
-    if kind not in ("jsonl", "json"):
+    if kind not in JSON_KINDS:
         raise ValueError(f"unknown JSON kind {kind!r}")
     try:
-        with path.open("r", encoding=_ENCODING, newline="") as handle:
+        with _open_json_text(path, kind) as handle:
             if kind == "json":
                 items = _select(path, _loads(handle.read()), record_path)
                 for index, item in enumerate(items, start=1):
@@ -259,6 +285,8 @@ def read_json_records(
                 yield _record(path, value, seen)
             if seen == 0:
                 raise _fail(path, "the file has no records")
+    except GZIP_ERRORS:
+        raise _fail(path, "the file is not a valid gzip stream") from None
     except OSError as error:
         raise _fail(path, f"the file cannot be read ({type(error).__name__})") from None
     except UnicodeDecodeError:
@@ -278,7 +306,7 @@ def _object(path: Path, value: Any, index: int) -> dict[str, Any]:
 
 
 def read_json_objects(
-    path: Path, kind: Literal["jsonl", "json"], record_path: str | None = None
+    path: Path, kind: JsonKind, record_path: str | None = None
 ) -> Iterator[dict[str, Any]]:
     """Yield each JSON record of ``path`` as a dict of parsed values, in file order.
 
@@ -288,10 +316,10 @@ def read_json_objects(
     a ``_Number`` text, a string is a ``str``, and a nested list or object is returned parsed. The
     caller converts a value to cell text with ``cell_text``.
     """
-    if kind not in ("jsonl", "json"):
+    if kind not in JSON_KINDS:
         raise ValueError(f"unknown JSON kind {kind!r}")
     try:
-        with path.open("r", encoding=_ENCODING, newline="") as handle:
+        with _open_json_text(path, kind) as handle:
             if kind == "json":
                 items = _select(path, _loads(handle.read()), record_path)
                 for index, item in enumerate(items, start=1):
@@ -309,6 +337,8 @@ def read_json_objects(
                 yield _object(path, value, seen)
             if seen == 0:
                 raise _fail(path, "the file has no records")
+    except GZIP_ERRORS:
+        raise _fail(path, "the file is not a valid gzip stream") from None
     except OSError as error:
         raise _fail(path, f"the file cannot be read ({type(error).__name__})") from None
     except UnicodeDecodeError:

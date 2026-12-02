@@ -64,24 +64,9 @@
   ],
   "missing_reasons": [
     {
-      "author_source": "Card, section Preference (field list and examples). Dataset viewer columns of the Preference subset.",
-      "field": "task_id",
-      "reason": "The samples carry no publisher-provided sample ID. The card lists the fields domain, language, context, response1, response2, overall_preference and individual_preference, and none identifies a sample. A task ID would have to be derived by the project, and no task ID is derived. The task ID is a Missing_Value."
-    },
-    {
       "author_source": "Card, section Preference (examples): each entry of individual_preference holds a score and a reasoning only.",
       "field": "worker_id",
       "reason": "The card lists no annotator ID. No Worker_Key and no other ID is created. The worker ID is a Missing_Value, and the dataset uses the group-level dataset statement."
-    },
-    {
-      "author_source": "Card, section Preference (field list). See the uncertainties blocked-no-ids and grain.",
-      "field": "label_value",
-      "reason": "The score of each released judgement is not loaded into the Shared_Table. One Shared_Table row per released judgement needs a task ID, and none exists. The scores stay inside the list individual_preference, in a table with one row per sample."
-    },
-    {
-      "author_source": "Card, section Preference (field list). See the uncertainties blocked-no-ids and grain.",
-      "field": "reason",
-      "reason": "The reasoning of each released judgement is human-written (human_reasons exist). It is not loaded into the Shared_Table, because one Shared_Table row per released judgement needs a task ID. The reasoning stays inside the list individual_preference, in a table with one row per sample."
     },
     {
       "author_source": "Card, section Preference (field list).",
@@ -96,7 +81,7 @@
     {
       "author_source": "Card, section Preference (field list).",
       "field": "human_response",
-      "reason": "The human answer is the score of a judgement. The card documents no other answer field."
+      "reason": "The score of each released judgement goes to label_value. The card documents no other answer field."
     },
     {
       "author_source": "Card, section Preference (field list).",
@@ -132,7 +117,7 @@
     "released judgements are not the complete annotator responses, and their number is not the number of annotators"
   ],
   "revision": "f6d145777bcbde96137596340fab89793acd1031",
-  "revision_note": "The revision is the head commit of the main branch of nvidia/HelpSteer3 shown by the Hugging Face API, last modified 2025-11-16. This dataset is identified but not collected, and no Pin_File exists. No data file is read at this commit, so no file hash, size or format check exists. The revision is checked again when the Pin_File is captured.",
+  "revision_note": "The revision is the head commit of the main branch of nvidia/HelpSteer3 shown by the Hugging Face API, last modified 2025-11-16. The Pin_File helpsteer3-v1 is captured at this commit on 2026-12-02 from the published LFS SHA-256 values and sizes.",
   "screenshots": null,
   "strata_forbidden": [],
   "timing": [],
@@ -141,25 +126,25 @@
       "acknowledged": null,
       "id": "collection-status",
       "item": "collection",
-      "text": "This dataset is identified but not collected. The Scope_Decision lists two in-scope files, preference/train.jsonl.gz and preference/validation.jsonl.gz, and neither is downloaded. No Pin_File, Raw_File, processed table, Validation_Report or Evidence_Summary exists. Tasks 17.3 to 17.12 are open."
+      "text": "The two Preference files, preference/train.jsonl.gz and preference/validation.jsonl.gz, are in scope, and the licence entry is confirmed. The Pin_File helpsteer3-v1 fixes the two files at the recorded revision. Tasks 17.5 to 17.12 are open."
     },
     {
       "acknowledged": null,
-      "id": "blocked-gzip",
+      "id": "format-gzip",
       "item": "loader",
-      "text": "The two in-scope files are gzip-compressed JSON lines. The loader reads plain text only, so it cannot read them. The downloader stores bytes unchanged and is not affected. Collection waits until the loader reads gzip-compressed JSON lines."
+      "text": "The two in-scope files are gzip-compressed JSON lines, with the format jsonl.gz. The loader reads them through gzip under the same rules as plain JSON lines. The SHA-256 check applies to the compressed files exactly as downloaded."
     },
     {
       "acknowledged": null,
-      "id": "blocked-no-ids",
+      "id": "task-id-basis",
       "item": "task_id",
-      "text": "The card lists no sample ID and no annotator ID. A task ID would have to be derived by the project, for example from a file position or a content hash, and no such ID is derived. Without a task ID, no Shared_Table row per released judgement exists. Collection waits until a task ID rule exists."
+      "text": "The card lists no sample ID and no annotator ID. The task ID is the Derived_Task_ID: the canonical path, #, and the record number of the sample in its file, counted from 1 in the original order, for example preference/train.jsonl.gz#12. A content hash is not used, because identical samples would share one ID. The task ID is valid only within the pinned Revision, so a sample is identified by the dataset ID, the Revision and the task ID together. No annotator ID is derived."
     },
     {
       "acknowledged": null,
       "id": "grain",
       "item": "grain",
-      "text": "A sample is one record of a file, with one context, two responses, one overall_preference and one list individual_preference. A released judgement is one entry of that list, with a score and a reasoning. One sample holds one to three released judgements. The linked tables of the Field_Mapping have the grain of one sample. No table has the grain of one released judgement."
+      "text": "A sample is one record of a file, with one context, two responses, one overall_preference and one list individual_preference. A released judgement is one entry of that list, with a score, a reasoning, feedback1 and feedback2. One sample holds one to three released judgements. The Shared_Table has one row per released judgement, keyed by the Derived_Annotation_ID: the task ID, #, and the position of the entry in the list, counted from 0 in the original order. The linked tables have the grain of one sample."
     },
     {
       "acknowledged": null,
@@ -213,7 +198,7 @@
       "acknowledged": null,
       "id": "record-keys",
       "item": "field_mapping",
-      "text": "The dataset viewer shows seven keys: domain, language, context, response1, response2, overall_preference and individual_preference. The files are not read, so whether every line has exactly these keys is not known. The loader refuses a record whose key set differs from the mapping."
+      "text": "The dataset viewer shows seven keys: domain, language, context, response1, response2, overall_preference and individual_preference. The files at the pinned revision hold exactly these seven keys in every record. Every entry of individual_preference holds four keys: score, reasoning, feedback1 and feedback2. The loader refuses a record or an entry whose key set differs from the mapping."
     },
     {
       "acknowledged": null,
@@ -243,7 +228,7 @@
       "acknowledged": null,
       "id": "revision-pending",
       "item": "revision",
-      "text": "The recorded revision is the head commit of the main branch when the page is read. The data files are not read at this commit. The revision is checked again when the Pin_File is captured."
+      "text": "The recorded revision is the head commit of the main branch when the card is read. It is read again on 2026-12-02, when the Pin_File is captured, and it is unchanged."
     },
     {
       "acknowledged": null,
@@ -262,6 +247,12 @@
       "id": "sources-not-read",
       "item": "instructions",
       "text": "Not read: the annotator guidelines and the annotator details in the appendices of the paper, the HelpSteer3 Feedback and Edit paper arXiv:2503.04378, the data files, and the metadata of the repository beyond the API fields."
+    },
+    {
+      "acknowledged": null,
+      "id": "feedback-fields",
+      "item": "field_mapping",
+      "text": "Every released judgement in the files holds feedback1 and feedback2, two texts of 23 to 341 words that start with \"The response is\". The Preference section of the card lists score and reasoning only. The card describes feedback of this form, one per response, for its Feedback subset, where annotators write it. Who writes the feedback texts of the Preference entries is not established, so they are not recorded as human reasons."
     }
   ],
   "worker_id_basis": {

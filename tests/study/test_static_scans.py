@@ -265,6 +265,14 @@ def test_archive_scan_flags_planted_violations(tmp_path: Path, text: str) -> Non
     assert_flags(scans.scan_archive_libraries, tmp_path, f"{PKG}/x.py", text)
 
 
+def test_archive_scan_allows_gzip_and_zlib_in_the_json_reader_only(tmp_path: Path) -> None:
+    text = "import gzip\nimport zlib\n"
+    assert_clean(scans.scan_archive_libraries, tmp_path / "a", scans.GZIP_STREAM_READER, text)
+    assert_flags(scans.scan_archive_libraries, tmp_path / "b", f"{STUDY}/loader.py", text)
+    assert_flags(scans.scan_archive_libraries, tmp_path / "c", scans.GZIP_STREAM_READER, "import zipfile\n")
+    assert_flags(scans.scan_archive_libraries, tmp_path / "d", scans.GZIP_STREAM_READER, "import lzma\n")
+
+
 def test_archive_scan_allows_tarfile_with_extractfile(tmp_path: Path) -> None:
     assert_clean(scans.scan_archive_libraries, tmp_path, f"{STUDY}/archives.py", "import tarfile\nt = tarfile.open('x')\nt.extractfile('a')\n")
 

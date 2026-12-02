@@ -50,6 +50,8 @@ from annotation_autopsy.ingest.study.classes import derived_target_forbidden, ta
 from annotation_autopsy.ingest.study.docs import DatasetRecord, PinFile, ScopeDecision, ScopeFile
 from annotation_autopsy.ingest.study.field_mapping import (
     MODEL_EVALUATION_GROUP_ID,
+    TASK_ID_BASIS_RECORD_POSITION,
+    TASK_ID_TARGET,
     GroupMapping,
     JudgementList,
     MappedColumn,
@@ -80,13 +82,14 @@ from annotation_autopsy.ingest.study.tabular import (
     read_header_line,
     read_headerless_records,
     read_json_objects,
+    json_kind,
     read_json_records,
     read_records,
 )
 from annotation_autopsy.ingest.study.worker_ids import is_usable_worker_id
 
 SCHEMA_VERSION = 1
-TABULAR_FORMATS: tuple[str, ...] = ("csv", "tsv", "jsonl", "json", "parquet")
+TABULAR_FORMATS: tuple[str, ...] = ("csv", "tsv", "jsonl", "json", "parquet", "jsonl.gz")
 DEFAULT_DELIMITERS: Mapping[str, str] = {"csv": ",", "tsv": "\t"}
 SHARED_TARGET_FIELDS: tuple[str, ...] = (
     "worker_id",
@@ -105,7 +108,10 @@ MODEL_INPUT_TABLE = "model_input"
 TASK_COMMENT = "task_comment"
 RESPONSE_PREFIX = "response_"
 ORIGINAL_NAME_FIELDS: tuple[str, ...] = ("human_response", "label_value", "reason", "timing_value")
-JUDGEMENT_FORMATS: tuple[str, ...] = ("json", "jsonl")
+JUDGEMENT_FORMATS: tuple[str, ...] = ("json", "jsonl", "jsonl.gz")
+# Stands in for the task ID column of a Judgement_List group whose task ID basis is "record_position". The source
+# has no task ID; the value is the Derived_Task_ID ``<canonical_path>#<1-based record number>`` of the parent record.
+RECORD_POSITION_SOURCE = "<record position>"
 ORIGINAL_RECORD_ID_FIELD = "original_record_id"
 BASIS_SOURCE = "source"
 BASIS_DERIVED = "derived_position"
@@ -138,6 +144,17 @@ Row = tuple[Cell, ...]
 
 
 # ------------------------------------------------------------------ identity of judgements
+
+
+def derived_task_id(canonical_path: str, record_number: int) -> str:
+    """Derived_Task_ID: the Canonical_Path, ``#`` and the 1-based record number in plain decimal digits.
+
+    The record number counts the records of the file in their original order, from 1, as the JSON readers number
+    them (a blank line is not a record). Like the Derived_Annotation_ID it is valid only within one Revision.
+    """
+    if record_number < 1:
+        raise ValueError("a record number starts at 1")
+    return f"{canonical_path}#{record_number}"
 
 
 def derived_annotation_id(task_id: str, position: int) -> str:
@@ -336,6 +353,22 @@ def _element_id_column(columns: Sequence[MappedColumn], judgement: JudgementList
     return next((c for c in columns if c.source_column == wanted), None)
 
 
+def _record_position_column() -> MappedColumn:
+    """The task ID column of a group whose task ID basis is ``record_position``; it is not a source column."""
+    return MappedColumn(
+        source_column=RECORD_POSITION_SOURCE,
+        internal_name="task_id",
+        field_class="shared",
+        target=TASK_ID_TARGET,
+        derived=False,
+        source_location="record position in the file",
+        missing_codes=(),
+        missing_code_source="none documented",
+        marker="",
+        note="Derived_Task_ID: <canonical_path>#<1-based record number>",
+    )
+
+
 def _build_group(
     group_id: str,
     columns: Sequence[MappedColumn],
@@ -386,6 +419,8 @@ def _build_group(
         raise _fail(f"group {group_id}: a model evaluation group cannot have shared.* targets")
     if research and "worker_id" not in shared:
         raise _fail(f"group {group_id}: research-only columns need a shared.worker_id column to key them")
+    if judgement is not None and judgement.task_id_basis == TASK_ID_BASIS_RECORD_POSITION:
+        shared["task_id"] = _record_position_column()
     makes_shared = key_only_rows or any(name not in KEY_ONLY_FIELDS for name in shared)
     parents = tuple(c for c in columns if judgement is not None and element_parts(c.source_column) is None)
     elements = tuple(c for c in columns if judgement is not None and element_parts(c.source_column) is not None)
@@ -407,7 +442,7 @@ def _check_judgement_group(group_id: str, mapped: GroupMapping, scope: ScopeDeci
     )
     if wrong:
         raise _fail(
-            f"group {group_id}: a group with a Judgement_List needs json or jsonl files only; refused: "
+            f"group {group_id}: a group with a Judgement_List needs json, jsonl or jsonl.gz files only; refused: "
             + ", ".join(wrong)
         )
     on_elements = [
@@ -642,8 +677,7 @@ def _source_records(path: Path, file: ScopeFile, group: _Group) -> Iterator[dict
             yield dict(zip(header, cells, strict=True))
         return
     expected = {c.source_column for c in group.columns}
-    kind = "json" if file.format == "json" else "jsonl"
-    for number, record in enumerate(read_json_records(path, kind, None), start=1):
+    for number, record in enumerate(read_json_records(path, json_kind(file.format), None), start=1):
         keys = set(record)
         if keys != expected:
             raise _fail(
@@ -783,7 +817,7 @@ def _route(plan: _Plan, group: _Group, file: ScopeFile, number: int, cells: Mapp
     values = _values(group, cells, f"{file.path}: record {number}")
     _check_links(group, file, number, values)
     routed = _Routed(source_file=file.path)
-    if file.format in ("json", "jsonl"):
+    if file.format in ("json", "jsonl", "jsonl.gz"):
         for column in group.columns:
             count = _element_count(cells[column.source_column])
             if count is not None:
@@ -858,8 +892,7 @@ def _list_case(parent: Mapping[str, Any], list_field: str) -> str:
 
 
 def _iter_judgements(plan: _Plan, group: _Group, file: ScopeFile, path: Path) -> Iterator[_Routed]:
-    kind = "json" if file.format == "json" else "jsonl"
-    for number, parent in enumerate(read_json_objects(path, kind, None), start=1):
+    for number, parent in enumerate(read_json_objects(path, json_kind(file.format), None), start=1):
         yield from _expand_parent(plan, group, file, number, parent)
 
 
@@ -880,6 +913,8 @@ def _expand_parent(
         )
     parent_cells = {name: cell_text(parent[name]) for name in expected}
     parent_values = _column_values(group.parent_columns, parent_cells, f"{file.path}: record {number}")
+    if judgement.task_id_basis == TASK_ID_BASIS_RECORD_POSITION:
+        parent_values[RECORD_POSITION_SOURCE] = derived_task_id(file.path, number)
     task_column = group.shared["task_id"]
     task_id = parent_values[task_column.source_column]
     blank = task_id is None or task_id.strip() == ""
@@ -1166,6 +1201,12 @@ def _checks_document(
     if stats.judgement is not None:  # the two keys exist only for a dataset with a Judgement_List (R9.12, R9.15)
         document["annotation_id_basis"] = stats.judgement.basis
         document["judgement_counts"] = dict(stats.judgement.counts)
+    positional = sorted(
+        g.group_id for g in plan.groups
+        if g.judgement is not None and g.judgement.task_id_basis == TASK_ID_BASIS_RECORD_POSITION
+    )
+    if positional:  # written only for Derived_Task_ID groups, so every other dataset keeps its bytes (R9.15)
+        document["task_id_basis"] = {group: TASK_ID_BASIS_RECORD_POSITION for group in positional}
     enabled = sorted(g.group_id for g in plan.groups if g.key_only_rows)
     if enabled:  # written only when a group opted in, so every other dataset keeps its bytes (R9.15)
         document["key_only_shared_rows"] = enabled

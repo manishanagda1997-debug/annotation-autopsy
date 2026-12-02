@@ -54,6 +54,14 @@ JUDGEMENT_COLUMNS: tuple[str, ...] = ("key", "value", "author_source", "location
 JUDGEMENT_VALUE_KEYS: tuple[str, ...] = ("list_field", "task_id_field", "element_id_field")
 JUDGEMENT_ALLOW_KEYS: tuple[str, ...] = ("allow_missing", "allow_null", "allow_non_list")
 JUDGEMENT_KEYS: tuple[str, ...] = (*JUDGEMENT_VALUE_KEYS, *JUDGEMENT_ALLOW_KEYS)
+# Optional row of the Judgement list sub-section. Absent, the task ID comes from task_id_field as before. With the
+# value "record_position", the source has no task ID: the task ID is the Derived_Task_ID
+# ``<canonical_path>#<1-based record number>``, task_id_field stays empty and no column targets shared.task_id.
+TASK_ID_BASIS_KEY = "task_id_basis"
+TASK_ID_BASIS_SOURCE = "source"
+TASK_ID_BASIS_RECORD_POSITION = "record_position"
+TASK_ID_BASES: tuple[str, ...] = (TASK_ID_BASIS_SOURCE, TASK_ID_BASIS_RECORD_POSITION)
+JUDGEMENT_OPTIONAL_KEYS: tuple[str, ...] = (TASK_ID_BASIS_KEY,)
 # Optional opt-in of a group: one Shared_Table row per source record although the group maps no shared field
 # besides the worker ID and the task ID (design C4, C5). Off unless the sub-section is present.
 SHARED_ROWS_HEADING = "### Shared rows"
@@ -130,6 +138,7 @@ class JudgementList:
     allow_missing: AllowedCase | None = None  # absent list field counts as zero judgements
     allow_null: AllowedCase | None = None  # same for a JSON null
     allow_non_list: AllowedCase | None = None  # same for a value that is not a list
+    task_id_basis: str = TASK_ID_BASIS_SOURCE  # "source" (task_id_field) or "record_position" (Derived_Task_ID)
 
 
 @dataclass(frozen=True)
@@ -386,7 +395,7 @@ def _judgement_from_rows(where: str, rows: Sequence[Sequence[str]], problems: li
     start = len(problems)
     by_key: dict[str, Sequence[str]] = {}
     for row in rows:
-        if row[0] not in JUDGEMENT_KEYS:
+        if row[0] not in JUDGEMENT_KEYS and row[0] not in JUDGEMENT_OPTIONAL_KEYS:
             problems.append(f"{where}: Judgement list has an unknown key {row[0]!r}")
         elif row[0] in by_key:
             problems.append(f"{where}: Judgement list key {row[0]!r} appears twice")
@@ -397,9 +406,12 @@ def _judgement_from_rows(where: str, rows: Sequence[Sequence[str]], problems: li
             problems.append(f"{where}: Judgement list has no row for key {key!r}")
     if len(problems) > start:
         return None
-    for key in JUDGEMENT_VALUE_KEYS:
+    for key in (*JUDGEMENT_VALUE_KEYS, *(k for k in JUDGEMENT_OPTIONAL_KEYS if k in by_key)):
         if by_key[key][2] or by_key[key][3]:
             problems.append(f"{where}: Judgement list key {key!r} takes a value only; author_source and location must be empty")
+    basis = by_key[TASK_ID_BASIS_KEY][1] if TASK_ID_BASIS_KEY in by_key else TASK_ID_BASIS_SOURCE
+    if basis not in TASK_ID_BASES:
+        problems.append(f"{where}: Judgement list key {TASK_ID_BASIS_KEY!r} must be one of {list(TASK_ID_BASES)}")
     for key in JUDGEMENT_ALLOW_KEYS:
         if by_key[key][1]:
             problems.append(f"{where}: Judgement list key {key!r} takes an author_source and a location only; value must be empty")
@@ -413,6 +425,7 @@ def _judgement_from_rows(where: str, rows: Sequence[Sequence[str]], problems: li
         allow_missing=allowed["allow_missing"],
         allow_null=allowed["allow_null"],
         allow_non_list=allowed["allow_non_list"],
+        task_id_basis=basis,
     )
 
 
@@ -429,9 +442,19 @@ def _declaration_problems(group_id: str, columns: Sequence[MappedColumn], judgem
         problems.append(f"{where}: Judgement list has an empty list_field")
     elif _find_column(columns, list_field) is not None:
         problems.append(f"{where}: list field {list_field!r} is also mapped as an ordinary column")
-    task_column = _find_column(columns, judgement.task_id_field) if judgement.task_id_field else None
-    if task_column is None or element_parts(task_column.source_column) is not None or task_column.target != TASK_ID_TARGET:
-        problems.append(f"{where}: task_id_field {judgement.task_id_field!r} is not a mapped parent column with target {TASK_ID_TARGET}")
+    if judgement.task_id_basis == TASK_ID_BASIS_RECORD_POSITION:
+        if judgement.task_id_field:
+            problems.append(f"{where}: task_id_field must be empty when {TASK_ID_BASIS_KEY} is {TASK_ID_BASIS_RECORD_POSITION!r}")
+        for column in columns:
+            if column.target == TASK_ID_TARGET:
+                problems.append(
+                    f"{where}: column {column.source_column!r} cannot target {TASK_ID_TARGET} when "
+                    f"{TASK_ID_BASIS_KEY} is {TASK_ID_BASIS_RECORD_POSITION!r}"
+                )
+    else:
+        task_column = _find_column(columns, judgement.task_id_field) if judgement.task_id_field else None
+        if task_column is None or element_parts(task_column.source_column) is not None or task_column.target != TASK_ID_TARGET:
+            problems.append(f"{where}: task_id_field {judgement.task_id_field!r} is not a mapped parent column with target {TASK_ID_TARGET}")
     id_column: MappedColumn | None = None
     if judgement.element_id_field is not None:
         id_column = _find_column(columns, f"{list_field}[].{judgement.element_id_field}")

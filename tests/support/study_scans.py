@@ -100,6 +100,10 @@ AI_LIBRARIES = (
 )
 IMAGE_LIBRARIES = ("PIL", "cv2", "imageio", "skimage", "pytesseract", "wand", "pyvips", "easyocr")
 ARCHIVE_LIBRARIES = ("zipfile", "gzip", "bz2", "lzma", "zlib", "py7zr", "rarfile", "patoolib", "libarchive", "pyunpack")
+# The JSON-lines reader alone may decompress ONE gzip-compressed file (format jsonl.gz, R15.9). This is stream
+# decompression of a single file, not archive reading; every other module importing gzip or zlib is still flagged.
+GZIP_STREAM_READER = "src/annotation_autopsy/ingest/study/tabular.py"
+GZIP_STREAM_LIBRARIES = ("gzip", "zlib")
 HELD_OUT_NAME = "autopsy" + "-heldout"  # built from two parts so this file does not name the folder
 HELD_OUT_TEXT_SUFFIXES = (".py", ".md", ".json", ".txt", ".csv", ".ini", ".toml", ".yml", ".yaml")
 HELD_OUT_DATA_FOLDERS = ("data/study_datasets", "data/samples", "data/simulated/plans")
@@ -281,10 +285,18 @@ def scan_image_libraries(root: Path) -> list[Violation]:
 
 
 def scan_archive_libraries(root: Path) -> list[Violation]:
-    """Only ``tarfile`` reads archives; no ``extract``, ``extractall`` or ``unpack_archive`` call (R15.9, R23.23)."""
+    """Only ``tarfile`` reads archives; no ``extract``, ``extractall`` or ``unpack_archive`` call (R15.9, R23.23).
+
+    The one exception is ``gzip`` and ``zlib`` in the JSON-lines reader, which reads a single ``jsonl.gz`` file.
+    """
     out: list[Violation] = []
     for rel, path in code_files(root, SRC_AND_SCRIPTS):
-        out += [Violation(rel, f"imports {n}") for n in _imports(root, path) if _under(n, ARCHIVE_LIBRARIES)]
+        allowed = GZIP_STREAM_LIBRARIES if rel == GZIP_STREAM_READER else ()
+        out += [
+            Violation(rel, f"imports {n}")
+            for n in _imports(root, path)
+            if _under(n, ARCHIVE_LIBRARIES) and not _under(n, allowed)
+        ]
         out += [
             Violation(rel, f"calls {_call_name(c)}")
             for c in ast.walk(_tree(path))

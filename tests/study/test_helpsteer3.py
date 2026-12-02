@@ -1,8 +1,8 @@
-"""HelpSteer3 Preference (task 17.1): committed documents, synthetic fixture, loader refusals and catalogue.
+"""HelpSteer3 Preference (tasks 17.1 to 17.4): committed documents, synthetic fixture, synthetic load and catalogue.
 
-No real data, no network and no model call. The dataset is identified but not collected: the two Preference files
-are in scope and not downloaded. Two things block collection. The loader reads plain-text JSON lines only, and the
-files are gzip-compressed. The samples carry no sample ID and no annotator ID, so no task ID and no Worker_Key exist.
+No real data, no network and no model call. The two Preference files are gzip-compressed JSON lines (jsonl.gz),
+which the loader reads through gzip. The samples carry no sample ID and no annotator ID: the task ID is the
+Derived_Task_ID ``<canonical_path>#<1-based record number>``, valid only within one Revision, and no Worker_Key exists.
 
 The released judgements are a subset selected by the authors by agreement. Each sample first receives judgements from
 three to five annotators, and only the most agreeing ones are released, so they do not represent the full original
@@ -13,9 +13,12 @@ The committed Scope_Decision, Field_Mapping and Dataset_Record are read as they 
 """
 from __future__ import annotations
 
+import csv
 import gzip
+import hashlib
 import json
 import re
+from dataclasses import replace
 from pathlib import Path
 
 import pytest
@@ -34,15 +37,22 @@ from annotation_autopsy.ingest.study.docs import (
     GROUP_LEVEL_STATEMENT,
     DatasetRecord,
     GroupLevelDataset,
+    PinFile,
     ScopeDecision,
     Statement,
     dumps_document,
     read_document,
 )
 from annotation_autopsy.ingest.study.evidence import HELPSTEER3_LABEL
-from annotation_autopsy.ingest.study.field_mapping import StudyMapping, read_study_mapping
+from annotation_autopsy.ingest.study.field_mapping import (
+    TASK_ID_BASIS_RECORD_POSITION,
+    StudyMapping,
+    read_study_mapping,
+)
 from annotation_autopsy.ingest.study.licence import gate_files, is_complete_confirmed
+from annotation_autopsy.ingest.study.loader import effective_key, split_annotation_id
 from annotation_autopsy.ingest.study.paths import StudyPaths
+from annotation_autopsy.ingest.study.pinning import pin_digest
 from annotation_autopsy.ingest.study.tabular import read_json_records
 from annotation_autopsy.ingest.study.timing import TIMING_FIELDS
 from tests.fixtures import study_helpsteer3 as hx
@@ -67,10 +77,13 @@ TABLE_TARGETS = {
     "response1": "linked.conversation",
     "response2": "linked.conversation",
     "overall_preference": "linked.authors_aggregate",
-    "individual_preference": "linked.released_judgements",
+    "individual_preference[].score": "shared.label_value",
+    "individual_preference[].reasoning": "shared.reason",
+    "individual_preference[].feedback1": "linked.released_feedback",
+    "individual_preference[].feedback2": "linked.released_feedback",
 }
-ALL_MISSING = {"task_id", "worker_id", "task_type", "instructions_ref", "human_response", "label_type",
-               "label_value", "reason", *TIMING_FIELDS}
+ALL_MISSING = {"worker_id", "task_type", "instructions_ref", "human_response", "label_type", *TIMING_FIELDS}
+REVISION = "f6d145777bcbde96137596340fab89793acd1031"
 
 
 @pytest.fixture(scope="module")
@@ -100,34 +113,40 @@ def _context(record: DatasetRecord, scope: ScopeDecision, mapping: StudyMapping,
     return StudyCheckContext(hx.DATASET_ID, record, scope, fx.pin_file(), mapping, tmp / "raw", tmp / "processed")
 
 
-# ---------------------------------------------------------------- status: identified, not collected
+# ---------------------------------------------------------------- status: pinned
 
 
-def test_no_source_file_is_downloaded_and_no_pin_or_output_exists() -> None:
-    assert not (ROOT / "data" / "raw" / "helpsteer3").exists()
-    assert not (ROOT / "data" / "processed" / "helpsteer3").exists()
-    assert not (FOLDER / "pin_file.json").exists() and not (FOLDER / "plans").exists()
-    assert not (ROOT / "data" / "samples" / "helpsteer3").exists()
-    assert not list((ROOT / "results" / "study_datasets_validation").glob("helpsteer3*"))
+def test_the_pin_file_is_approved_at_the_recorded_revision(record: DatasetRecord, scope: ScopeDecision) -> None:
+    pin = read_document(FOLDER / "pin_file.json", PinFile)
+    assert pin.status == "approved" and pin.revision_kind == "commit" and pin.revision == REVISION == record.revision
+    assert pin.pin_version == "helpsteer3-v1" and pin.scope_version == scope.scope_version == "scope-v2"
+    assert pin.allowed_redirect_hosts == scope.allowed_redirect_hosts == ["us.aws.cdn.hf.co"]
+    assert tuple(e.path for e in pin.entries) == IN_SCOPE
+    assert all(e.sha256_label == "lfs_sha256" and e.revision == REVISION for e in pin.entries)
+    assert pin.approval.approved_revision == REVISION and pin.approval.by == "Manisha Nagda"
+    assert pin.approval.approved_pin_sha256 == pin_digest(pin)
 
 
 def test_documents_state_the_status_in_present_tense(record: DatasetRecord) -> None:
     status = _uncertainty(record, "collection-status")
-    assert status.startswith("This dataset is identified but not collected.")
-    assert "neither is downloaded" in status and "Tasks 17.3 to 17.12 are open" in status
-    assert "identified but not collected" in (record.revision_note or "")
+    assert "the licence entry is confirmed" in status and "Pin_File helpsteer3-v1" in status
+    assert "Tasks 17.5 to 17.12 are open" in status
+    assert "Pin_File helpsteer3-v1 is captured at this commit" in (record.revision_note or "")
     text = _text(MAPPING_PATH)
-    assert "This dataset is identified but not collected." in text
-    assert "are in scope but not downloaded" in text and "tasks 17.3 to 17.12 are open" in text
+    assert "their licence entry is confirmed" in text and "Tasks 17.5 to 17.12 are open" in text
 
 
-def test_documents_name_both_blockers(record: DatasetRecord) -> None:
-    gz = _uncertainty(record, "blocked-gzip")
-    assert "gzip-compressed JSON lines" in gz and "cannot read them" in gz
-    ids = _uncertainty(record, "blocked-no-ids")
-    assert "no sample ID and no annotator ID" in ids and "no such ID is derived" in ids
+def test_documents_state_the_format_and_the_task_id_basis(record: DatasetRecord) -> None:
+    gz = _uncertainty(record, "format-gzip")
+    assert "gzip-compressed JSON lines" in gz and "reads them through gzip" in gz and "compressed files" in gz
+    ids = _uncertainty(record, "task-id-basis")
+    for part in ("no sample ID and no annotator ID", "counted from 1 in the original order",
+                 "preference/train.jsonl.gz#12", "identical samples would share one ID",
+                 "valid only within the pinned Revision", "No annotator ID is derived"):
+        assert part in ids, part
     text = _text(MAPPING_PATH)
-    assert "Two things block collection." in text and "no task ID is derived" in text
+    assert "The task ID is the Derived_Task_ID" in text and "valid only within the pinned Revision" in text
+    assert "counted from 0 in the original list order" in text
 
 
 def test_documents_use_plain_wording(record: DatasetRecord) -> None:
@@ -171,28 +190,37 @@ def test_scope_excludes_the_other_subsets_and_documents(scope: ScopeDecision) ->
 # ---------------------------------------------------------------- committed Field_Mapping
 
 
-def test_mapping_has_the_seven_card_keys_in_order(mapping: StudyMapping) -> None:
+def test_mapping_has_the_card_keys_in_order(mapping: StudyMapping) -> None:
     assert mapping.dataset_id == "helpsteer3" and set(mapping.groups) == {"preference"}
-    assert tuple(c.source_column for c in mapping.groups["preference"].columns) == hx.KEYS
+    columns = tuple(c.source_column for c in mapping.groups["preference"].columns)
+    assert columns == (*hx.KEYS[:-1], *(f"individual_preference[].{k}" for k in hx.ENTRY_KEYS))
 
 
-def test_mapping_routes_every_key_to_a_sample_grain_table(mapping: StudyMapping) -> None:
+def test_mapping_routes_the_parent_keys_to_sample_tables_and_the_entries_to_shared_rows(mapping: StudyMapping) -> None:
     columns = mapping.groups["preference"].columns
     assert {c.source_column: c.target for c in columns} == TABLE_TARGETS
-    assert all(c.field_class == "linked" for c in columns)
     assert {name: t.grain for name, t in mapping.linked_tables.items()} == {
-        "sample": "task", "conversation": "task", "authors_aggregate": "task", "released_judgements": "task"}
+        "sample": "task", "conversation": "task", "authors_aggregate": "task", "released_feedback": "record"}
     by = {c.source_column: c for c in columns}
     assert by["overall_preference"].derived and not any(c.derived for c in columns if c.source_column != "overall_preference")
+    assert {c.field_class for c in columns if c.target.startswith("shared.")} == {"shared"}
 
 
-def test_mapping_has_no_shared_id_reason_timing_model_or_research_column(mapping: StudyMapping) -> None:
+def test_mapping_declares_a_judgement_list_with_record_position_task_ids(mapping: StudyMapping) -> None:
     group = mapping.groups["preference"]
+    judgement = group.judgement_list
+    assert judgement is not None and judgement.list_field == "individual_preference"
+    assert judgement.task_id_basis == TASK_ID_BASIS_RECORD_POSITION and judgement.task_id_field == ""
+    assert judgement.element_id_field is None
+    assert (judgement.allow_missing, judgement.allow_null, judgement.allow_non_list) == (None, None, None)
     targets = [c.target for c in group.columns]
-    assert not [t for t in targets if target_kind(t) != "linked"]
-    assert not [t for t in targets if "task_id" in t or "worker_id" in t or "reason" in t]
+    assert not [t for t in targets if t in ("shared.task_id", "shared.worker_id")]
     assert not [t for t in targets if t.partition(".")[2] in TIMING_FIELDS]
-    assert group.judgement_list is None and group.shared_rows is None and group.records is None
+    assert not [t for t in targets if target_kind(t) not in ("linked", "shared")]
+    feedback = [c for c in group.columns if c.target == "linked.released_feedback"]
+    assert [c.source_column for c in feedback] == ["individual_preference[].feedback1", "individual_preference[].feedback2"]
+    assert all(c.field_class == "linked" and "feedback-fields" in c.note for c in feedback)
+    assert group.shared_rows is None and group.records is None
     assert all(c.missing_codes == () and c.missing_code_source == "none documented" for c in group.columns)
     assert not [c for c in group.columns if c.marker]
 
@@ -200,17 +228,18 @@ def test_mapping_has_no_shared_id_reason_timing_model_or_research_column(mapping
 def test_mapping_separates_the_two_grains(mapping: StudyMapping) -> None:
     text = _text(MAPPING_PATH)
     assert "A sample is one line of a file" in text and "A released judgement is one entry of that list" in text
-    assert "Every table below has the grain of one sample." in text
-    assert "No table has the grain of one released judgement" in text
-    note = {c.source_column: c.note for c in mapping.groups["preference"].columns}["individual_preference"]
+    assert "one Shared_Table row per released judgement, in the original list order" in text
+    assert "Every table below has the grain of one sample and holds one row per sample, except released_feedback" in text
+    note = {c.source_column: c.note for c in mapping.groups["preference"].columns}["individual_preference[].score"]
     assert "subset selected by the authors" in note and "not the complete annotator responses" in note
+    assert "kept as written with its sign" in note
 
 
-def test_mapping_states_the_released_subset_and_the_missing_ids() -> None:
+def test_mapping_states_the_released_subset_and_the_missing_worker_ids() -> None:
     text = _text(MAPPING_PATH)
     assert "do not represent the full original disagreement" in text
     assert "their number is not the number of annotators" in text
-    assert "No Worker_Key and no other ID is created" in text and "the task ID is a Missing_Value" in text
+    assert "No Worker_Key and no other ID is created" in text and "Missing_Value in every Shared_Table row" in text
     assert "Analysis at the level of one annotator is not possible" in text
 
 
@@ -234,8 +263,6 @@ def test_record_keeps_task_and_worker_ids_missing_with_reasons(record: DatasetRe
     reasons = {m.field: m for m in record.missing_reasons}
     assert set(reasons) == ALL_MISSING
     assert all(m.author_source.strip() and m.reason.strip() for m in record.missing_reasons)
-    task = reasons["task_id"].reason
-    assert "no publisher-provided sample ID" in task and "no task ID is derived" in task
     worker = reasons["worker_id"].reason
     assert "No Worker_Key and no other ID is created" in worker and "group-level dataset statement" in worker
     assert record.timing == [] and record.strata_forbidden == []
@@ -302,7 +329,8 @@ def test_record_invents_no_missing_code_and_no_figure_definition(record: Dataset
 
 def test_documents_hold_no_synthetic_value() -> None:
     text = "".join(_text(p) for p in DOCUMENTS)
-    assert hx.REASONING_SENTINEL not in text and hx.RESPONSE_SENTINEL not in text and "synthetic" not in text.lower()
+    assert hx.REASONING_SENTINEL not in text and hx.RESPONSE_SENTINEL not in text and hx.FEEDBACK_SENTINEL not in text
+    assert "synthetic" not in text.lower()
 
 
 # ---------------------------------------------------------------- the fixture itself
@@ -332,38 +360,148 @@ def test_fixture_gzip_bytes_hold_the_same_text() -> None:
     assert hx.gzip_files() == packed  # fixed bytes
 
 
-# ---------------------------------------------------------------- loader refusals (the two blockers)
+# ---------------------------------------------------------------- reading and loading the gzip files
 
 
-def test_the_json_reader_refuses_gzip_bytes(tmp_path: Path) -> None:
+def test_the_plain_json_reader_refuses_gzip_bytes(tmp_path: Path) -> None:
     path = tmp_path / "train.jsonl.gz"
     path.write_bytes(hx.gzip_files()[hx.TRAIN])
     with pytest.raises(LoadError):
         list(read_json_records(path, "jsonl"))
 
 
-def _env(tmp_path: Path, mapping: StudyMapping, record: DatasetRecord, scope: ScopeDecision) -> Env:
-    return Env(tmp_path, StudyPaths(tmp_path), mapping, record, scope, fx.pin_file(), hx.DATASET_ID)
+def _env(root: Path, mapping: StudyMapping, packed: dict[str, bytes] | None = None, revision: str = "c" * 40) -> Env:
+    """Write gzip raw files under ``root`` and build a pin, a scope and a record that match them."""
+    packed = packed if packed is not None else hx.gzip_files()
+    paths = StudyPaths(root)
+    entries = []
+    for path, body in packed.items():
+        target = paths.raw_dir(hx.DATASET_ID).joinpath(*path.split("/"))
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(body)
+        entries.append(fx.pin_entry_data(path=path, size=len(body), sha256=hashlib.sha256(body).hexdigest(),
+                                         revision=revision, identifiers=[], unclassified=[]))
+    scope = fx.scope_decision(
+        files=[fx.scope_file_data(path=p, group="preference", format="jsonl.gz", delimiter=None) for p in packed]
+    )
+    pin = fx.pin_file(revision_kind="commit", revision=revision, manifest_format=None, entries=entries)
+    record = fx.dataset_record(dataset_id=hx.DATASET_ID, timing=[]).model_copy(update={"revision": revision})
+    return Env(root, paths, mapping, record, scope, pin, hx.DATASET_ID)
 
 
-def test_the_loader_refuses_the_committed_scope_before_reading_anything(
-    tmp_path: Path, mapping: StudyMapping, record: DatasetRecord, scope: ScopeDecision
-) -> None:
-    out = tmp_path / "data" / "processed" / hx.DATASET_ID
-    with pytest.raises(LoadError, match="has no collected tabular file"):
-        _env(tmp_path, mapping, record, scope).load(output_dir=out)
+def _rows(path: Path) -> list[dict[str, str]]:
+    with path.open(encoding="utf-8", newline="") as handle:
+        return list(csv.DictReader(handle))
+
+
+def _load(env: Env, out: Path) -> tuple[list[dict[str, str]], dict[str, object]]:
+    env.load(output_dir=out)
+    return _rows(out / "shared_table.csv"), json.loads((out / "load_checks.json").read_text(encoding="utf-8"))
+
+
+def test_the_committed_mapping_loads_one_row_per_released_judgement(tmp_path: Path, mapping: StudyMapping) -> None:
+    rows, checks = _load(_env(tmp_path / "root", mapping), tmp_path / "out")
+    expected = [
+        (f"{path}#{n}", f"{path}#{n}#{i}", str(e["score"]), e["reasoning"])
+        for path in hx.FILES_IN_ORDER
+        for n, sample in enumerate(hx.SAMPLES[path], start=1)
+        for i, e in enumerate(sample["individual_preference"])
+    ]
+    assert len(rows) == sum(len(s["individual_preference"]) for s in hx.all_samples()) == 6
+    assert [(r["task_id"], r["original_record_id"], r["label_value"], r["reason"]) for r in rows] == expected
+    assert {r["worker_id"] for r in rows} == {""}  # a Missing_Value, never a made-up ID
+    assert "-3" in [r["label_value"] for r in rows]  # the sign is kept as written
+    assert checks["task_id_basis"] == {"preference": TASK_ID_BASIS_RECORD_POSITION}
+    assert checks["annotation_id_basis"] == "derived_position"
+    assert checks["judgement_counts"] == {"tasks": 3, "judgements": 6, "tasks_empty_list": 0,  # type: ignore[comparison-overlap]
+                                          "tasks_allowed_missing": 0, "tasks_allowed_null": 0, "tasks_allowed_non_list": 0}
+    assert all(split_annotation_id(r["original_record_id"])[0] == r["task_id"] for r in rows)
+
+
+def test_the_feedback_table_has_one_row_per_released_judgement(tmp_path: Path, mapping: StudyMapping) -> None:
+    out = tmp_path / "out"
+    rows, _ = _load(_env(tmp_path / "root", mapping), out)
+    feedback = _rows(out / "linked_released_feedback.csv")
+    assert [r["original_record_id"] for r in feedback] == [r["original_record_id"] for r in rows]
+    entries = [e for s in hx.all_samples() for e in s["individual_preference"]]
+    assert [(r["feedback1"], r["feedback2"]) for r in feedback] == [(e["feedback1"], e["feedback2"]) for e in entries]
+    assert all(hx.FEEDBACK_SENTINEL not in r["reason"] for r in rows)
+
+
+def test_the_record_states_the_feedback_fields(record: DatasetRecord) -> None:
+    text = _uncertainty(record, "feedback-fields")
+    for part in ("feedback1 and feedback2", "lists score and reasoning only", "Feedback subset",
+                 "Who writes the feedback texts of the Preference entries", "not recorded as human reasons"):
+        assert part in text, part
+    keys = _uncertainty(record, "record-keys")
+    assert "score, reasoning, feedback1 and feedback2" in keys and "exactly these seven keys" in keys
+
+
+def test_each_sample_table_has_one_row_per_task(tmp_path: Path, mapping: StudyMapping) -> None:
+    out = tmp_path / "out"
+    _load(_env(tmp_path / "root", mapping), out)
+    tasks = [f"{path}#{n}" for path in hx.FILES_IN_ORDER for n in range(1, len(hx.SAMPLES[path]) + 1)]
+    for table in ("sample", "conversation", "authors_aggregate"):
+        assert [r["task_id"] for r in _rows(out / f"linked_{table}.csv")] == tasks, table
+    overall = [r["overall_preference"] for r in _rows(out / "linked_authors_aggregate.csv")]
+    assert overall == [str(s["overall_preference"]) for s in hx.all_samples()]
+
+
+def test_the_same_pinned_files_give_the_same_ids_and_bytes(tmp_path: Path, mapping: StudyMapping) -> None:
+    env = _env(tmp_path / "root", mapping)
+    env.load(output_dir=tmp_path / "one")
+    env.load(output_dir=tmp_path / "two")
+    names = sorted(p.name for p in (tmp_path / "one").iterdir())
+    assert names == sorted(p.name for p in (tmp_path / "two").iterdir())
+    assert all((tmp_path / "one" / n).read_bytes() == (tmp_path / "two" / n).read_bytes() for n in names)
+
+
+def test_identical_samples_at_different_positions_get_different_ids(tmp_path: Path, mapping: StudyMapping) -> None:
+    sample = hx.SAMPLES[hx.TRAIN][0]
+    text = hx.jsonl_text((sample, sample))
+    packed = {hx.TRAIN: gzip.compress(text.encode("utf-8"), mtime=0)}
+    rows, _ = _load(_env(tmp_path / "root", mapping, packed), tmp_path / "out")
+    assert sorted({r["task_id"] for r in rows}) == [f"{hx.TRAIN}#1", f"{hx.TRAIN}#2"]
+    assert len({r["original_record_id"] for r in rows}) == len(rows) == 6
+
+
+def test_two_revisions_give_different_effective_keys(tmp_path: Path, mapping: StudyMapping) -> None:
+    rows_one, _ = _load(_env(tmp_path / "a", mapping, revision="c" * 40), tmp_path / "one")
+    rows_two, _ = _load(_env(tmp_path / "b", mapping, revision="e" * 40), tmp_path / "two")
+    assert [r["original_record_id"] for r in rows_one] == [r["original_record_id"] for r in rows_two]
+    keys = [effective_key(r) for r in (*rows_one, *rows_two)]
+    assert len(set(keys)) == len(keys) == 12
+
+
+def _damaged(kind: str) -> bytes:
+    good = hx.gzip_files()[hx.TRAIN]
+    if kind == "not gzip":
+        return b"plain text, not a gzip stream\n"
+    if kind == "truncated":
+        return good[: len(good) // 2]
+    if kind == "bad crc":
+        return good[:-8] + bytes(b ^ 0xFF for b in good[-8:-4]) + good[-4:]
+    if kind == "bad utf-8":
+        return gzip.compress(b'{"domain": "\xff"}\n', mtime=0)
+    return gzip.compress(b'{"domain": \n', mtime=0)  # malformed JSON
+
+
+@pytest.mark.parametrize("kind", ["not gzip", "truncated", "bad crc", "bad utf-8", "malformed json"])
+def test_a_damaged_gzip_file_stops_the_load_before_any_output(tmp_path: Path, mapping: StudyMapping, kind: str) -> None:
+    packed = {hx.TRAIN: _damaged(kind), hx.VALIDATION: hx.gzip_files()[hx.VALIDATION]}
+    out = tmp_path / "out"
+    with pytest.raises(LoadError):
+        _env(tmp_path / "root", mapping, packed).load(output_dir=out)
     assert not out.exists()
 
 
-def test_without_a_task_id_the_sample_tables_are_refused_even_as_plain_jsonl(
-    tmp_path: Path, mapping: StudyMapping, record: DatasetRecord, scope: ScopeDecision
-) -> None:
-    files = [f.model_copy(update={"format": "jsonl"}) if f.role == "collect" else f for f in scope.files]
-    plain = scope.model_copy(update={"files": files})
-    out = tmp_path / "data" / "processed" / hx.DATASET_ID
-    with pytest.raises(LoadError, match="needs a shared.task_id column"):
-        _env(tmp_path, mapping, record, plain).load(output_dir=out)
-    assert not out.exists()
+def test_the_judgement_list_needs_a_json_format(tmp_path: Path, mapping: StudyMapping) -> None:
+    env = _env(tmp_path / "root", mapping)
+    files = [f.model_copy(update={"format": "csv", "delimiter": ","}) for f in env.scope.files]
+    bad = replace(env, scope=env.scope.model_copy(update={"files": files}))
+    with pytest.raises(LoadError, match="needs json, jsonl or jsonl.gz files only"):
+        bad.load(output_dir=tmp_path / "out")
+    assert not (tmp_path / "out").exists()
 
 
 # ---------------------------------------------------------------- catalogue
