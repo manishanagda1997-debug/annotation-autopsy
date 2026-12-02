@@ -1,0 +1,15 @@
+{
+  "dataset_id": "summarize_from_feedback",
+  "method": "sha256-order-v1",
+  "odd_count_rule": "first_odd_group_extra_to_development_then_alternate",
+  "plan_kind": "split",
+  "plan_version": "split-v1",
+  "sampling_plan_version": "sampling-v1",
+  "seed": 20261202,
+  "volume_group_rule": {
+    "kind": "terciles",
+    "low_max": null,
+    "medium_max": null,
+    "tie_rule": "boundary_value_to_lower_group"
+  }
+}

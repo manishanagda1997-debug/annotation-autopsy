@@ -1187,7 +1187,7 @@ Tasks in one wave are independent. The same lists are in the Task Dependency Gra
     - Gates: none
     - Approval: APPROVAL REQUIRED: commit of the Evidence_Summary files; where: after a clean full pass
     - _Requirements: 10.12 to 10.15_
-  - [ ] 15.8 Summarize S8: plan parameters approval
+  - [x] 15.8 Summarize S8: plan parameters approval
     - Depends on: 15.6
     - Gates: G13 (this task clears it)
     - Approval: APPROVAL REQUIRED: sampling and split plan parameters; where: before plan files are committed

@@ -303,7 +303,7 @@ def test_record_worker_route_reasons_and_missing_fields(record: DatasetRecord) -
 def test_record_states_the_status_in_plain_terms(record: DatasetRecord) -> None:
     status = next(u for u in record.uncertainties if u.id == "collection-status")
     assert "19 in-scope source files are captured, pinned in the Pin_File summarize-v1 and downloaded" in status.text
-    assert "The licence entries are confirmed. Tasks 15.6 to 15.12 are open." in status.text
+    assert "The licence entries are confirmed. Tasks 15.7 to 15.12 are open." in status.text
     raw = RECORD_PATH.read_text(encoding="utf-8").lower()
     assert "collected files" not in raw and "downloaded files" not in raw
     assert "draft" not in raw and "open decision" not in raw and "the owner" not in raw
@@ -554,3 +554,24 @@ def test_a_record_without_a_usable_task_id_value_stops_the_load(
     with pytest.raises(LoadError, match=problem):
         build(tmp_path, scope, mapping, texts).load(output_dir=out, attributes_path=out / ATTRIBUTES_NAME)
     assert not out.exists()
+
+
+def test_plans_are_development_samples_balanced_by_volume(record: DatasetRecord) -> None:
+    from annotation_autopsy.ingest.study.docs import SamplingPlan, SplitPlan
+
+    sampling = read_document(FOLDER / "plans" / "sampling-v1" / "sampling_plan.json", SamplingPlan)
+    split = read_document(FOLDER / "plans" / "split-v1" / "split_plan.json", SplitPlan)
+    assert sampling.dataset_id == split.dataset_id == "summarize_from_feedback"
+    assert sampling.task_sample.sample_size == 300
+    assert list(sampling.task_sample.development_splits) == ["train"]
+    assert list(sampling.task_sample.strata_fields) == []
+    group = sampling.worker_sample.per_group
+    assert (group.low, group.medium, group.high) == (15, 15, 15)
+    assert sampling.task_sample.seed == sampling.worker_sample.seed == split.seed == 20261202
+    assert split.sampling_plan_version == sampling.plan_version == "sampling-v1"
+    assert split.odd_count_rule == "first_odd_group_extra_to_development_then_alternate"
+    text = next(u for u in record.uncertainties if u.id == "development-samples").text
+    for part in ("development samples", "300 tasks drawn from the train split only", "balanced by volume on purpose",
+                 "not proportionate to the worker population", "Only 53 of the 76 workers have train comparisons",
+                 "all 53 eligible workers"):
+        assert part in text, part

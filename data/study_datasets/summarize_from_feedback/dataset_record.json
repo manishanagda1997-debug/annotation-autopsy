@@ -160,7 +160,7 @@
       "acknowledged": null,
       "id": "collection-status",
       "item": "collection",
-      "text": "The 19 in-scope source files are captured, pinned in the Pin_File summarize-v1 and downloaded into the snapshot folder of the Revision. The licence entries are confirmed. Tasks 15.6 to 15.12 are open."
+      "text": "The 19 in-scope source files are captured, pinned in the Pin_File summarize-v1 and downloaded into the snapshot folder of the Revision. The licence entries are confirmed. Tasks 15.7 to 15.12 are open."
     },
     {
       "acknowledged": null,
@@ -317,6 +317,12 @@
       "id": "empty-summaries",
       "item": "summaries",
       "text": "In the pinned snapshot, 14 summary texts are empty and 9 are whitespace only. They are kept as written: a pair with an empty summary is still a compared item, and its comparison stays in every table."
+    },
+    {
+      "acknowledged": null,
+      "id": "development-samples",
+      "item": "sampling",
+      "text": "The task sample and the worker sample are development samples. The task sample holds 300 tasks drawn from the train split only, without strata. The worker sample holds 15 workers from each volume group, low, medium and high, so it is balanced by volume on purpose and is not proportionate to the worker population. Only 53 of the 76 workers have train comparisons. The worker split covers all 53 eligible workers by volume group. Figures from these samples describe the samples, not the whole release."
     }
   ],
   "worker_id_basis": {
