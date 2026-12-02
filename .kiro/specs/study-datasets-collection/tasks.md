@@ -1152,12 +1152,12 @@ Tasks in one wave are independent. The same lists are in the Task Dependency Gra
     - Gates: G5 (this task clears it)
     - Approval: APPROVAL REQUIRED: each Licence_Entry (repository, comparison files naming both licences) with identifier, source URL, checked date, attribution text; where: one explicit approval message per entry before `confirmed`; a requested change means a REVISED draft is shown and any earlier approval is void (R18.6)
     - _Requirements: 1.9, 2.13, 18.1_
-  - [ ] 15.3 Summarize S3: pin by content snapshot
+  - [x] 15.3 Summarize S3: pin by content snapshot
     - Depends on: 15.2, 5.6
     - Gates: G5 (blocks start)
     - Approval: APPROVAL REQUIRED: network yes; where: before `pin_study.py capture` runs; URL token check result shown first
     - _Requirements: 3.15 to 3.21_
-  - [ ] 15.4 Summarize S4: pin approval
+  - [x] 15.4 Summarize S4: pin approval
     - Depends on: 15.3
     - Gates: G6 (this task clears it)
     - Approval: APPROVAL REQUIRED: committed Pin_File with `approved_revision`, `confirmed_query_urls` and URL check result; where: owner commits `status: approved`
