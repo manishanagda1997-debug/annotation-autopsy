@@ -12,7 +12,8 @@ from pathlib import Path
 import pytest
 
 from annotation_autopsy.ingest.study.evidence import HELPSTEER3_LABEL
-from annotation_autopsy.ingest.study.generation import GenerationError, check_sample_revision, sample_identity
+from annotation_autopsy.ingest.study.generation import GenerationError, check_sample_revision, judgement_rows, sample_identity
+from annotation_autopsy.ingest.study.sampling import Table
 
 REVISION = "f" * 40
 
@@ -54,3 +55,10 @@ def test_a_sample_of_another_revision_is_refused() -> None:
     check_sample_revision({}, REVISION)  # a sample with source task IDs names no Revision
     with pytest.raises(GenerationError, match="names Revision"):
         check_sample_revision({"revision": "e" * 40}, REVISION)
+
+
+def test_judgement_rows_counts_every_row_of_the_selected_tasks() -> None:
+    table = Table(("task_id", "worker_id"), (("a", "w1"), ("a", "w2"), ("b", "w1"), ("c", "w3"), (None, "w4")))
+    assert judgement_rows(table, {"a", "c"}) == 3
+    assert judgement_rows(table, set()) == 0
+    assert judgement_rows(Table(("worker_id",), (("w1",),)), {"a"}) == 0

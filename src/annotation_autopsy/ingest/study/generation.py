@@ -42,7 +42,12 @@ from annotation_autopsy.ingest.study.docs import (
 )
 from annotation_autopsy.ingest.study.download import PinEntry, verify_raw
 from annotation_autopsy.ingest.study.evidence import HELPSTEER3_LABEL
-from annotation_autopsy.ingest.study.field_mapping import StudyMapping, StudyMappingError, read_study_mapping
+from annotation_autopsy.ingest.study.field_mapping import (
+    TASK_ID_BASIS_CONTENT_HASH,
+    StudyMapping,
+    StudyMappingError,
+    read_study_mapping,
+)
 from annotation_autopsy.ingest.study.guard import GuardError, GuardSpec, existing_paths, guarded_changes
 from annotation_autopsy.ingest.study.licence import decide_route
 from annotation_autopsy.ingest.study.paths import (
@@ -447,6 +452,14 @@ def sample_identity(processed: Path, dataset_id: str) -> dict[str, Any]:
     return extra
 
 
+def judgement_rows(shared: Table, task_ids: set[str]) -> int:
+    """Number of Shared_Table rows (judgements) that belong to the given tasks."""
+    if "task_id" not in shared.columns:
+        return 0
+    column = shared.columns.index("task_id")
+    return sum(1 for row in shared.rows if row[column] in task_ids)
+
+
 def check_sample_revision(sample: Mapping[str, Any], pin_revision: str) -> None:
     """Refuse a Task_Sample that names a Revision other than the Pin_File's (R6.14)."""
     named = sample.get("revision")
@@ -550,11 +563,15 @@ def generate_task_sample(
         except SplitLeakError as exc:
             raise GenerationError(str(exc)) from exc
         meta = _plan_meta(plan, plan_sha)
+        identity = sample_identity(_processed_dir(layout, dataset_id), dataset_id)
+        if TASK_ID_BASIS_CONTENT_HASH in dict(identity.get("task_id_basis") or {}).values():
+            # One Content_Task_ID can hold several judgements; every judgement of a selected task belongs to it.
+            identity["judgement_rows"] = judgement_rows(shared, {t.task_id for t in drawn.selected})
         files = {
             TASK_SAMPLE_FILE: _json_bytes(
                 {
                     **meta,
-                    **sample_identity(_processed_dir(layout, dataset_id), dataset_id),
+                    **identity,
                     "seed": plan.task_sample.seed,
                     "sample_size": plan.task_sample.sample_size,
                     "allocation": plan.task_sample.allocation,
