@@ -204,7 +204,7 @@
       "acknowledged": null,
       "id": "score-scale",
       "item": "label_value",
-      "text": "The card lists the scores -3 to 3, where negative values favour Response 1 and positive values favour Response 2. The paper adds -100 for neither response valid and says samples with such a judgement are removed. Whether any released judgement has the score 0 or -100 is not known."
+      "text": "The card lists the scores -3 to 3, where negative values favour Response 1 and positive values favour Response 2. The paper adds -100 for neither response valid and says samples with such a judgement are removed. In the files at the pinned revision, no released judgement has the score 0 or -100. This describes this revision only and is not a rule for other revisions, because the published scale allows 0."
     },
     {
       "acknowledged": null,
@@ -252,7 +252,7 @@
       "acknowledged": null,
       "id": "feedback-fields",
       "item": "field_mapping",
-      "text": "Every released judgement in the files holds feedback1 and feedback2, two texts of 23 to 341 words that start with \"The response is\". The Preference section of the card lists score and reasoning only. The card describes feedback of this form, one per response, for its Feedback subset, where annotators write it. Who writes the feedback texts of the Preference entries is not established, so they are not recorded as human reasons."
+      "text": "Every released judgement in the files holds feedback1 and feedback2, two texts of 23 to 341 words that start with \"The response is\". The Preference section of the card lists score and reasoning only. The card describes feedback of this form, one per response, for its Feedback subset, where annotators write it. Who writes the feedback texts of the Preference entries is not established, so they are not recorded as human reasons. Their presence in the Preference records does not establish the same collection process as the Feedback subset."
     }
   ],
   "worker_id_basis": {

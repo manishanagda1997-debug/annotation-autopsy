@@ -426,6 +426,14 @@ def test_the_feedback_table_has_one_row_per_released_judgement(tmp_path: Path, m
     entries = [e for s in hx.all_samples() for e in s["individual_preference"]]
     assert [(r["feedback1"], r["feedback2"]) for r in feedback] == [(e["feedback1"], e["feedback2"]) for e in entries]
     assert all(hx.FEEDBACK_SENTINEL not in r["reason"] for r in rows)
+    with (out / "linked_released_feedback.csv").open(encoding="utf-8", newline="") as handle:
+        assert next(csv.reader(handle)) == ["dataset_id", "original_record_id", "feedback1", "feedback2"]
+    by_id = {r["original_record_id"]: r for r in rows}
+    assert len(by_id) == len(feedback)  # each feedback row belongs to exactly one released judgement
+    assert all(split_annotation_id(f["original_record_id"])[0] == by_id[f["original_record_id"]]["task_id"] for f in feedback)
+    text = _text(MAPPING_PATH)
+    assert "keyed by the Derived_Annotation_ID of its released judgement" in text and "one for each response" in text
+    assert "does not establish the same collection process as the Feedback subset" in text
 
 
 def test_the_record_states_the_feedback_fields(record: DatasetRecord) -> None:
@@ -433,6 +441,9 @@ def test_the_record_states_the_feedback_fields(record: DatasetRecord) -> None:
     for part in ("feedback1 and feedback2", "lists score and reasoning only", "Feedback subset",
                  "Who writes the feedback texts of the Preference entries", "not recorded as human reasons"):
         assert part in text, part
+    assert "does not establish the same collection process as the Feedback subset" in text
+    scale = _uncertainty(record, "score-scale")
+    assert "no released judgement has the score 0 or -100" in scale and "not a rule for other revisions" in scale
     keys = _uncertainty(record, "record-keys")
     assert "score, reasoning, feedback1 and feedback2" in keys and "exactly these seven keys" in keys
 

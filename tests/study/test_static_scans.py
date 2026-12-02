@@ -273,6 +273,17 @@ def test_archive_scan_allows_gzip_and_zlib_in_the_json_reader_only(tmp_path: Pat
     assert_flags(scans.scan_archive_libraries, tmp_path / "d", scans.GZIP_STREAM_READER, "import lzma\n")
 
 
+@pytest.mark.parametrize(
+    "text",
+    ["import gzip as g\n", "from gzip import open as gz_open\n", "from zlib import decompress\n",
+     "import os, zlib\n", "def f():\n    import gzip\n    return gzip\n"],
+)
+def test_archive_scan_catches_every_import_form_of_gzip_and_zlib_outside_the_json_reader(
+    tmp_path: Path, text: str
+) -> None:
+    assert_flags(scans.scan_archive_libraries, tmp_path, f"{STUDY}/loader.py", text)
+
+
 def test_archive_scan_allows_tarfile_with_extractfile(tmp_path: Path) -> None:
     assert_clean(scans.scan_archive_libraries, tmp_path, f"{STUDY}/archives.py", "import tarfile\nt = tarfile.open('x')\nt.extractfile('a')\n")
 
