@@ -7,11 +7,11 @@
   "author_figures": [
     {
       "author_source": "Card, section Preference: HelpSteer3 contains 40,476 preference samples. Paper arXiv:2505.11475, section 2.2: 40476 samples.",
-      "definition_status": "definition_unchecked",
-      "figure_id": "preference_sample_count",
-      "unit": "preference samples (train and validation)",
+      "definition_status": "checked",
+      "figure_id": "source_rows",
+      "unit": "preference samples (one source record per sample, train and validation together; each sample holds one to three released judgements)",
       "value": 40476,
-      "version": "Card and paper as described at repository commit f6d145777bcbde96137596340fab89793acd1031. The figure is not tied to a file row count."
+      "version": "Card and paper as described at repository commit f6d145777bcbde96137596340fab89793acd1031. The card's dataset viewer shows one sample per row of the Preference subset, and the files at that commit hold one sample per JSON line."
     }
   ],
   "author_split": {

@@ -320,11 +320,11 @@ def test_required_output_labels_carry_the_subset_label(record: DatasetRecord) ->
     assert all(len(label) <= 200 and "\n" not in label for label in labels)
 
 
-def test_record_invents_no_missing_code_and_no_figure_definition(record: DatasetRecord) -> None:
+def test_record_invents_no_missing_code_and_checks_the_sample_figure(record: DatasetRecord) -> None:
     assert "No missing code is recorded" in _uncertainty(record, "null-values")
     (figure,) = record.author_figures
     assert (figure.figure_id, figure.value, figure.definition_status) == (
-        "preference_sample_count", 40476, "definition_unchecked")
+        "source_rows", 40476, "checked")
 
 
 def test_documents_hold_no_synthetic_value() -> None:
