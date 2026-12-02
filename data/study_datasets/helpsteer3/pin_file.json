@@ -1,0 +1,74 @@
+{
+  "allowed_redirect_hosts": [
+    "us.aws.cdn.hf.co"
+  ],
+  "approval": {
+    "approved_pin_sha256": "a6dc3950304a3b06ad0ff0bec3148a4254c116c1d3c590edaa8e18b841b6ca2a",
+    "approved_revision": "f6d145777bcbde96137596340fab89793acd1031",
+    "by": "Manisha Nagda",
+    "confirmed_query_urls": [],
+    "date": "2026-12-02"
+  },
+  "capture": {
+    "captured_at_utc": "2026-12-02T07:26:06Z",
+    "captured_by": "Manisha Nagda",
+    "tool_revision": "scripts/pin_study.py"
+  },
+  "entries": [
+    {
+      "identifiers": [
+        {
+          "type": "lfs_sha256",
+          "value": "32b52e1d378f8dab1e4c9ae549da49a5d6fc0875aeafe3f9139e6053beb906bb"
+        },
+        {
+          "type": "xet_hash",
+          "value": "7afec249e29ec13170ea26abd2e740ca9bf2cee2304803b1875ec0365ba50d27"
+        },
+        {
+          "type": "git_blob_id",
+          "value": "304f09917c7b17e1b2ecd1814508238fcd3a63da"
+        }
+      ],
+      "path": "preference/train.jsonl.gz",
+      "revision": "f6d145777bcbde96137596340fab89793acd1031",
+      "sha256": "32b52e1d378f8dab1e4c9ae549da49a5d6fc0875aeafe3f9139e6053beb906bb",
+      "sha256_label": "lfs_sha256",
+      "size": 106484475,
+      "unclassified": [],
+      "url": "https://huggingface.co/datasets/nvidia/HelpSteer3/resolve/f6d145777bcbde96137596340fab89793acd1031/preference/train.jsonl.gz",
+      "url_check": "no_query"
+    },
+    {
+      "identifiers": [
+        {
+          "type": "lfs_sha256",
+          "value": "cd0d8b6efd7869a44c1b5ff91701232062555829b3c838abfd770d7dab6c7861"
+        },
+        {
+          "type": "xet_hash",
+          "value": "1a202f7a5f3f49b66193b376af2339b1a5074d2716193604b4e183a1f21a61cc"
+        },
+        {
+          "type": "git_blob_id",
+          "value": "4e717d42e29c6d400a2379ed58835c49e34c25b1"
+        }
+      ],
+      "path": "preference/validation.jsonl.gz",
+      "revision": "f6d145777bcbde96137596340fab89793acd1031",
+      "sha256": "cd0d8b6efd7869a44c1b5ff91701232062555829b3c838abfd770d7dab6c7861",
+      "sha256_label": "lfs_sha256",
+      "size": 5487516,
+      "unclassified": [],
+      "url": "https://huggingface.co/datasets/nvidia/HelpSteer3/resolve/f6d145777bcbde96137596340fab89793acd1031/preference/validation.jsonl.gz",
+      "url_check": "no_query"
+    }
+  ],
+  "manifest_format": null,
+  "pin_version": "helpsteer3-v1",
+  "revision": "f6d145777bcbde96137596340fab89793acd1031",
+  "revision_kind": "commit",
+  "revision_note": null,
+  "scope_version": "scope-v2",
+  "status": "approved"
+}
