@@ -141,7 +141,7 @@
       "acknowledged": null,
       "id": "collection-status",
       "item": "collection",
-      "text": "This dataset is identified but not collected. The Scope_Decision lists two in-scope files, preference/train.jsonl.gz and preference/validation.jsonl.gz, and neither is downloaded. No Pin_File, Raw_File, processed table, Validation_Report or Evidence_Summary exists. Tasks 17.2 to 17.12 are open."
+      "text": "This dataset is identified but not collected. The Scope_Decision lists two in-scope files, preference/train.jsonl.gz and preference/validation.jsonl.gz, and neither is downloaded. No Pin_File, Raw_File, processed table, Validation_Report or Evidence_Summary exists. Tasks 17.3 to 17.12 are open."
     },
     {
       "acknowledged": null,
@@ -177,7 +177,7 @@
       "acknowledged": null,
       "id": "licence-declaration",
       "item": "licence_entries",
-      "text": "The card text and metadata declare CC BY 4.0 for the dataset, and the paper states the same licence. The entry stays unconfirmed, with no checked date, no recorder and no redistribution value. The declaration does not settle the upstream questions in the next uncertainties."
+      "text": "The card text and metadata declare CC BY 4.0 for the dataset, and the paper states the same licence. The entry is confirmed with the checked date 2026-12-02. Its redistribution value stays empty, because the declaration does not settle the upstream questions in the next uncertainties and no text from the files is committed."
     },
     {
       "acknowledged": null,
@@ -255,7 +255,7 @@
       "acknowledged": null,
       "id": "redirect-hosts",
       "item": "scope_decision",
-      "text": "The hosts that a file download redirects to are not read, so allowed_redirect_hosts is empty. They are determined when the pin is captured."
+      "text": "File downloads redirect to the Hugging Face CDN host us.aws.cdn.hf.co, the same host recorded for JudgmentBench, Measuring Hate Speech and PrivacyAlign. Only that exact host is allowed, with no wildcard or parent domain. A redirect to any other host is refused, and the host is confirmed by the download."
     },
     {
       "acknowledged": null,

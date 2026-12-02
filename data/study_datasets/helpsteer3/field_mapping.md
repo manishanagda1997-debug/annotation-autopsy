@@ -1,6 +1,6 @@
 # Field_Mapping: helpsteer3
 
-Status. This dataset is identified but not collected. The two Preference files, preference/train.jsonl.gz and preference/validation.jsonl.gz, are in scope but not downloaded. No Pin_File, Raw_File or processed table exists, and tasks 17.2 to 17.12 are open. Every statement below about tables describes what this mapping declares. No load takes place.
+Status. This dataset is identified but not collected. The two Preference files, preference/train.jsonl.gz and preference/validation.jsonl.gz, are in scope but not downloaded. No Pin_File, Raw_File or processed table exists, and tasks 17.3 to 17.12 are open. Every statement below about tables describes what this mapping declares. No load takes place.
 
 Sources: the dataset card at https://huggingface.co/datasets/nvidia/HelpSteer3 (sections Preference, Annotation process and Ethical statement), the dataset viewer of the Preference subset on the same page, the Hugging Face API entry of nvidia/HelpSteer3 at commit f6d145777bcbde96137596340fab89793acd1031, and the paper arXiv:2505.11475 (section 2.1). No data file is downloaded or read.
 

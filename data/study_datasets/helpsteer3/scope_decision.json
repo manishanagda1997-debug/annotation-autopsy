@@ -1,5 +1,7 @@
 {
-  "allowed_redirect_hosts": [],
+  "allowed_redirect_hosts": [
+    "us.aws.cdn.hf.co"
+  ],
   "audio_policy": null,
   "files": [
     {
@@ -151,6 +153,6 @@
       "role": "exclude"
     }
   ],
-  "scope_version": "scope-v1",
+  "scope_version": "scope-v2",
   "source_type": "huggingface_dataset_repository"
 }

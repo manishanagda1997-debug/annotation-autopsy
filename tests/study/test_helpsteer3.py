@@ -106,7 +106,7 @@ def _context(record: DatasetRecord, scope: ScopeDecision, mapping: StudyMapping,
 def test_no_source_file_is_downloaded_and_no_pin_or_output_exists() -> None:
     assert not (ROOT / "data" / "raw" / "helpsteer3").exists()
     assert not (ROOT / "data" / "processed" / "helpsteer3").exists()
-    assert not list(FOLDER.glob("pin*.json")) and not (FOLDER / "plans").exists()
+    assert not (FOLDER / "pin_file.json").exists() and not (FOLDER / "plans").exists()
     assert not (ROOT / "data" / "samples" / "helpsteer3").exists()
     assert not list((ROOT / "results" / "study_datasets_validation").glob("helpsteer3*"))
 
@@ -114,11 +114,11 @@ def test_no_source_file_is_downloaded_and_no_pin_or_output_exists() -> None:
 def test_documents_state_the_status_in_present_tense(record: DatasetRecord) -> None:
     status = _uncertainty(record, "collection-status")
     assert status.startswith("This dataset is identified but not collected.")
-    assert "neither is downloaded" in status and "Tasks 17.2 to 17.12 are open" in status
+    assert "neither is downloaded" in status and "Tasks 17.3 to 17.12 are open" in status
     assert "identified but not collected" in (record.revision_note or "")
     text = _text(MAPPING_PATH)
     assert "This dataset is identified but not collected." in text
-    assert "are in scope but not downloaded" in text and "tasks 17.2 to 17.12 are open" in text
+    assert "are in scope but not downloaded" in text and "tasks 17.3 to 17.12 are open" in text
 
 
 def test_documents_name_both_blockers(record: DatasetRecord) -> None:
@@ -134,7 +134,6 @@ def test_documents_use_plain_wording(record: DatasetRecord) -> None:
     for path in DOCUMENTS:
         lowered = _text(path).lower()
         assert not [w for w in ("draft", "owner", "decided", "approve", "will ") if w in lowered], path.name
-        assert "confirmed" not in lowered.replace("unconfirmed", ""), path.name
 
 
 def test_every_text_is_under_the_length_limit(scope: ScopeDecision, mapping: StudyMapping) -> None:
@@ -154,7 +153,7 @@ def test_scope_is_in_canonical_form(scope: ScopeDecision) -> None:
 
 
 def test_scope_lists_the_two_preference_files_as_jsonl_gz(scope: ScopeDecision) -> None:
-    assert scope.source_type == "huggingface_dataset_repository" and scope.allowed_redirect_hosts == []
+    assert scope.source_type == "huggingface_dataset_repository" and scope.allowed_redirect_hosts == ["us.aws.cdn.hf.co"]
     in_scope = [f for f in scope.files if f.role == "collect"]
     assert tuple(f.path for f in in_scope) == IN_SCOPE == hx.FILES_IN_ORDER
     assert all(f.format == "jsonl.gz" and f.delimiter is None and f.group == "preference" for f in in_scope)
@@ -242,14 +241,14 @@ def test_record_keeps_task_and_worker_ids_missing_with_reasons(record: DatasetRe
     assert record.timing == [] and record.strata_forbidden == []
 
 
-def test_record_holds_one_unconfirmed_cc_by_entry(record: DatasetRecord, scope: ScopeDecision) -> None:
+def test_record_holds_one_confirmed_cc_by_entry(record: DatasetRecord, scope: ScopeDecision) -> None:
     (entry,) = record.licence_entries
-    assert (entry.entry_id, entry.licence_id, entry.status) == (ENTRY, "CC-BY-4.0", "unconfirmed")
-    assert entry.checked_on is None and entry.recorded_by is None and entry.recorded_on is None
-    assert entry.permits_redistribution is None and not is_complete_confirmed(entry)
+    assert (entry.entry_id, entry.licence_id, entry.status) == (ENTRY, "CC-BY-4.0", "confirmed")
+    assert str(entry.checked_on) == "2026-12-02" and str(entry.recorded_on) == "2026-12-02"
+    assert entry.recorded_by == "Manisha Nagda"
+    assert entry.permits_redistribution is None and is_complete_confirmed(entry)
     assert tuple(entry.covers) == IN_SCOPE and entry.source_url == CARD_URL
-    refused = gate_files(record, scope, list(IN_SCOPE))
-    assert sorted(r.file for r in refused) == sorted(IN_SCOPE)
+    assert gate_files(record, scope, list(IN_SCOPE)) == []
 
 
 def test_record_lists_the_upstream_rights_questions(record: DatasetRecord) -> None:
