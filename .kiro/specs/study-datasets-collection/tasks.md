@@ -1338,7 +1338,7 @@ Tasks in one wave are independent. The same lists are in the Task Dependency Gra
     - Gates: G13 (this task clears it)
     - Approval: APPROVAL REQUIRED: sampling plan parameters (and split plan only if IDs exist); where: before plan files are committed
     - _Requirements: 11.1, 12.1, 20.1_
-  - [ ] 17.9 HelpSteer3 S9: sampling plan and Task_Sample
+  - [x] 17.9 HelpSteer3 S9: sampling plan and Task_Sample
     - Depends on: 17.7, 17.8, 8.14
     - Gates: G13 (blocks start)
     - Approval: APPROVAL REQUIRED: commit of plan and generated files; where: plan committed before the run

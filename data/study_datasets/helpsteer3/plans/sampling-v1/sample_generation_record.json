@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "dataset_id": "helpsteer3",
+  "plan_version": "sampling-v1",
+  "plan_sha256": "9a3f5c9ba760bdf40958dc38e9b87438c93b4f91db31882134c483dc40f95b34",
+  "generation_base_revision": "896efec9ae9f6deb7acbc44a90195fc5446cff43",
+  "generated_at_utc": "2026-12-02T09:03:04Z",
+  "entries": [
+    {
+      "file": "task_sample.json",
+      "sha256": "8e09426dbe0c2deba75d2122be856b4922847526768db5e541d42daf9b708bfb",
+      "seed": 20261202
+    }
+  ]
+}

@@ -1,0 +1,1521 @@
+{
+  "allocation": "equal",
+  "dataset_id": "helpsteer3",
+  "label": "released subset selected by the authors",
+  "method": "sha256-order-v1",
+  "plan_sha256": "9a3f5c9ba760bdf40958dc38e9b87438c93b4f91db31882134c483dc40f95b34",
+  "plan_version": "sampling-v1",
+  "revision": "f6d145777bcbde96137596340fab89793acd1031",
+  "sample_size": 300,
+  "seed": 20261202,
+  "shortfalls": [],
+  "strata_fields": [
+    "domain"
+  ],
+  "task_id_basis": {
+    "preference": "record_position"
+  },
+  "tasks": [
+    {
+      "has_human_reason": true,
+      "stratum": "code",
+      "task_id": "preference/train.jsonl.gz#494"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "code",
+      "task_id": "preference/train.jsonl.gz#789"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "code",
+      "task_id": "preference/train.jsonl.gz#8184"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "code",
+      "task_id": "preference/train.jsonl.gz#3521"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "code",
+      "task_id": "preference/train.jsonl.gz#2943"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "code",
+      "task_id": "preference/train.jsonl.gz#2475"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "code",
+      "task_id": "preference/train.jsonl.gz#2473"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "code",
+      "task_id": "preference/train.jsonl.gz#7731"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "code",
+      "task_id": "preference/train.jsonl.gz#3020"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "code",
+      "task_id": "preference/train.jsonl.gz#1323"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "code",
+      "task_id": "preference/train.jsonl.gz#745"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "code",
+      "task_id": "preference/train.jsonl.gz#2834"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "code",
+      "task_id": "preference/validation.jsonl.gz#68"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "code",
+      "task_id": "preference/train.jsonl.gz#4317"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "code",
+      "task_id": "preference/train.jsonl.gz#603"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "code",
+      "task_id": "preference/train.jsonl.gz#5906"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "code",
+      "task_id": "preference/train.jsonl.gz#4176"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "code",
+      "task_id": "preference/train.jsonl.gz#2508"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "code",
+      "task_id": "preference/train.jsonl.gz#3368"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "code",
+      "task_id": "preference/train.jsonl.gz#4745"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "code",
+      "task_id": "preference/train.jsonl.gz#4275"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "code",
+      "task_id": "preference/validation.jsonl.gz#151"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "code",
+      "task_id": "preference/train.jsonl.gz#1975"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "code",
+      "task_id": "preference/train.jsonl.gz#6920"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "code",
+      "task_id": "preference/train.jsonl.gz#555"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "code",
+      "task_id": "preference/train.jsonl.gz#4696"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "code",
+      "task_id": "preference/train.jsonl.gz#2184"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "code",
+      "task_id": "preference/train.jsonl.gz#3106"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "code",
+      "task_id": "preference/train.jsonl.gz#8290"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "code",
+      "task_id": "preference/validation.jsonl.gz#230"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "code",
+      "task_id": "preference/train.jsonl.gz#106"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "code",
+      "task_id": "preference/train.jsonl.gz#5333"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "code",
+      "task_id": "preference/train.jsonl.gz#598"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "code",
+      "task_id": "preference/train.jsonl.gz#6594"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "code",
+      "task_id": "preference/train.jsonl.gz#1358"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "code",
+      "task_id": "preference/train.jsonl.gz#2949"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "code",
+      "task_id": "preference/validation.jsonl.gz#147"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "code",
+      "task_id": "preference/train.jsonl.gz#4523"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "code",
+      "task_id": "preference/train.jsonl.gz#2496"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "code",
+      "task_id": "preference/train.jsonl.gz#7419"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "code",
+      "task_id": "preference/train.jsonl.gz#1480"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "code",
+      "task_id": "preference/train.jsonl.gz#1646"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "code",
+      "task_id": "preference/train.jsonl.gz#709"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "code",
+      "task_id": "preference/train.jsonl.gz#2257"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "code",
+      "task_id": "preference/train.jsonl.gz#7948"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "code",
+      "task_id": "preference/train.jsonl.gz#4452"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "code",
+      "task_id": "preference/train.jsonl.gz#4854"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "code",
+      "task_id": "preference/train.jsonl.gz#2934"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "code",
+      "task_id": "preference/train.jsonl.gz#6609"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "code",
+      "task_id": "preference/train.jsonl.gz#3664"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "code",
+      "task_id": "preference/train.jsonl.gz#7756"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "code",
+      "task_id": "preference/train.jsonl.gz#4285"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "code",
+      "task_id": "preference/train.jsonl.gz#2825"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "code",
+      "task_id": "preference/train.jsonl.gz#4423"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "code",
+      "task_id": "preference/train.jsonl.gz#3918"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "code",
+      "task_id": "preference/train.jsonl.gz#6384"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "code",
+      "task_id": "preference/train.jsonl.gz#1585"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "code",
+      "task_id": "preference/train.jsonl.gz#4986"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "code",
+      "task_id": "preference/train.jsonl.gz#6066"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "code",
+      "task_id": "preference/train.jsonl.gz#6396"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "code",
+      "task_id": "preference/validation.jsonl.gz#163"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "code",
+      "task_id": "preference/train.jsonl.gz#1261"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "code",
+      "task_id": "preference/train.jsonl.gz#1124"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "code",
+      "task_id": "preference/train.jsonl.gz#5465"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "code",
+      "task_id": "preference/train.jsonl.gz#7643"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "code",
+      "task_id": "preference/train.jsonl.gz#7729"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "code",
+      "task_id": "preference/train.jsonl.gz#743"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "code",
+      "task_id": "preference/train.jsonl.gz#6870"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "code",
+      "task_id": "preference/train.jsonl.gz#2988"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "code",
+      "task_id": "preference/train.jsonl.gz#1701"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "code",
+      "task_id": "preference/train.jsonl.gz#2956"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "code",
+      "task_id": "preference/train.jsonl.gz#1272"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "code",
+      "task_id": "preference/train.jsonl.gz#3123"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "code",
+      "task_id": "preference/train.jsonl.gz#1034"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "code",
+      "task_id": "preference/train.jsonl.gz#8252"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "general",
+      "task_id": "preference/train.jsonl.gz#13838"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "general",
+      "task_id": "preference/train.jsonl.gz#9326"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "general",
+      "task_id": "preference/train.jsonl.gz#25176"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "general",
+      "task_id": "preference/train.jsonl.gz#12933"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "general",
+      "task_id": "preference/train.jsonl.gz#20160"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "general",
+      "task_id": "preference/validation.jsonl.gz#1073"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "general",
+      "task_id": "preference/train.jsonl.gz#11693"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "general",
+      "task_id": "preference/train.jsonl.gz#18205"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "general",
+      "task_id": "preference/train.jsonl.gz#17465"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "general",
+      "task_id": "preference/train.jsonl.gz#19616"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "general",
+      "task_id": "preference/train.jsonl.gz#16678"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "general",
+      "task_id": "preference/train.jsonl.gz#15825"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "general",
+      "task_id": "preference/train.jsonl.gz#20899"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "general",
+      "task_id": "preference/train.jsonl.gz#12196"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "general",
+      "task_id": "preference/validation.jsonl.gz#1260"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "general",
+      "task_id": "preference/validation.jsonl.gz#563"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "general",
+      "task_id": "preference/train.jsonl.gz#22847"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "general",
+      "task_id": "preference/train.jsonl.gz#13212"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "general",
+      "task_id": "preference/train.jsonl.gz#23874"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "general",
+      "task_id": "preference/validation.jsonl.gz#865"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "general",
+      "task_id": "preference/train.jsonl.gz#14665"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "general",
+      "task_id": "preference/train.jsonl.gz#15935"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "general",
+      "task_id": "preference/train.jsonl.gz#23688"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "general",
+      "task_id": "preference/train.jsonl.gz#12239"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "general",
+      "task_id": "preference/train.jsonl.gz#10582"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "general",
+      "task_id": "preference/train.jsonl.gz#22836"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "general",
+      "task_id": "preference/train.jsonl.gz#26085"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "general",
+      "task_id": "preference/train.jsonl.gz#20369"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "general",
+      "task_id": "preference/train.jsonl.gz#23063"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "general",
+      "task_id": "preference/train.jsonl.gz#15983"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "general",
+      "task_id": "preference/train.jsonl.gz#12822"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "general",
+      "task_id": "preference/train.jsonl.gz#25205"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "general",
+      "task_id": "preference/train.jsonl.gz#23473"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "general",
+      "task_id": "preference/train.jsonl.gz#21429"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "general",
+      "task_id": "preference/train.jsonl.gz#19103"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "general",
+      "task_id": "preference/train.jsonl.gz#14828"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "general",
+      "task_id": "preference/train.jsonl.gz#19692"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "general",
+      "task_id": "preference/train.jsonl.gz#13621"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "general",
+      "task_id": "preference/train.jsonl.gz#21211"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "general",
+      "task_id": "preference/train.jsonl.gz#24222"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "general",
+      "task_id": "preference/train.jsonl.gz#24632"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "general",
+      "task_id": "preference/train.jsonl.gz#14322"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "general",
+      "task_id": "preference/train.jsonl.gz#20261"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "general",
+      "task_id": "preference/train.jsonl.gz#18765"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "general",
+      "task_id": "preference/train.jsonl.gz#20253"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "general",
+      "task_id": "preference/train.jsonl.gz#23312"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "general",
+      "task_id": "preference/train.jsonl.gz#13409"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "general",
+      "task_id": "preference/train.jsonl.gz#9950"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "general",
+      "task_id": "preference/train.jsonl.gz#23855"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "general",
+      "task_id": "preference/train.jsonl.gz#12983"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "general",
+      "task_id": "preference/train.jsonl.gz#22700"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "general",
+      "task_id": "preference/train.jsonl.gz#15301"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "general",
+      "task_id": "preference/train.jsonl.gz#16028"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "general",
+      "task_id": "preference/train.jsonl.gz#12920"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "general",
+      "task_id": "preference/train.jsonl.gz#10374"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "general",
+      "task_id": "preference/train.jsonl.gz#17405"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "general",
+      "task_id": "preference/train.jsonl.gz#23689"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "general",
+      "task_id": "preference/train.jsonl.gz#18892"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "general",
+      "task_id": "preference/train.jsonl.gz#24377"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "general",
+      "task_id": "preference/train.jsonl.gz#22442"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "general",
+      "task_id": "preference/train.jsonl.gz#23618"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "general",
+      "task_id": "preference/train.jsonl.gz#10119"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "general",
+      "task_id": "preference/train.jsonl.gz#17433"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "general",
+      "task_id": "preference/train.jsonl.gz#19825"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "general",
+      "task_id": "preference/train.jsonl.gz#12094"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "general",
+      "task_id": "preference/train.jsonl.gz#24484"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "general",
+      "task_id": "preference/train.jsonl.gz#13679"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "general",
+      "task_id": "preference/train.jsonl.gz#17245"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "general",
+      "task_id": "preference/train.jsonl.gz#23692"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "general",
+      "task_id": "preference/train.jsonl.gz#8432"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "general",
+      "task_id": "preference/train.jsonl.gz#18359"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "general",
+      "task_id": "preference/train.jsonl.gz#21396"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "general",
+      "task_id": "preference/train.jsonl.gz#8766"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "general",
+      "task_id": "preference/train.jsonl.gz#20094"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "general",
+      "task_id": "preference/train.jsonl.gz#9675"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "multilingual",
+      "task_id": "preference/train.jsonl.gz#36983"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "multilingual",
+      "task_id": "preference/train.jsonl.gz#35617"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "multilingual",
+      "task_id": "preference/train.jsonl.gz#31971"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "multilingual",
+      "task_id": "preference/train.jsonl.gz#31510"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "multilingual",
+      "task_id": "preference/train.jsonl.gz#31211"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "multilingual",
+      "task_id": "preference/train.jsonl.gz#33326"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "multilingual",
+      "task_id": "preference/train.jsonl.gz#35206"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "multilingual",
+      "task_id": "preference/train.jsonl.gz#30942"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "multilingual",
+      "task_id": "preference/train.jsonl.gz#31799"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "multilingual",
+      "task_id": "preference/train.jsonl.gz#32415"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "multilingual",
+      "task_id": "preference/train.jsonl.gz#35129"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "multilingual",
+      "task_id": "preference/train.jsonl.gz#37910"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "multilingual",
+      "task_id": "preference/train.jsonl.gz#33013"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "multilingual",
+      "task_id": "preference/train.jsonl.gz#34003"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "multilingual",
+      "task_id": "preference/train.jsonl.gz#38140"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "multilingual",
+      "task_id": "preference/train.jsonl.gz#33005"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "multilingual",
+      "task_id": "preference/train.jsonl.gz#33453"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "multilingual",
+      "task_id": "preference/train.jsonl.gz#35567"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "multilingual",
+      "task_id": "preference/validation.jsonl.gz#1701"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "multilingual",
+      "task_id": "preference/train.jsonl.gz#33467"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "multilingual",
+      "task_id": "preference/train.jsonl.gz#36106"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "multilingual",
+      "task_id": "preference/train.jsonl.gz#36780"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "multilingual",
+      "task_id": "preference/train.jsonl.gz#32888"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "multilingual",
+      "task_id": "preference/train.jsonl.gz#38170"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "multilingual",
+      "task_id": "preference/train.jsonl.gz#38208"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "multilingual",
+      "task_id": "preference/train.jsonl.gz#34850"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "multilingual",
+      "task_id": "preference/train.jsonl.gz#34636"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "multilingual",
+      "task_id": "preference/train.jsonl.gz#35718"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "multilingual",
+      "task_id": "preference/train.jsonl.gz#32161"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "multilingual",
+      "task_id": "preference/train.jsonl.gz#33061"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "multilingual",
+      "task_id": "preference/train.jsonl.gz#33554"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "multilingual",
+      "task_id": "preference/train.jsonl.gz#31280"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "multilingual",
+      "task_id": "preference/train.jsonl.gz#35415"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "multilingual",
+      "task_id": "preference/train.jsonl.gz#36532"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "multilingual",
+      "task_id": "preference/train.jsonl.gz#35140"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "multilingual",
+      "task_id": "preference/train.jsonl.gz#32162"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "multilingual",
+      "task_id": "preference/train.jsonl.gz#34947"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "multilingual",
+      "task_id": "preference/train.jsonl.gz#34994"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "multilingual",
+      "task_id": "preference/train.jsonl.gz#32854"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "multilingual",
+      "task_id": "preference/train.jsonl.gz#32694"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "multilingual",
+      "task_id": "preference/train.jsonl.gz#38090"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "multilingual",
+      "task_id": "preference/train.jsonl.gz#37942"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "multilingual",
+      "task_id": "preference/train.jsonl.gz#32693"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "multilingual",
+      "task_id": "preference/train.jsonl.gz#36163"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "multilingual",
+      "task_id": "preference/train.jsonl.gz#32392"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "multilingual",
+      "task_id": "preference/train.jsonl.gz#33917"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "multilingual",
+      "task_id": "preference/train.jsonl.gz#32372"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "multilingual",
+      "task_id": "preference/train.jsonl.gz#36004"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "multilingual",
+      "task_id": "preference/train.jsonl.gz#35044"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "multilingual",
+      "task_id": "preference/train.jsonl.gz#35652"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "multilingual",
+      "task_id": "preference/train.jsonl.gz#35511"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "multilingual",
+      "task_id": "preference/train.jsonl.gz#33609"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "multilingual",
+      "task_id": "preference/train.jsonl.gz#34546"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "multilingual",
+      "task_id": "preference/train.jsonl.gz#32133"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "multilingual",
+      "task_id": "preference/train.jsonl.gz#38282"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "multilingual",
+      "task_id": "preference/train.jsonl.gz#38123"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "multilingual",
+      "task_id": "preference/train.jsonl.gz#37213"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "multilingual",
+      "task_id": "preference/train.jsonl.gz#34172"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "multilingual",
+      "task_id": "preference/train.jsonl.gz#37545"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "multilingual",
+      "task_id": "preference/train.jsonl.gz#31360"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "multilingual",
+      "task_id": "preference/train.jsonl.gz#34206"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "multilingual",
+      "task_id": "preference/train.jsonl.gz#32335"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "multilingual",
+      "task_id": "preference/train.jsonl.gz#31065"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "multilingual",
+      "task_id": "preference/train.jsonl.gz#35298"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "multilingual",
+      "task_id": "preference/train.jsonl.gz#37807"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "multilingual",
+      "task_id": "preference/train.jsonl.gz#34583"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "multilingual",
+      "task_id": "preference/train.jsonl.gz#38033"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "multilingual",
+      "task_id": "preference/train.jsonl.gz#31324"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "multilingual",
+      "task_id": "preference/train.jsonl.gz#34162"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "multilingual",
+      "task_id": "preference/train.jsonl.gz#36726"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "multilingual",
+      "task_id": "preference/train.jsonl.gz#35213"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "multilingual",
+      "task_id": "preference/train.jsonl.gz#36275"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "multilingual",
+      "task_id": "preference/train.jsonl.gz#34189"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "multilingual",
+      "task_id": "preference/train.jsonl.gz#38307"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "multilingual",
+      "task_id": "preference/train.jsonl.gz#33524"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "stem",
+      "task_id": "preference/train.jsonl.gz#29579"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "stem",
+      "task_id": "preference/train.jsonl.gz#28384"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "stem",
+      "task_id": "preference/train.jsonl.gz#26626"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "stem",
+      "task_id": "preference/train.jsonl.gz#30363"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "stem",
+      "task_id": "preference/validation.jsonl.gz#1559"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "stem",
+      "task_id": "preference/train.jsonl.gz#30446"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "stem",
+      "task_id": "preference/train.jsonl.gz#26669"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "stem",
+      "task_id": "preference/validation.jsonl.gz#1525"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "stem",
+      "task_id": "preference/train.jsonl.gz#26538"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "stem",
+      "task_id": "preference/train.jsonl.gz#27042"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "stem",
+      "task_id": "preference/train.jsonl.gz#26972"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "stem",
+      "task_id": "preference/train.jsonl.gz#29915"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "stem",
+      "task_id": "preference/train.jsonl.gz#30272"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "stem",
+      "task_id": "preference/train.jsonl.gz#26937"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "stem",
+      "task_id": "preference/train.jsonl.gz#26672"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "stem",
+      "task_id": "preference/train.jsonl.gz#29143"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "stem",
+      "task_id": "preference/validation.jsonl.gz#1593"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "stem",
+      "task_id": "preference/train.jsonl.gz#29840"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "stem",
+      "task_id": "preference/train.jsonl.gz#27753"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "stem",
+      "task_id": "preference/train.jsonl.gz#28590"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "stem",
+      "task_id": "preference/train.jsonl.gz#28686"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "stem",
+      "task_id": "preference/train.jsonl.gz#29847"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "stem",
+      "task_id": "preference/train.jsonl.gz#29384"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "stem",
+      "task_id": "preference/train.jsonl.gz#30313"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "stem",
+      "task_id": "preference/train.jsonl.gz#29974"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "stem",
+      "task_id": "preference/train.jsonl.gz#28842"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "stem",
+      "task_id": "preference/train.jsonl.gz#29079"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "stem",
+      "task_id": "preference/train.jsonl.gz#29458"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "stem",
+      "task_id": "preference/train.jsonl.gz#28417"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "stem",
+      "task_id": "preference/train.jsonl.gz#26712"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "stem",
+      "task_id": "preference/train.jsonl.gz#26829"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "stem",
+      "task_id": "preference/train.jsonl.gz#30218"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "stem",
+      "task_id": "preference/train.jsonl.gz#29805"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "stem",
+      "task_id": "preference/train.jsonl.gz#28893"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "stem",
+      "task_id": "preference/train.jsonl.gz#29561"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "stem",
+      "task_id": "preference/train.jsonl.gz#29845"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "stem",
+      "task_id": "preference/train.jsonl.gz#28750"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "stem",
+      "task_id": "preference/train.jsonl.gz#26740"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "stem",
+      "task_id": "preference/train.jsonl.gz#30666"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "stem",
+      "task_id": "preference/train.jsonl.gz#27508"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "stem",
+      "task_id": "preference/train.jsonl.gz#27031"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "stem",
+      "task_id": "preference/train.jsonl.gz#26609"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "stem",
+      "task_id": "preference/train.jsonl.gz#29348"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "stem",
+      "task_id": "preference/train.jsonl.gz#27229"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "stem",
+      "task_id": "preference/train.jsonl.gz#29175"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "stem",
+      "task_id": "preference/train.jsonl.gz#28211"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "stem",
+      "task_id": "preference/validation.jsonl.gz#1531"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "stem",
+      "task_id": "preference/train.jsonl.gz#27567"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "stem",
+      "task_id": "preference/train.jsonl.gz#30359"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "stem",
+      "task_id": "preference/train.jsonl.gz#28744"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "stem",
+      "task_id": "preference/train.jsonl.gz#26650"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "stem",
+      "task_id": "preference/train.jsonl.gz#26816"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "stem",
+      "task_id": "preference/train.jsonl.gz#28173"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "stem",
+      "task_id": "preference/train.jsonl.gz#26883"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "stem",
+      "task_id": "preference/train.jsonl.gz#28771"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "stem",
+      "task_id": "preference/train.jsonl.gz#28447"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "stem",
+      "task_id": "preference/train.jsonl.gz#30510"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "stem",
+      "task_id": "preference/train.jsonl.gz#28559"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "stem",
+      "task_id": "preference/train.jsonl.gz#27207"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "stem",
+      "task_id": "preference/train.jsonl.gz#27045"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "stem",
+      "task_id": "preference/train.jsonl.gz#28045"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "stem",
+      "task_id": "preference/train.jsonl.gz#29916"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "stem",
+      "task_id": "preference/train.jsonl.gz#26825"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "stem",
+      "task_id": "preference/train.jsonl.gz#28835"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "stem",
+      "task_id": "preference/train.jsonl.gz#26392"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "stem",
+      "task_id": "preference/train.jsonl.gz#28787"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "stem",
+      "task_id": "preference/train.jsonl.gz#28732"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "stem",
+      "task_id": "preference/train.jsonl.gz#29180"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "stem",
+      "task_id": "preference/validation.jsonl.gz#1403"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "stem",
+      "task_id": "preference/train.jsonl.gz#30580"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "stem",
+      "task_id": "preference/train.jsonl.gz#30672"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "stem",
+      "task_id": "preference/train.jsonl.gz#26232"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "stem",
+      "task_id": "preference/train.jsonl.gz#30196"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "stem",
+      "task_id": "preference/train.jsonl.gz#26781"
+    },
+    {
+      "has_human_reason": true,
+      "stratum": "stem",
+      "task_id": "preference/train.jsonl.gz#28977"
+    }
+  ],
+  "unallocated": 0
+}
