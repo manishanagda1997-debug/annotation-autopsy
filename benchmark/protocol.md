@@ -266,3 +266,9 @@ Everything else in this protocol is unchanged, including the outcome definitions
 Reason: the dev cases are labelled blind by a person who has no part in planning or writing them.
 
 Change: the dev second labeller is a separate annotator, who is neither the case author nor the engine developer. The annotator sees only the blank answer sheet, guideline v1.0 and the outcome definitions in section 4, never the family plan, the candidate lists, the author files or the gold key before the lock. Manisha Nagda remains the held-out case author and keeps the Git, commitment and adjudication steps. The held-out second labeller stays a separate AI labelling session. Everything else in this protocol is unchanged.
+
+### 2026-12-02: two frozen engine configurations
+
+Reason: the engine has a configuration that uses an external model and a configuration that uses a local model, so that it can run without any external service.
+
+Change: `engine-v1` freezes both configurations, with their configuration hash, before the held-out run. The held-out set is run once with each frozen configuration, and both results are reported. No configuration is chosen, dropped or rerun after any held-out result exists. Everything else in section 9 is unchanged.
