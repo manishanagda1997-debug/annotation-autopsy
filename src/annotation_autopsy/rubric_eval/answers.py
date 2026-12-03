@@ -22,7 +22,7 @@ from annotation_autopsy.rubric_eval.items import ITEM_COUNT, ItemId
 Label = Literal["No issue", "Minor", "Major", "Not applicable"]
 Preference = Literal["A much better", "A better", "A slightly better", "About the same", "B slightly better", "B better", "B much better"]
 UtcTime = Annotated[str, StringConstraints(pattern=r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$")]
-_SENTENCE = re.compile(r"[^.!?]+[.!?]+")
+SENTENCE_PATTERN = re.compile(r"[^.!?]+[.!?]+")
 
 
 
@@ -63,7 +63,7 @@ class ItemAnswer(_Model):
     def _complete(self) -> ItemAnswer:
         if set(self.labels) != {"A", "B"}:
             raise ValueError(f"{self.item_id}: labels for exactly A and B are needed")
-        count = len(_SENTENCE.findall(self.justification))
+        count = len(SENTENCE_PATTERN.findall(self.justification))
         if not 2 <= count <= 4:
             raise ValueError(f"{self.item_id}: justification has {count} sentences, 2 to 4 are needed")
         return self
