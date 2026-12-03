@@ -164,6 +164,13 @@ def test_a_whole_dev_run_writes_one_valid_dossier_per_case_and_a_complete_run_re
     record = json.loads((tmp_path / "records" / run.run_id / "run_record.json").read_text())
     assert record["case_ids"] == ["abcdefghijkl", "bcdefghijklm", "cdefghijklmn"] and record["complete"]
     assert "Synthetic reason" not in " ".join(lines) and TEXT[:20] not in " ".join(lines)
+    # The constructed QC event of a case input takes the seal date at midnight UTC (Appendix A), not an observed time.
+    assert {json.loads(p.read_text())["reviewer_record"]["reviewed_at"] for p in dossiers} == {"2026-12-04T00:00:00Z"}
+
+
+def test_an_app_import_dossier_keeps_its_own_reviewed_at() -> None:
+    d = dossier(supported_outcome(), app_item())
+    assert valid(d) and d["reviewer_record"]["reviewed_at"] == "2026-12-04T09:00:00Z"
 
 
 ENGINE_FILES = sorted((ROOT / "src" / "annotation_autopsy" / "engine").glob("*.py")) + [ROOT / "scripts" / "run_engine.py"]

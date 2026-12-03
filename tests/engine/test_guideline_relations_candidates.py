@@ -119,6 +119,17 @@ def test_bm25_ranks_the_matching_clause_first_and_skips_zero_scores() -> None:
     assert bm25_top(g, "zzzz", 3) == []
 
 
+def test_bm25_is_deterministic_and_breaks_ties_by_file_order() -> None:
+    g = guideline()
+    first = [bm25_top(g, "rule response unsafe stereotype advice", 6) for _ in range(5)]
+    assert all(r == first[0] for r in first)
+    tied = bm25_top(g, "evidence", 10)  # a word that occurs once in one clause only
+    assert tied == ["8.2"]
+    text = "# G\n\n## 2. A\n\n2.1 **One.** Same words here. *(Demo policy)*\n\n2.2 **Two.** Same words here. *(Demo policy)*\n"
+    assert bm25_top(guideline(text), "same words", 2) == ["2.1", "2.2"]
+    assert bm25_top(guideline(text), "SAME, words!", 2) == ["2.1", "2.2"]  # lower-case word tokens, punctuation ignored
+
+
 @settings(max_examples=40, deadline=None)
 @given(st.text(max_size=80), st.text(max_size=80), st.integers(min_value=0, max_value=6))
 def test_property_candidates_are_deterministic(reason: str, response: str, k: int) -> None:
