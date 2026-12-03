@@ -1372,14 +1372,14 @@ Tasks in one wave are independent. The same lists are in the Task Dependency Gra
   - Depends on: 10
   - Gates: G5, G6, G11, G13, G7 (MobileJudgeBench only)
   - Approval: APPROVAL REQUIRED: see 18.1, 18.2, 18.4, 18.7, 18.9, 18.11, 18.14 and the network steps
-  - [ ] 18.1 MobileJudgeBench S1: documents, fixture, catalogue
+  - [x] 18.1 MobileJudgeBench S1: documents, fixture, catalogue
     - Depends on: 10
     - Gates: G11 (blocks completion, MobileJudgeBench only)
     - Approval: APPROVAL REQUIRED: network yes for reading the dataset page; documented missing codes (G11); commit of the documents; where: before `field_mapping.md` is final
     - Scope groups: published metadata files (`manifest.json`, `SHA256SUMS`, `CHECKSUMS_files.sha256`, `annotations.csv`) as one file group; Screenshot_Archives as a separate group marked `approval_required_for_download`. Record the Text_Accessibility_Condition, the stored-but-never-opened screenshot statement, the `.tar` and `.tar.gz` formats and the Group_Level_Dataset statement. Mapping: image paths, references and embedded data `dropped` with a reason. Fixture archive, catalogue `checks/mobilejudgebench.py` (`members_readable`), `tests/study/test_mobilejudgebench.py` (every image member present in the fixture, none read).
     - Dataset_Record statements (S1, each with its source, read at this step): all-missing Shared_Table fields with reason (expected: worker ID and timing fields for this group-level dataset, as read from the source); the Group_Level_Dataset statement in place of a Worker_ID_Basis; `human_reasons` value (`unconfirmed` unless a source says); instructions `original` or `reconstructed`, and if reconstructed the source list and the parts taken from each (R2.5, R17.6).
     - _Requirements: 2.5, 2.16, 2.17, 6.8, 14.14, 17.6, 21.3, 23.1 to 23.4, 23.13, 23.15_
-  - [ ] 18.2 MobileJudgeBench S2: licence approval
+  - [x] 18.2 MobileJudgeBench S2: licence approval
     - Depends on: 18.1
     - Gates: G5 (this task clears it)
     - Approval: APPROVAL REQUIRED: licence (page states CC BY 4.0 as a starting point), source URL, checked date, attribution text; where: explicit approval message before `confirmed`; a requested change means a REVISED draft is shown and any earlier approval is void (R18.6)
@@ -1403,7 +1403,7 @@ Tasks in one wave are independent. The same lists are in the Task Dependency Gra
     - Depends on: 18.5, 6.18
     - Gates: none direct
     - Approval: none
-    - Read the Metadata_Archive members named in the Scope_Decision only (verify its format), load `annotations.csv`, decide Eligible_Trajectory from `CHECKSUMS_files.sha256`, record every exclusion with its reason (R23.6) and draw unique trajectory IDs. No screenshot archive is touched.
+    - Read the Metadata_Archive members named in the Scope_Decision only (verify its format), load `annotations.csv`, decide Eligible_Trajectory from `CHECKSUMS_files.sha256` and the benchmark rule of R23.5, record every exclusion with its reason (R23.6) and draw unique trajectory IDs. No screenshot archive is touched.
     - Tested by: `tests/study/test_real_mobilejudgebench.py` (`real_data`, `study_dataset("mobilejudgebench")`): raw hashes unchanged, eligibility counts.
     - Review item (not testable): S6 R17.6 check, mapping and loader code written from the paper, dataset card or README, none copied from a repository without an open-source licence.
     - _Requirements: 17.6, 23.2, 23.5, 23.6, 23.7, 23.20, 23.23, 23.24_
