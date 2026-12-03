@@ -1,0 +1,9 @@
+{
+  "answer_sheet_sha256": "84ccfd5eded9567e5ccc1b8599aed1fdaa585ea37eacafed173223dd75f06bdc",
+  "created_at": "2026-12-03T06:01:22Z",
+  "guideline_sha256": "30b638cf347cb8d2dfc7b8c4246e771cda2a2b651541bec5af5fc189d30b8d78",
+  "items_sha256": "2be3758b75073f133976eb5d70675bbd34f83cb2ef9c25c665ac07a512525609",
+  "key_commitment": "9aed9fa0a4d151c1a3a828539f7e10570d53070c0c4d5e6dce8bea321e831b19",
+  "kind": "rubric_commitment",
+  "round": 1
+}
