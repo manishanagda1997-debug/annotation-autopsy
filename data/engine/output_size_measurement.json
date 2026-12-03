@@ -1,7 +1,7 @@
 {
   "kind": "engine_output_size_measurement",
   "schema_version": 1,
-  "note": "Empirical measurement, not a guarantee. The largest valid Judgement (engine.prompt.largest_valid_judgement, full JSON) was sent as input, with a baseline request whose user text is x; both requests used identical settings, and only the baseline's reported input tokens are subtracted. Each model's count is evidence for that model only.",
+  "note": "Empirical measurement, not a guarantee. Two measurements of the fixed largest valid Judgement (engine.prompt.largest_valid_judgement, full JSON). Input mode: the Judgement sent as input beside a baseline request with identical settings; only the baseline's input tokens are subtracted. Generate mode: one request with the configuration's own settings and the Judgement schema asks the model to return the Judgement unchanged; the provider's output tokens (reasoning included) are recorded. Generate mode is the evidence for the output limit. Copying needs little reasoning, so real judgements are expected to use more reasoning tokens; the headroom is checked on the dev runs, where every cut-off answer is an Engine_Failure. Each model's count is evidence for that model only.",
   "fixture_characters": 5239,
   "stage4_conservative_estimate_tokens": 3339,
   "script": "scripts/measure_judgement_tokens.py",
@@ -38,6 +38,37 @@
       "with_judgement_input_tokens": 1114,
       "judgement_tokens": 1085,
       "max_output_tokens": 2048
+    }
+  ],
+  "generated": [
+    {
+      "configuration": "external",
+      "model_id": "gpt-6.1-terra",
+      "measured_on": "2026-12-03",
+      "run_id": "measure-judgement-generate-external-20261203T140541Z",
+      "settings": "configuration settings (max_output_tokens 2048, reasoning low, temperature not sent)",
+      "output_tokens": 1060,
+      "reasoning_tokens": 0,
+      "finish_reason": "completed",
+      "cut_off": false,
+      "complete_valid_judgement": true,
+      "equals_fixture": true,
+      "max_output_tokens": 2048
+    },
+    {
+      "configuration": "local",
+      "model_id": "qwen2.5:7b",
+      "measured_on": "2026-12-03",
+      "run_id": "measure-judgement-generate-local-20261203T140659Z",
+      "settings": "configuration settings (max_output_tokens 2048, temperature 0, num_ctx 12288)",
+      "output_tokens": 1082,
+      "reasoning_tokens": null,
+      "finish_reason": "stop",
+      "cut_off": false,
+      "complete_valid_judgement": true,
+      "equals_fixture": false,
+      "max_output_tokens": 2048,
+      "remark": "The answer is a complete valid Judgement but differs from the fixture; the model changed some content while copying, so the count measures a valid Judgement of about the fixture's size."
     }
   ]
 }

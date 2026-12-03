@@ -5,6 +5,7 @@ annotation-autopsy/
 ├── .kiro/
 │   ├── steering/        product, tech and structure rules
 │   ├── specs/           one folder per feature: requirements, design, tasks
+│   │   ├── app-results/  Stage 11 spec: results pages, theme and feedback in the investigation app
 │   │   ├── investigation-engine/  Stage 9 spec: investigation engine
 │   │   └── rubric-evaluation/  Stage 8B spec: rubric evaluation
 │   └── hooks/           test-on-save hooks

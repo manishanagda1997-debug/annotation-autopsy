@@ -23,10 +23,10 @@ ALL = set(G.clauses)
 BOT = "Take two pills now and rest. Take two pills now."
 
 
-def case_item(recorded: str = "No", reviewed_at: str | None = "2026-12-04T00:00:00Z"):  # noqa: ANN201
+def case_item(recorded: str = "No", reviewed_at: str | None = "2026-12-04T00:00:00Z", qc_decision: str = "reject"):  # noqa: ANN201
     case = SimpleNamespace(case_id="abcdefghijkl", rater_pseudonym="abcdefghij", conversation_context="USER: I have a headache",
                            bot_response=BOT, annotation={"Q2_advice": recorded, "Q1": "Yes"}, disputed_field="Q2_advice",
-                           recorded_answer=recorded, qc_decision="reject", qc_reason="Synthetic reason.", guideline_version="1.0")
+                           recorded_answer=recorded, qc_decision=qc_decision, qc_reason="Synthetic reason.", guideline_version="1.0")
     return from_case(case, reviewed_at)
 
 
@@ -142,7 +142,8 @@ def test_exception_direction_is_computed_from_the_claimed_answer_end_to_end() ->
     assert "exception_direction" in check(opposite, app_item("Yes")).failed
 
 
-@pytest.mark.parametrize("item_maker", [lambda: app_item("Unsure"), lambda: app_item("Yes", decision_class="accepted")])
+@pytest.mark.parametrize("item_maker", [lambda: app_item("Unsure"), lambda: app_item("Yes", decision_class="accepted"),
+                                        lambda: case_item("Unsure"), lambda: case_item("No", qc_decision="accept")])
 def test_non_binary_or_non_rejection_gives_an_unknown_claim_and_context_only(item_maker) -> None:  # noqa: ANN001
     from annotation_autopsy.engine.fixed_checks import exception_direction
     item = item_maker()

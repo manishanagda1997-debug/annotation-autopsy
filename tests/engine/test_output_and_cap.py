@@ -37,6 +37,11 @@ def test_the_largest_valid_judgement_fits_the_measured_output_limit_with_room_fo
         assert (m["model_id"], m["max_output_tokens"]) == (c.model_id, c.max_output_tokens)
         assert m["judgement_tokens"] == m["with_judgement_input_tokens"] - m["baseline_input_tokens"]
         assert m["judgement_tokens"] <= c.max_output_tokens - 512, m  # at least 512 tokens stay for reasoning
+    for g in record["generated"]:  # generated output is the evidence for the output limit
+        c = configs.get(g["configuration"])
+        assert (g["model_id"], g["max_output_tokens"]) == (c.model_id, c.max_output_tokens)
+        assert g["complete_valid_judgement"] and not g["cut_off"], g
+        assert g["output_tokens"] <= c.max_output_tokens - 512, g  # at least 512 output tokens stay for reasoning
 
 
 @pytest.mark.parametrize("change", [
