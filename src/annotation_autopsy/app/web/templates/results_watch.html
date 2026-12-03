@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% import "results_macros.html" as rm %}
+{% block main %}
+<h1>{{ text.render('results.title.watch') }}</h1>
+{% if unit is none or unit.state == 'pending' %}
+{{ rm.pending(text, text.render('results.pending.watch')) }}
+{% elif unit.state == 'error' %}
+{{ rm.error(text, unit) }}
+{% else %}
+<p class="statement">{{ view.report.limitations.statement }}</p>
+<p>{{ text.render('results.watch.provenance') }}</p>
+<section class="panel-stitched">
+<h2>{{ text.render('results.watch.heading.signals') }}</h2>
+{% for code, flags in view.by_signal.items() %}
+<details class="signal">
+<summary>{{ text.render('results.watch.signal', code=code, count=flags | length) }}</summary>
+<p>{{ flags[0].supports }}</p>
+<p>{{ flags[0].cannot_establish }}</p>
+<p>{{ text.render('results.watch.task_expectation', value=flags[0].task_expectation) }}</p>
+<ul>
+{% for flag in flags %}
+<li><code>{{ flag.annotator_ref[:12] }}</code> {% for k, v in flag.evidence_metrics.items() %}{{ k }} {{ v }}{% if not loop.last %}, {% endif %}{% endfor %}</li>
+{% endfor %}
+</ul>
+</details>
+{% endfor %}
+</section>
+<section class="panel-stitched">
+<h2>{{ text.render('results.watch.heading.coverage') }}</h2>
+<ul>
+{% for c in view.report.dataset_coverage %}
+<li>{{ text.render('results.watch.coverage', dataset=c.dataset_code, cohort=c.cohort_code or '', status=c.individual_status, reason=c.reason_code) }}</li>
+{% endfor %}
+</ul>
+</section>
+<section class="panel-stitched">
+<h2>{{ text.render('results.watch.heading.model_match') }}</h2>
+<p>{{ text.render('results.watch.model_match', status=view.report.model_match_availability.status, reason=view.report.model_match_availability.reason) }}</p>
+</section>
+<section class="panel-stitched">
+<h2>{{ text.render('results.watch.heading.constructed') }}</h2>
+<ul>
+{% for o in view.observations.observations %}
+<li>{{ text.render('results.watch.observation', kind=o.kind, expectation=o.task_expectation) }}</li>
+{% endfor %}
+</ul>
+</section>
+<section class="panel-stitched">
+<h2>{{ text.render('results.watch.heading.limits') }}</h2>
+<ul>{% for line in view.report.limitations.stage5_limits %}<li>{{ line }}</li>{% endfor %}</ul>
+</section>
+{% endif %}
+{% endblock %}

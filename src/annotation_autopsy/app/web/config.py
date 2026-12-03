@@ -8,6 +8,8 @@ from pathlib import Path
 from annotation_autopsy.app.import_result import Importer
 from annotation_autopsy.app.messages import CATALOGUE, Catalogue
 from annotation_autopsy.app.provider import DossierProvider, SampleProvider
+from annotation_autopsy.app.results.config import ResultsConfig
+from annotation_autopsy.app.results.messages import RESULTS_CATALOGUE
 from annotation_autopsy.app.sample_importer import SampleImporter
 from annotation_autopsy.app.service import GuidelineLookup, file_guideline_lookup
 
@@ -26,6 +28,8 @@ class AppConfig:
     guideline_lookup: GuidelineLookup | None
     catalogue: Catalogue = CATALOGUE
     max_upload_bytes: int = MAX_UPLOAD_BYTES
+    results: ResultsConfig | None = None
+    results_catalogue: Catalogue = RESULTS_CATALOGUE
 
 
 def demo_config(root: Path = REPO_ROOT, *, decisions_dir: Path | None = None, import_name: str = "demo") -> AppConfig:
@@ -36,4 +40,5 @@ def demo_config(root: Path = REPO_ROOT, *, decisions_dir: Path | None = None, im
         provider=SampleProvider(bundle),
         decisions_dir=decisions_dir if decisions_dir is not None else root / DEFAULT_DECISIONS,
         guideline_lookup=file_guideline_lookup({version: root / rel for version, rel in DEFAULT_GUIDELINES.items()}),
+        results=ResultsConfig(repo_root=root),
     )

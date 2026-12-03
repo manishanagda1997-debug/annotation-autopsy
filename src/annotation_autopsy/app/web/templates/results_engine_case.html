@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block main %}
+<h1>{{ text.render('results.title.engine_case') }}</h1>
+<p><a href="{{ url_for('results_pages.engine_dev') }}">{{ text.render('results.engine.back') }}</a></p>
+<p>{{ case.case_id }} ({{ configuration }})</p>
+{% if case.engine_failure %}
+<p class="statement">{{ text.render('results.engine.failure', checks=case.failed_checks | join(', ')) }}</p>
+{% else %}
+<p>{{ text.render('results.engine.outcome', outcome=case.outcome, basis=case.outcome_basis) }}</p>
+{% endif %}
+<section class="panel-stitched evidence">
+<h2>{{ text.render('results.engine.heading.qc_reason') }}</h2>
+<p>{{ case.qc_reason }}</p>
+</section>
+<section class="panel-stitched evidence">
+<h2>{{ text.render('results.engine.heading.rules') }}</h2>
+<ul>{% for rule in case.deciding_rules %}<li>{{ rule }}</li>{% endfor %}</ul>
+<h2>{{ text.render('results.engine.heading.quotes') }}</h2>
+<ul>{% for quote in case.quotes %}<li>{{ text.render('results.engine.quote', rule=quote.rule, text=quote.text) }}</li>{% endfor %}</ul>
+<h2>{{ text.render('results.engine.heading.spans') }}</h2>
+{% if case.spans is none %}
+<p>{{ text.render('results.engine.spans_unavailable') }}</p>
+{% else %}
+<ul>
+{% for span in case.spans %}
+<li>{{ span.source }}: {% if span.matched %}<mark>{{ span.text }}</mark>{% else %}{{ span.text }} {{ text.render('results.engine.span_unmatched') }}{% endif %}</li>
+{% endfor %}
+</ul>
+{% endif %}
+</section>
+{% endblock %}

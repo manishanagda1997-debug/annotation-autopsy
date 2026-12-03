@@ -113,7 +113,7 @@ Stage 6 verifies frozen inputs, creates pseudonymous flags from the simulated St
   - Tests: full suite.
   - _Requirements: 14.1 to 14.6, 16.1 to 16.5, 17.1 to 17.2_
 
-- [ ] 11. Stage 11 handoff
+- [x] 11. Stage 11 handoff
   - Publish validated schemas and the constructed report contract for Stage 11.
   - Keep watch records, evidence feedback, dossiers and decision files separate.
   - Stop before app pages or real-worker integration.

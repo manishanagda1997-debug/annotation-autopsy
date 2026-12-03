@@ -10,25 +10,25 @@ Rules for every task:
 - Never open, list or read the held-out folder in a test; the Heldout_Page reads it only at run time from the configured path.
 - UK spelling, present tense, LF line endings.
 
-- [ ] 1. Sources and configuration
+- [x] 1. Sources and configuration
   - `ResultsConfig`, `results_config_from_env`, `SourceState`, `load_json_checked`, `sha256_file`.
   - Files: `src/annotation_autopsy/app/results/__init__.py`, `app/results/sources.py`, `app/web/config.py`, `tests/app/results/test_sources.py`.
   - Tests: `test_absent_file_is_pending`, `test_invalid_file_is_error_without_content`, `test_invalid_beats_missing_in_any_loader_order`, `test_all_failed_checks_are_listed`, `test_demo_config_has_no_results_folders`.
   - _Requirements: 2.1 to 2.5, 4.10_
 
-- [ ] 2. Rubric page
+- [x] 2. Rubric page
   - Loader, view model, route and template; lock SHA-256 check.
   - Files: `app/results/rubric.py`, `app/web/routes_results.py`, `app/web/templates/results_rubric.html`, `app/web/templates/results_macros.html`, `tests/app/results/test_rubric_page.py`, fixtures.
   - Tests: `test_minor_or_major_and_exact_severity_are_separate`, `test_lock_mismatch_is_error`, `test_a2_counts_and_timing_note_are_shown`, `test_no_ai_detection_statement_is_shown`, `test_pending_without_comparison`.
   - _Requirements: 6.1 to 6.4, 2.6_
 
-- [ ] 3. Engine dev page
+- [x] 3. Engine dev page
   - Loader for metrics, Run_Records, per-case records and dossiers; consistency checks; case table; Judgement view with highlighted spans.
   - Files: `app/results/engine_dev.py`, `app/web/routes_results.py`, `app/web/templates/results_engine_dev.html`, `results_engine_case.html`, `tests/app/results/test_engine_dev_page.py`, fixtures.
   - Tests: `test_case_route_uses_the_index_and_refuses_traversal`, `test_unknown_case_is_not_found`, `test_hostile_dossier_text_is_escaped`, `test_mismatched_span_is_listed_unmatched`, `test_failed_configuration_hides_all_its_figures`, `test_incomplete_run_record_is_error`, `test_hash_mismatch_is_error`, `test_figures_are_copied_with_denominators`, `test_judgement_view_shows_rules_quotes_and_spans`, `test_engine_failure_shows_failed_checks_not_an_outcome`, `test_no_rater_or_worker_id_rendered`, `test_pending_without_metrics`.
   - _Requirements: 5.1 to 5.7, 2.3, 2.6_
 
-- [ ] 4. Watch report page
+- [x] 4. Watch report page
   - Loader through the Stage 6 published schemas and manifest hashes; signal panels; coverage; constructed panel; limitation statement.
   - Depends on: Stage 6 task 11 (handoff). Until then the page is built and tested on fixtures that follow the Stage 6 design and shows the Pending_State in the app.
   - Files: `app/results/watch.py`, `app/web/templates/results_watch.html`, `tests/app/results/test_watch_page.py`, fixtures.

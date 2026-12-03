@@ -104,7 +104,7 @@ Pages that appear in the demonstration video come first: the watch report, the e
 
 #### Acceptance Criteria
 
-1. THE Rubric_Page SHALL read `results/rubric_eval/comparison.json` and `report.md`, and SHALL check that the comparison's answer SHA-256 equals the lock record `data/rubric_eval/answers_r1_v1.lock.json`.
+1. THE Rubric_Page SHALL read `results/rubric_eval/comparison.json` and `report.md`, and SHALL check that the locked answer file `data/rubric_eval/answers_r1_v1.json` still has the SHA-256 recorded in the lock record `data/rubric_eval/answers_r1_v1.lock.json` (the comparison file itself records no answer hash).
 2. THE page SHALL show "planted issue marked Minor or Major" and "at the planted severity" as separate figures, each with its denominator.
 3. THE page SHALL show the Amendment A2 counts, the repeat-pair consistency with its note, and the two timing measures with the statement that they are not a speed comparison.
 4. THE page SHALL state that the comparison does not detect AI use and says nothing about other workers.

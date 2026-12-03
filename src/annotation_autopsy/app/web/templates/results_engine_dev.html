@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% import "results_macros.html" as rm %}
+{% block main %}
+<h1>{{ text.render('results.title.engine_dev') }}</h1>
+{% if shared is none or shared.state == 'pending' %}
+{{ rm.pending(text, text.render('results.pending.engine_dev')) }}
+{% elif shared.state == 'error' %}
+{{ rm.error(text, shared) }}
+{% else %}
+<p>{{ text.render('results.engine.intro') }}</p>
+{% for view in views %}
+{% if view.unit.state != 'loaded' %}
+<p class="statement">{{ text.render('results.engine.incomplete', name=view.name) }}</p>
+{% if view.unit.state == 'error' %}{{ rm.error(text, view.unit) }}{% endif %}
+{% else %}
+<section class="panel-stitched">
+<h2>{{ text.render('results.engine.configuration', name=view.name, run_id=view.run_id) }}</h2>
+<dl class="figures">
+{% for key, value in view.figures.items() %}
+<dt>{{ key }}</dt><dd>{{ value }}</dd>
+{% endfor %}
+</dl>
+<table>
+<thead><tr><th scope="col">{{ text.render('results.engine.column.case') }}</th><th scope="col">{{ text.render('results.engine.column.outcome') }}</th><th scope="col">{{ text.render('results.engine.column.path') }}</th></tr></thead>
+<tbody>
+{% for case in view.cases.values() %}
+<tr><th scope="row"><a href="{{ url_for('results_pages.engine_case', configuration=view.name, case_id=case.case_id) }}">{{ case.case_id }}</a></th><td>{{ case.outcome }}</td><td>{{ case.path }}</td></tr>
+{% endfor %}
+</tbody>
+</table>
+</section>
+{% endif %}
+{% endfor %}
+{% endif %}
+{% endblock %}

@@ -42,7 +42,9 @@ def app_modules() -> list[Path]:
 def test_app_imports_no_engine_module() -> None:
     for path in app_modules():
         for name in first_party_imports(path):
-            assert name.startswith(("annotation_autopsy.app", "annotation_autopsy.report")), (path.name, name)
+            # Stage 11: the results loaders may read the Stage 6 data contracts (formats and the rule-record loader).
+            contracts = ("annotation_autopsy.watch.formats", "annotation_autopsy.watch.review") if "results" in path.parts else ()
+            assert name.startswith(("annotation_autopsy.app", "annotation_autopsy.report")) or name in contracts, (path.name, name)
 
 
 def test_app_imports_nothing_from_the_research_package() -> None:
@@ -75,7 +77,8 @@ def test_web_package_imports_only_service_viewmodel_and_config_modules() -> None
         names = first_party_imports(path)
         assert not {n for n in names if n.startswith("annotation_autopsy.report")}, path.name
         assert "annotation_autopsy.app.decision_file" not in names, path.name
-        own = {n for n in names if not n.startswith("annotation_autopsy.app.web")}
+        # Stage 11: the read-only results loaders are a service layer for the results pages and their configuration.
+        own = {n for n in names if not n.startswith(("annotation_autopsy.app.web", "annotation_autopsy.app.results."))}
         allowed = ROUTE_ALLOWED if path.name.startswith("routes_") else ROUTE_ALLOWED | WIRING_ALLOWED
         assert own <= allowed, (path.name, own - allowed)
 

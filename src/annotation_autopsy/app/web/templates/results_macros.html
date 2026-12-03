@@ -1,0 +1,22 @@
+{% macro pending(text, what) %}
+<div class="results-pending panel-stitched">
+<img class="ghost" src="{{ url_for('static', filename='ghost.svg') }}" alt="{{ text.render('results.ghost_alt') }}" width="48" height="48">
+<p>{{ text.render('results.pending', what=what) }}</p>
+</div>
+{% endmacro %}
+
+{% macro error(text, unit) %}
+<div class="results-error panel-stitched" role="alert">
+<p>{{ text.render('results.error') }}</p>
+<ul>
+{% for failure in unit.failures %}
+<li>{{ text.render('results.error.item', file=failure.file, check=failure.check) }}</li>
+{% endfor %}
+</ul>
+</div>
+{% endmacro %}
+
+{% macro figure(text, f) %}
+<span class="figure">{{ text.render('results.rubric.figure', count=f.count, denominator=f.denominator, unit=f.unit) }}</span>
+{% if f.low is not none %}<span class="interval">{{ text.render('results.rubric.interval', low=f.low, high=f.high) }}</span>{% endif %}
+{% endmacro %}
