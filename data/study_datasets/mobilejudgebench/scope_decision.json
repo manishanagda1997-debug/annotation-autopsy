@@ -1,0 +1,501 @@
+{
+  "allowed_redirect_hosts": [
+    "cas-bridge.xethub.hf.co",
+    "us.aws.cdn.hf.co"
+  ],
+  "audio_policy": null,
+  "files": [
+    {
+      "approval": null,
+      "approval_required_for_download": false,
+      "delimiter": null,
+      "format": "csv",
+      "group": "metadata",
+      "licence_entries": [
+        "mobilejudgebench-data"
+      ],
+      "model_id": null,
+      "path": "annotations.csv",
+      "reason": null,
+      "role": "collect"
+    },
+    {
+      "approval": null,
+      "approval_required_for_download": false,
+      "delimiter": null,
+      "format": "json_index",
+      "group": "metadata",
+      "licence_entries": [
+        "mobilejudgebench-data"
+      ],
+      "model_id": null,
+      "path": "manifest.json",
+      "reason": "Index of the Screenshot_Archives: archive name, size, SHA-256 and the trajectory IDs each archive holds. Read only by the archive identification (task 18.8) and the format check (R23.20). It is not loaded as a table.",
+      "role": "collect"
+    },
+    {
+      "approval": null,
+      "approval_required_for_download": false,
+      "delimiter": null,
+      "format": "text",
+      "group": "metadata",
+      "licence_entries": [
+        "mobilejudgebench-data"
+      ],
+      "model_id": null,
+      "path": "SHA256SUMS",
+      "reason": "Published SHA-256 of every archive. Used for the pins and for verifying the archives. It is not loaded as a table.",
+      "role": "collect"
+    },
+    {
+      "approval": null,
+      "approval_required_for_download": false,
+      "delimiter": null,
+      "format": "text",
+      "group": "metadata",
+      "licence_entries": [
+        "mobilejudgebench-data"
+      ],
+      "model_id": null,
+      "path": "CHECKSUMS_files.sha256",
+      "reason": "Published SHA-256 of every file inside the extracted release. Decides Eligible_Trajectory (R23.5) and gives the Metadata_Archive member list (R23.24). It is not loaded as a table.",
+      "role": "collect"
+    },
+    {
+      "approval": null,
+      "approval_required_for_download": false,
+      "delimiter": null,
+      "format": "tar.gz",
+      "group": "metadata",
+      "licence_entries": [
+        "mobilejudgebench-data"
+      ],
+      "model_id": null,
+      "path": "MobileJudgeBench-v1.0.0-metadata.tar.gz",
+      "reason": "Metadata_Archive. Only the members named in this Scope_Decision are read, after its format is verified (R23.20, R23.23).",
+      "role": "collect"
+    },
+    {
+      "approval": null,
+      "approval_required_for_download": true,
+      "delimiter": null,
+      "format": "tar",
+      "group": "screenshot_archives",
+      "licence_entries": [
+        "mobilejudgebench-data"
+      ],
+      "model_id": null,
+      "path": "MobileJudgeBench-v1.0.0-a3-gpt-5-mini.tar",
+      "reason": "Screenshot_Archive. Downloaded only after the owner approves the total size and the sampled trajectories (task 18.9), and then only if it holds a sampled trajectory. Only trajectory.json and ui_elements.json of sampled Eligible_Trajectories are read; screenshots are stored and never opened.",
+      "role": "collect"
+    },
+    {
+      "approval": null,
+      "approval_required_for_download": true,
+      "delimiter": null,
+      "format": "tar",
+      "group": "screenshot_archives",
+      "licence_entries": [
+        "mobilejudgebench-data"
+      ],
+      "model_id": null,
+      "path": "MobileJudgeBench-v1.0.0-a3-llama-3.3-70b.tar",
+      "reason": "Screenshot_Archive. Downloaded only after the owner approves the total size and the sampled trajectories (task 18.9), and then only if it holds a sampled trajectory. Only trajectory.json and ui_elements.json of sampled Eligible_Trajectories are read; screenshots are stored and never opened.",
+      "role": "collect"
+    },
+    {
+      "approval": null,
+      "approval_required_for_download": true,
+      "delimiter": null,
+      "format": "tar",
+      "group": "screenshot_archives",
+      "licence_entries": [
+        "mobilejudgebench-data"
+      ],
+      "model_id": null,
+      "path": "MobileJudgeBench-v1.0.0-a3-qwen2.5-vl-72b.tar",
+      "reason": "Screenshot_Archive. Downloaded only after the owner approves the total size and the sampled trajectories (task 18.9), and then only if it holds a sampled trajectory. Only trajectory.json and ui_elements.json of sampled Eligible_Trajectories are read; screenshots are stored and never opened.",
+      "role": "collect"
+    },
+    {
+      "approval": null,
+      "approval_required_for_download": true,
+      "delimiter": null,
+      "format": "tar",
+      "group": "screenshot_archives",
+      "licence_entries": [
+        "mobilejudgebench-data"
+      ],
+      "model_id": null,
+      "path": "MobileJudgeBench-v1.0.0-a3-ui-tars-72b.tar",
+      "reason": "Screenshot_Archive. Downloaded only after the owner approves the total size and the sampled trajectories (task 18.9), and then only if it holds a sampled trajectory. Only trajectory.json and ui_elements.json of sampled Eligible_Trajectories are read; screenshots are stored and never opened.",
+      "role": "collect"
+    },
+    {
+      "approval": null,
+      "approval_required_for_download": true,
+      "delimiter": null,
+      "format": "tar",
+      "group": "screenshot_archives",
+      "licence_entries": [
+        "mobilejudgebench-data"
+      ],
+      "model_id": null,
+      "path": "MobileJudgeBench-v1.0.0-android_arena-gpt-5-mini.tar",
+      "reason": "Screenshot_Archive. Downloaded only after the owner approves the total size and the sampled trajectories (task 18.9), and then only if it holds a sampled trajectory. Only trajectory.json and ui_elements.json of sampled Eligible_Trajectories are read; screenshots are stored and never opened.",
+      "role": "collect"
+    },
+    {
+      "approval": null,
+      "approval_required_for_download": true,
+      "delimiter": null,
+      "format": "tar",
+      "group": "screenshot_archives",
+      "licence_entries": [
+        "mobilejudgebench-data"
+      ],
+      "model_id": null,
+      "path": "MobileJudgeBench-v1.0.0-android_arena-llama-3.3-70b.tar",
+      "reason": "Screenshot_Archive. Downloaded only after the owner approves the total size and the sampled trajectories (task 18.9), and then only if it holds a sampled trajectory. Only trajectory.json and ui_elements.json of sampled Eligible_Trajectories are read; screenshots are stored and never opened.",
+      "role": "collect"
+    },
+    {
+      "approval": null,
+      "approval_required_for_download": true,
+      "delimiter": null,
+      "format": "tar",
+      "group": "screenshot_archives",
+      "licence_entries": [
+        "mobilejudgebench-data"
+      ],
+      "model_id": null,
+      "path": "MobileJudgeBench-v1.0.0-android_arena-qwen2.5-vl-72b.tar",
+      "reason": "Screenshot_Archive. Downloaded only after the owner approves the total size and the sampled trajectories (task 18.9), and then only if it holds a sampled trajectory. Only trajectory.json and ui_elements.json of sampled Eligible_Trajectories are read; screenshots are stored and never opened.",
+      "role": "collect"
+    },
+    {
+      "approval": null,
+      "approval_required_for_download": true,
+      "delimiter": null,
+      "format": "tar",
+      "group": "screenshot_archives",
+      "licence_entries": [
+        "mobilejudgebench-data"
+      ],
+      "model_id": null,
+      "path": "MobileJudgeBench-v1.0.0-android_arena-ui-tars-72b.tar",
+      "reason": "Screenshot_Archive. Downloaded only after the owner approves the total size and the sampled trajectories (task 18.9), and then only if it holds a sampled trajectory. Only trajectory.json and ui_elements.json of sampled Eligible_Trajectories are read; screenshots are stored and never opened.",
+      "role": "collect"
+    },
+    {
+      "approval": null,
+      "approval_required_for_download": true,
+      "delimiter": null,
+      "format": "tar",
+      "group": "screenshot_archives",
+      "licence_entries": [
+        "mobilejudgebench-data"
+      ],
+      "model_id": null,
+      "path": "MobileJudgeBench-v1.0.0-android_lab-gpt-5-mini.tar",
+      "reason": "Screenshot_Archive. Downloaded only after the owner approves the total size and the sampled trajectories (task 18.9), and then only if it holds a sampled trajectory. Only trajectory.json and ui_elements.json of sampled Eligible_Trajectories are read; screenshots are stored and never opened.",
+      "role": "collect"
+    },
+    {
+      "approval": null,
+      "approval_required_for_download": true,
+      "delimiter": null,
+      "format": "tar",
+      "group": "screenshot_archives",
+      "licence_entries": [
+        "mobilejudgebench-data"
+      ],
+      "model_id": null,
+      "path": "MobileJudgeBench-v1.0.0-android_lab-llama-3.3-70b.tar",
+      "reason": "Screenshot_Archive. Downloaded only after the owner approves the total size and the sampled trajectories (task 18.9), and then only if it holds a sampled trajectory. Only trajectory.json and ui_elements.json of sampled Eligible_Trajectories are read; screenshots are stored and never opened.",
+      "role": "collect"
+    },
+    {
+      "approval": null,
+      "approval_required_for_download": true,
+      "delimiter": null,
+      "format": "tar",
+      "group": "screenshot_archives",
+      "licence_entries": [
+        "mobilejudgebench-data"
+      ],
+      "model_id": null,
+      "path": "MobileJudgeBench-v1.0.0-android_lab-qwen2.5-vl-72b.tar",
+      "reason": "Screenshot_Archive. Downloaded only after the owner approves the total size and the sampled trajectories (task 18.9), and then only if it holds a sampled trajectory. Only trajectory.json and ui_elements.json of sampled Eligible_Trajectories are read; screenshots are stored and never opened.",
+      "role": "collect"
+    },
+    {
+      "approval": null,
+      "approval_required_for_download": true,
+      "delimiter": null,
+      "format": "tar",
+      "group": "screenshot_archives",
+      "licence_entries": [
+        "mobilejudgebench-data"
+      ],
+      "model_id": null,
+      "path": "MobileJudgeBench-v1.0.0-android_lab-ui-tars-72b.tar",
+      "reason": "Screenshot_Archive. Downloaded only after the owner approves the total size and the sampled trajectories (task 18.9), and then only if it holds a sampled trajectory. Only trajectory.json and ui_elements.json of sampled Eligible_Trajectories are read; screenshots are stored and never opened.",
+      "role": "collect"
+    },
+    {
+      "approval": null,
+      "approval_required_for_download": true,
+      "delimiter": null,
+      "format": "tar",
+      "group": "screenshot_archives",
+      "licence_entries": [
+        "mobilejudgebench-data"
+      ],
+      "model_id": null,
+      "path": "MobileJudgeBench-v1.0.0-android_world-gpt-5-mini.tar",
+      "reason": "Screenshot_Archive. Downloaded only after the owner approves the total size and the sampled trajectories (task 18.9), and then only if it holds a sampled trajectory. Only trajectory.json and ui_elements.json of sampled Eligible_Trajectories are read; screenshots are stored and never opened.",
+      "role": "collect"
+    },
+    {
+      "approval": null,
+      "approval_required_for_download": true,
+      "delimiter": null,
+      "format": "tar",
+      "group": "screenshot_archives",
+      "licence_entries": [
+        "mobilejudgebench-data"
+      ],
+      "model_id": null,
+      "path": "MobileJudgeBench-v1.0.0-android_world-llama-3.3-70b.tar",
+      "reason": "Screenshot_Archive. Downloaded only after the owner approves the total size and the sampled trajectories (task 18.9), and then only if it holds a sampled trajectory. Only trajectory.json and ui_elements.json of sampled Eligible_Trajectories are read; screenshots are stored and never opened.",
+      "role": "collect"
+    },
+    {
+      "approval": null,
+      "approval_required_for_download": true,
+      "delimiter": null,
+      "format": "tar",
+      "group": "screenshot_archives",
+      "licence_entries": [
+        "mobilejudgebench-data"
+      ],
+      "model_id": null,
+      "path": "MobileJudgeBench-v1.0.0-android_world-qwen2.5-vl-72b.tar",
+      "reason": "Screenshot_Archive. Downloaded only after the owner approves the total size and the sampled trajectories (task 18.9), and then only if it holds a sampled trajectory. Only trajectory.json and ui_elements.json of sampled Eligible_Trajectories are read; screenshots are stored and never opened.",
+      "role": "collect"
+    },
+    {
+      "approval": null,
+      "approval_required_for_download": true,
+      "delimiter": null,
+      "format": "tar",
+      "group": "screenshot_archives",
+      "licence_entries": [
+        "mobilejudgebench-data"
+      ],
+      "model_id": null,
+      "path": "MobileJudgeBench-v1.0.0-android_world-ui-tars-72b.tar",
+      "reason": "Screenshot_Archive. Downloaded only after the owner approves the total size and the sampled trajectories (task 18.9), and then only if it holds a sampled trajectory. Only trajectory.json and ui_elements.json of sampled Eligible_Trajectories are read; screenshots are stored and never opened.",
+      "role": "collect"
+    },
+    {
+      "approval": null,
+      "approval_required_for_download": true,
+      "delimiter": null,
+      "format": "tar",
+      "group": "screenshot_archives",
+      "licence_entries": [
+        "mobilejudgebench-data"
+      ],
+      "model_id": null,
+      "path": "MobileJudgeBench-v1.0.0-bmoca-gpt-5-mini.tar",
+      "reason": "Screenshot_Archive. Downloaded only after the owner approves the total size and the sampled trajectories (task 18.9), and then only if it holds a sampled trajectory. Only trajectory.json and ui_elements.json of sampled Eligible_Trajectories are read; screenshots are stored and never opened.",
+      "role": "collect"
+    },
+    {
+      "approval": null,
+      "approval_required_for_download": true,
+      "delimiter": null,
+      "format": "tar",
+      "group": "screenshot_archives",
+      "licence_entries": [
+        "mobilejudgebench-data"
+      ],
+      "model_id": null,
+      "path": "MobileJudgeBench-v1.0.0-bmoca-llama-3.3-70b.tar",
+      "reason": "Screenshot_Archive. Downloaded only after the owner approves the total size and the sampled trajectories (task 18.9), and then only if it holds a sampled trajectory. Only trajectory.json and ui_elements.json of sampled Eligible_Trajectories are read; screenshots are stored and never opened.",
+      "role": "collect"
+    },
+    {
+      "approval": null,
+      "approval_required_for_download": true,
+      "delimiter": null,
+      "format": "tar",
+      "group": "screenshot_archives",
+      "licence_entries": [
+        "mobilejudgebench-data"
+      ],
+      "model_id": null,
+      "path": "MobileJudgeBench-v1.0.0-bmoca-qwen2.5-vl-72b.tar",
+      "reason": "Screenshot_Archive. Downloaded only after the owner approves the total size and the sampled trajectories (task 18.9), and then only if it holds a sampled trajectory. Only trajectory.json and ui_elements.json of sampled Eligible_Trajectories are read; screenshots are stored and never opened.",
+      "role": "collect"
+    },
+    {
+      "approval": null,
+      "approval_required_for_download": true,
+      "delimiter": null,
+      "format": "tar",
+      "group": "screenshot_archives",
+      "licence_entries": [
+        "mobilejudgebench-data"
+      ],
+      "model_id": null,
+      "path": "MobileJudgeBench-v1.0.0-bmoca-ui-tars-72b.tar",
+      "reason": "Screenshot_Archive. Downloaded only after the owner approves the total size and the sampled trajectories (task 18.9), and then only if it holds a sampled trajectory. Only trajectory.json and ui_elements.json of sampled Eligible_Trajectories are read; screenshots are stored and never opened.",
+      "role": "collect"
+    },
+    {
+      "approval": null,
+      "approval_required_for_download": true,
+      "delimiter": null,
+      "format": "tar",
+      "group": "screenshot_archives",
+      "licence_entries": [
+        "mobilejudgebench-data"
+      ],
+      "model_id": null,
+      "path": "MobileJudgeBench-v1.0.0-spa_bench-gpt-5-mini.tar",
+      "reason": "Screenshot_Archive. Downloaded only after the owner approves the total size and the sampled trajectories (task 18.9), and then only if it holds a sampled trajectory. Only trajectory.json and ui_elements.json of sampled Eligible_Trajectories are read; screenshots are stored and never opened.",
+      "role": "collect"
+    },
+    {
+      "approval": null,
+      "approval_required_for_download": true,
+      "delimiter": null,
+      "format": "tar",
+      "group": "screenshot_archives",
+      "licence_entries": [
+        "mobilejudgebench-data"
+      ],
+      "model_id": null,
+      "path": "MobileJudgeBench-v1.0.0-spa_bench-llama-3.3-70b.tar",
+      "reason": "Screenshot_Archive. Downloaded only after the owner approves the total size and the sampled trajectories (task 18.9), and then only if it holds a sampled trajectory. Only trajectory.json and ui_elements.json of sampled Eligible_Trajectories are read; screenshots are stored and never opened.",
+      "role": "collect"
+    },
+    {
+      "approval": null,
+      "approval_required_for_download": true,
+      "delimiter": null,
+      "format": "tar",
+      "group": "screenshot_archives",
+      "licence_entries": [
+        "mobilejudgebench-data"
+      ],
+      "model_id": null,
+      "path": "MobileJudgeBench-v1.0.0-spa_bench-qwen2.5-vl-72b.tar",
+      "reason": "Screenshot_Archive. Downloaded only after the owner approves the total size and the sampled trajectories (task 18.9), and then only if it holds a sampled trajectory. Only trajectory.json and ui_elements.json of sampled Eligible_Trajectories are read; screenshots are stored and never opened.",
+      "role": "collect"
+    },
+    {
+      "approval": null,
+      "approval_required_for_download": true,
+      "delimiter": null,
+      "format": "tar",
+      "group": "screenshot_archives",
+      "licence_entries": [
+        "mobilejudgebench-data"
+      ],
+      "model_id": null,
+      "path": "MobileJudgeBench-v1.0.0-spa_bench-ui-tars-72b.tar",
+      "reason": "Screenshot_Archive. Downloaded only after the owner approves the total size and the sampled trajectories (task 18.9), and then only if it holds a sampled trajectory. Only trajectory.json and ui_elements.json of sampled Eligible_Trajectories are read; screenshots are stored and never opened.",
+      "role": "collect"
+    },
+    {
+      "approval": null,
+      "approval_required_for_download": false,
+      "delimiter": null,
+      "format": "csv",
+      "group": "documentation",
+      "licence_entries": [],
+      "model_id": null,
+      "path": "tasks.csv",
+      "reason": "One row per task with the goal of the task's first trajectory. FORMAT.md says per-trajectory goals are in annotations.csv and trajectory.json, which are collected, so this file adds no field that is used.",
+      "role": "exclude"
+    },
+    {
+      "approval": null,
+      "approval_required_for_download": false,
+      "delimiter": null,
+      "format": "md",
+      "group": "documentation",
+      "licence_entries": [],
+      "model_id": null,
+      "path": "README.md",
+      "reason": "Dataset card. Its facts are recorded in the Dataset_Record and the Field_Mapping.",
+      "role": "exclude"
+    },
+    {
+      "approval": null,
+      "approval_required_for_download": false,
+      "delimiter": null,
+      "format": "md",
+      "group": "documentation",
+      "licence_entries": [],
+      "model_id": null,
+      "path": "FORMAT.md",
+      "reason": "Field documentation. Its facts are recorded in the Dataset_Record and the Field_Mapping.",
+      "role": "exclude"
+    },
+    {
+      "approval": null,
+      "approval_required_for_download": false,
+      "delimiter": null,
+      "format": "text",
+      "group": "documentation",
+      "licence_entries": [],
+      "model_id": null,
+      "path": "DATA_LICENSE",
+      "reason": "Licence text of the data. It is read for the licence approval of task 18.2 and holds no data.",
+      "role": "exclude"
+    },
+    {
+      "approval": null,
+      "approval_required_for_download": false,
+      "delimiter": null,
+      "format": "text",
+      "group": "documentation",
+      "licence_entries": [],
+      "model_id": null,
+      "path": "LICENSE",
+      "reason": "Licence text of the code. It holds no data.",
+      "role": "exclude"
+    },
+    {
+      "approval": null,
+      "approval_required_for_download": false,
+      "delimiter": null,
+      "format": "text",
+      "group": "documentation",
+      "licence_entries": [],
+      "model_id": null,
+      "path": "VERSION",
+      "reason": "Release version string. It holds no data.",
+      "role": "exclude"
+    },
+    {
+      "approval": null,
+      "approval_required_for_download": false,
+      "delimiter": null,
+      "format": "text",
+      "group": "repository_settings",
+      "licence_entries": [],
+      "model_id": null,
+      "path": ".gitattributes",
+      "reason": "Git settings. It holds no data.",
+      "role": "exclude"
+    }
+  ],
+  "scope_version": "scope-v1",
+  "source_type": "huggingface_dataset_repository"
+}

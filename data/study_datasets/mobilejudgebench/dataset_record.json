@@ -1,0 +1,270 @@
+{
+  "annotators": {
+    "author_source": "Paper arXiv:2608.11434 (HTML version and PDF v1), Section 3.2 and Appendix A (Annotators); FORMAT.md of WesleyWzq/MobileJudgeBench at commit 2170e51c79ba52d8c8d1e0e224c8f7f42b004324, section Provenance; README.md of WesleyWzq/MobileJudgeBench at commit 2170e51c79ba52d8c8d1e0e224c8f7f42b004324, table row Labels.",
+    "description": "Nine trained graduate-student annotators from the authors' institution, described in Appendix A as proficient in English and experienced Android users. Annotation is voluntary and part of their funded research work, with no task-specific payment (Appendix A). Each trajectory is labelled by 2 to 4 of them, and disagreements are settled by discussion (Section 3.2). The release holds only the final label of each trajectory: no annotator ID, no per-annotator label and no note.",
+    "reported_count": 9
+  },
+  "author_figures": [
+    {
+      "author_source": "README.md of WesleyWzq/MobileJudgeBench at commit 2170e51c79ba52d8c8d1e0e224c8f7f42b004324, opening line and table; Paper arXiv:2608.11434 (HTML version and PDF v1), Abstract and Section 3.",
+      "definition_status": "definition_unchecked",
+      "figure_id": "mobilejudgebench_trajectory_count",
+      "unit": "human-annotated trajectories",
+      "value": 931,
+      "version": "card at commit 2170e51 and arXiv:2608.11434v1"
+    },
+    {
+      "author_source": "README.md of WesleyWzq/MobileJudgeBench at commit 2170e51c79ba52d8c8d1e0e224c8f7f42b004324, table row Trajectories; Paper arXiv:2608.11434 (HTML version and PDF v1), Section 3.2.",
+      "definition_status": "definition_unchecked",
+      "figure_id": "mobilejudgebench_success_count",
+      "unit": "trajectories with the final label success (439 with failure)",
+      "value": 492,
+      "version": "card at commit 2170e51"
+    },
+    {
+      "author_source": "README.md of WesleyWzq/MobileJudgeBench at commit 2170e51c79ba52d8c8d1e0e224c8f7f42b004324, table row Tasks; Paper arXiv:2608.11434 (HTML version and PDF v1), Section 3.",
+      "definition_status": "definition_unchecked",
+      "figure_id": "mobilejudgebench_task_count",
+      "unit": "unique tasks",
+      "value": 289,
+      "version": "card at commit 2170e51 and arXiv:2608.11434v1"
+    },
+    {
+      "author_source": "Paper arXiv:2608.11434 (HTML version and PDF v1), Section 3.2 and Appendix A; FORMAT.md of WesleyWzq/MobileJudgeBench at commit 2170e51c79ba52d8c8d1e0e224c8f7f42b004324, section Provenance.",
+      "definition_status": "definition_unchecked",
+      "figure_id": "mobilejudgebench_annotator_count",
+      "unit": "trained annotators across the whole dataset",
+      "value": 9,
+      "version": "arXiv:2608.11434v1"
+    },
+    {
+      "author_source": "Paper arXiv:2608.11434 (HTML version and PDF v1), Section 3.2.",
+      "definition_status": "definition_unchecked",
+      "figure_id": "mobilejudgebench_pairwise_agreement",
+      "unit": "percent average pairwise agreement on the success label, before discussion",
+      "value": 88.4,
+      "version": "arXiv:2608.11434v1"
+    }
+  ],
+  "author_split": null,
+  "collection_period": {
+    "author_source": "FORMAT.md of WesleyWzq/MobileJudgeBench at commit 2170e51c79ba52d8c8d1e0e224c8f7f42b004324, section Provenance: trajectories were collected in October-November 2025 on Android emulators.",
+    "value": "October to November 2025, for the trajectories. No period is given for the human annotation."
+  },
+  "counts": null,
+  "dataset_id": "mobilejudgebench",
+  "gold_definition": null,
+  "human_reasons": {
+    "author_source": "FORMAT.md of WesleyWzq/MobileJudgeBench at commit 2170e51c79ba52d8c8d1e0e224c8f7f42b004324 documents every file of the release: annotations.csv holds the columns trajectory_id, benchmark, agent, task_id, task_category, app, goal, success, n_steps and n_screenshots, and trajectory.json holds the label as human_success. No file holds a reason or a note. Paper arXiv:2608.11434 (HTML version and PDF v1), Appendix A says the annotation form has a free-text notes field, but the notes are not part of the release.",
+    "state": "do_not_exist"
+  },
+  "instructions": {
+    "author_source": null,
+    "kind": "reconstructed",
+    "location": null,
+    "sources": [
+      {
+        "parts_taken": "Who the annotators are, the number of annotators per trajectory, what the annotation tool shows (trajectory video, step viewer with before and after screenshots, agent reasoning and executed action), the form fields, and how disagreements are settled.",
+        "source": "Paper arXiv:2608.11434 (HTML version and PDF v1), Section 3.2 (annotation) and Appendix A (Annotators; Annotation platform)"
+      },
+      {
+        "parts_taken": "Nine trained graduate-student annotators, 2 to 4 per trajectory, a dedicated annotation tool with video playback, step-by-step screenshot inspection and a structured form, and success as the final label.",
+        "source": "FORMAT.md of WesleyWzq/MobileJudgeBench at commit 2170e51c79ba52d8c8d1e0e224c8f7f42b004324, section Provenance"
+      }
+    ],
+    "summary": "The authors do not publish the annotator guideline, so this summary is reconstructed. Trained annotators judge whether a mobile agent completes the task given in the goal. For each trajectory an annotator watches a video made from the screenshots and steps through a viewer that shows the screen before and after each step, the action the agent executes and the agent's stated reasoning. The annotation form asks about task achievability, success, trajectory optimality, side effects and repetition cycles, and has a free-text notes field. Each trajectory is labelled independently by 2 to 4 annotators, and annotators discuss every disagreement and agree a final binary success label. The wording of the success criterion is not known."
+  },
+  "licence_entries": [
+    {
+      "attribution": "MobileJudgeBench dataset, created by Ziqiang Wang, Li Gu, Zhixiang Chi, Zhi Liu, Seyed Mehdi Ayyoubzadeh, Yuanhao Yu and Yang Wang. Paper: \"Benchmarking LLM Judges for Mobile Agent Evaluation\", arXiv:2608.11434, 2026. Published at https://huggingface.co/datasets/WesleyWzq/MobileJudgeBench (commit 2170e51c79ba52d8c8d1e0e224c8f7f42b004324), distributed under the Creative Commons Attribution 4.0 International licence (CC BY 4.0) according to the dataset card.",
+      "checked_on": "2026-12-03",
+      "covers": [
+        "annotations.csv",
+        "manifest.json",
+        "SHA256SUMS",
+        "CHECKSUMS_files.sha256",
+        "MobileJudgeBench-v1.0.0-metadata.tar.gz",
+        "MobileJudgeBench-v1.0.0-a3-gpt-5-mini.tar",
+        "MobileJudgeBench-v1.0.0-a3-llama-3.3-70b.tar",
+        "MobileJudgeBench-v1.0.0-a3-qwen2.5-vl-72b.tar",
+        "MobileJudgeBench-v1.0.0-a3-ui-tars-72b.tar",
+        "MobileJudgeBench-v1.0.0-android_arena-gpt-5-mini.tar",
+        "MobileJudgeBench-v1.0.0-android_arena-llama-3.3-70b.tar",
+        "MobileJudgeBench-v1.0.0-android_arena-qwen2.5-vl-72b.tar",
+        "MobileJudgeBench-v1.0.0-android_arena-ui-tars-72b.tar",
+        "MobileJudgeBench-v1.0.0-android_lab-gpt-5-mini.tar",
+        "MobileJudgeBench-v1.0.0-android_lab-llama-3.3-70b.tar",
+        "MobileJudgeBench-v1.0.0-android_lab-qwen2.5-vl-72b.tar",
+        "MobileJudgeBench-v1.0.0-android_lab-ui-tars-72b.tar",
+        "MobileJudgeBench-v1.0.0-android_world-gpt-5-mini.tar",
+        "MobileJudgeBench-v1.0.0-android_world-llama-3.3-70b.tar",
+        "MobileJudgeBench-v1.0.0-android_world-qwen2.5-vl-72b.tar",
+        "MobileJudgeBench-v1.0.0-android_world-ui-tars-72b.tar",
+        "MobileJudgeBench-v1.0.0-bmoca-gpt-5-mini.tar",
+        "MobileJudgeBench-v1.0.0-bmoca-llama-3.3-70b.tar",
+        "MobileJudgeBench-v1.0.0-bmoca-qwen2.5-vl-72b.tar",
+        "MobileJudgeBench-v1.0.0-bmoca-ui-tars-72b.tar",
+        "MobileJudgeBench-v1.0.0-spa_bench-gpt-5-mini.tar",
+        "MobileJudgeBench-v1.0.0-spa_bench-llama-3.3-70b.tar",
+        "MobileJudgeBench-v1.0.0-spa_bench-qwen2.5-vl-72b.tar",
+        "MobileJudgeBench-v1.0.0-spa_bench-ui-tars-72b.tar"
+      ],
+      "entry_id": "mobilejudgebench-data",
+      "licence_id": "CC-BY-4.0",
+      "permits_redistribution": null,
+      "recorded_by": null,
+      "recorded_on": null,
+      "source_url": "https://huggingface.co/datasets/WesleyWzq/MobileJudgeBench/blob/2170e51c79ba52d8c8d1e0e224c8f7f42b004324/README.md",
+      "status": "unconfirmed"
+    }
+  ],
+  "missing_reasons": [
+    {
+      "author_source": "FORMAT.md of WesleyWzq/MobileJudgeBench at commit 2170e51c79ba52d8c8d1e0e224c8f7f42b004324, sections annotations.csv, trajectory.json and Provenance.",
+      "field": "worker_id",
+      "reason": "Group_Level_Dataset. The release holds only the final label of each trajectory, with no annotator identifier and no per-annotator label."
+    },
+    {
+      "author_source": "FORMAT.md of WesleyWzq/MobileJudgeBench at commit 2170e51c79ba52d8c8d1e0e224c8f7f42b004324, section annotations.csv.",
+      "field": "task_type",
+      "reason": "No column gives a task type. task_category (single_app or cross_app) describes the app scope of the task and is kept in a Linked_Table."
+    },
+    {
+      "author_source": "FORMAT.md of WesleyWzq/MobileJudgeBench at commit 2170e51c79ba52d8c8d1e0e224c8f7f42b004324, section annotations.csv.",
+      "field": "instructions_ref",
+      "reason": "No column refers to the annotator instructions. The reconstructed summary and its sources are recorded in this Dataset_Record."
+    },
+    {
+      "author_source": "FORMAT.md of WesleyWzq/MobileJudgeBench at commit 2170e51c79ba52d8c8d1e0e224c8f7f42b004324, sections annotations.csv and trajectory.json.",
+      "field": "human_response",
+      "reason": "The only human answer is the binary success label, recorded as the label value. No other human answer is released."
+    },
+    {
+      "author_source": "FORMAT.md of WesleyWzq/MobileJudgeBench at commit 2170e51c79ba52d8c8d1e0e224c8f7f42b004324, section annotations.csv.",
+      "field": "label_type",
+      "reason": "No column names the label type. The single label is the human task-success label."
+    },
+    {
+      "author_source": "FORMAT.md of WesleyWzq/MobileJudgeBench at commit 2170e51c79ba52d8c8d1e0e224c8f7f42b004324; Paper arXiv:2608.11434 (HTML version and PDF v1), Appendix A.",
+      "field": "reason",
+      "reason": "No human reason is released (see human_reasons)."
+    },
+    {
+      "author_source": "FORMAT.md of WesleyWzq/MobileJudgeBench at commit 2170e51c79ba52d8c8d1e0e224c8f7f42b004324, all sections.",
+      "field": "timing_value",
+      "reason": "no annotation timing recorded. No file of the release records annotation time."
+    },
+    {
+      "author_source": "FORMAT.md of WesleyWzq/MobileJudgeBench at commit 2170e51c79ba52d8c8d1e0e224c8f7f42b004324; see timing_value.",
+      "field": "timing_unit",
+      "reason": "There is no timing value, so there is no unit."
+    },
+    {
+      "author_source": "FORMAT.md of WesleyWzq/MobileJudgeBench at commit 2170e51c79ba52d8c8d1e0e224c8f7f42b004324; see timing_value.",
+      "field": "timing_meaning",
+      "reason": "There is no timing value, so there is no meaning to record."
+    }
+  ],
+  "release_date": {
+    "source": "Hugging Face API field createdAt of WesleyWzq/MobileJudgeBench (2026-10-19T01:53:43Z), read on 2026-12-03. See the uncertainty release-date.",
+    "value": "2026-10-19"
+  },
+  "released_subset": null,
+  "required_output_labels": [
+    "final success labels agreed by the annotators after discussion, not individual annotator judgements",
+    "Text_Accessibility_Condition: model inputs hold the goal, actions, agent reasoning and accessibility-tree elements, not the screenshots that the annotators saw",
+    "group-level dataset: no comparison between individual annotators is possible"
+  ],
+  "revision": "2170e51c79ba52d8c8d1e0e224c8f7f42b004324",
+  "revision_note": "Source revision: commit 2170e51c79ba52d8c8d1e0e224c8f7f42b004324 of the Hugging Face dataset repository WesleyWzq/MobileJudgeBench, the head of the main branch when the sources were read on 2026-12-03 (Hugging Face API field sha; lastModified 2026-10-19T18:05:41Z). The pin of the metadata files (task 18.3) and any later pin of the approved Screenshot_Archives (task 18.10) use this revision unless the owner approves another one.",
+  "screenshots": {
+    "author_source": "README.md of WesleyWzq/MobileJudgeBench at commit 2170e51c79ba52d8c8d1e0e224c8f7f42b004324, section Download and table row Steps; FORMAT.md of WesleyWzq/MobileJudgeBench at commit 2170e51c79ba52d8c8d1e0e224c8f7f42b004324, sections trajectory.json, Screenshots and ui_elements.json; Paper arXiv:2608.11434 (HTML version and PDF v1), Appendix A (Annotation platform).",
+    "statement": "The Screenshot_Archives hold PNG screenshots of 1080x2400 pixels next to the trajectory files. Only the archives the owner approves are downloaded. They are stored unchanged under data/raw/ and the screenshots are never opened, decoded, displayed or sent anywhere.",
+    "text_accessibility_condition": "The comparison uses only trajectory.json (goal, actions and agent reasoning) and ui_elements.json (accessibility-tree elements) of each sampled Eligible_Trajectory. It is not everything the annotators saw: the annotators watched the screenshots as a video and step by step, and the paper does not list the accessibility tree among what they saw. Image paths and pixel data never enter a model input."
+  },
+  "strata_forbidden": [],
+  "timing": [],
+  "uncertainties": [
+    {
+      "acknowledged": null,
+      "id": "revision-route",
+      "item": "revision",
+      "text": "The source is the Hugging Face dataset repository WesleyWzq/MobileJudgeBench at commit 2170e51c79ba52d8c8d1e0e224c8f7f42b004324, read on 2026-12-03. The repository holds 36 files: 24 Screenshot_Archives, the Metadata_Archive, annotations.csv, tasks.csv, manifest.json, SHA256SUMS, CHECKSUMS_files.sha256, README.md, FORMAT.md, DATA_LICENSE, LICENSE, VERSION and .gitattributes. The archives are stored through Xet. Published SHA-256 values come from SHA256SUMS and manifest.json and are read at the pin step (task 18.3)."
+    },
+    {
+      "acknowledged": null,
+      "id": "release-date",
+      "item": "release_date",
+      "text": "Dates found: the arXiv paper 2608.11434v1 is dated 2026-08-13; the Hugging Face repository was created on 2026-10-19 and last modified on 2026-10-19 (API fields createdAt and lastModified). The card Changelog names v1.0.0 as the initial public release and gives no date. The release_date value is the repository creation date."
+    },
+    {
+      "acknowledged": null,
+      "id": "licence-statements",
+      "item": "licence_entries",
+      "text": "Read on 2026-12-03. README.md of WesleyWzq/MobileJudgeBench at commit 2170e51c79ba52d8c8d1e0e224c8f7f42b004324: card metadata license cc-by-4.0; section License and attribution: the trajectories, annotations and documentation are released under CC BY 4.0, the code under the MIT License. FORMAT.md of WesleyWzq/MobileJudgeBench at commit 2170e51c79ba52d8c8d1e0e224c8f7f42b004324: DATA_LICENSE (data: CC BY 4.0) and LICENSE (code: MIT). The HTML version of the paper says the data are distributed under CC BY 4.0 and the code under MIT; PDF v1 Appendix A calls the release the authors' own artifacts and names no licence. DATA_LICENSE itself is read for the licence approval of task 18.2. The entry stays unconfirmed until the owner approves it."
+    },
+    {
+      "acknowledged": null,
+      "id": "source-benchmark-terms",
+      "item": "licence_entries",
+      "text": "README.md of WesleyWzq/MobileJudgeBench at commit 2170e51c79ba52d8c8d1e0e224c8f7f42b004324, section License and attribution, and Paper arXiv:2608.11434 (HTML version and PDF v1), Appendix A (Licenses): tasks and app configurations come from AndroidWorld (Apache-2.0), B-MoCA (Apache-2.0), SPA-Bench (MIT), A3 (Apache-2.0 in the card, MIT in the paper), AndroidLab (MIT) and AndroidArena (no licence in its repository; task definitions used for research evaluation with attribution). How these terms relate to the CC BY 4.0 statement for the released trajectories is not stated."
+    },
+    {
+      "acknowledged": null,
+      "id": "annotator-visible-context",
+      "item": "annotator_visible_context",
+      "text": "Paper arXiv:2608.11434 (HTML version and PDF v1), Section 3.2 and Appendix A: annotators review the goal, screenshots, actions and agent reasoning through a trajectory video and a step viewer with before and after screenshots. The accessibility tree is not listed among what they see. The Text_Accessibility_Condition therefore lacks the screenshots the annotators saw and contains accessibility-tree elements that they may not have seen."
+    },
+    {
+      "acknowledged": null,
+      "id": "ui-tars-no-elements",
+      "item": "eligibility",
+      "text": "FORMAT.md of WesleyWzq/MobileJudgeBench at commit 2170e51c79ba52d8c8d1e0e224c8f7f42b004324, section ui_elements.json: UI-TARS trajectories have no element lists, so the file is absent for them, and an entry of the list can be null when no element list is available. Under the eligibility rule (R23.5) a trajectory without ui_elements.json is not an Eligible_Trajectory, so every UI-TARS trajectory is expected to be excluded with that reason. This is confirmed from CHECKSUMS_files.sha256 at task 18.6. A null entry inside a present file does not change eligibility."
+    },
+    {
+      "acknowledged": null,
+      "id": "metadata-archive-members",
+      "item": "metadata_archive",
+      "text": "README.md of WesleyWzq/MobileJudgeBench at commit 2170e51c79ba52d8c8d1e0e224c8f7f42b004324, section Files: the Metadata_Archive holds the README, FORMAT.md, the licences, annotations.csv and tasks.csv. The exact member list is an open item (R23.24). It is recorded from the published checksums or manifest.json after the metadata files are pinned and downloaded (tasks 18.3 to 18.5), without extracting the archive."
+    },
+    {
+      "acknowledged": null,
+      "id": "archive-formats",
+      "item": "files",
+      "text": "The owner states that the Screenshot_Archives are plain .tar files and the Metadata_Archive is a .tar.gz file. The published file names agree. The loader verifies both formats at collection time against the pinned manifest.json, the published checksums and the archive headers (R23.20)."
+    },
+    {
+      "acknowledged": null,
+      "id": "form-fields-not-released",
+      "item": "human_reasons",
+      "text": "Paper arXiv:2608.11434 (HTML version and PDF v1), Appendix A: the form records task achievability, success, trajectory optimality, side effects, repetition cycles and free-text notes. Only the final success label is released, as success in annotations.csv and human_success in trajectory.json."
+    },
+    {
+      "acknowledged": null,
+      "id": "label-finalisation",
+      "item": "label_value",
+      "text": "Paper arXiv:2608.11434 (HTML version and PDF v1), Section 3.2: annotators discuss every disagreement and agree the final label. The released label is therefore a group decision. The pairwise agreement of 88.4 percent describes the labels before discussion, which are not released."
+    },
+    {
+      "acknowledged": null,
+      "id": "app-count",
+      "item": "author_figures",
+      "text": "The card (README.md of WesleyWzq/MobileJudgeBench at commit 2170e51c79ba52d8c8d1e0e224c8f7f42b004324) and the HTML version of the paper give 59 apps; the abstract of arXiv:2608.11434v1 gives 68 apps. The two figures are not reconciled, and no app count is used as an author figure."
+    },
+    {
+      "acknowledged": null,
+      "id": "image-paths",
+      "item": "field_mapping",
+      "text": "FORMAT.md of WesleyWzq/MobileJudgeBench at commit 2170e51c79ba52d8c8d1e0e224c8f7f42b004324, sections trajectory.json and Screenshots: trajectory.json holds the list screenshots and, in each step, the field screenshot, both image paths. They are classified dropped in the Field_Mapping (R23.13). Actions can hold pixel coordinates x and y and element bounding boxes in pixels; these are numbers, not image data."
+    },
+    {
+      "acknowledged": null,
+      "id": "sources-not-read",
+      "item": "instructions",
+      "text": "Read on 2026-12-03: the dataset card README.md, FORMAT.md, the Hugging Face API record and file list, and the paper (abstract page, HTML version and PDF v1). Not read for this record: DATA_LICENSE and LICENSE (task 18.2), the code repository https://github.com/WZq975/MobileJudgeBench, manifest.json, SHA256SUMS, CHECKSUMS_files.sha256, annotations.csv and tasks.csv (pinned and downloaded in tasks 18.3 to 18.5)."
+    }
+  ],
+  "worker_id_basis": {
+    "statement": "No usable individual worker IDs are available in the collected source files."
+  }
+}

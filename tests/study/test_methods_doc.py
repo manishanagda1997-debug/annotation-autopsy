@@ -67,9 +67,14 @@ def table_rows(body: str) -> list[str]:
 
 
 def notice_credit(text: str) -> str:
-    """The NOTICE credit block: everything from its heading to the end of the file."""
+    """The NOTICE credit block: from its heading to the next dataset heading, or to the end of the file.
+
+    Dataset entries are appended after the credit block, so the block ends where the next
+    ``Dataset:`` heading begins.
+    """
     start = text.index(CREDIT_HEADING)
-    return text[start:]
+    following = re.search(r"\n-{72}\nDataset: ", text[start:])
+    return text[start:] if following is None else text[start : start + following.start()]
 
 
 def notice_entries(credit: str) -> list[str]:
