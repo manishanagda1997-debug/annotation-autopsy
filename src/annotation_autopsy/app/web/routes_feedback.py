@@ -69,7 +69,8 @@ def outcome(flag_ref: str) -> str:
                 abort(400)
             feedback.append({"case_type": case_type, "reason_category": reason, "note": request.form.get("note", "").strip()})
         result = submit(store, flags, flag_ref, chosen, request.form.get("written_reason", "").strip() or None, OWNER_REF,
-                        "reviewer", request.form.get("submission_key", ""), feedback)
+                        "reviewer", request.form.get("submission_key", ""), feedback,
+                        correction=request.form.get("correction") == "yes")
     return render_template("results_outcome_form.html", text=text, feedback_outcome=FEEDBACK_OUTCOME, preselected=_preselected(), flag=flag, store_ready=store is not None, result=result,
                            outcomes=OUTCOMES, case_types=CASE_TYPES, reasons=REASONS, submission_key=secrets.token_hex(16),
                            **_page(text, "results.title.outcome"))

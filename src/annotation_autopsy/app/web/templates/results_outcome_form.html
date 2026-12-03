@@ -13,7 +13,7 @@
 {% if result.ok %}<p>{{ text.render('results.outcome.saved', count=result.saved | length + result.already_saved | length) }}</p>
 {% else %}
 <p>{{ text.render('results.outcome.not_saved') }}</p>
-<ul>{% for p in result.problems %}<li>{{ p }}</li>{% endfor %}{% for r in result.unsaved %}<li>{{ text.render('results.outcome.unsaved_item', ref=r[:12]) }}</li>{% endfor %}</ul>
+<ul>{% for key in result.notice_keys %}<li>{{ text.render(key) }}</li>{% endfor %}{% for p in result.problems %}<li>{{ p }}</li>{% endfor %}{% for r in result.unsaved %}<li>{{ text.render('results.outcome.unsaved_item', ref=r[:12]) }}</li>{% endfor %}</ul>
 {% endif %}
 </div>
 {% endif %}
@@ -29,6 +29,7 @@
 <p><label><input type="radio" name="outcome" value="{{ o }}"{% if o == preselected %} checked{% endif %} required> {{ text.render('results.outcome.choice.' ~ o) }}</label></p>
 {% endfor %}
 </fieldset>
+<p><label><input type="checkbox" name="correction" value="yes"> {{ text.render('results.outcome.correction') }}</label></p>
 <p><label for="written_reason">{{ text.render('results.outcome.reason') }}</label><br>
 <textarea id="written_reason" name="written_reason" rows="3" cols="60"></textarea></p>
 <fieldset id="feedback-box" data-shown-for="{{ feedback_outcome }}">

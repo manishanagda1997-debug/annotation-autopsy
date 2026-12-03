@@ -18,7 +18,7 @@ from datetime import datetime, timezone
 from typing import Any, get_args
 
 from annotation_autopsy.app.results.store import Store, StoreError, create_exclusive
-from annotation_autopsy.watch.formats import EvidenceFeedback, Flag, FormatError, Outcome, OutcomeRecord, validate_record
+from annotation_autopsy.watch.formats import FINAL_OUTCOMES, EvidenceFeedback, Flag, FormatError, Outcome, OutcomeRecord, validate_record
 from annotation_autopsy.watch.review import load_rule_records, outcome_history_problems
 
 OUTCOMES: tuple[str, ...] = get_args(Outcome)  # the four Stage 6 outcomes, in the published order
@@ -43,14 +43,16 @@ class SubmissionResult:
     already_saved: list[str] = field(default_factory=list)
     unsaved: list[str] = field(default_factory=list)
     problems: list[str] = field(default_factory=list)
+    notice_keys: list[str] = field(default_factory=list)  # results-catalogue keys shown with the problems
 
     @property
     def ok(self) -> bool:
-        return not self.problems and not self.unsaved
+        return not self.problems and not self.unsaved and not self.notice_keys
 
 
 def build_records(flag: Flag, outcome: str, reason: str | None, person_ref: str, role: str, submission_key: str,
-                  feedback: list[dict[str, str]], now: datetime) -> tuple[OutcomeRecord, list[EvidenceFeedback]]:
+                  feedback: list[dict[str, str]], now: datetime,
+                  correction_of_ref: str | None = None) -> tuple[OutcomeRecord, list[EvidenceFeedback]]:
     """The records of one submission, validated with the Stage 6 models. Raises FormatError."""
     stamp = now.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     case_ref = case_ref_for(flag.flag_ref)
@@ -58,7 +60,7 @@ def build_records(flag: Flag, outcome: str, reason: str | None, person_ref: str,
         "format_id": "annotation-autopsy-watch-flag-outcome", "format_version": "1.0",
         "outcome_ref": _ref("aa.app.outcome", submission_key), "investigation_case_ref": case_ref, "flag_ref": flag.flag_ref,
         "outcome": outcome, "person_role": role, "person_ref": person_ref, "recorded_at": stamp,
-        "written_reason": reason or None, "correction_of_ref": None})
+        "written_reason": reason or None, "correction_of_ref": correction_of_ref})
     records = []
     for item in feedback:
         evidence_ref = _ref("aa.app.evidence", f"flag/{flag.flag_ref}")
@@ -72,8 +74,63 @@ def build_records(flag: Flag, outcome: str, reason: str | None, person_ref: str,
     return outcome_record, records
 
 
+class HistoryError(ValueError):
+    """An outcome history that cannot be put in a trustworthy order. The message names the problem, never a value."""
+
+
+def in_append_order(history: list[OutcomeRecord]) -> list[OutcomeRecord]:
+    """One case's outcome records in the order they were made.
+
+    Files are named by reference, so reading a folder gives no order. The order guarantees: an earlier ``recorded_at``
+    comes first; in the same second ``under_investigation`` comes before a final outcome; and every correction comes
+    after the record it corrects, through whole chains of corrections, whatever their timestamps share. Unrelated records
+    with the same time and kind are ordered by reference, so the result never depends on the file order. A duplicate
+    reference, a correction of an unknown record, a correction dated before the record it corrects, or a loop of
+    corrections raises HistoryError instead of producing a misleading history.
+    """
+    import heapq
+
+    by_ref: dict[str, OutcomeRecord] = {}
+    for record in history:
+        if record.outcome_ref in by_ref:
+            raise HistoryError("two outcome records share one reference")
+        by_ref[record.outcome_ref] = record
+    children: dict[str, list[str]] = {ref: [] for ref in by_ref}
+    waiting: dict[str, int] = {ref: 0 for ref in by_ref}
+    for record in history:
+        parent_ref = record.correction_of_ref
+        if parent_ref is None:
+            continue
+        parent = by_ref.get(parent_ref)
+        if parent is None:
+            raise HistoryError("a correction refers to an outcome record that does not exist")
+        if record.recorded_at < parent.recorded_at:
+            raise HistoryError("a correction is dated before the outcome record it corrects")
+        children[parent_ref].append(record.outcome_ref)
+        waiting[record.outcome_ref] += 1
+
+    def key(ref: str) -> tuple[str, bool, str]:
+        record = by_ref[ref]
+        return (record.recorded_at, record.outcome != "under_investigation", ref)
+
+    ready = [key(ref) for ref, count in waiting.items() if count == 0]
+    heapq.heapify(ready)
+    ordered: list[OutcomeRecord] = []
+    while ready:
+        ref = heapq.heappop(ready)[2]
+        ordered.append(by_ref[ref])
+        for child in children[ref]:
+            waiting[child] -= 1
+            if waiting[child] == 0:
+                heapq.heappush(ready, key(child))
+    if len(ordered) != len(history):
+        raise HistoryError("the corrections form a loop")
+    return ordered
+
+
 def submit(store: Store, flags: dict[str, Flag], flag_ref: str, outcome: str, reason: str | None, person_ref: str,
-           role: str, submission_key: str, feedback: list[dict[str, str]]) -> SubmissionResult:
+           role: str, submission_key: str, feedback: list[dict[str, str]], correction: bool = False) -> SubmissionResult:
+    """Record one outcome (and its feedback). A correction is a new record that refers to the latest valid outcome."""
     result = SubmissionResult()
     flag = flags.get(flag_ref)
     if flag is None:
@@ -92,10 +149,27 @@ def submit(store: Store, flags: dict[str, Flag], flag_ref: str, outcome: str, re
         return result
     try:
         with store.acquire(outcome_record.investigation_case_ref) as lock:
-            history = [OutcomeRecord.model_validate(r) for r in store.read_folder("outcomes")
-                       if r.get("investigation_case_ref") == outcome_record.investigation_case_ref]
+            try:
+                history = in_append_order([OutcomeRecord.model_validate(r) for r in store.read_folder("outcomes")
+                                           if r.get("investigation_case_ref") == outcome_record.investigation_case_ref])
+            except HistoryError as error:
+                result.problems.append(f"outcome history: {error}")
+                return result
             known = {r.outcome_ref for r in history}
             if outcome_record.outcome_ref not in known:
+                if correction:
+                    if not history:
+                        result.notice_keys.append("results.outcome.problem.nothing_to_correct")
+                        return result
+                    try:
+                        outcome_record, feedback_records = build_records(flag, outcome, reason, person_ref, role, submission_key,
+                                                                         feedback, store.now(), history[-1].outcome_ref)
+                    except FormatError as error:
+                        result.problems.append("record check: " + "; ".join(error.issues))
+                        return result
+                elif history and history[-1].outcome in FINAL_OUTCOMES and not outcome_history_problems(history):
+                    result.notice_keys.append("results.outcome.problem.final_exists")
+                    return result
                 problems = outcome_history_problems([*history, outcome_record])
                 if problems:
                     result.problems.extend(problems)
