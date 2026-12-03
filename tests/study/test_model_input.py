@@ -24,6 +24,7 @@ from annotation_autopsy.ingest.study.field_mapping import (
     StudyMapping,
     StudyMappingError,
     model_input_key,
+    read_study_mapping,
 )
 from annotation_autopsy.ingest.study.model_input import ModelInputError, build_model_input, model_input_fields
 from annotation_autopsy.ingest.study.tables import read_table
@@ -106,6 +107,31 @@ def test_a_mobilejudgebench_shaped_mapping_declares_its_own_list_and_gets_it() -
     item = build_model_input(fields, [row])[0]
     assert tuple(item) == fields
     assert "SECRET" not in repr(item)
+
+
+def test_mobilejudgebench_field_mapping_declares_all_required_inputs_and_missing_rules() -> None:
+    mapping_path = Path(__file__).resolve().parents[2] / "data" / "study_datasets" / "mobilejudgebench" / "field_mapping.md"
+    mapping = read_study_mapping(mapping_path)
+
+    assert model_input_fields(mapping) == ("goal", "actions", "reasoning", "elements")
+    declarations = {item.field: item for item in mapping.model_input_declarations}
+    assert declarations["goal"].source_member == "trajectory.json"
+    assert declarations["goal"].json_path == "$.goal"
+    assert declarations["goal"].required is True
+    assert declarations["actions"].json_path == "$.steps[*].action"
+    assert declarations["actions"].alignment_path == "$.steps[*].step"
+    assert declarations["actions"].missing_handling == (
+        "missing_step_or_action_is_shortfall_preserve_source_indices_drop_null_action_properties"
+    )
+    assert declarations["reasoning"].json_path == "$.steps[*].reasoning"
+    assert declarations["reasoning"].alignment_path == "$.steps[*].step"
+    assert declarations["reasoning"].missing_handling == "missing_step_or_reasoning_is_shortfall_preserve_source_indices"
+    assert declarations["elements"].source_member == "ui_elements.json"
+    assert declarations["elements"].json_path == "$.elements"
+    assert declarations["elements"].required is True
+    assert declarations["elements"].missing_handling == (
+        "missing_key_is_shortfall_present_json_null_and_per_screen_null_are_preserved"
+    )
 
 
 @pytest.mark.parametrize("bad", [None, "", b"bytes"])

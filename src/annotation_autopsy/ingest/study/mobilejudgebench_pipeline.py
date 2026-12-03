@@ -1,0 +1,275 @@
+"""Read approved MobileJudgeBench trajectory text and accessibility members."""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import re
+from collections.abc import Mapping, Sequence
+from dataclasses import dataclass
+from pathlib import Path
+
+from annotation_autopsy.ingest.study.archives import ArchiveReadError, open_archive, read_permitted
+from annotation_autopsy.ingest.study.field_mapping import ModelInputDeclaration, StudyMapping
+from annotation_autopsy.ingest.study.model_input import model_input_fields
+
+_SHA256 = re.compile(r"^[0-9a-f]{64}$")
+_JSON_PATH_TOKEN = re.compile(r"\.([A-Za-z_][A-Za-z0-9_]*)|\[\*\]")
+_MAX_MEMBER_BYTES = 8 * 1024 * 1024
+_MISSING = object()
+
+
+class MobileJudgeBenchLoadError(ValueError):
+    """A sampled archive does not match its approved metadata."""
+
+
+@dataclass(frozen=True)
+class TrajectoryArchive:
+    path: Path
+    trajectory_ids: tuple[str, ...]
+    size: int
+    sha256: str
+
+
+@dataclass(frozen=True)
+class MobileJudgeBenchLoadResult:
+    trajectory_ids: tuple[str, ...]
+    model_inputs: tuple[tuple[str, Mapping[str, object]], ...]
+    expected_members: int
+    opened_members: int
+    shortfall_ids: tuple[str, ...]
+
+
+def _valid_trajectory_id(value: str) -> bool:
+    parts = value.split("/")
+    return (
+        not value.startswith("/")
+        and "\\" not in value
+        and len(parts) == 3
+        and all(part not in {"", ".", ".."} for part in parts)
+    )
+
+
+def _fingerprint(archive: TrajectoryArchive) -> None:
+    if type(archive.size) is not int or archive.size < 0 or not _SHA256.fullmatch(archive.sha256):
+        raise MobileJudgeBenchLoadError("archive metadata has an invalid size or SHA-256")
+    try:
+        size = archive.path.stat().st_size
+    except OSError as exc:
+        raise MobileJudgeBenchLoadError("an approved archive is missing or unreadable") from exc
+    digest = hashlib.sha256()
+    try:
+        with archive.path.open("rb") as handle:
+            for block in iter(lambda: handle.read(1 << 20), b""):
+                digest.update(block)
+    except OSError as exc:
+        raise MobileJudgeBenchLoadError("an approved archive is missing or unreadable") from exc
+    if size != archive.size or digest.hexdigest() != archive.sha256:
+        raise MobileJudgeBenchLoadError("an approved archive differs from its recorded size or SHA-256")
+
+
+def _object(data: bytes) -> dict[str, object] | None:
+    try:
+        value = json.loads(data.decode("utf-8"))
+    except (UnicodeDecodeError, json.JSONDecodeError):
+        return None
+    return value if isinstance(value, dict) else None
+
+
+class _ModelInputShortfall(Exception):
+    """A declared, required field is absent or has the wrong shape."""
+
+
+def _json_path_parts(path: str) -> tuple[str, ...]:
+    if not path.startswith("$"):
+        raise _ModelInputShortfall
+    parts: list[str] = []
+    position = 1
+    for match in _JSON_PATH_TOKEN.finditer(path, 1):
+        if match.start() != position:
+            raise _ModelInputShortfall
+        parts.append(match.group(1) if match.group(1) is not None else "*")
+        position = match.end()
+    if position != len(path) or not parts:
+        raise _ModelInputShortfall
+    return tuple(parts)
+
+
+def _at_path(value: object, parts: Sequence[str]) -> object:
+    current = value
+    for part in parts:
+        if part == "*" or not isinstance(current, dict) or part not in current:
+            return _MISSING
+        current = current[part]
+    return current
+
+
+def _aligned_values(
+    document: Mapping[str, object], declaration: ModelInputDeclaration
+) -> list[dict[str, object]]:
+    if declaration.alignment_path is None:
+        raise _ModelInputShortfall
+    value_parts = _json_path_parts(declaration.json_path)
+    index_parts = _json_path_parts(declaration.alignment_path)
+    if (
+        len(value_parts) < 3
+        or value_parts[-2] != "*"
+        or index_parts[-2] != "*"
+        or value_parts[:-2] != index_parts[:-2]
+    ):
+        raise _ModelInputShortfall
+    steps = _at_path(document, value_parts[:-2])
+    if not isinstance(steps, list):
+        raise _ModelInputShortfall
+    value_key = value_parts[-1]
+    index_key = index_parts[-1]
+    aligned: list[dict[str, object]] = []
+    for step in steps:
+        if not isinstance(step, dict):
+            raise _ModelInputShortfall
+        original_index = step.get(index_key, _MISSING)
+        field_value = step.get(value_key, _MISSING)
+        if original_index is _MISSING or original_index is None or field_value is _MISSING or field_value is None:
+            raise _ModelInputShortfall
+        if type(original_index) not in {int, str}:
+            raise _ModelInputShortfall
+        if declaration.expected_type == "ordered_action_objects":
+            if not isinstance(field_value, dict):
+                raise _ModelInputShortfall
+            field_value = {key: item for key, item in field_value.items() if item is not None}
+            if not field_value:
+                raise _ModelInputShortfall
+        elif declaration.expected_type == "ordered_non_empty_strings":
+            if type(field_value) is not str or not field_value:
+                raise _ModelInputShortfall
+        else:
+            raise _ModelInputShortfall
+        aligned.append({index_key: original_index, value_key: field_value})
+    return aligned
+
+
+def _model_input_value(
+    document: Mapping[str, object], declaration: ModelInputDeclaration
+) -> object:
+    parts = _json_path_parts(declaration.json_path)
+    if "*" in parts:
+        return _aligned_values(document, declaration)
+    value = _at_path(document, parts)
+    if value is _MISSING:
+        if declaration.required:
+            raise _ModelInputShortfall
+        return None
+    if declaration.expected_type == "non_empty_string":
+        if type(value) is not str or not value:
+            raise _ModelInputShortfall
+        return value
+    if declaration.expected_type == "ordered_screen_lists_or_null":
+        if value is None:
+            return None
+        if not isinstance(value, list):
+            raise _ModelInputShortfall
+        for screen in value:
+            if screen is None:
+                continue
+            if not isinstance(screen, list) or any(not isinstance(element, dict) for element in screen):
+                raise _ModelInputShortfall
+        return value
+    raise _ModelInputShortfall
+
+
+def _build_model_input(
+    trajectory: Mapping[str, object],
+    elements: Mapping[str, object],
+    declarations: Sequence[ModelInputDeclaration],
+) -> Mapping[str, object]:
+    sources = {"trajectory.json": trajectory, "ui_elements.json": elements}
+    result: dict[str, object] = {}
+    for declaration in declarations:
+        source = sources.get(declaration.source_member)
+        if source is None:
+            raise _ModelInputShortfall
+        result[declaration.field] = _model_input_value(source, declaration)
+    return result
+
+
+def load_sampled_trajectories(
+    archives: Sequence[TrajectoryArchive],
+    sampled_ids: Sequence[str],
+    mapping: StudyMapping,
+) -> MobileJudgeBenchLoadResult:
+    """Read permitted members and build Model_Input fields from their mapping declarations."""
+    if not sampled_ids or len(sampled_ids) != len(set(sampled_ids)):
+        raise MobileJudgeBenchLoadError("sampled trajectory IDs are empty or duplicated")
+    declared_fields = model_input_fields(mapping)
+    if not mapping.model_input_declarations or not declared_fields:
+        raise MobileJudgeBenchLoadError("Field_Mapping has no declared archive-member Model_Input fields")
+    if set(declared_fields) != {item.field for item in mapping.model_input_declarations}:
+        raise MobileJudgeBenchLoadError("Field_Mapping mixes archive-member declarations and column targets")
+    if any(not _valid_trajectory_id(item_id) for item_id in sampled_ids):
+        raise MobileJudgeBenchLoadError("a sampled trajectory ID has an invalid path shape")
+    sample_set = set(sampled_ids)
+    assigned: dict[str, TrajectoryArchive] = {}
+    for archive in archives:
+        if len(archive.trajectory_ids) != len(set(archive.trajectory_ids)):
+            raise MobileJudgeBenchLoadError("an archive repeats a trajectory ID")
+        for trajectory_id in set(archive.trajectory_ids) & sample_set:
+            if trajectory_id in assigned:
+                raise MobileJudgeBenchLoadError("a sampled trajectory appears in more than one archive")
+            assigned[trajectory_id] = archive
+
+    members_by_id: dict[str, dict[str, dict[str, object]]] = {}
+    opened = 0
+    shortfalls: set[str] = sample_set - assigned.keys()
+    paths_by_archive: dict[TrajectoryArchive, list[str]] = {}
+    for trajectory_id, archive in assigned.items():
+        paths_by_archive.setdefault(archive, []).append(trajectory_id)
+
+    for archive, trajectory_ids in paths_by_archive.items():
+        _fingerprint(archive)
+        permitted = {
+            f"trajectories/{trajectory_id}/{name}": trajectory_id
+            for trajectory_id in trajectory_ids
+            for name in ("trajectory.json", "ui_elements.json")
+        }
+        try:
+            handle = open_archive(archive.path, "tar")
+            for member_name, content in read_permitted(handle, permitted, _MAX_MEMBER_BYTES):
+                opened += 1
+                trajectory_id = permitted[member_name]
+                parsed = _object(content)
+                expected_name = member_name.rsplit("/", 1)[-1]
+                if parsed is None or parsed.get("trajectory_id") != trajectory_id:
+                    shortfalls.add(trajectory_id)
+                    continue
+                members_by_id.setdefault(trajectory_id, {})[expected_name] = parsed
+        except ArchiveReadError:
+            shortfalls.update(trajectory_ids)
+
+    complete_ids: list[str] = []
+    model_inputs: list[tuple[str, Mapping[str, object]]] = []
+    for trajectory_id in sorted(sample_set):
+        if trajectory_id in shortfalls:
+            continue
+        docs = members_by_id.get(trajectory_id, {})
+        trajectory = docs.get("trajectory.json")
+        elements = docs.get("ui_elements.json")
+        if trajectory is None or elements is None:
+            shortfalls.add(trajectory_id)
+            continue
+        try:
+            model_input = _build_model_input(trajectory, elements, mapping.model_input_declarations)
+        except _ModelInputShortfall:
+            shortfalls.add(trajectory_id)
+            continue
+        if tuple(model_input) != declared_fields:
+            raise MobileJudgeBenchLoadError("Model_Input field order differs from Field_Mapping")
+        complete_ids.append(trajectory_id)
+        model_inputs.append((trajectory_id, model_input))
+
+    return MobileJudgeBenchLoadResult(
+        trajectory_ids=tuple(complete_ids),
+        model_inputs=tuple(model_inputs),
+        expected_members=2 * len(sampled_ids),
+        opened_members=opened,
+        shortfall_ids=tuple(sorted(shortfalls)),
+    )

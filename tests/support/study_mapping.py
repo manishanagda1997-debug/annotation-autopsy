@@ -14,6 +14,8 @@ from annotation_autopsy.ingest.study.field_mapping import (
     JUDGEMENT_COLUMNS,
     JUDGEMENT_HEADING,
     MAPPING_COLUMNS,
+    MODEL_INPUT_COLUMNS,
+    MODEL_INPUT_HEADING,
     SHARED_ROWS_COLUMNS,
     SHARED_ROWS_HEADING,
     SHARED_ROWS_KEY,
@@ -26,6 +28,7 @@ from annotation_autopsy.ingest.study.field_mapping import (
     JudgementList,
     LinkedTableSpec,
     MappedColumn,
+    ModelInputDeclaration,
     SharedRows,
     StudyMapping,
     codes_cell,
@@ -75,11 +78,13 @@ def make_mapping(
     tables: Iterable[LinkedTableSpec] = (),
     judgement_list: JudgementList | None = None,
     shared_rows: SharedRows | None = None,
+    model_input_declarations: Iterable[ModelInputDeclaration] = (),
 ) -> StudyMapping:
     return StudyMapping(
         dataset_id,
         {group_id: GroupMapping(group_id, tuple(columns), judgement_list, shared_rows)},
         {t.name: t for t in tables},
+        tuple(model_input_declarations),
     )
 
 
@@ -163,6 +168,23 @@ def render_mapping(mapping: StudyMapping) -> str:
             lines += judgement_lines(group.judgement_list)
         if group.shared_rows is not None:  # written only when the opt-in is set, so other mappings render as before
             lines += shared_rows_lines(group.shared_rows)
+    if mapping.model_input_declarations:
+        lines += [MODEL_INPUT_HEADING, "", _row(MODEL_INPUT_COLUMNS), _row("---" for _ in MODEL_INPUT_COLUMNS)]
+        for declaration in mapping.model_input_declarations:
+            cells = [
+                declaration.field,
+                declaration.source_member,
+                declaration.json_path,
+                declaration.alignment_path or "",
+                declaration.expected_type,
+                "true" if declaration.required else "false",
+                declaration.missing_handling,
+            ]
+            for cell in cells:
+                if any(ch in cell for ch in "|\r\n") or cell != cell.strip():
+                    raise ValueError(f"cell {cell!r} cannot be written to a mapping table")
+            lines.append(_row(cells))
+        lines.append("")
     lines += [TABLES_HEADING, "", _row(TABLES_COLUMNS), _row("---" for _ in TABLES_COLUMNS)]
     lines += [_row([t.name, t.grain]) for t in mapping.linked_tables.values()]
     return "\n".join(lines) + "\n"

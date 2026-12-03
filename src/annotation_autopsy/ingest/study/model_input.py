@@ -7,9 +7,9 @@ declares as ``model_input.*`` targets. Human votes, leak and omission labels, re
 cannot enter, even when a row holds them. Rows keep their order, and the two responses stay in the
 authors' A/B order.
 
-``model_input_fields`` lists the field names of the columns whose mapping target is
-``model_input.*`` and that are not derived, in the order the mapping declares them. The rows given
-to ``build_model_input`` come from the ``model_input`` table of the loader, one per task ID.
+``model_input_fields`` lists the field names of non-derived ``model_input.*`` column targets and
+the optional archive-member declarations, in mapping order. The rows given to ``build_model_input``
+come from the ``model_input`` table of the loader, one per task ID.
 """
 
 from __future__ import annotations
@@ -28,16 +28,14 @@ class ModelInputError(Exception):
 
 
 def model_input_fields(mapping: StudyMapping) -> tuple[str, ...]:
-    """Ordered union of the field names of the non-derived ``model_input.*`` columns of all groups.
-
-    Mapping order is kept and a name declared in several groups keeps its first position, so the
-    ``model_input`` table has one column per field.
-    """
+    """Ordered union of non-derived column targets and declared archive-member Model_Input fields."""
     names: dict[str, None] = {}
     for group in mapping.groups.values():
         for column in group.columns:
             if target_kind(column.target) == "model_input" and not column.derived:
                 names.setdefault(column.target.partition(".")[2])
+    for declaration in mapping.model_input_declarations:
+        names.setdefault(declaration.field)
     return tuple(names)
 
 

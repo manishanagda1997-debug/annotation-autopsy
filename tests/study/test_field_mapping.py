@@ -10,10 +10,13 @@ from annotation_autopsy.ingest.study.classes import FIELD_CLASSES
 from annotation_autopsy.ingest.study.field_mapping import (
     GROUP_PREFIX,
     JUDGEMENT_HEADING,
+    MODEL_INPUT_COLUMNS,
+    MODEL_INPUT_HEADING,
     SOURCE_NULL,
     AllowedCase,
     JudgementList,
     LinkedTableSpec,
+    ModelInputDeclaration,
     StudyMappingError,
     apply_missing_code,
     check_columns,
@@ -30,6 +33,14 @@ from tests.support.study_mapping import (
 )
 
 TABLES = (LinkedTableSpec("extra", "one row per response"),)
+
+MODEL_INPUT_DECLARATIONS = (
+    ModelInputDeclaration("goal", "trajectory.json", "$.goal", None, "non_empty_string", True, "missing_key_is_shortfall"),
+    ModelInputDeclaration(
+        "actions", "trajectory.json", "$.steps[*].action", "$.steps[*].step", "ordered_action_objects", True,
+        "missing_step_or_action_is_shortfall_preserve_source_indices_drop_null_action_properties",
+    ),
+)
 
 
 def problems_of(columns: list, tables=TABLES) -> str:
@@ -54,6 +65,49 @@ def test_valid_mapping_round_trips_through_a_file(tmp_path: Path) -> None:
     path = tmp_path / "field_mapping.md"
     path.write_bytes(render_mapping(mapping).encode("utf-8"))
     assert read_study_mapping(path) == mapping
+
+
+def test_model_input_declarations_round_trip_in_the_optional_section() -> None:
+    mapping = make_mapping([make_column("rating")], model_input_declarations=MODEL_INPUT_DECLARATIONS)
+    text = render_mapping(mapping)
+
+    assert MODEL_INPUT_HEADING in text
+    assert tuple(text.split(MODEL_INPUT_HEADING, 1)[1].splitlines()[2].strip("| ").split(" | ")) == MODEL_INPUT_COLUMNS
+    assert parse_mapping(text) == mapping
+
+
+@pytest.mark.parametrize(
+    ("old", "new", "message"),
+    [
+        ("trajectory.json", "screenshots.tar", "outside the permitted member set"),
+        ("$.steps[*].action", "steps[*].action", "invalid JSON path"),
+        ("| true | missing_step_or_action", "| yes | missing_step_or_action", "required must be 'true' or 'false'"),
+        ("| true | missing_step_or_action", "| false | missing_step_or_action", "fields must be required"),
+        ("missing_step_or_action_is_shortfall_preserve_source_indices_drop_null_action_properties", "shift_actions",
+         "missing_handling that does not match its expected_type"),
+    ],
+)
+def test_model_input_declarations_refuse_unpermitted_or_malformed_values(old: str, new: str, message: str) -> None:
+    text = render_mapping(make_mapping([make_column("rating")], model_input_declarations=MODEL_INPUT_DECLARATIONS))
+    with pytest.raises(StudyMappingError, match=message):
+        parse_mapping(text.replace(old, new, 1))
+
+
+def test_model_input_declarations_refuse_unknown_table_fields_and_duplicate_names() -> None:
+    text = render_mapping(make_mapping([make_column("rating")], model_input_declarations=MODEL_INPUT_DECLARATIONS))
+    unknown_header = text.replace("| field | source_member |", "| field | extra | source_member |", 1)
+    with pytest.raises(StudyMappingError, match="table header"):
+        parse_mapping(unknown_header)
+    duplicate = text.replace(
+        "| actions | trajectory.json | $.steps[*].action | $.steps[*].step | ordered_action_objects | true | "
+        "missing_step_or_action_is_shortfall_preserve_source_indices_drop_null_action_properties |",
+        "| goal | trajectory.json | $.goal |  | non_empty_string | true | missing_key_is_shortfall |\n"
+        "| actions | trajectory.json | $.steps[*].action | $.steps[*].step | ordered_action_objects | true | "
+        "missing_step_or_action_is_shortfall_preserve_source_indices_drop_null_action_properties |",
+        1,
+    )
+    with pytest.raises(StudyMappingError, match="field 'goal' appears twice"):
+        parse_mapping(duplicate)
 
 
 def test_field_classes_exclude_derived() -> None:

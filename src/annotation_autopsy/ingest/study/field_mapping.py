@@ -1,9 +1,10 @@
 """Field_Mapping reader (R5, R7.3, R9.3, R21.1, design C4).
 
 The mapping is a Markdown file: ``# Field_Mapping: <dataset_id>``, one ``## Group: <group_id>``
-section per file group with one table, and one ``## Tables`` section that lists the linked
-tables. ``read_study_mapping`` raises ``StudyMappingError`` naming every problem found and
-returns no partial mapping.
+section per file group with one table, an optional ``## Model Input`` section for declared inputs
+from permitted archive members, and one ``## Tables`` section that lists the linked tables.
+``read_study_mapping`` raises ``StudyMappingError`` naming every problem found and returns no
+partial mapping.
 
 Not checked here because it needs the Dataset_Record: that a mapped timing column has a
 ``timing`` entry (R7.1). The loader checks it.
@@ -45,6 +46,23 @@ MAPPING_COLUMNS: tuple[str, ...] = (
     "note",
 )
 TABLES_COLUMNS: tuple[str, ...] = ("table", "grain")
+MODEL_INPUT_HEADING = "## Model Input"
+MODEL_INPUT_COLUMNS: tuple[str, ...] = (
+    "field",
+    "source_member",
+    "json_path",
+    "alignment_path",
+    "expected_type",
+    "required",
+    "missing_handling",
+)
+MODEL_INPUT_MEMBERS: frozenset[str] = frozenset({"trajectory.json", "ui_elements.json"})
+MODEL_INPUT_MISSING_HANDLING_BY_TYPE: Mapping[str, str] = {
+    "non_empty_string": "missing_key_is_shortfall",
+    "ordered_action_objects": "missing_step_or_action_is_shortfall_preserve_source_indices_drop_null_action_properties",
+    "ordered_non_empty_strings": "missing_step_or_reasoning_is_shortfall_preserve_source_indices",
+    "ordered_screen_lists_or_null": "missing_key_is_shortfall_present_json_null_and_per_screen_null_are_preserved",
+}
 TITLE_PREFIX = "# Field_Mapping: "
 GROUP_PREFIX = "## Group: "
 TABLES_HEADING = "## Tables"
@@ -78,6 +96,9 @@ TASK_ID_COLUMNS: tuple[str, ...] = ("key", "value", "author_source", "location")
 TASK_ID_KEYS: tuple[str, ...] = ("basis", "fields")
 TASK_ID_BASIS_CONTENT_HASH = "content_hash"
 _FIELD_PATH = re.compile(r"[A-Za-z_][A-Za-z0-9_]*(\[(0|[1-9][0-9]*)\])?(\.[A-Za-z_][A-Za-z0-9_]*(\[(0|[1-9][0-9]*)\])?)*")
+_MODEL_INPUT_FIELD = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*$")
+_MODEL_INPUT_JSON_PATH = re.compile(r"^\$(?:\.[A-Za-z_][A-Za-z0-9_]*|\[\*\])+$")
+_MODEL_INPUT_TOKEN = re.compile(r"^[a-z][a-z0-9_]*$")
 RECORDS_COLUMNS: tuple[str, ...] = JUDGEMENT_COLUMNS
 RECORDS_HEADER_KEY = "header_row"
 RECORDS_HEADER_ABSENT = "absent"
@@ -209,10 +230,24 @@ class LinkedTableSpec:
 
 
 @dataclass(frozen=True)
+class ModelInputDeclaration:
+    """One declared Model_Input field read from an allowed archive member."""
+
+    field: str
+    source_member: str
+    json_path: str
+    alignment_path: str | None
+    expected_type: str
+    required: bool
+    missing_handling: str
+
+
+@dataclass(frozen=True)
 class StudyMapping:
     dataset_id: str
     groups: Mapping[str, GroupMapping]
     linked_tables: Mapping[str, LinkedTableSpec]
+    model_input_declarations: tuple[ModelInputDeclaration, ...] = ()
 
 
 # ---------------------------------------------------------------- cells
@@ -373,12 +408,12 @@ def _model_input_problems(column: MappedColumn, name: str) -> list[str]:
     return problems
 
 
-def _duplicate_model_input_fields(groups: Mapping[str, GroupMapping]) -> list[str]:
-    """A Model_Input field name fed by two columns of one group (design C4). Names group, field and columns only.
-
-    The same field name in different groups is allowed: each group writes its own rows into the one table.
-    """
+def _duplicate_model_input_fields(
+    groups: Mapping[str, GroupMapping], declarations: Sequence[ModelInputDeclaration] = ()
+) -> list[str]:
+    """Refuse duplicate column fields and collisions with archive-member declarations."""
     problems: list[str] = []
+    column_fields: set[str] = set()
     for group in groups.values():
         seen: dict[str, str] = {}
         for column in group.columns:
@@ -392,6 +427,12 @@ def _duplicate_model_input_fields(groups: Mapping[str, GroupMapping]) -> list[st
                 )
             else:
                 seen[field] = column.source_column
+                column_fields.add(field)
+    for declaration in declarations:
+        if declaration.field in column_fields:
+            problems.append(
+                f"{MODEL_INPUT_HEADING}: field {declaration.field!r} is also declared by a mapped column"
+            )
     return problems
 
 
@@ -786,6 +827,8 @@ class _Scan:
     sub_rows: dict[str, dict[str, list[list[str]]]] = field(default_factory=lambda: {h: {} for h in _SUBSECTIONS})
     sub_read: dict[str, set[str]] = field(default_factory=lambda: {h: set() for h in _SUBSECTIONS})
     table_rows: list[list[str]] | None = None
+    model_input_rows: list[list[str]] | None = None
+    model_input_seen: bool = False
     section: str | None = None
     seen_table: bool = False
     active: str | None = None
@@ -825,6 +868,13 @@ def _on_heading(scan: _Scan, index: int) -> int:
             scan.section = None
     elif line.strip() == TABLES_HEADING and scan.table_rows is None:
         scan.section = TABLES_HEADING
+    elif line.strip() == MODEL_INPUT_HEADING:
+        if scan.model_input_seen:
+            scan.problems.append(f"line {index + 1}: '{MODEL_INPUT_HEADING}' appears twice")
+            scan.section = None
+        else:
+            scan.model_input_seen = True
+            scan.section = MODEL_INPUT_HEADING
     else:
         scan.problems.append(f"line {index + 1}: unexpected or repeated heading {line.strip()!r}")
         scan.section = None
@@ -855,10 +905,18 @@ def _on_table(scan: _Scan, index: int) -> int:
         scan.problems.append(f"{section}: more than one table in a section")
         return _skip_table(scan.lines, index)
     scan.seen_table = True
-    expected = TABLES_COLUMNS if section == TABLES_HEADING else MAPPING_COLUMNS
+    expected = (
+        TABLES_COLUMNS
+        if section == TABLES_HEADING
+        else MODEL_INPUT_COLUMNS
+        if section == MODEL_INPUT_HEADING
+        else MAPPING_COLUMNS
+    )
     data, index = _read_table(scan.lines, index, expected, section, scan.problems)
     if section == TABLES_HEADING:
         scan.table_rows = data
+    elif section == MODEL_INPUT_HEADING:
+        scan.model_input_rows = data
     else:
         scan.group_rows[section] = data
     return index
@@ -886,6 +944,8 @@ def _scan_mapping(text: str) -> _Scan:
         scan.problems.append("the file has no '## Group: <group_id>' section")
     if scan.table_rows is None:
         scan.problems.append(f"the file has no '{TABLES_HEADING}' section")
+    if scan.model_input_seen and scan.model_input_rows is None:
+        scan.problems.append(f"{MODEL_INPUT_HEADING}: the section needs a table")
     return scan
 
 
@@ -899,6 +959,74 @@ def _linked_tables(table_rows: list[list[str]] | None, problems: list[str]) -> d
         else:
             tables[row[0]] = LinkedTableSpec(row[0], row[1])
     return tables
+
+
+def _model_input_declarations(
+    rows: Sequence[Sequence[str]] | None, problems: list[str]
+) -> tuple[ModelInputDeclaration, ...]:
+    """Read and validate the optional archive-member Model_Input declaration table."""
+    if rows is None:
+        return ()
+    if not rows:
+        problems.append(f"{MODEL_INPUT_HEADING}: the table needs at least one declaration")
+        return ()
+    declarations: list[ModelInputDeclaration] = []
+    seen: set[str] = set()
+    for number, row in enumerate(rows, start=1):
+        field_name, source_member, json_path, alignment_path, expected_type, required_text, missing_handling = row
+        valid = True
+        if not _MODEL_INPUT_FIELD.fullmatch(field_name):
+            problems.append(f"{MODEL_INPUT_HEADING}: row {number} has an invalid field name")
+            valid = False
+        if field_name in seen:
+            problems.append(f"{MODEL_INPUT_HEADING}: field {field_name!r} appears twice")
+            valid = False
+        seen.add(field_name)
+        if source_member not in MODEL_INPUT_MEMBERS:
+            problems.append(
+                f"{MODEL_INPUT_HEADING}: field {field_name!r} uses a member outside the permitted member set"
+            )
+            valid = False
+        if not _MODEL_INPUT_JSON_PATH.fullmatch(json_path):
+            problems.append(f"{MODEL_INPUT_HEADING}: field {field_name!r} has an invalid JSON path")
+            valid = False
+        if alignment_path and not _MODEL_INPUT_JSON_PATH.fullmatch(alignment_path):
+            problems.append(f"{MODEL_INPUT_HEADING}: field {field_name!r} has an invalid alignment path")
+            valid = False
+        if alignment_path and source_member != "trajectory.json":
+            problems.append(f"{MODEL_INPUT_HEADING}: field {field_name!r} has an alignment path outside trajectory.json")
+            valid = False
+        if not _MODEL_INPUT_TOKEN.fullmatch(expected_type):
+            problems.append(f"{MODEL_INPUT_HEADING}: field {field_name!r} has an invalid expected_type token")
+            valid = False
+        elif expected_type not in MODEL_INPUT_MISSING_HANDLING_BY_TYPE:
+            problems.append(f"{MODEL_INPUT_HEADING}: field {field_name!r} has an unsupported expected_type")
+            valid = False
+        if required_text not in {"true", "false"}:
+            problems.append(f"{MODEL_INPUT_HEADING}: field {field_name!r} required must be 'true' or 'false'")
+            valid = False
+        elif required_text != "true":
+            problems.append(f"{MODEL_INPUT_HEADING}: archive-member Model_Input fields must be required")
+            valid = False
+        if not _MODEL_INPUT_TOKEN.fullmatch(missing_handling):
+            problems.append(f"{MODEL_INPUT_HEADING}: field {field_name!r} has an invalid missing_handling token")
+            valid = False
+        elif MODEL_INPUT_MISSING_HANDLING_BY_TYPE.get(expected_type) != missing_handling:
+            problems.append(f"{MODEL_INPUT_HEADING}: field {field_name!r} has missing_handling that does not match its expected_type")
+            valid = False
+        if valid:
+            declarations.append(
+                ModelInputDeclaration(
+                    field=field_name,
+                    source_member=source_member,
+                    json_path=json_path,
+                    alignment_path=alignment_path or None,
+                    expected_type=expected_type,
+                    required=required_text == "true",
+                    missing_handling=missing_handling,
+                )
+            )
+    return tuple(declarations)
 
 
 def _group_columns(group_id: str, rows: list[list[str]], tables: dict[str, LinkedTableSpec], problems: list[str]) -> list[MappedColumn]:
@@ -957,10 +1085,11 @@ def parse_study_mapping(text: str) -> StudyMapping:
     scan = _scan_mapping(text)
     tables = _linked_tables(scan.table_rows, scan.problems)
     groups = {group_id: _build_group(group_id, rows, scan, tables) for group_id, rows in scan.group_rows.items()}
-    scan.problems.extend(_duplicate_model_input_fields(groups))
+    declarations = _model_input_declarations(scan.model_input_rows, scan.problems)
+    scan.problems.extend(_duplicate_model_input_fields(groups, declarations))
     if scan.problems:
         raise StudyMappingError(scan.problems)
-    return StudyMapping(scan.dataset_id, groups, tables)
+    return StudyMapping(scan.dataset_id, groups, tables, declarations)
 
 
 def read_study_mapping(path: Path) -> StudyMapping:
