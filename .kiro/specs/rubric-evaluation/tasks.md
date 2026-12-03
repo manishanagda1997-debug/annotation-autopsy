@@ -34,7 +34,7 @@ Stage 8B. Tasks run in order. Manisha Nagda runs every Git command and every com
   - Approval: Manisha Nagda approves the Items, reviewed without the Design_Key.
   - _Requirements: 3.1 to 3.10_
 
-- [ ] 6. Answer_Sheet and commitment
+- [x] 6. Answer_Sheet and commitment
   - `rubric_eval/sheet.py`, `answers.py`, `commitment.py`, `scripts/rubric_make_sheet.py` and tests. Nonce generated; Commitment_Record written.
   - Approval: Manisha Nagda commits and pushes the Guideline copy, `plan_v1.json`, the Items_File, the blank Answer_Sheet and the Commitment_Record; the release check verifies the Guideline, the plan file's Guideline hash, the Items_File and the blank Answer_Sheet against their digests and the working Commitment_Record against its committed version; only then is the sheet released to the separate annotator.
   - _Requirements: 4.1 to 4.3, 4.5, 5.1 to 5.8_
