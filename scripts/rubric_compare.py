@@ -31,12 +31,12 @@ if _SRC not in sys.path:
     sys.path.insert(0, _SRC)
 
 from annotation_autopsy.ingest.fileio import write_bytes_atomic  # noqa: E402
-from annotation_autopsy.rubric_eval.answers import AnswerError, LockRecord, lock_answers, read_answers  # noqa: E402
+from annotation_autopsy.rubric_eval.answers import SENTENCE_PATTERN, AnswerError, LockRecord, lock_answers, read_answers  # noqa: E402
 from annotation_autopsy.rubric_eval.commitment import StudyPaths, git_committed, reveal_problems  # noqa: E402
 from annotation_autopsy.rubric_eval.compare import Answer, Labeller, answer_from, compare  # noqa: E402
 from annotation_autopsy.rubric_eval.design_key import DesignKey  # noqa: E402
 from annotation_autopsy.rubric_eval.items import ItemsFile  # noqa: E402
-from annotation_autopsy.rubric_eval.protocol import ModelProtocol  # noqa: E402
+from annotation_autopsy.rubric_eval.protocol import ModelProtocol, count_sentences, validate_answer  # noqa: E402
 from annotation_autopsy.rubric_eval.report import render_report  # noqa: E402
 from annotation_autopsy.rubric_eval.runner import amended_final, run_id  # noqa: E402
 
@@ -71,16 +71,22 @@ def model_labeller(run_folder: Path, name: str, item_ids: Sequence[str]) -> tupl
     reasons: dict[str, str] = {}
     times: dict[str, int | None] = {}
     changed = 0
+    reclassified = [0]
     for item_id in item_ids:
         records = [json.loads(p.read_text(encoding="utf-8")) for p in sorted((run_folder / "attempts").glob(f"{item_id}-attempt*.json"))]
         answer, category, used, made_valid = amended_final(records)
+        for record in records:
+            if record.get("answer") is None and record.get("answer_text") is not None and not record.get("error_class") \
+                    and validate_answer(record["answer_text"], record.get("finish_reason"))[0] is not None:
+                reclassified[0] += 1
         if answer is None:
             answers[item_id], reasons[item_id], times[item_id] = None, str(category), None
         else:
             answers[item_id], times[item_id] = answer_from(answer), (used or {}).get("request_ms")
             stored_final = max(records, key=lambda r: r["attempt"])
             changed += stored_final.get("answer") is None
-    return Labeller(name=name, answers=answers, reasons=reasons), times, changed
+    return Labeller(name=name, answers=answers, reasons=reasons), times, {"items_made_valid": changed,
+                                                                         "attempts_reclassified_as_valid": reclassified[0]}
 
 
 def run(argv: Sequence[str], *, out: Callable[[str], None] = print, committed: Callable[[Path], bool] | None = None) -> int:
@@ -130,6 +136,11 @@ def run(argv: Sequence[str], *, out: Callable[[str], None] = print, committed: C
                      reasons={i: "missing from the Answer_File" for i in ids if i not in given})
     human_ms = {i: (given[i].elapsed_submission_ms if i in given else None) for i in ids}
     models, model_ms, amended = [], {}, {}
+    human_counts = {"items": len(given),
+                    "valid_under_original_count": sum(2 <= len(SENTENCE_PATTERN.findall(a.justification)) <= 4 for a in given.values()),
+                    "valid_under_amended_count": sum(2 <= count_sentences(a.justification) <= 4 for a in given.values()),
+                    "counts_differ": sum(len(SENTENCE_PATTERN.findall(a.justification)) != count_sentences(a.justification)
+                                         for a in given.values())}
     for entry in protocol.models:
         labeller, times, changed = model_labeller(root / RAW / run_id(entry), entry.name, ids)
         models.append(labeller)
@@ -139,8 +150,13 @@ def run(argv: Sequence[str], *, out: Callable[[str], None] = print, committed: C
     result["amendment_a2"] = {
         "rule": "Justification sentences end at sentence-ending punctuation followed by whitespace and a capital letter, digit, "
                 "quotation mark or bracket, or at the end of the text; stored model answers were re-checked without a new call.",
-        "items_made_valid_by_recheck": amended,
-        "annotator_note": "The Answer_Sheet enforced the earlier count, which also split numbers such as 3.8, and showed the annotator a live count.",
+        "per_model": amended,
+        "attempts_note": "A failed Item usually has two failed attempts (the first and its one retry), so attempts reclassified can be "
+                         "up to twice the Items made valid.",
+        "annotator": human_counts,
+        "annotator_note": "The Answer_Sheet enforced the original count, which also splits numbers such as 3.8, and showed a live count; "
+                          "every annotator Item stays valid as submitted, and the counts above show how many justifications the two "
+                          "counts treat differently and whether any would fall outside 2 to 4 sentences under the amended count.",
     }
     folder = root / RESULTS
     folder.mkdir(parents=True, exist_ok=True)

@@ -127,7 +127,8 @@ class ModelProtocol(_Model):
 # Amendment A2 (Requirement 6.8): a sentence ends at sentence-ending punctuation followed by whitespace and a capital
 # letter, a digit, a quotation mark or a bracket, or at the end of the text. A full stop inside a number such as 3.8 or
 # 12.90, or after an abbreviation followed by a lower-case word, does not end a sentence.
-SENTENCE_END = re.compile(r"[.!?]+(?=\s+[A-Z0-9\"'\u201c\u2018(\[]|\s*$)")
+SENTENCE_END = re.compile(r"[.!?]+[\"'\u201d\u2019)\]]*(?=\s+[A-Z0-9\"'\u201c\u2018(\[]|\s*$)")
+_CLOSERS = "\"'\u201d\u2019)]"
 
 
 def count_sentences(text: str) -> int:
@@ -136,7 +137,7 @@ def count_sentences(text: str) -> int:
     if not stripped:
         return 0
     ends = len(SENTENCE_END.findall(stripped))
-    return ends if stripped[-1] in ".!?" else ends + 1
+    return ends if stripped.rstrip(_CLOSERS)[-1:] in (".", "!", "?") else ends + 1
 
 
 def validate_answer(text: str | None, finish_reason: str | None) -> tuple[dict[str, Any] | None, FailureCategory | None]:

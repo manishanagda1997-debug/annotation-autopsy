@@ -215,6 +215,10 @@ def test_a_second_failure_after_a_429_is_not_retried_again(tmp_path: Path) -> No
     ("One sentence only.", 1),
     ("First point. Second point. Third point. Fourth point. Fifth point.", 5),
     ("No final stop. Still counts as two", 2),
+    ("B says \"done.\" A checks the log first.", 2),
+    ("A is better (it checks the log). (B does not.) Both reply.", 3),
+    ("Is A right? Yes! B is wrong.", 3),
+    ("A uses tool_call v2.1 correctly.  B uses 3.10 and fails.", 2),
 ])
 def test_amended_sentence_count_ignores_numbers_and_abbreviations(text: str, count: int) -> None:
     from annotation_autopsy.rubric_eval.protocol import count_sentences

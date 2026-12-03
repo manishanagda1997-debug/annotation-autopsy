@@ -70,6 +70,16 @@ def render_report(result: dict[str, Any]) -> str:
         lines.append(f"| {name} | {j['valid']} / {j['expected']} | {med('word_count')} | {med('sentence_count')} | "
                      f"{med('mean_sentence_length_words')} | {_frac(j['names_a_dimension'])} | {_frac(j['cites_item_evidence'])} |")
 
+    a2 = result.get("amendment_a2")
+    if a2:
+        lines += ["", "## Amendment A2: justification sentence count", "", a2["rule"], ""]
+        for name, c in a2["per_model"].items():
+            lines.append(f"- {name}: {c['items_made_valid']} Items made valid; {c['attempts_reclassified_as_valid']} stored attempts reclassified as valid.")
+        h = a2["annotator"]
+        lines += ["", a2["attempts_note"], "",
+                  f"Annotator A: {h['items']} Items; valid under the original count {h['valid_under_original_count']}; valid under the "
+                  f"amended count {h['valid_under_amended_count']}; justifications the two counts treat differently {h['counts_differ']}.",
+                  a2["annotator_note"]]
     t = result["annotator_timing"]
     lines += ["", "## Annotator timing", "", size, "", f"{t['measure']}. Valid {t['valid']} of {t['expected']} Items. "
               f"Milliseconds: {t['milliseconds']}.", "", "## Model request times", "", size, ""]
