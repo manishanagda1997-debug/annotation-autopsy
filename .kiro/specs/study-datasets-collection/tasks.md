@@ -1384,7 +1384,7 @@ Tasks in one wave are independent. The same lists are in the Task Dependency Gra
     - Gates: G5 (this task clears it)
     - Approval: APPROVAL REQUIRED: licence (page states CC BY 4.0 as a starting point), source URL, checked date, attribution text; where: explicit approval message before `confirmed`; a requested change means a REVISED draft is shown and any earlier approval is void (R18.6)
     - _Requirements: 1.9, 18.1, 23.1_
-  - [ ] 18.3 MobileJudgeBench S3: pin the metadata files
+  - [x] 18.3 MobileJudgeBench S3: pin the metadata files
     - Depends on: 18.2, 5.6
     - Gates: G5 (blocks start)
     - Approval: APPROVAL REQUIRED: network yes; where: before `pin_study.py` runs (metadata group only; no archive bytes)

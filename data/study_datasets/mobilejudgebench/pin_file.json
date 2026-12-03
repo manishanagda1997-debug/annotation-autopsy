@@ -1,0 +1,115 @@
+{
+  "allowed_redirect_hosts": [
+    "cas-bridge.xethub.hf.co",
+    "us.aws.cdn.hf.co"
+  ],
+  "approval": {
+    "approved_pin_sha256": "ff5a36ac585e67720cc107b9ec2768cd7249de299240987f0115df68597e2548",
+    "approved_revision": "2170e51c79ba52d8c8d1e0e224c8f7f42b004324",
+    "by": "Manisha Nagda",
+    "confirmed_query_urls": [],
+    "date": "2026-12-03"
+  },
+  "capture": {
+    "captured_at_utc": "2026-12-03T04:09:44Z",
+    "captured_by": "Manisha Nagda",
+    "tool_revision": "scripts/pin_study.py"
+  },
+  "entries": [
+    {
+      "identifiers": [
+        {
+          "type": "git_blob_id",
+          "value": "83025ab7113940cb9f20a9075ab70a9367d623fe"
+        }
+      ],
+      "path": "annotations.csv",
+      "revision": "2170e51c79ba52d8c8d1e0e224c8f7f42b004324",
+      "sha256": "bfa396037ec7509de285c8e9cf93f49833d61298b0e606a06ecc01b94f8c7886",
+      "sha256_label": "computed_by_download",
+      "size": 197715,
+      "unclassified": [],
+      "url": "https://huggingface.co/datasets/WesleyWzq/MobileJudgeBench/resolve/2170e51c79ba52d8c8d1e0e224c8f7f42b004324/annotations.csv",
+      "url_check": "no_query"
+    },
+    {
+      "identifiers": [
+        {
+          "type": "git_blob_id",
+          "value": "13bf1360bebf7d0979627ecc0a223707b3809232"
+        }
+      ],
+      "path": "manifest.json",
+      "revision": "2170e51c79ba52d8c8d1e0e224c8f7f42b004324",
+      "sha256": "7fe2b73cd96028ed01d4d05ca5dafbe1e4e119248389d8f15376acba19ee52b4",
+      "sha256_label": "computed_by_download",
+      "size": 47500,
+      "unclassified": [],
+      "url": "https://huggingface.co/datasets/WesleyWzq/MobileJudgeBench/resolve/2170e51c79ba52d8c8d1e0e224c8f7f42b004324/manifest.json",
+      "url_check": "no_query"
+    },
+    {
+      "identifiers": [
+        {
+          "type": "git_blob_id",
+          "value": "223388c192a13586e8df604a22e41f655343761b"
+        }
+      ],
+      "path": "SHA256SUMS",
+      "revision": "2170e51c79ba52d8c8d1e0e224c8f7f42b004324",
+      "sha256": "a0c31c66e32362778fdeaa7abd6d34eaa0f35d06a594ec732e32fedd56051d73",
+      "sha256_label": "computed_by_download",
+      "size": 2910,
+      "unclassified": [],
+      "url": "https://huggingface.co/datasets/WesleyWzq/MobileJudgeBench/resolve/2170e51c79ba52d8c8d1e0e224c8f7f42b004324/SHA256SUMS",
+      "url_check": "no_query"
+    },
+    {
+      "identifiers": [
+        {
+          "type": "git_blob_id",
+          "value": "5d920ce8c02a3fd1a12b6143b0eb9504c71528a4"
+        }
+      ],
+      "path": "CHECKSUMS_files.sha256",
+      "revision": "2170e51c79ba52d8c8d1e0e224c8f7f42b004324",
+      "sha256": "a77b81d922449ee24e7fb33de187db95433839910c992efe9c74f2873602c356",
+      "sha256_label": "computed_by_download",
+      "size": 1921832,
+      "unclassified": [],
+      "url": "https://huggingface.co/datasets/WesleyWzq/MobileJudgeBench/resolve/2170e51c79ba52d8c8d1e0e224c8f7f42b004324/CHECKSUMS_files.sha256",
+      "url_check": "no_query"
+    },
+    {
+      "identifiers": [
+        {
+          "type": "lfs_sha256",
+          "value": "f2c769e686b3d365c0205eb2754be235bd0057b470e3b145de341d2a51c19eb6"
+        },
+        {
+          "type": "xet_hash",
+          "value": "229533ad498909658afdb7c2ee88a69dee57de4d2bb27bbcbea336c1f9e7f086"
+        },
+        {
+          "type": "git_blob_id",
+          "value": "4940baced11b04e2f9a38002cdd7038cc40f5a80"
+        }
+      ],
+      "path": "MobileJudgeBench-v1.0.0-metadata.tar.gz",
+      "revision": "2170e51c79ba52d8c8d1e0e224c8f7f42b004324",
+      "sha256": "f2c769e686b3d365c0205eb2754be235bd0057b470e3b145de341d2a51c19eb6",
+      "sha256_label": "lfs_sha256",
+      "size": 47143,
+      "unclassified": [],
+      "url": "https://huggingface.co/datasets/WesleyWzq/MobileJudgeBench/resolve/2170e51c79ba52d8c8d1e0e224c8f7f42b004324/MobileJudgeBench-v1.0.0-metadata.tar.gz",
+      "url_check": "no_query"
+    }
+  ],
+  "manifest_format": null,
+  "pin_version": "mobilejudgebench-v1",
+  "revision": "2170e51c79ba52d8c8d1e0e224c8f7f42b004324",
+  "revision_kind": "commit",
+  "revision_note": null,
+  "scope_version": "scope-v1",
+  "status": "approved"
+}

@@ -189,7 +189,7 @@
     "group-level dataset: no comparison between individual annotators is possible"
   ],
   "revision": "2170e51c79ba52d8c8d1e0e224c8f7f42b004324",
-  "revision_note": "Source revision: commit 2170e51c79ba52d8c8d1e0e224c8f7f42b004324 of the Hugging Face dataset repository WesleyWzq/MobileJudgeBench, the head of the main branch when the sources were read on 2026-12-03 (Hugging Face API field sha; lastModified 2026-10-19T18:05:41Z). The pin of the metadata files (task 18.3) and any later pin of the approved Screenshot_Archives (task 18.10) use this revision unless the owner approves another one.",
+  "revision_note": "Source revision: commit 2170e51c79ba52d8c8d1e0e224c8f7f42b004324 of the Hugging Face dataset repository WesleyWzq/MobileJudgeBench, the head of the main branch when the sources were read on 2026-12-03 (Hugging Face API field sha; lastModified 2026-10-19T18:05:41Z). It is the revision of the project Pin_File mobilejudgebench-v1, which pins the five metadata files. The name mobilejudgebench-v1 is the version of that Pin_File and is not a dataset revision. A later pin of the approved Screenshot_Archives (task 18.10) uses this revision unless the owner approves another one.",
   "screenshots": {
     "author_source": "README.md of WesleyWzq/MobileJudgeBench at commit 2170e51c79ba52d8c8d1e0e224c8f7f42b004324, section Download and table row Steps; FORMAT.md of WesleyWzq/MobileJudgeBench at commit 2170e51c79ba52d8c8d1e0e224c8f7f42b004324, sections trajectory.json, Screenshots and ui_elements.json; Paper arXiv:2608.11434 (HTML version and PDF v1), Appendix A (Annotation platform).",
     "statement": "The Screenshot_Archives hold PNG screenshots of 1080x2400 pixels next to the trajectory files. Only the archives the owner approves are downloaded. They are stored unchanged under data/raw/ and the screenshots are never opened, decoded, displayed or sent anywhere.",
@@ -203,6 +203,12 @@
       "id": "revision-route",
       "item": "revision",
       "text": "The source is the Hugging Face dataset repository WesleyWzq/MobileJudgeBench at commit 2170e51c79ba52d8c8d1e0e224c8f7f42b004324, read on 2026-12-03. The repository holds 36 files: 24 Screenshot_Archives, the Metadata_Archive, annotations.csv, tasks.csv, manifest.json, SHA256SUMS, CHECKSUMS_files.sha256, README.md, FORMAT.md, DATA_LICENSE, LICENSE, VERSION and .gitattributes. The archives are stored through Xet. Published SHA-256 values come from SHA256SUMS and manifest.json and are read at the pin step (task 18.3)."
+    },
+    {
+      "acknowledged": null,
+      "id": "metadata-capture",
+      "item": "revision",
+      "text": "Captured on 2026-12-03 by pin_study.py capture (Pin_File mobilejudgebench-v1): annotations.csv, manifest.json, SHA256SUMS and CHECKSUMS_files.sha256 have no published SHA-256 of their own, so their SHA-256 was computed at capture (label computed_by_download). Cross-checks on the captured bytes, counts and hashes only: the git blob ID of each of the four files, recomputed in git's blob format, equals the value of the Hugging Face tree listing at the revision; the SHA-256 of annotations.csv equals its line in CHECKSUMS_files.sha256; the SHA-256 that SHA256SUMS gives for the Metadata_Archive equals its published LFS SHA-256. SHA256SUMS has 25 lines (24 Screenshot_Archives and the Metadata_Archive) and CHECKSUMS_files.sha256 has 13,545 lines. A checksum file of the same release is not an independent source."
     },
     {
       "acknowledged": null,
@@ -256,7 +262,7 @@
       "acknowledged": null,
       "id": "metadata-archive-members",
       "item": "metadata_archive",
-      "text": "README.md of WesleyWzq/MobileJudgeBench at commit 2170e51c79ba52d8c8d1e0e224c8f7f42b004324, section Files: the Metadata_Archive holds the README, FORMAT.md, the licences, annotations.csv and tasks.csv. The exact member list is an open item (R23.24). It is recorded from the published checksums or manifest.json after the metadata files are pinned and downloaded (tasks 18.3 to 18.5), without extracting the archive."
+      "text": "README.md of WesleyWzq/MobileJudgeBench at commit 2170e51c79ba52d8c8d1e0e224c8f7f42b004324, section Files: the Metadata_Archive holds the README, FORMAT.md, the licences, annotations.csv and tasks.csv. CHECKSUMS_files.sha256, read on 2026-12-03, lists seven files outside the trajectories folder: DATA_LICENSE, FORMAT.md, LICENSE, README.md, VERSION, annotations.csv and tasks.csv. The README describes the Metadata_Archive as holding these release files, so they are the expected member list. The archive itself is not opened before task 18.6, where its format and member names are checked against this list without extracting it (R23.24)."
     },
     {
       "acknowledged": null,
