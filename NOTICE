@@ -382,3 +382,97 @@ included in this project.
   - Broder, A. Z. (1997). On the resemblance and containment of
     documents. Proceedings of Compression and Complexity of SEQUENCES
     1997, 21–29. https://doi.org/10.1109/SEQUEN.1997.666900
+
+------------------------------------------------------------------------
+Dataset: Summarize from Feedback
+------------------------------------------------------------------------
+
+This project uses comparison data from "Learning to summarize from human
+feedback". The comparison files also contain material from the Reddit
+TL;DR dataset.
+
+  Source:   https://openaipublic.blob.core.windows.net/summarize-from-feedback/dataset/
+  Repo:     https://github.com/openai/summarize-from-feedback
+  Files:    comparisons/batch3.json to batch20.json, and batch22.json
+  Version:  content snapshot
+            content-sha256:7e0546bbc059fd9a8f7cd2017be1e578187db762f2f34431c81ec6f24d82756e
+            of the 19 files, captured by this project. It is not an
+            official release.
+
+  Licence:  Modified MIT License, Software and Datasets Copyright
+            (c) 2020 OpenAI, for the feedback dataset.
+            https://raw.githubusercontent.com/openai/summarize-from-feedback/700967448d10004279f138666442bf1497d0e705/LICENSE
+            CC BY 4.0 for the Reddit TL;DR dataset:
+            Syed, Shahbaz; Voelske, Michael; Potthast, Martin; Stein,
+            Benno (2018), Dataset for generating TL;DR, Zenodo,
+            doi:10.5281/zenodo.1168855.
+            https://creativecommons.org/licenses/by/4.0/
+            https://zenodo.org/record/1168855
+
+The dataset is provided "AS IS" without warranty of any kind.
+
+Attribution:
+  Human feedback dataset of "Learning to summarize from human feedback"
+  by Nisan Stiennon, Long Ouyang, Jeff Wu, Daniel M. Ziegler, Ryan Lowe,
+  Chelsea Voss, Alec Radford, Dario Amodei and Paul Christiano
+  (NeurIPS 2020, arXiv:2009.01325).
+  Reddit TL;DR dataset by Syed, Shahbaz; Voelske, Michael; Potthast,
+  Martin; Stein, Benno (2018).
+
+This project names both licences for the comparison files, because the
+files contain material from both datasets. No source states which licence
+governs each part of those files, and neither licence statement addresses
+the rights of the original Reddit authors.
+
+Changes made by this project:
+  - The 19 source files are stored unchanged in the ignored raw-data
+    folder. No source comparison file is committed to this repository.
+  - The loader creates one shared row per comparison, keeps related post
+    and summary fields in linked tables, preserves the choice as text and
+    derives task IDs from source content.
+  - Raw worker IDs are not committed. The worker sample, worker counts
+    and split files that hold them stay in the git-ignored processed
+    folder, and only the SHA-256 hash of each file is committed.
+  - data/samples/summarize_from_feedback/sampling-v1/ holds the IDs of a
+    300-task development sample, each with a stratum and a
+    has_human_reason flag. It holds no post or summary text.
+  - results/study_datasets_validation/ holds summary counts computed from
+    the dataset.
+  - The committed files that relate to Summarize from Feedback hold file
+    paths, URLs, sizes, file hashes, field descriptions, sampling and
+    split plans, hash records and an uncertainty list written for this
+    project.
+
+------------------------------------------------------------------------
+Dataset: HelpSteer3
+------------------------------------------------------------------------
+
+HelpSteer3 dataset (nvidia/HelpSteer3) by Zhilin Wang, Jiaqi Zeng,
+Olivier Delalleau and others at NVIDIA. Accompanying preference paper:
+"HelpSteer3-Preference: Open Human-Annotated Preference Data across
+Diverse Tasks and Languages", arXiv:2505.11475.
+
+The authors report 40,476 preference samples. The dataset-card viewer
+shows between one and three released judgements per sample. The released
+judgements are a subset selected by the authors based on agreement, so
+they do not capture the full disagreement among the original annotators.
+
+  Source:  https://huggingface.co/datasets/nvidia/HelpSteer3
+  Files:   preference/train.jsonl.gz
+           preference/validation.jsonl.gz
+  Version: commit f6d145777bcbde96137596340fab89793acd1031
+  Licence: Creative Commons Attribution 4.0 International (CC BY 4.0)
+           https://creativecommons.org/licenses/by/4.0/
+
+Changes made by this project:
+  - The two collected source files are stored unchanged under
+    data/raw/helpsteer3/. The data/raw/ folder is git-ignored.
+  - The loader writes one row per released judgement and keeps the
+    aggregate label in a linked task table.
+  - No usable individual worker IDs are available in the collected
+    source files.
+  - data/samples/helpsteer3/sampling-v1/ holds the task IDs for a
+    300-task development sample. It carries the label "released subset
+    selected by the authors" and contains no prompt or response text.
+  - results/study_datasets_validation/ holds summary counts computed
+    from the dataset.

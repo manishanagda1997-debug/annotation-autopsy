@@ -1136,7 +1136,7 @@ Tasks in one wave are independent. The same lists are in the Task Dependency Gra
     - Approval: APPROVAL REQUIRED: NOTICE draft stating the Revision is a project snapshot, not an official release; where: before `NOTICE` is edited. A requested change means a REVISED draft is shown and any earlier approval is void (R18.6). No entry for a dataset whose Licence_Status is `unconfirmed` or `blocked` (R18.4); run `test_notice_entries.py` and `test_notice_and_docs_unchanged.py` after the edit. The second test enforces that the original NOTICE bytes stay unchanged and that new entries are only appended after them.
     - _Requirements: 3.15, 18.2, 18.3, 18.4, 18.6, 18.8_
 
-- [ ] 15. Summarize from Feedback (content_pinned, two licences)
+- [x] 15. Summarize from Feedback (content_pinned, two licences)
   - Depends on: 10
   - Gates: G5, G6, G11, G13 (Summarize only); G4 (committed-route branch only)
   - Approval: APPROVAL REQUIRED: see 15.1, 15.2, 15.4, 15.8, 15.12 and the network steps
@@ -1207,7 +1207,7 @@ Tasks in one wave are independent. The same lists are in the Task Dependency Gra
     - Gates: G13 (blocks start); G4 (committed-route branch only)
     - Approval: optional: same as 15.10
     - _Requirements: 20.1 to 20.8, 20.22, 20.28_
-  - [ ] 15.12 Summarize S12: NOTICE draft approval
+  - [x] 15.12 Summarize S12: NOTICE draft approval
     - Depends on: 14.12, 15.7
     - Gates: G5 (licence must be confirmed)
     - Approval: APPROVAL REQUIRED: NOTICE draft with both licences and the snapshot wording; where: before `NOTICE` is edited. A requested change means a REVISED draft is shown and any earlier approval is void (R18.6). No entry unless every covering Licence_Entry is `confirmed` (R18.4); run `test_notice_entries.py` and `test_notice_and_docs_unchanged.py` after the edit. The second test enforces that the original NOTICE bytes stay unchanged and that new entries are only appended after them.
@@ -1289,7 +1289,7 @@ Tasks in one wave are independent. The same lists are in the Task Dependency Gra
     - Confirm the PDF files are `exclude` with the reason "use in Stage 4 not decided" in the Scope_Decision and the Dataset_Record, add the note that adding them later is a new `scope_version` and `pin_version` committed together, and add `tests/study/test_judgmentbench_scope.py` showing that a Scope_Decision with the PDFs set to `collect` is handled by data only (no code names a path).
     - _Requirements: 3.1, 3.8_
 
-- [ ] 17. HelpSteer3 (released subset, worker IDs unknown)
+- [x] 17. HelpSteer3 (released subset, worker IDs unknown)
   - Depends on: 10
   - Gates: G5, G6, G11, G13 (HelpSteer3 only); G4 (committed-route branch only)
   - Approval: APPROVAL REQUIRED: see 17.1, 17.2, 17.4, 17.8, 17.12 and the network steps
@@ -1362,7 +1362,7 @@ Tasks in one wave are independent. The same lists are in the Task Dependency Gra
     - Gates: G13 (blocks start); G4 (committed-route branch only)
     - Approval: optional: same as 17.10. Applies only if IDs exist; otherwise report Group_Level_Dataset.
     - _Requirements: 20.10, 22.6_
-  - [ ] 17.12 HelpSteer3 S12: NOTICE draft approval
+  - [x] 17.12 HelpSteer3 S12: NOTICE draft approval
     - Depends on: 15.12, 17.7
     - Gates: G5 (licence must be confirmed)
     - Approval: APPROVAL REQUIRED: NOTICE draft; where: before `NOTICE` is edited. A requested change means a REVISED draft is shown and any earlier approval is void (R18.6). No entry for a dataset whose Licence_Status is `unconfirmed` or `blocked` (R18.4); run `test_notice_entries.py` and `test_notice_and_docs_unchanged.py` after the edit. The second test enforces that the original NOTICE bytes stay unchanged and that new entries are only appended after them.
