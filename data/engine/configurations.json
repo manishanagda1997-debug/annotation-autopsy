@@ -7,7 +7,7 @@
       "model_id": "gpt-6.1-terra",
       "prompt_version": "engine-prompt-v1",
       "temperature": null,
-      "max_output_tokens": 3072,
+      "max_output_tokens": 2048,
       "reasoning_setting": "low",
       "bm25_top_k": 4,
       "judgement_attempt_limit": 2,
