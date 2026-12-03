@@ -1,7 +1,8 @@
 /* Annotation Autopsy dark "lab" theme (app-results task 5), loaded after app.css.
    Neutral black panels with a thin stitched seam, green kept only for evidence, outcome tints re-tuned for the dark page. Colour stays a
    second cue: every state keeps its text label and shape. The dotted inner seam is distinct from the dashed outline
-   that marks unavailable information. No animation, no transition, no web font, no external resource. */
+   that marks unavailable information. No web font, no external resource. The only motion is the short product-card
+   transition and the mascot's gentle float, both inside the one reduced-motion block at the end (Requirement 10.7). */
 
 :root {
   --ink: #ececee;
@@ -112,4 +113,177 @@ code {
 details.signal > summary {
   cursor: pointer;
   font-weight: 600;
+}
+
+/* ---------------------------------------------------------------- home, sections and navigation (Requirement 10) */
+
+.home-link,
+.section-name {
+  margin: 0.25rem 0;
+}
+
+.section-nav ul,
+.alert-actions,
+.alert-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.1rem;
+  list-style: none;
+  padding: 0;
+  margin: 0.25rem 0;
+}
+
+.section-nav [aria-current="page"],
+.home-link [aria-current="page"] {
+  font-weight: 700;
+  border-bottom: 2px solid var(--ink);
+}
+
+.home-hero {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  margin: 1rem 0 1.5rem;
+}
+
+.ghost-box {
+  flex: none;
+  padding-top: 8px; /* clearance for the 6 px float, so the drawing is never clipped or overlapping */
+  overflow: visible;
+}
+
+.product-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 1.5rem;
+}
+
+.product-card {
+  display: block;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  padding: 1.5rem;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.product-card:hover,
+.product-card:focus-visible {
+  transform: translateY(-4px);
+  border-color: var(--ink);
+  box-shadow: 0 0.9rem 2rem rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(236, 236, 238, 0.12);
+}
+
+.product-card h2 {
+  color: var(--ink);
+  margin: 0.75rem 0 0.4rem;
+}
+
+.product-card p {
+  color: var(--secondary);
+  margin: 0;
+}
+
+.section-links {
+  list-style: none;
+  padding: 0;
+}
+
+.timeline {
+  list-style: none;
+  padding: 0;
+  margin: 1.5rem 0 1rem 0.6rem;
+  border-left: 2px solid var(--stitch);
+}
+
+.timeline-event {
+  position: relative;
+  margin: 0 0 1.4rem;
+  padding: 0.1rem 0 0 1.6rem;
+}
+
+.timeline-event::before {
+  content: "";
+  position: absolute;
+  left: -0.5rem;
+  top: 0.45rem;
+  width: 0.85rem;
+  height: 0.85rem;
+  border-radius: 50%;
+  background: var(--page);
+  border: 2px solid var(--ink);
+}
+
+.timeline-event p {
+  margin: 0.15rem 0;
+}
+
+.timeline-time {
+  font-size: 0.85rem;
+  color: var(--secondary);
+}
+
+.timeline-sentence {
+  font-weight: 600;
+}
+
+.timeline-note {
+  font-weight: 400;
+  color: var(--secondary);
+}
+
+.timeline-label {
+  color: var(--secondary);
+  font-size: 0.85rem;
+  margin-right: 0.4rem;
+}
+
+.tag {
+  display: inline-block;
+  font-size: 0.85rem;
+  padding: 0.05rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--card);
+}
+
+.alert-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 0.6rem;
+  padding: 1rem 1.25rem;
+  margin: 0.9rem 0;
+}
+
+.alert-card h3 {
+  margin-top: 0;
+}
+
+.alert-card h4 {
+  color: var(--secondary);
+  margin: 0.8rem 0 0.2rem;
+}
+
+/* ---------------------------------------------------------------- the only motion (Requirement 10.4, 10.6, 10.7) */
+
+@media (prefers-reduced-motion: no-preference) {
+  .product-card {
+    transition: transform 150ms ease-out, border-color 150ms ease-out;
+  }
+
+  .ghost-float {
+    animation: ghost-float 3.6s ease-in-out infinite;
+  }
+
+  @keyframes ghost-float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+
+    50% {
+      transform: translateY(-6px);
+    }
+  }
 }

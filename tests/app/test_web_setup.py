@@ -40,7 +40,7 @@ def test_create_app_returns_a_flask_app(tmp_path: Path) -> None:
     app = make_app(tmp_path)
     assert isinstance(app, Flask)
     client = app.test_client()
-    assert client.get("/").status_code == 302 and client.get("/").headers["Location"].endswith("/import")
+    assert client.get("/").status_code == 200  # the home page (app-results Requirement 10); wording pending shows the pending state
 
 
 def test_jinja_environment_uses_strict_undefined_and_autoescape(tmp_path: Path) -> None:

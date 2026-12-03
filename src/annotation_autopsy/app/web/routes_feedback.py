@@ -7,13 +7,12 @@ import secrets
 
 from flask import Blueprint, abort, current_app, render_template, request
 
-from annotation_autopsy.app.results.feedback import feedback_list, rule_review, submit
+from annotation_autopsy.app.results.feedback import FEEDBACK_OUTCOME, OUTCOMES, feedback_list, rule_review, submit
 from annotation_autopsy.app.results.store import Store, StoreError, store_problems
 from annotation_autopsy.app.results.watch import load_watch
 from annotation_autopsy.app.web.layout import STATE_KEY, page
 
 blueprint = Blueprint("feedback_pages", __name__)
-OUTCOMES = ("under_investigation", "concern_supported", "concern_not_supported")
 CASE_TYPES = ("accurate_event_legitimate_explanation", "inappropriate_interpretation", "incorrectly_recorded_or_attributed",
               "cannot_assess_missing_context")
 REASONS = ("permitted_reference_material", "assistive_input", "reading_instructions", "task_design", "collector_fault", "other")
@@ -42,6 +41,12 @@ def _page(text, key: str) -> dict:  # noqa: ANN001
     return page(current_app, "results", "title.select") | {"page_title": text.render(key)}
 
 
+def _preselected() -> str | None:
+    """An alert-card link may preselect one of the four Stage 6 outcomes; any other value preselects nothing."""
+    choice = request.args.get("choice")
+    return choice if choice in OUTCOMES else None
+
+
 @blueprint.route("/results/watch/<flag_ref>/outcome", methods=["GET", "POST"])
 def outcome(flag_ref: str) -> str:
     results, text = _context()
@@ -65,7 +70,7 @@ def outcome(flag_ref: str) -> str:
             feedback.append({"case_type": case_type, "reason_category": reason, "note": request.form.get("note", "").strip()})
         result = submit(store, flags, flag_ref, chosen, request.form.get("written_reason", "").strip() or None, OWNER_REF,
                         "reviewer", request.form.get("submission_key", ""), feedback)
-    return render_template("results_outcome_form.html", text=text, feedback_outcome=OUTCOMES[2], flag=flag, store_ready=store is not None, result=result,
+    return render_template("results_outcome_form.html", text=text, feedback_outcome=FEEDBACK_OUTCOME, preselected=_preselected(), flag=flag, store_ready=store is not None, result=result,
                            outcomes=OUTCOMES, case_types=CASE_TYPES, reasons=REASONS, submission_key=secrets.token_hex(16),
                            **_page(text, "results.title.outcome"))
 

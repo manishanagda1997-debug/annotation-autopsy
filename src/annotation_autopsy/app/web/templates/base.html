@@ -11,6 +11,18 @@
 <a class="skip-link" href="#main">{{ skip_label }}</a>
 <header class="top-bar">
 <p class="app-name">{{ app_name }}</p>
+{% if home_label %}<p class="home-link">{% if is_home %}<span aria-current="page">{{ home_label }}</span>{% else %}<a href="{{ home_href }}">{{ home_label }}</a>{% endif %}</p>{% endif %}
+{% if section_nav %}
+<nav class="section-nav" aria-label="{{ section_label }}">
+<p class="section-name"><a href="{{ section_href }}">{{ section_label }}</a></p>
+<ul>
+{% for item in section_nav %}
+<li>{% if item.current %}<span aria-current="page">{{ item.label }}</span>{% else %}<a href="{{ item.href }}">{{ item.label }}</a>{% endif %}</li>
+{% endfor %}
+</ul>
+</nav>
+{% endif %}
+{% if show_steps is not defined or show_steps %}
 <nav>
 <ol class="steps">
 {% for step in steps %}
@@ -18,6 +30,7 @@
 {% endfor %}
 </ol>
 </nav>
+{% endif %}
 </header>
 <main id="main" tabindex="-1">
 {% block main %}{% endblock %}

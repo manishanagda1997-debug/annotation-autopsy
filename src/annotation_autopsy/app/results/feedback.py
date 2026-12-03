@@ -15,11 +15,14 @@ import hashlib
 from collections import Counter
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
-from typing import Any
+from typing import Any, get_args
 
 from annotation_autopsy.app.results.store import Store, StoreError, create_exclusive
-from annotation_autopsy.watch.formats import EvidenceFeedback, Flag, FormatError, OutcomeRecord, validate_record
+from annotation_autopsy.watch.formats import EvidenceFeedback, Flag, FormatError, Outcome, OutcomeRecord, validate_record
 from annotation_autopsy.watch.review import load_rule_records, outcome_history_problems
+
+OUTCOMES: tuple[str, ...] = get_args(Outcome)  # the four Stage 6 outcomes, in the published order
+FEEDBACK_OUTCOME = "concern_not_supported"  # the outcome that opens the Feedback_Box
 
 PROJECT_LABEL = "annotation-autopsy-demonstration"
 TASK_TYPE = "simulated_cohort"

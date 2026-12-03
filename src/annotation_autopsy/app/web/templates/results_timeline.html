@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% import "results_macros.html" as rm %}
+{% block main %}
+<h1>{{ text.render('results.title.timeline') }}</h1>
+<p class="statement">{{ text.render('results.timeline.notice') }}</p>
+{% if unit is none or unit.state == 'pending' %}
+{{ rm.pending(text, text.render('results.pending.watch')) }}
+{% elif unit.state == 'error' %}
+{{ rm.error(text, unit) }}
+{% elif not events %}
+<p>{{ text.render('results.timeline.empty') }}</p>
+{% else %}
+<ol class="timeline">
+{% for e in events %}
+<li class="timeline-event">
+<p class="timeline-time"><span class="timeline-label">{{ text.render('results.timeline.column.time') }}</span> <time datetime="{{ e.time }}">{{ e.time }}</time></p>
+<p class="timeline-sentence"><span class="visually-hidden">{{ text.render('results.timeline.column.event') }}</span>{{ text.render(e.sentence_key, **e.values) }}{% if e.incomplete %} <span class="timeline-note">{{ text.render('results.timeline.incomplete') }}</span>{% endif %}</p>
+<p class="timeline-expectation"><span class="timeline-label">{{ text.render('results.timeline.column.expectation') }}</span> <span class="tag tag-{{ e.expectation }}">{{ text.render('results.expectation.' ~ e.expectation) }}</span></p>
+</li>
+{% endfor %}
+</ol>
+{% endif %}
+{% endblock %}

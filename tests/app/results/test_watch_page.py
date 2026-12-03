@@ -85,7 +85,7 @@ def test_each_signal_has_a_text_label(tmp_path: Path) -> None:
 
 def test_unavailable_and_expected_states_stay_visible(tmp_path: Path) -> None:
     page = html(tmp_path, repo(tmp_path))
-    assert "Task expectation: unavailable" in page and "task expectation expected" in page
+    assert "Task expectation: Unavailable" in page  # the expected state of the constructed examples is on the timeline page
 
 
 def test_missing_signal_is_never_a_conclusion(tmp_path: Path) -> None:
@@ -100,8 +100,9 @@ def test_real_cohorts_aggregate_only(tmp_path: Path) -> None:
     assert "privacyalign" in page and "no_worker_ids" in page
 
 
-def test_constructed_examples_labelled_and_unlinked(tmp_path: Path) -> None:
-    assert "Constructed examples (not observed from any person)" in html(tmp_path, repo(tmp_path))
+def test_constructed_examples_kept_off_the_flag_page(tmp_path: Path) -> None:
+    page = html(tmp_path, repo(tmp_path))  # Requirement 11.4: constructed events live only on the separate timeline page
+    assert "constructed example" not in page.lower() and "timeline-event" not in page
 
 
 def test_limitation_statement_exact(tmp_path: Path) -> None:

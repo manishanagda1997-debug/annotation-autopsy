@@ -4,6 +4,9 @@ from __future__ import annotations
 
 from flask import Blueprint, abort, current_app, render_template
 
+from annotation_autopsy.app.results.feedback import OUTCOMES
+from annotation_autopsy.app.results.timeline import timeline_events
+
 from annotation_autopsy.app.results.engine_dev import load_engine_dev
 from annotation_autopsy.app.results.heldout import load_heldout
 from annotation_autopsy.app.results.rubric import MEASURES, load_rubric
@@ -61,7 +64,7 @@ def engine_case(configuration: str, case_id: str) -> str:
 def watch() -> str:
     results, text = _results()
     unit, view = load_watch(results.repo_root) if results is not None else (None, None)
-    return render_template("results_watch.html", text=text, unit=unit, view=view,
+    return render_template("results_watch.html", text=text, unit=unit, view=view, outcomes=OUTCOMES,
                            **page(current_app, "results", "title.select") | {"page_title": text.render("results.title.watch")})
 
 
@@ -72,3 +75,40 @@ def heldout() -> str:
                      if results is not None else (None, []))
     return render_template("results_heldout.html", text=text, shared=shared, views=views,
                            **page(current_app, "results", "title.select") | {"page_title": text.render("results.title.heldout")})
+
+
+def _plain(text, title_key: str) -> dict:  # noqa: ANN001
+    return page(current_app, "results", "title.select") | {"page_title": text.render(title_key)}
+
+
+@blueprint.get("/")
+def home() -> str:
+    _, text = _results()
+    return render_template("home.html", text=text, **_plain(text, "results.title.home"))
+
+
+AUTOPSY_LINKS = (("import", "import_page.show"), ("engine_dev", "results_pages.engine_dev"), ("rubric", "results_pages.rubric"),
+                 ("heldout", "results_pages.heldout"))
+WATCH_LINKS = (("watch_report", "results_pages.watch"), ("timeline", "results_pages.timeline"), ("feedback", "feedback_pages.feedback"),
+               ("rule_review", "feedback_pages.rules"))
+
+
+@blueprint.get("/autopsy")
+def autopsy() -> str:
+    _, text = _results()
+    return render_template("section.html", text=text, section="autopsy", links=AUTOPSY_LINKS,
+                           **_plain(text, "results.nav.section.autopsy"))
+
+
+@blueprint.get("/watch")
+def watch_section() -> str:
+    _, text = _results()
+    return render_template("section.html", text=text, section="watch", links=WATCH_LINKS, **_plain(text, "results.nav.section.watch"))
+
+
+@blueprint.get("/watch/timeline")
+def timeline() -> str:
+    results, text = _results()
+    unit, view = load_watch(results.repo_root) if results is not None else (None, None)
+    events = timeline_events(view.observations) if view is not None else []
+    return render_template("results_timeline.html", text=text, unit=unit, events=events, **_plain(text, "results.title.timeline"))

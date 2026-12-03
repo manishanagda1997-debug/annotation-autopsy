@@ -38,8 +38,10 @@ def test_theme_outcomes_stay_distinct_and_not_red_or_green() -> None:
             assert not (h >= 0 and (h < 20 or h > 340)) and not (90 <= h <= 150), (o, part)
 
 
-def test_theme_has_no_animation_external_resource_or_dashed_panel() -> None:
-    assert not re.search(r"\b(animation|transition|@keyframes)\b", RULES)
+def test_theme_has_no_animation_outside_the_reduced_motion_block_and_no_external_resource_or_dashed_panel() -> None:
+    from tests.app.test_stylesheet import split_motion
+    outside, _ = split_motion(RULES)
+    assert not re.search(r"\b(animation|transition|@keyframes)\b", outside)
     assert "url(" not in RULES and "http" not in RULES and "@import" not in RULES and "@font-face" not in RULES
     assert "dashed" not in RULES  # the dashed outline stays reserved for unavailable information
 
@@ -49,9 +51,11 @@ def test_theme_is_loaded_after_the_base_stylesheet() -> None:
     assert base.index("app.css") < base.index("theme.css")
 
 
-def test_mascot_only_in_empty_loading_and_pending() -> None:
-    users = [p.name for p in (WEB / "templates").glob("*.html") if "ghost.svg" in p.read_text(encoding="utf-8")]
-    assert users == ["results_macros.html"]
+def test_mascot_only_in_pending_states_and_on_the_home_page() -> None:
+    users = sorted(p.name for p in (WEB / "templates").glob("*.html") if "ghost.svg" in p.read_text(encoding="utf-8"))
+    assert users == ["home.html", "results_macros.html"]
+    home = (WEB / "templates" / "home.html").read_text(encoding="utf-8")
+    assert home.count("ghost.svg") == 1 and 'class="ghost-box"><img class="ghost ghost-float"' in home
     macros = (WEB / "templates" / "results_macros.html").read_text(encoding="utf-8")
     pending = macros.split("{% macro pending")[1].split("{% endmacro %}")[0]
     assert "ghost.svg" in pending and macros.count("ghost.svg") == 1

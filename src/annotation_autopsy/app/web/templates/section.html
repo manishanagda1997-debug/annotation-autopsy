@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block main %}
+<h1>{{ text.render('results.nav.section.' ~ section) }}</h1>
+<p>{{ text.render('results.section.' ~ section ~ '.intro') }}</p>
+<ul class="section-links">
+{% for name, endpoint in links %}
+<li class="panel-stitched"><a href="{{ url_for(endpoint) }}">{{ text.render('results.nav.' ~ name) }}</a>
+<p>{{ text.render('results.section.desc.' ~ name) }}</p></li>
+{% endfor %}
+</ul>
+{% endblock %}

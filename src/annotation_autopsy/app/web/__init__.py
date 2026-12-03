@@ -6,11 +6,10 @@ for one local user. It writes no file except decision files, through the service
 
 from __future__ import annotations
 
-from flask import Flask, redirect, url_for
-from werkzeug.wrappers import Response
+from flask import Flask
 
 from annotation_autopsy.app.web.config import AppConfig
-from annotation_autopsy.app.web.errors import register_error_handlers
+from annotation_autopsy.app.web.errors import register_error_handlers, register_pending_wording_handler
 from annotation_autopsy.app.web.forms import install_token
 from annotation_autopsy.app.web.jinja_env import configure_jinja
 from annotation_autopsy.app.web.layout import STATE_KEY
@@ -23,6 +22,7 @@ def create_app(config: AppConfig) -> Flask:
     configure_jinja(app)
     install_token(app)
     register_error_handlers(app)
+    register_pending_wording_handler(app)
 
     from annotation_autopsy.app.web import routes_decision, routes_dossier, routes_feedback, routes_import, routes_results, routes_select
 
@@ -32,9 +32,5 @@ def create_app(config: AppConfig) -> Flask:
     app.register_blueprint(routes_decision.blueprint)
     app.register_blueprint(routes_results.blueprint)
     app.register_blueprint(routes_feedback.blueprint)
-
-    @app.get("/")
-    def home() -> Response:
-        return redirect(url_for("import_page.show"))
 
     return app

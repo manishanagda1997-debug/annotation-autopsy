@@ -90,3 +90,80 @@ def test_stylesheet_uses_system_fonts_and_loads_no_external_resource() -> None:
 
 def test_base_text_size_is_18px_and_line_height_1_55() -> None:
     assert "font-size: 112.5%" in rule_body("html") and "line-height: 1.55" in rule_body("body")
+
+
+# ---------------------------------------------------------------- app-results Requirement 10.7: the only two motions
+
+STATIC = CSS_PATH.parent
+MEDIA = "@media (prefers-reduced-motion: no-preference)"
+MOTION_DECLARATION = re.compile(r"\b(?:animation|transition)(?:-[a-z-]+)?\s*:")
+
+
+def _block(css: str, start: int) -> tuple[str, int]:
+    """Text inside the braces that open at or after ``start``, and the index just past the closing brace."""
+    opening = css.index("{", start)
+    depth = 0
+    for index in range(opening, len(css)):
+        depth += {"{": 1, "}": -1}.get(css[index], 0)
+        if depth == 0:
+            return css[opening + 1 : index], index + 1
+    raise AssertionError("unbalanced braces")
+
+
+def split_motion(css: str) -> tuple[str, list[str]]:
+    """The stylesheet without its reduced-motion blocks, and the inside of each such block."""
+    outside, blocks, position = "", [], 0
+    while (found := css.find(MEDIA, position)) >= 0:
+        inner, end = _block(css, found)
+        outside += css[position:found]
+        blocks.append(inner)
+        position = end
+    return outside + css[position:], blocks
+
+
+def all_css() -> dict[str, str]:
+    return {p.name: re.sub(r"/\*.*?\*/", "", p.read_text(encoding="utf-8"), flags=re.S) for p in sorted(STATIC.glob("*.css"))}
+
+
+def _rules(inner: str) -> dict[str, str]:
+    rules, position = {}, 0
+    while (brace := inner.find("{", position)) >= 0:
+        selector = inner[position:brace].strip()
+        body, position = _block(inner, brace)
+        rules[selector] = body
+    return rules
+
+
+def test_no_motion_outside_the_one_reduced_motion_block() -> None:
+    blocks = []
+    for name, css in all_css().items():
+        outside, found = split_motion(css)
+        assert not MOTION_DECLARATION.search(outside) and "@keyframes" not in outside, name
+        blocks += found
+    assert len(blocks) == 1
+
+
+def test_reduced_motion_block_holds_exactly_the_card_transition_and_the_mascot_float() -> None:
+    [inner] = [b for css in all_css().values() for b in split_motion(css)[1]]
+    rules = _rules(inner)
+    assert set(rules) == {".product-card", ".ghost-float", "@keyframes ghost-float"}
+    for selector, body in rules.items():
+        motion = MOTION_DECLARATION.findall(body)
+        if selector == ".product-card":
+            assert motion == ["transition:"]
+            durations = [int(ms) for ms in re.findall(r"(\d+)ms", body)]
+            assert durations and max(durations) <= 150 and "s " not in body.replace("ms", "")
+        elif selector == ".ghost-float":
+            assert motion == ["animation:"]
+            seconds = float(re.search(r"ghost-float\s+([\d.]+)s", body).group(1))
+            assert seconds >= 3.0
+
+
+def test_mascot_float_moves_at_most_6px_peak_to_peak_with_transform_only() -> None:
+    [inner] = [b for css in all_css().values() for b in split_motion(css)[1]]
+    frames = _rules(inner)["@keyframes ghost-float"]
+    declarations = re.findall(r"([a-z-]+)\s*:", frames)
+    assert set(declarations) == {"transform"}
+    offsets = [float(v or 0) for v in re.findall(r"translateY\((-?[\d.]*)(?:px)?\)", frames)]
+    assert offsets and max(offsets) - min(offsets) <= 6.0
+    assert not re.search(r"translate(?:X|3d)?\(|scale|rotate", frames.replace("translateY", ""))

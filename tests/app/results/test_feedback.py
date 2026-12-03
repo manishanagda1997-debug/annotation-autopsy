@@ -69,7 +69,7 @@ def test_reason_required_and_final_never_overwritten(app_env) -> None:  # noqa: 
     assert "Not everything was saved" in page and not list((store / "outcomes").glob("*.json"))
     ok = form(client, flag_ref) | {"outcome": "concern_supported", "written_reason": "Synthetic reason."}
     assert "Saved" in client.post(f"/results/watch/{flag_ref}/outcome", data=ok).get_data(as_text=True)
-    again = form(client, flag_ref) | {"outcome": "inconclusive" if False else "concern_not_supported", "written_reason": "Synthetic."}
+    again = form(client, flag_ref) | {"outcome": "concern_not_supported", "written_reason": "Synthetic."}
     assert "cannot be overwritten" in client.post(f"/results/watch/{flag_ref}/outcome", data=again).get_data(as_text=True)
 
 
@@ -112,3 +112,18 @@ def test_without_a_store_recording_is_off(tmp_path: Path) -> None:
     config = replace(demo_config(decisions_dir=tmp_path / "d"), results=ResultsConfig(repo_root=root), results_catalogue=DEV_RESULTS_CATALOGUE)
     client = create_app(config).test_client()
     assert "Recording is off" in client.get("/results/feedback").get_data(as_text=True)
+
+
+def test_form_offers_all_four_stage6_outcomes(app_env) -> None:  # noqa: ANN001
+    client, flag_ref, _ = app_env
+    html = client.get(f"/results/watch/{flag_ref}/outcome").get_data(as_text=True)
+    for value in ("under_investigation", "concern_supported", "concern_not_supported", "inconclusive"):
+        assert f'value="{value}"' in html
+
+
+def test_inconclusive_needs_a_written_reason(app_env) -> None:  # noqa: ANN001
+    client, flag_ref, store = app_env
+    page = client.post(f"/results/watch/{flag_ref}/outcome", data=form(client, flag_ref) | {"outcome": "inconclusive"}).get_data(as_text=True)
+    assert "Not everything was saved" in page and not list((store / "outcomes").glob("*.json"))
+    ok = form(client, flag_ref) | {"outcome": "inconclusive", "written_reason": "Synthetic reason."}
+    assert "Saved: 1 record" in client.post(f"/results/watch/{flag_ref}/outcome", data=ok).get_data(as_text=True)

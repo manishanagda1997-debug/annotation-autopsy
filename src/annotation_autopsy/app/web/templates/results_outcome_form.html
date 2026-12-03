@@ -26,7 +26,7 @@
 <fieldset>
 <legend>{{ text.render('results.outcome.legend') }}</legend>
 {% for o in outcomes %}
-<p><label><input type="radio" name="outcome" value="{{ o }}" required> {{ text.render('results.outcome.choice.' ~ o) }}</label></p>
+<p><label><input type="radio" name="outcome" value="{{ o }}"{% if o == preselected %} checked{% endif %} required> {{ text.render('results.outcome.choice.' ~ o) }}</label></p>
 {% endfor %}
 </fieldset>
 <p><label for="written_reason">{{ text.render('results.outcome.reason') }}</label><br>
