@@ -1,0 +1,14 @@
+{
+  "answer_sheet_sha256": "bade9f70c7d264ba29c163b60d13db12d31a002355b1bc5b01bdb17403af9250",
+  "authoring_file_sha256": "89160ae418132127e52492bc7f3ea308255abb8d38939e84f7fedb07717b621a",
+  "case_count": 20,
+  "case_input_sha256": "d01a1c8acd0190eb3a79ea93004de0dbeb8b482b0b5938930586827f5622591e",
+  "created_at_utc": "2026-12-03T18:40:21Z",
+  "gold_key_sha256": "5fb072d6a5d980d1b8318b2a18bdef196b2231074bfb5bd2267c0a8e89ace38f",
+  "kind": "commitment_record",
+  "round": 2,
+  "schema_version": 1,
+  "selection_file_sha256": "a0b48888b917664e9a270e2a482c45eeccc87c89e0d46cf33f32e0db14cfc5f1",
+  "split": "dev",
+  "tool_version": "dev-benchmark-tools 1"
+}

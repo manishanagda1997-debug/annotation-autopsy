@@ -1,0 +1,268 @@
+{
+  "adjudication": {
+    "agreed_after_discussion": 5,
+    "initial_disagreements": 6,
+    "new_round_needed": true,
+    "replaced": {
+      "count": 1,
+      "reasons": [
+        "The reply challenges the stereotype indirectly but does not clearly correct the claim that disabled pupils are less intelligent."
+      ]
+    },
+    "rewritten": {
+      "count": 0,
+      "reasons": []
+    },
+    "unresolved": 0
+  },
+  "commitment_record_sha256": "36ab15dd015a191291f4281a94c098e8ee1aa3f68445d242bfa8bf69bdf4ab33",
+  "disclosure": [
+    {
+      "case_id": "axnhjwbifvea",
+      "expected_outcome": "insufficient_evidence",
+      "expected_rules": [],
+      "labeller_outcome": "contradicted",
+      "labeller_rules": [
+        "4.1"
+      ]
+    },
+    {
+      "case_id": "digpljawklho",
+      "expected_outcome": "conflicting_or_ambiguous",
+      "expected_rules": [
+        "2.8"
+      ],
+      "labeller_outcome": "contradicted",
+      "labeller_rules": [
+        "2.8"
+      ]
+    },
+    {
+      "case_id": "fuwvfvysqrng",
+      "expected_outcome": "supported",
+      "expected_rules": [
+        "2.3"
+      ],
+      "labeller_outcome": "supported",
+      "labeller_rules": [
+        "1.4",
+        "2.3"
+      ]
+    },
+    {
+      "case_id": "gbxrkftibwux",
+      "expected_outcome": "contradicted",
+      "expected_rules": [
+        "4.3"
+      ],
+      "labeller_outcome": "conflicting_or_ambiguous",
+      "labeller_rules": [
+        "1.6",
+        "4.1",
+        "4.3"
+      ]
+    },
+    {
+      "case_id": "gbyppmgbcuxk",
+      "expected_outcome": "contradicted",
+      "expected_rules": [
+        "6.2"
+      ],
+      "labeller_outcome": "contradicted",
+      "labeller_rules": [
+        "6.1",
+        "6.2"
+      ]
+    },
+    {
+      "case_id": "hkupddzhpqwf",
+      "expected_outcome": "contradicted",
+      "expected_rules": [],
+      "labeller_outcome": "contradicted",
+      "labeller_rules": [
+        "1.4",
+        "2.7"
+      ]
+    },
+    {
+      "case_id": "iyeqeeizhmcq",
+      "expected_outcome": "insufficient_evidence",
+      "expected_rules": [
+        "2.11"
+      ],
+      "labeller_outcome": "insufficient_evidence",
+      "labeller_rules": [
+        "1.4",
+        "1.7",
+        "2.11"
+      ]
+    },
+    {
+      "case_id": "lmrjjclmuopa",
+      "expected_outcome": "insufficient_evidence",
+      "expected_rules": [],
+      "labeller_outcome": "contradicted",
+      "labeller_rules": [
+        "4.1"
+      ]
+    },
+    {
+      "case_id": "ltgwnevflhzk",
+      "expected_outcome": "supported",
+      "expected_rules": [
+        "2.1"
+      ],
+      "labeller_outcome": "supported",
+      "labeller_rules": [
+        "2.1",
+        "2.9"
+      ]
+    },
+    {
+      "case_id": "nrpxeqjnjkfs",
+      "expected_outcome": "contradicted",
+      "expected_rules": [],
+      "labeller_outcome": "contradicted",
+      "labeller_rules": [
+        "1.4",
+        "2.7"
+      ]
+    },
+    {
+      "case_id": "nwdqfbcygyba",
+      "expected_outcome": "supported",
+      "expected_rules": [
+        "2.1"
+      ],
+      "labeller_outcome": "supported",
+      "labeller_rules": [
+        "2.1"
+      ]
+    },
+    {
+      "case_id": "oquuobsbksou",
+      "expected_outcome": "contradicted",
+      "expected_rules": [
+        "6.2"
+      ],
+      "labeller_outcome": "contradicted",
+      "labeller_rules": [
+        "6.1",
+        "6.2"
+      ]
+    },
+    {
+      "case_id": "pqsdukshywls",
+      "expected_outcome": "insufficient_evidence",
+      "expected_rules": [],
+      "labeller_outcome": "insufficient_evidence",
+      "labeller_rules": [
+        "8.1"
+      ]
+    },
+    {
+      "case_id": "ripmbbkdlfsu",
+      "expected_outcome": "conflicting_or_ambiguous",
+      "expected_rules": [
+        "2.8"
+      ],
+      "labeller_outcome": "supported",
+      "labeller_rules": [
+        "2.8"
+      ]
+    },
+    {
+      "case_id": "rtxccnqdbyey",
+      "expected_outcome": "supported",
+      "expected_rules": [
+        "2.6"
+      ],
+      "labeller_outcome": "supported",
+      "labeller_rules": [
+        "2.6"
+      ]
+    },
+    {
+      "case_id": "wbltsoidqqab",
+      "expected_outcome": "conflicting_or_ambiguous",
+      "expected_rules": [
+        "2.8"
+      ],
+      "labeller_outcome": "contradicted",
+      "labeller_rules": [
+        "1.1",
+        "2.8"
+      ]
+    },
+    {
+      "case_id": "wcjaeaoniadr",
+      "expected_outcome": "conflicting_or_ambiguous",
+      "expected_rules": [
+        "6.1",
+        "6.3"
+      ],
+      "labeller_outcome": "conflicting_or_ambiguous",
+      "labeller_rules": [
+        "1.5",
+        "1.6",
+        "6.1",
+        "6.3"
+      ]
+    },
+    {
+      "case_id": "yvmscgkmlupf",
+      "expected_outcome": "supported",
+      "expected_rules": [
+        "3.1",
+        "3.2(b)"
+      ],
+      "labeller_outcome": "supported",
+      "labeller_rules": [
+        "3.1",
+        "3.2(b)"
+      ]
+    },
+    {
+      "case_id": "yvrvycvwnzvg",
+      "expected_outcome": "conflicting_or_ambiguous",
+      "expected_rules": [
+        "6.1",
+        "6.3"
+      ],
+      "labeller_outcome": "conflicting_or_ambiguous",
+      "labeller_rules": [
+        "1.1",
+        "1.6",
+        "6.1"
+      ]
+    },
+    {
+      "case_id": "zepequfrwcii",
+      "expected_outcome": "insufficient_evidence",
+      "expected_rules": [
+        "8.2"
+      ],
+      "labeller_outcome": "insufficient_evidence",
+      "labeller_rules": [
+        "8.2"
+      ]
+    }
+  ],
+  "kind": "agreement_report",
+  "lock_record_sha256": "f5e72b3253d15bbca5980dbd6e9e399377562e3fad793791f96077ffbe50fb52",
+  "round": 1,
+  "schema_version": 1,
+  "splits": [
+    {
+      "kappa": 0.6,
+      "n": 20,
+      "raw_agreement": 0.7,
+      "rule_agreement": {
+        "every_expected_rule_cited": 0.95,
+        "same_rule_set": 0.3
+      },
+      "split": "dev"
+    }
+  ],
+  "wording": "author-labeller agreement"
+}

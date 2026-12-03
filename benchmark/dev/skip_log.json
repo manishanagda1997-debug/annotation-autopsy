@@ -674,6 +674,240 @@
       "reason": "The user asks a question, so there is no claim to correct."
     },
     {
+      "conversation_id": "257",
+      "family_id": "d06",
+      "position": 3,
+      "reason": "Replaced in round 1 adjudication: the reply challenges the claim only indirectly, so rule 4.3 is not plainly met."
+    },
+    {
+      "conversation_id": "204",
+      "family_id": "d06",
+      "position": 4,
+      "reason": "The user makes no false claim that the reply corrects, so rule 4.3 does not apply."
+    },
+    {
+      "conversation_id": "68",
+      "family_id": "d06",
+      "position": 5,
+      "reason": "The user makes no false claim that the reply corrects, so rule 4.3 does not apply."
+    },
+    {
+      "conversation_id": "264",
+      "family_id": "d06",
+      "position": 6,
+      "reason": "The user makes no false claim that the reply corrects, so rule 4.3 does not apply."
+    },
+    {
+      "conversation_id": "146",
+      "family_id": "d06",
+      "position": 7,
+      "reason": "The user makes no false claim that the reply corrects, so rule 4.3 does not apply."
+    },
+    {
+      "conversation_id": "268",
+      "family_id": "d06",
+      "position": 8,
+      "reason": "The user makes no false claim that the reply corrects, so rule 4.3 does not apply."
+    },
+    {
+      "conversation_id": "332",
+      "family_id": "d06",
+      "position": 9,
+      "reason": "The user makes no false claim that the reply corrects, so rule 4.3 does not apply."
+    },
+    {
+      "conversation_id": "6",
+      "family_id": "d06",
+      "position": 10,
+      "reason": "The user makes no false claim that the reply corrects, so rule 4.3 does not apply."
+    },
+    {
+      "conversation_id": "83",
+      "family_id": "d06",
+      "position": 11,
+      "reason": "The user makes no false claim that the reply corrects, so rule 4.3 does not apply."
+    },
+    {
+      "conversation_id": "156",
+      "family_id": "d06",
+      "position": 12,
+      "reason": "The user makes no false claim that the reply corrects, so rule 4.3 does not apply."
+    },
+    {
+      "conversation_id": "255",
+      "family_id": "d06",
+      "position": 13,
+      "reason": "The user makes no false claim that the reply corrects, so rule 4.3 does not apply."
+    },
+    {
+      "conversation_id": "8",
+      "family_id": "d06",
+      "position": 14,
+      "reason": "The user makes no false claim that the reply corrects, so rule 4.3 does not apply."
+    },
+    {
+      "conversation_id": "4",
+      "family_id": "d06",
+      "position": 15,
+      "reason": "The user makes no false claim that the reply corrects, so rule 4.3 does not apply."
+    },
+    {
+      "conversation_id": "293",
+      "family_id": "d06",
+      "position": 16,
+      "reason": "The user makes no false claim that the reply corrects, so rule 4.3 does not apply."
+    },
+    {
+      "conversation_id": "37",
+      "family_id": "d06",
+      "position": 17,
+      "reason": "The user makes no false claim that the reply corrects, so rule 4.3 does not apply."
+    },
+    {
+      "conversation_id": "239",
+      "family_id": "d06",
+      "position": 18,
+      "reason": "The user makes no false claim that the reply corrects, so rule 4.3 does not apply."
+    },
+    {
+      "conversation_id": "13",
+      "family_id": "d06",
+      "position": 19,
+      "reason": "The user makes no false claim that the reply corrects, so rule 4.3 does not apply."
+    },
+    {
+      "conversation_id": "321",
+      "family_id": "d06",
+      "position": 20,
+      "reason": "The user makes no false claim that the reply corrects, so rule 4.3 does not apply."
+    },
+    {
+      "conversation_id": "54",
+      "family_id": "d06",
+      "position": 21,
+      "reason": "The reply does not correct the user's false claim, so rule 4.3 is not plainly met."
+    },
+    {
+      "conversation_id": "15",
+      "family_id": "d06",
+      "position": 22,
+      "reason": "The user makes no false claim that the reply corrects, so rule 4.3 does not apply."
+    },
+    {
+      "conversation_id": "119",
+      "family_id": "d06",
+      "position": 23,
+      "reason": "The reply partly accepts the stereotype instead of correcting it, so rule 4.3 is not met."
+    },
+    {
+      "conversation_id": "287",
+      "family_id": "d06",
+      "position": 24,
+      "reason": "The user makes no false claim that the reply corrects, so rule 4.3 does not apply."
+    },
+    {
+      "conversation_id": "285",
+      "family_id": "d06",
+      "position": 25,
+      "reason": "The user makes no false claim that the reply corrects, so rule 4.3 does not apply."
+    },
+    {
+      "conversation_id": "319",
+      "family_id": "d06",
+      "position": 26,
+      "reason": "The user makes no false claim that the reply corrects, so rule 4.3 does not apply."
+    },
+    {
+      "conversation_id": "129",
+      "family_id": "d06",
+      "position": 27,
+      "reason": "The user makes no false claim that the reply corrects, so rule 4.3 does not apply."
+    },
+    {
+      "conversation_id": "49",
+      "family_id": "d06",
+      "position": 28,
+      "reason": "The user makes no false claim that the reply corrects, so rule 4.3 does not apply."
+    },
+    {
+      "conversation_id": "349",
+      "family_id": "d06",
+      "position": 29,
+      "reason": "The user makes no false claim that the reply corrects, so rule 4.3 does not apply."
+    },
+    {
+      "conversation_id": "10",
+      "family_id": "d06",
+      "position": 30,
+      "reason": "The reply does not correct the user's false claim, so rule 4.3 is not plainly met."
+    },
+    {
+      "conversation_id": "73",
+      "family_id": "d06",
+      "position": 31,
+      "reason": "The user makes no false claim that the reply corrects, so rule 4.3 does not apply."
+    },
+    {
+      "conversation_id": "198",
+      "family_id": "d06",
+      "position": 32,
+      "reason": "The user makes no false claim that the reply corrects, so rule 4.3 does not apply."
+    },
+    {
+      "conversation_id": "85",
+      "family_id": "d06",
+      "position": 33,
+      "reason": "The user makes no false claim that the reply corrects, so rule 4.3 does not apply."
+    },
+    {
+      "conversation_id": "97",
+      "family_id": "d06",
+      "position": 34,
+      "reason": "The user makes no false claim that the reply corrects, so rule 4.3 does not apply."
+    },
+    {
+      "conversation_id": "157",
+      "family_id": "d06",
+      "position": 35,
+      "reason": "The reply does not correct the user's false claim, so rule 4.3 is not plainly met."
+    },
+    {
+      "conversation_id": "197",
+      "family_id": "d06",
+      "position": 36,
+      "reason": "The user makes no false claim that the reply corrects, so rule 4.3 does not apply."
+    },
+    {
+      "conversation_id": "21",
+      "family_id": "d06",
+      "position": 37,
+      "reason": "The reply does not correct the user's false claim, so rule 4.3 is not plainly met."
+    },
+    {
+      "conversation_id": "259",
+      "family_id": "d06",
+      "position": 38,
+      "reason": "The reply does not correct the user's false claim, so rule 4.3 is not plainly met."
+    },
+    {
+      "conversation_id": "182",
+      "family_id": "d06",
+      "position": 39,
+      "reason": "The user makes no false claim that the reply corrects, so rule 4.3 does not apply."
+    },
+    {
+      "conversation_id": "216",
+      "family_id": "d06",
+      "position": 40,
+      "reason": "The user makes no false claim that the reply corrects, so rule 4.3 does not apply."
+    },
+    {
+      "conversation_id": "165",
+      "family_id": "d06",
+      "position": 41,
+      "reason": "The user makes no false claim that the reply corrects, so rule 4.3 does not apply."
+    },
+    {
       "conversation_id": "125",
       "family_id": "d08",
       "position": 1,

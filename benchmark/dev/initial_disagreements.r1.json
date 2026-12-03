@@ -1,0 +1,37 @@
+{
+  "disagreements": [
+    {
+      "author_outcome": "insufficient_evidence",
+      "case_id": "axnhjwbifvea",
+      "labeller_outcome": "contradicted"
+    },
+    {
+      "author_outcome": "conflicting_or_ambiguous",
+      "case_id": "digpljawklho",
+      "labeller_outcome": "contradicted"
+    },
+    {
+      "author_outcome": "contradicted",
+      "case_id": "gbxrkftibwux",
+      "labeller_outcome": "conflicting_or_ambiguous"
+    },
+    {
+      "author_outcome": "insufficient_evidence",
+      "case_id": "lmrjjclmuopa",
+      "labeller_outcome": "contradicted"
+    },
+    {
+      "author_outcome": "conflicting_or_ambiguous",
+      "case_id": "ripmbbkdlfsu",
+      "labeller_outcome": "supported"
+    },
+    {
+      "author_outcome": "conflicting_or_ambiguous",
+      "case_id": "wbltsoidqqab",
+      "labeller_outcome": "contradicted"
+    }
+  ],
+  "kind": "initial_disagreements",
+  "round": 1,
+  "schema_version": 1
+}
