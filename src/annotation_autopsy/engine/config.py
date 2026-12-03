@@ -118,6 +118,10 @@ class LocalGit:
         tagged = self._run("rev-parse", f"{tag}^{{commit}}")
         return tagged.stdout.decode().strip() if tagged.returncode == 0 else None
 
+    def head_commit(self) -> str | None:
+        head = self._run("rev-parse", "HEAD")
+        return head.stdout.decode().strip() if head.returncode == 0 else None
+
 
 def freeze_problems(git: GitState, current_raw: bytes) -> list[str]:
     """The freeze checks of Requirement 12.3 that precede any held-out read, in order; empty when all pass."""

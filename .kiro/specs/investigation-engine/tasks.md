@@ -34,7 +34,7 @@ Stage 9. Tasks run in order. Manisha Nagda runs every command that uses the netw
   - `engine/judge.py`, `engine/records.py` and the rest of `engine/config.py` with the fake provider; retry, malformed output and second-failure Engine_Failure, cache reuse only on an exact key, budget stop and freeze check tests; the maximum spend counts transport retries at their maximum allowance and every remaining dev and held-out configuration, estimated per request against its own cache key; a cached first attempt that failed a check keeps the retry's allowance; the 4.00 US dollar Stage 9 allocation and the 10.00 US dollar cap are each enforced; a provider wait that cannot be met stops the run; no earlier run record is overwritten.
   - _Requirements: 5.1, 5.3, 5.4, 6.4 to 6.6, 7.1, 7.3, 8.1 to 8.7, 13.2, 13.3_
 
-- [ ] 6. Dossier assembly and the run command
+- [x] 6. Dossier assembly and the run command
   - `engine/dossier.py`, `scripts/run_engine.py`; every dossier validates with `report/dossier_validate.validate_dossier_bytes`; `test_dossier_field_mapping` covers every row of Appendix A for both input kinds, including the Engine_Failure dossier (an available guideline card with no clauses, no reason code and no finding, with the failure and its check names in the `engine_failure` missing-information item) and the cases that end without a model call; one synthetic dossier whose findings carry different directions; two disputes of one submission with different dossier IDs; held-out root refusal with links; per-configuration folders named by Run_ID; import-layer scan for engine, evaluation and both scripts.
   - _Requirements: 1.1 to 1.5, 9.1 to 9.7, 8.3, 8.6_
 
