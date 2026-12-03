@@ -1,0 +1,88 @@
+{
+  "created_at": "2026-12-03T16:55:25Z",
+  "files": [
+    {
+      "name": "constructed_observations.json",
+      "provenance": "constructed_example",
+      "sha256": "830b99a8329dd661308f76883257a91e470d3d054fe54ca674f258af57e69de7"
+    },
+    {
+      "name": "readable_summary.md",
+      "provenance": "constructed_demonstration",
+      "sha256": "593b6883697bfc0541d8de180656b0bb5a35b9092478bdfd7d6c1d8c6bd4df74"
+    },
+    {
+      "name": "watch_report.json",
+      "provenance": "constructed_demonstration",
+      "sha256": "2f8c3ea8d7366d740358ec0370516a6039131588db54ac23c9b1b67767ec192b"
+    }
+  ],
+  "format_id": "annotation-autopsy-watch-manifest",
+  "format_version": "1.0",
+  "sources": [
+    {
+      "name": "data/pattern_analysis/evaluation_record.jsonl",
+      "sha256": "3641729ecbcb5ea6b9140e483ac7968158c29cd63fc2e4857e3dd41e0412722f"
+    },
+    {
+      "name": "data/pattern_analysis/freeze_record.json",
+      "sha256": "35c9cce31d0304b5ccd1688fa5ae3c49b5d69571d6ac1a854e0eaabf6bcf7425"
+    },
+    {
+      "name": "data/pattern_analysis/predictions_evaluation.csv",
+      "sha256": "56a1aaad243c7f2c1c52f799eba93433568ca9af1fbeaf987e274063723a9f52"
+    },
+    {
+      "name": "data/pattern_analysis/rules_v1.json",
+      "sha256": "3f774ecc6f557faacddd2d7e495627dce4c4747494a802988717911641366eaa"
+    },
+    {
+      "name": "results/pattern_analysis/applicability.json",
+      "sha256": "5c0ad1bce525761f092c8f15bf90a27215aae8028b5503167611d611f93b7a4a"
+    },
+    {
+      "name": "results/pattern_analysis/real_crowdspeech.json",
+      "sha256": "b6369d35d42adc35fdedb6b4cb1b2d8d370467e6b1c9c5578726b8aee724a07a"
+    },
+    {
+      "name": "results/pattern_analysis/real_crowdspeech_evaluation.json",
+      "sha256": "6d573df5c741d9d534e7591268051c86384b8155387fd79493092fa76a721f8b"
+    },
+    {
+      "name": "results/pattern_analysis/real_dices350.json",
+      "sha256": "67d70eea644760ef21befac92a9756614ab1f28c9882e04f4b74fcc22dee2bcb"
+    },
+    {
+      "name": "results/pattern_analysis/real_dices350_evaluation.json",
+      "sha256": "602a9f08d0ee2007bf9990440e4e23661796b670314fa223079c2904cc8bd623"
+    },
+    {
+      "name": "results/pattern_analysis/real_goemotions.json",
+      "sha256": "a2ed6ef7b2c6c25c049ad110655e6c84f42f0ecc76dce571c25d80fbfc103cba"
+    },
+    {
+      "name": "results/pattern_analysis/real_goemotions_evaluation.json",
+      "sha256": "dd8227bcf70f849ece4c062a0856c83cfafdab2d416e4b0cd29969c32c66ae6f"
+    },
+    {
+      "name": "results/pattern_analysis/real_judgmentbench.json",
+      "sha256": "b1f4905f114182ed2a4903a7fcdbbf7c325384bf7b64eff56c6f6c84e93f3c78"
+    },
+    {
+      "name": "results/pattern_analysis/real_judgmentbench_evaluation.json",
+      "sha256": "ded855a55a8338dac89fc23b12105cb1a1125816e153d7b5f36902f2c77fd8fe"
+    },
+    {
+      "name": "results/pattern_analysis/real_measuring_hate_speech.json",
+      "sha256": "1449290291ce4bd2a7ba7fb0ea6540cd6e21d82592d7ae8b84300e5ec424ff93"
+    },
+    {
+      "name": "results/pattern_analysis/real_measuring_hate_speech_evaluation.json",
+      "sha256": "84a445c96fe11aff2c1eb77fef786dca002c064b159d70c568341a1ef2181ec1"
+    },
+    {
+      "name": "results/pattern_analysis/real_privacyalign.json",
+      "sha256": "86c030338ba1381fe2241759706b147e69a1eba2f031967a9a7d6b637841e923"
+    }
+  ]
+}

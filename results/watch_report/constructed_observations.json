@@ -1,0 +1,56 @@
+{
+  "format_id": "annotation-autopsy-watch-constructed-observations",
+  "format_version": "1.0",
+  "observations": [
+    {
+      "complete": true,
+      "end": "2026-12-03T16:55:25Z",
+      "evidence_ref": "e403cab43271fc7d8e00e5553629954ef8647a5c62c6aaabd168cf28e5ce4939",
+      "kind": "focus_interval",
+      "monotonic_duration_ms": 42000,
+      "observation_ref": "3217dc4f660951c30711342e9d9378f2b07a135073eaa6df30f031fb3efad66b",
+      "reason": "both",
+      "start": "2026-12-03T16:55:25Z",
+      "task_expectation": "unavailable",
+      "task_ref": "bddea8e61c1b0df832a900f4bbe1c19dae0ecb1a4ac8155c145433e7334722c7"
+    },
+    {
+      "complete": false,
+      "end": "2026-12-03T16:55:25Z",
+      "evidence_ref": "3c5f4d78420685e32eaabad63bd4b958b709e3483e2663b68aae92faf86d2c05",
+      "kind": "focus_interval",
+      "monotonic_duration_ms": 9000,
+      "observation_ref": "0cc32f84bf74b2b120f6aa663d0d82583d61524631693994bb5617a44165a306",
+      "reason": "window_blur",
+      "start": "2026-12-03T16:55:25Z",
+      "task_expectation": "unavailable",
+      "task_ref": null
+    },
+    {
+      "duration_ms": 15000,
+      "evidence_ref": "514c0e6dd6e3ceaed3a7887dbf33b43cb80e91e47ac9bb74b2984b00cec4914c",
+      "kind": "service_match",
+      "list_sha256": "2850f5310a7a0d04a02db5eb7e1370bd47eb3babfb564dae558d9484a897e517",
+      "list_version": "constructed-w1",
+      "observation_ref": "4dd881512ccb8382dd742908f829f40139408827399366ba0543a3ad1ab01ba0",
+      "observed_at": "2026-12-03T16:55:25Z",
+      "service_id": "constructed-service-a",
+      "task_expectation": "expected",
+      "task_ref": "fdc012329846ce3e6117e9ec60230da7b865a6a929c918ee29652c0ec96a29fe"
+    },
+    {
+      "character_count_after": 480,
+      "character_count_before": 120,
+      "computed_change": 360,
+      "evidence_ref": "0934b187cb5bdf477894714f82603ca3657d4a4b3c3dc4e90693203405847afc",
+      "kind": "paste_event",
+      "observation_ref": "d315900a1f106f727b360f6d5f213518a3ee57162005e3337eb6b55654f21fa3",
+      "observed_at": "2026-12-03T16:55:25Z",
+      "task_expectation": "unavailable",
+      "task_ref": "bddea8e61c1b0df832a900f4bbe1c19dae0ecb1a4ac8155c145433e7334722c7"
+    }
+  ],
+  "provenance": "constructed_example",
+  "salt_version": "v1",
+  "unavailable_service_matches": 0
+}

@@ -1,0 +1,205 @@
+# Annotator watch report (constructed demonstration)
+
+Each signal describes only what was observed. No signal establishes intent, misconduct, AI use, the source of any text or a final decision. Legitimate behaviour can match a detector pattern. A missing or non-firing signal is not a conclusion. Every flag awaits a human outcome.
+
+Rules version: rules-v1. Salt version: v1.
+
+## Flagged simulated annotators
+
+- `dc4832171db10fbced7e940506e64fce36a40abb9c0dafe7552a90bcfc9ce388`: 1 flag(s) (T3); every flag awaits a human outcome.
+- `73e27ad10fe38f84cd54bffdf48895b7a540a0c5b94b4bf851ecf9bfff20b27f`: 1 flag(s) (T4); every flag awaits a human outcome.
+- `73c7f3a1c04122e35b8473edcf94a12c159933e87bd7533ff7a1d9a9cd8e3896`: 1 flag(s) (W1); every flag awaits a human outcome.
+- `7bfb8b49ff54ed1682f53df8e3d3727b85137df9868258bf50f7db2cdf138350`: 1 flag(s) (L3); every flag awaits a human outcome.
+- `afc8775ffc5e58281e890b7e63c3bed66ff82fe0711a602471c494c3a5d7b61c`: 1 flag(s) (T5); every flag awaits a human outcome.
+- `39a70f8791e963fbdc6184be7db85a9c8e63ba07ff59ccb9abc8b78820329acb`: 1 flag(s) (T1); every flag awaits a human outcome.
+- `b79ca41d8e01cbfc204f3c3bbe1d01503a8aed2452e4c3d441f3a1695291af89`: 1 flag(s) (T5); every flag awaits a human outcome.
+- `6152403f08d36b1214a87a1a8a730de7d6d532f73159f980a427a53d3bad6ff2`: 1 flag(s) (T1); every flag awaits a human outcome.
+- `9ca96704fabaed74d3b856bd4b44bdbe5e8f6504979e4f1463a57a1b7da9e3b1`: 1 flag(s) (T2); every flag awaits a human outcome.
+- `3ebc401dfb4541ec512b2afc7d702244d14bb9094f3e984c448b4d6b0475d51e`: 1 flag(s) (T1); every flag awaits a human outcome.
+- `b439cfa3f082ce41fc843bb5a594e900951a7e295e60cb8a2e593ec4fd16bf1e`: 1 flag(s) (T2); every flag awaits a human outcome.
+- `080fea88c4dd50b435550d5083953a7491e48bc65cba0568c421041640b8f6b9`: 1 flag(s) (L3); every flag awaits a human outcome.
+- `f6b27446f03f5d74e514a4eea76848cfe692d57571b33ec4edc7a36a5511e3f4`: 2 flag(s) (T3, W1); every flag awaits a human outcome.
+- `865a491353029916b65fbdae3de0dd3f1d864006a02529f0ecde54e124cd4604`: 1 flag(s) (T3); every flag awaits a human outcome.
+- `938db81a3b243941adc69286edf41806e154c58e3484ff36f08f312eba0ee4b9`: 1 flag(s) (T5); every flag awaits a human outcome.
+- `e09a1787ce3e54b3660e5565b9e7ac6bbaadad7d6543315873c960522a22f791`: 2 flag(s) (L1, W1); every flag awaits a human outcome.
+- `b53df6d2315f0ae3beb87c81f1d08eaf14692f1913a9ec4b31c0ef5e147ae962`: 1 flag(s) (W2); every flag awaits a human outcome.
+- `0f7eb97411687f70cc31ff6e295e5d351c8b81f2f3a768958007dc67f901bc97`: 2 flag(s) (L1, T1); every flag awaits a human outcome.
+- `5f11d4edb3f65f407fd6002cda0172f722d0d37cd81233dc690267a8c781da25`: 1 flag(s) (W1); every flag awaits a human outcome.
+- `47024f2cebb7e7fa990d8d61f02700b9d4a0a2c1aed6471b573b786b301c3006`: 1 flag(s) (L1); every flag awaits a human outcome.
+- `9959e3c144d6410b269bc84804af0f8f919b1470a612ca550aed3ef356a95c60`: 2 flag(s) (L2, T3); every flag awaits a human outcome.
+- `6d1eab4c77eed202678646b6cd59fece933213ccc8835557eeacd5cd54aa434c`: 1 flag(s) (L3); every flag awaits a human outcome.
+- `d0ebe34a214cb649fe34054cbde3afb054b6de9ced54612d292b385ce7243f0f`: 1 flag(s) (T4); every flag awaits a human outcome.
+- `6af5a6fabcca8c892257ff9640975d0cb89edb493d3b812a06a8b778f025346b`: 1 flag(s) (W2); every flag awaits a human outcome.
+- `5fb86a201c6935118de95bac7f72fbcd413c96544fde2cbff984653cbf079cc3`: 3 flag(s) (L2, T4, W1); every flag awaits a human outcome.
+- `4dc9c0a401c4762e8f8a4607aea27b5dca00b4fee95c113b3d4d44c3999130b8`: 1 flag(s) (W1); every flag awaits a human outcome.
+- `fbc3d072d6654bf0bcfaf32a505d1e3fbf7def900396675b4eb47faddefc3f25`: 1 flag(s) (T5); every flag awaits a human outcome.
+- `360ba30e708a78586614010ed8d8e5297766e8937f3c401a0afb20c139463fc8`: 1 flag(s) (L1); every flag awaits a human outcome.
+- `8b984782da9641ec7338d467514da0aebe26be522257747006edf3015860f55b`: 1 flag(s) (T5); every flag awaits a human outcome.
+- `08eb885c00d6db8e94faac6fce1554675c8fce8c7c5b590c5bcffa928166dd51`: 1 flag(s) (T1); every flag awaits a human outcome.
+- `bca31bafa72c715647affd0d9a38084803cbfd33fb2f4c44e2f240d39a4061fc`: 1 flag(s) (T4); every flag awaits a human outcome.
+- `675f60b4b27e074254a5e72259e9ade1cdf123d41d9f8a70ba70679c3247db95`: 1 flag(s) (W2); every flag awaits a human outcome.
+- `ac8f2543ad114718899565df5d8d069e101dbc97d64b4ff0ada15613c3aaa11b`: 2 flag(s) (L1, T1); every flag awaits a human outcome.
+- `5062975bd2a0cbc699d2703b8639d5bdae375c6bb5b33cc0d1bd6ba6999ecbdb`: 1 flag(s) (T1); every flag awaits a human outcome.
+- `5cdf836e20b14b7112f1287eb98e803102c75f7c1dbec5d32bda321312b0bc51`: 1 flag(s) (L1); every flag awaits a human outcome.
+- `b023e981cc0ccf85d5eebe39827e90da06e10f0df9587c7613a5b6e82704a943`: 1 flag(s) (T3); every flag awaits a human outcome.
+- `8a0c8f242b50467377c4af9a6b955980d31afb6142d5c2f821ff223213b60850`: 1 flag(s) (W1); every flag awaits a human outcome.
+- `29c9368fcfde332c7058a52bd6488c7172f58281b9cbb0bb65e5558bea72e4ad`: 1 flag(s) (W2); every flag awaits a human outcome.
+- `fa214c095bf53a61bdebfd3357a4f0f219566a17f4c1470137cf72cad35c7a5d`: 1 flag(s) (L2); every flag awaits a human outcome.
+- `3539bdae449036ef5e487cae003270014f8a5d121633343fb9a233738cea7336`: 1 flag(s) (T4); every flag awaits a human outcome.
+- `c3ae63ff820f9c471289e7dbc800a051da9632219e8f946709d3c995779caf47`: 1 flag(s) (T5); every flag awaits a human outcome.
+- `e2bd2dd316deecd602777adc67524d09318f0a156cbf04c7f0325cca23e472ad`: 1 flag(s) (T4); every flag awaits a human outcome.
+- `562b00248819f29765bd684328185107c39bbfa9e3740589993b38601a23a7dc`: 2 flag(s) (L3, W2); every flag awaits a human outcome.
+- `5f2a9dfd7b26b52d007a867f03903f223c8c9b392988637ddfb3bdaa70faab63`: 1 flag(s) (T3); every flag awaits a human outcome.
+- `7cbf6395f3927684979cbb89d33c95307633a36cc37059cc3186ae92b691c82b`: 1 flag(s) (T4); every flag awaits a human outcome.
+- `d02350ea5619530ff1e853312137118537394c01d0e20249ad4e8bf2c62be083`: 1 flag(s) (T3); every flag awaits a human outcome.
+- `33495bc06a2d693c28911bc2e318b492f534182a0c2eaa0988dc0854163579f1`: 2 flag(s) (T3, W1); every flag awaits a human outcome.
+- `fc02dc290ba70351cfa2f59e235141dde6ad1b1db577452db14fc76af0e7a375`: 2 flag(s) (T2, W2); every flag awaits a human outcome.
+- `97380ecf3cf1af0b83c07d3dcc37bd33ab4d53bf508d5c6c8a5828844e0526bf`: 1 flag(s) (T2); every flag awaits a human outcome.
+- `f80105a4b2b3a99c6619769c65c242f8f4f591f642d2533220b1ebc87a0a8385`: 1 flag(s) (T3); every flag awaits a human outcome.
+- `c7a3be3f3e37e24b88c3489539e681731cedbd2ac1b4ec12da6572d5117c5ba8`: 1 flag(s) (L2); every flag awaits a human outcome.
+- `f65b2b5f6589518ac0489082712e5fc1e14c55102aaa5ad28e39f1cad143c4e2`: 1 flag(s) (T4); every flag awaits a human outcome.
+- `1791cea7d4f82ff30c7d95267fd7b79143f76fbed288efbe29b4bebcfba3c061`: 2 flag(s) (L3, W2); every flag awaits a human outcome.
+- `6ed890d0beab61c814f2ed41e9d58995f4680e3d3c7debf3377d96980d03fe9c`: 1 flag(s) (T2); every flag awaits a human outcome.
+- `d6d3929f020c774c4d0d8d5d0e03a8a753a763987e5b119eb0542f8493b25b22`: 1 flag(s) (L2); every flag awaits a human outcome.
+- `3b4787b6ea1b35bfa2397cced510c3c1d6ed8b6eb62d98584b15a5d783ca17a5`: 2 flag(s) (L2, T3); every flag awaits a human outcome.
+- `e73e0cc9a0f7d9aceb36b423c93e5d9a24e303bab899044698e27e5be67ddd8e`: 2 flag(s) (L1, W1); every flag awaits a human outcome.
+- `ac9aa437e35dff46a0ae4189c3753bed03c1d501a8e47277ae703750115b82ff`: 1 flag(s) (L3); every flag awaits a human outcome.
+- `8648bc7f4be22c8bdda27b9d38f2f5390ea3a8b1d330d68827a8ee6d5709a9b0`: 2 flag(s) (L1, T1); every flag awaits a human outcome.
+- `077bd4060801099900679b7bc203cf568f37463cb5ad5d50fe4c0d9da21469db`: 3 flag(s) (L1, T5, W2); every flag awaits a human outcome.
+- `06c298c196399bf4058e4583d4a6e2e27855a3fd20c2c75af364629a76d1e06d`: 1 flag(s) (L1); every flag awaits a human outcome.
+- `6819438be7d0727d38fc3b01b5c0ee88bd8f98b44f8fbce5a126b13f9a4485a7`: 1 flag(s) (L3); every flag awaits a human outcome.
+- `8912e430cd62567044262d478920a2b1b1d54f725043e698578b3bcf83649afb`: 2 flag(s) (L1, T1); every flag awaits a human outcome.
+- `f90d4f7326a7b724f1ac39850c98f54273eade876b7014123f5aa97840d71759`: 1 flag(s) (T1); every flag awaits a human outcome.
+- `a8e2cedd752c03a87177e46d50652b48045d0b7ddf5fdb00a20dce1327ed6659`: 1 flag(s) (T3); every flag awaits a human outcome.
+- `f8f4076f3986b1dbdd0bba6c952ae74884164017428700c9d754ae977ceb30d7`: 1 flag(s) (W1); every flag awaits a human outcome.
+- `885a95747fa887e545a7011a3c63be4a6f30143fc6bf4c7d3a092d456046078d`: 3 flag(s) (L2, T4, W1); every flag awaits a human outcome.
+- `9c8688b67bf4ac215e6997c6c98bba9561f2c216a42ab6fad0f95b5c230b35e0`: 1 flag(s) (W2); every flag awaits a human outcome.
+- `92166382377aeab6f07c53e9da1778f18ce11b64d2adb7351a4ea7002e51e417`: 1 flag(s) (L1); every flag awaits a human outcome.
+- `4b46d9e20a35dec30cbd5dfcc2c3c5f5a055db57c20ede8d4422b059ba402e1e`: 1 flag(s) (T2); every flag awaits a human outcome.
+- `531cd0576d3becc7f150748d4e767f372feebb061717100d9566365b9671717d`: 1 flag(s) (L2); every flag awaits a human outcome.
+- `c7b9d5b85bda0b7a050674055d56a8a9f411776641631080570064ac647edad6`: 2 flag(s) (L2, T3); every flag awaits a human outcome.
+- `3d0511d6adde008a92304736b1ab9e7d6af70750a0ead5d0f9df44bfc93cab3e`: 1 flag(s) (W2); every flag awaits a human outcome.
+- `a572b0d7717313d2bc3217b255d467df3cbb1d14691b2348118cf4197c6048d8`: 1 flag(s) (T5); every flag awaits a human outcome.
+- `fb9cc4df08df742f66882d2a56fb53500810ae9c336ebe2bec519045e4dbe739`: 1 flag(s) (L3); every flag awaits a human outcome.
+- `6b2dcf6dc53f2c290053dec31103b962455a51b19201512448d2576489d1de90`: 2 flag(s) (T3, W1); every flag awaits a human outcome.
+- `62e4fe4868c968ad7f0ab0ce18045f0eb17b7e021c488ddae95e82e65b3c0fae`: 1 flag(s) (T1); every flag awaits a human outcome.
+- `eae07febab5deaa1113cab7f87826400d7900ddc2ba9d8009aa9a4c1755f8134`: 2 flag(s) (L3, W2); every flag awaits a human outcome.
+- `b7e598d317f155f7005242f9f295e58167a6cd90dd1d965c287b9754f874eb97`: 1 flag(s) (W1); every flag awaits a human outcome.
+- `7801ceafb2ea7329873d25211aa2d5c307b69edb4e1b7df8c6d8ab93c5c0d70f`: 1 flag(s) (W2); every flag awaits a human outcome.
+- `9afdeeb10752d6cadfa507df664f226cb70c5fce5135638f014a3848f67aaba2`: 1 flag(s) (T5); every flag awaits a human outcome.
+- `9654f0d85f340067047c139917bf30156a5aefef71357e4d9d887d74115912ce`: 1 flag(s) (L3); every flag awaits a human outcome.
+- `cab624b5bee39b5af65b6ab73c7d8c86b71f8393e412ade7a3294447686371bc`: 1 flag(s) (T3); every flag awaits a human outcome.
+- `559894cc16eb783fa010a03e3df0333a7d2e945272bc696c6c01a92ecc6eee5e`: 1 flag(s) (T2); every flag awaits a human outcome.
+- `b1d3b3b33f82715906d83654addae7571a896184f2273f4e5a34b2d81554f5e1`: 1 flag(s) (T2); every flag awaits a human outcome.
+- `2f89ab75f8510aba9b675718962940da9c16e3f7f485577ce49ddfa321aa472d`: 1 flag(s) (T5); every flag awaits a human outcome.
+- `4144be6f53cb8f714ed6c07e99735c2a3c88a4b8d3fa6c401e868d666c65a786`: 1 flag(s) (T3); every flag awaits a human outcome.
+- `05b7ea9297433df9a3c7dd3f21b8648558ced6d0768915523ca68bfcb79ba475`: 1 flag(s) (W1); every flag awaits a human outcome.
+- `acc85b29912b579484360567718feaa2b506b4ea3078f93b24da0af041a57d20`: 1 flag(s) (T1); every flag awaits a human outcome.
+- `15ff33a68866afa483533e5250735e7b3206fb8bdd60d5ecba573464d0035061`: 1 flag(s) (W2); every flag awaits a human outcome.
+- `579bfb35bd63ff9da95be644a95448b654d3fb9a775d77edcd09b9cd63644750`: 3 flag(s) (L2, T4, W1); every flag awaits a human outcome.
+- `dc7db3d170739f0b193c8833f71c3dd46ba092a62f4b8043a9aa0d617cf28746`: 1 flag(s) (T2); every flag awaits a human outcome.
+- `223ae8b5f2dd7867d621b11c6f928a6559740393a9b64ce1f2cc0a5f322d1b4b`: 2 flag(s) (T2, W2); every flag awaits a human outcome.
+- `7be41f796221cefed9d42366e538292fe15df272e42bcb56bff372ebb15cec9d`: 1 flag(s) (W1); every flag awaits a human outcome.
+- `68dc3a8ff8db43bd7f6c9fa6e1925592d49710a4f2d4e2f811055906a8a4e82a`: 1 flag(s) (L1); every flag awaits a human outcome.
+- `3518fcf892b71366a0304714ee77f22fad019b4a43ef209686f69f6a298aa8bf`: 1 flag(s) (L3); every flag awaits a human outcome.
+- `caf6bbbd8face13384c16bbdb599fe6596310a419521fb2520ece4ad30268b12`: 1 flag(s) (W1); every flag awaits a human outcome.
+- `9c9bdf41dc4cc6c3948c761d877eb96503d12a7c2084af461e5076a3b50e87fb`: 1 flag(s) (L1); every flag awaits a human outcome.
+- `092ee5eef0b2732604c7c808ef1300b13a3e736525eb771ffb76ac07bf6c63e3`: 1 flag(s) (T2); every flag awaits a human outcome.
+- `b6269afc0a979e36d4c298d185e66e2273ef44c1615f66eed272c82225a53332`: 1 flag(s) (T4); every flag awaits a human outcome.
+- `7f821e0a00bfba59596afc5a26cc6c392c42a0bc8608cd67f52f7faf09edb836`: 1 flag(s) (T5); every flag awaits a human outcome.
+- `a4b91aae4181571941e94d52b2d9b5d325714006cb21af1f489196c2adf39d37`: 2 flag(s) (L1, W1); every flag awaits a human outcome.
+- `6c0481fbede05a0b289b02f2f0303b2aa9b756cccec946f4f275e01f2dd28fd9`: 1 flag(s) (T4); every flag awaits a human outcome.
+- `79f19806a3275a7a9b0b660d43d0202d4bbb38025b1884c11d83685703515966`: 3 flag(s) (L1, T5, W2); every flag awaits a human outcome.
+- `2f8421d65e6b2261dc25d915579e5c246bdb6fcc6777eb9a618886d0eb828fa1`: 2 flag(s) (T3, W1); every flag awaits a human outcome.
+- `e99cbb98e620852386f808548f917c0ccb48d3bb79a2df02ef8b359fea48f8d4`: 1 flag(s) (L3); every flag awaits a human outcome.
+- `637b3528bb8ea107c6b8ef5aa3dcbf14194a8d62db9ca3d578c40ad612ef0050`: 1 flag(s) (L2); every flag awaits a human outcome.
+- `eac071554ef2dab3aef1f0a369304cf85e02e2baf68f09420aebd948323f04ba`: 2 flag(s) (L1, W1); every flag awaits a human outcome.
+- `77104c6621001f8a37d443a13638f046aaeff5fab4d1ae497ed86aec21bdb89d`: 1 flag(s) (W1); every flag awaits a human outcome.
+- `dd04b8efcae563c2d12f1e92221bb155cb8439c74d6cd2276b7af3d5682be18b`: 1 flag(s) (L1); every flag awaits a human outcome.
+- `5700a902e4b945559e842b72e4316767d7bc9525b510fb5dea7de56e1a63b5cc`: 1 flag(s) (L1); every flag awaits a human outcome.
+- `6d475171060dec8fe139b234e58e28a1a34a952c818d2e2b4e0d0b03ef5dfdc6`: 1 flag(s) (L2); every flag awaits a human outcome.
+- `91560a69e87ed7d2beb94b0c03199515e50c08f8e230d52d156390f448b9e13f`: 1 flag(s) (L1); every flag awaits a human outcome.
+- `5800a47b1588ede27c0851a8b1f78478126f86c568c00562e7572fa5f272a383`: 1 flag(s) (W2); every flag awaits a human outcome.
+- `5b3b09250c84ff6c49b5dcee0ca72490c5d505f9af8cceeefcdf023a51379055`: 1 flag(s) (T1); every flag awaits a human outcome.
+- `8d07aafaccc6ccc0486a2093753fffb03bd2dfa8b770882cf68b8f04df6148b2`: 2 flag(s) (L3, W2); every flag awaits a human outcome.
+- `d3c7fd43068f381830ff91eaefe4684710ccff12d2f7e18653318d0c1989e530`: 1 flag(s) (T4); every flag awaits a human outcome.
+- `9a40422b38a87a8213831f333a70116e303174715a8d7cdab521438726d408c9`: 1 flag(s) (L3); every flag awaits a human outcome.
+- `354b80c3166d766a493bde4e0c584a17a42bfd4c8dfdb4a8b04ecd54cabf7b5c`: 3 flag(s) (L1, T5, W2); every flag awaits a human outcome.
+- `c0c895477f0da5ed5579633b9623b65abe0205aac5f365f03e478c7eebb0a2f6`: 3 flag(s) (L2, T4, W1); every flag awaits a human outcome.
+- `227c7356c7137164dd28058c29d01950559472d6f1abf345a9964feb3d4b26a2`: 1 flag(s) (W2); every flag awaits a human outcome.
+- `643e511f1b1d27a686328381ebe57438a5f6ec3083861621ba42259b6a9e86bb`: 2 flag(s) (T2, W2); every flag awaits a human outcome.
+- `b3f58f47f45d92aa814021bd76f071bb8c1270041b4a95ef8102752229620e42`: 1 flag(s) (T1); every flag awaits a human outcome.
+- `66f162b17050c2d591d0a8c43e1dd4b15f5f95de30f2ded12b3ae3a0395d9f60`: 2 flag(s) (T2, W2); every flag awaits a human outcome.
+- `3c3ed811215151bf454af9c7caa46931c6bc9c66af6cc2f24b91aa171bdd31d2`: 1 flag(s) (T2); every flag awaits a human outcome.
+- `5dfc966d7e823888eb57b61d9db3e1b3ab2decc750a373f05422049307dc4a76`: 1 flag(s) (T3); every flag awaits a human outcome.
+- `3e465cc9288e6e9fb2b4a60586361653168504833dda20bd5a293b295b29cc28`: 3 flag(s) (L1, T5, W2); every flag awaits a human outcome.
+- `332118753d2856ff06d7be8fa421802a4d004ccb23064286a78cbd1f0e15eb80`: 2 flag(s) (L2, T3); every flag awaits a human outcome.
+- `138bbb4a166605e41d39f3900048e6931f3f908290612b2e2d1bddb8dd9ed8c4`: 2 flag(s) (A4, T1); every flag awaits a human outcome.
+- `257da00ce6ec1b87a4c4ae274fb9a50c0ad012aa3fcff5429eba0f7ba47bb813`: 1 flag(s) (A4); every flag awaits a human outcome.
+- `e6b5de01f61f5c8cfe750e3c14d29c314404735f4c93c18964913cd1e4c86682`: 1 flag(s) (A2); every flag awaits a human outcome.
+- `d61e96a48c49f9b4eacfb3e2bbb725dcd91e5af60b940598616a568539cf1d3e`: 1 flag(s) (A1); every flag awaits a human outcome.
+- `d5a8ecaf8a06c062149939b07bfd8ac5444618d65f616f037834c4cb323e9747`: 2 flag(s) (A4, T1); every flag awaits a human outcome.
+- `3071ac08884b73b36d772bdbf43ff0518d44d25cf4510246d3ebe412b7623208`: 2 flag(s) (A4, T1); every flag awaits a human outcome.
+- `4e5012fc3a39aaef70d568c9f4f726d61220f298161ca997be46042908118002`: 1 flag(s) (A1); every flag awaits a human outcome.
+- `1083ee5882349b492d8cd90e8f1a84c3a2657e85518e5497f12ac4edcdbe18d4`: 2 flag(s) (A3, W1); every flag awaits a human outcome.
+- `2b49707076d8f7e8270f8b9b16be5049b27ac153e5e3cf0515d94960d0e4468e`: 2 flag(s) (A2, W1); every flag awaits a human outcome.
+- `e525078aebcb6e702b745e048e3672e542cec4f00c80752c75862c9f2091197e`: 2 flag(s) (A1, T3); every flag awaits a human outcome.
+- `4c437076d8d8eb401c79b0773de6461d97c55fef434cb295f95f795e8799829b`: 1 flag(s) (A4); every flag awaits a human outcome.
+- `88b18fe4eb0861cab515020c7dde01b657601641e59391ad5b4ea08e4f7354ba`: 1 flag(s) (A2); every flag awaits a human outcome.
+- `cdfea66d7402e451cc11bdb75756e63818eb2a1361d4d26bda2c3172b9f70394`: 1 flag(s) (A1); every flag awaits a human outcome.
+- `c22a90339e78dd208ed43f251e4e4a0d6bc502ae967b26c309ec6a1b756a09b7`: 1 flag(s) (A2); every flag awaits a human outcome.
+- `793c164e197793e6a4e8ed11c43954e0ef8fff5b469fc0680c01e20deaf756bb`: 1 flag(s) (A4); every flag awaits a human outcome.
+- `a0bd81e6e2b98d9aa27a46ee23ad2d49bffa27ec5ebabb8af9d1082ef546f948`: 1 flag(s) (A2); every flag awaits a human outcome.
+- `1124d5c3653b30d1afd9a6220f655ad09546ea0fe165a6a4b799664ec67dce19`: 1 flag(s) (A3); every flag awaits a human outcome.
+- `dbdc449c7ad1729630ede7efd2c47eff8221a656ca32dc1c8d1bf3045f6117d4`: 2 flag(s) (A2, W1); every flag awaits a human outcome.
+- `2f15f0274798e945810346d2227ac71adcc03860fc5c12f7cd5b70cfff4261cc`: 1 flag(s) (A2); every flag awaits a human outcome.
+- `43632898df56a0b7644f9840cf259e08cae7c22e03e45c193dfc132340a45302`: 1 flag(s) (A3); every flag awaits a human outcome.
+- `2d6cd25b96518c89f86ee8f0135ded9c65783e6183a4ecacb9e60bb472ea7341`: 1 flag(s) (A3); every flag awaits a human outcome.
+- `19e02ef8ad2f581332152844c73471e94c6af0bc9d0bd1f693c50594fd512509`: 2 flag(s) (A1, T3); every flag awaits a human outcome.
+- `458fde3a2cadf133f9a22ac2c531834af3fa0c0ecc365d69ab2efab26c151f16`: 2 flag(s) (A3, W1); every flag awaits a human outcome.
+- `7fc4aeb1f5ecb8d5ac92aa920b2feb74e0652d7a81fc69a99f4a8b74ce24f2ad`: 1 flag(s) (A2); every flag awaits a human outcome.
+- `9e4e4342c0ee251ba9d8fb45ec0f2bf31bffbc6cb1416d2366ae0a5152d9a9b9`: 2 flag(s) (A2, W1); every flag awaits a human outcome.
+- `f09b818036003d66edc763fd7288d461c1374a5c131c4cb5283484a28ae3046b`: 1 flag(s) (A4); every flag awaits a human outcome.
+- `fabee19684bcf0bbb4d557c73ff38822e8f98067146ef9dd25b65d64e1b0d2f1`: 1 flag(s) (A4); every flag awaits a human outcome.
+- `49cc9570b8db34b95876d8850a3a4409885d7089da1b2d578f4605aa232ec4b3`: 1 flag(s) (A4); every flag awaits a human outcome.
+- `8c2ffea20be7ccec7cc7c25b44e1bf3d6e95b0f5b9deebbea35e87d9829cee90`: 1 flag(s) (A3); every flag awaits a human outcome.
+- `7f526a575efc84089bdcde3f234847e835b3eb7e27423aeb34fa56e9feff5c63`: 1 flag(s) (A2); every flag awaits a human outcome.
+- `163549df543d6b233e341ee4c85542d4a0bd428f18e0eba39728626b0baa32e4`: 1 flag(s) (A2); every flag awaits a human outcome.
+- `5306a124f01263fd7e121448a4b951443dbafd21e98c4ab5224bbd7026e9f56f`: 1 flag(s) (A4); every flag awaits a human outcome.
+- `655475cf2b61d569428c2a2da0856428de68e8d2a9deabf1ea548771d4c6169e`: 1 flag(s) (A2); every flag awaits a human outcome.
+- `d0500069d2357ed652f7451961410a8145def1f4b06736e6b8f37263922710c1`: 1 flag(s) (A1); every flag awaits a human outcome.
+- `c1f56f7c05d438b09caf8b70736fbc2267829106e140b576a4aa1068696863c7`: 1 flag(s) (A4); every flag awaits a human outcome.
+- `091d9402daf4730eef505bf268af24728df3c9ee35a41804c71cf884d24c7b15`: 2 flag(s) (A2, W1); every flag awaits a human outcome.
+- `f5fa57451abf7c9e116f0f10263e80248a915547b2141494dbcd72c20e1440bb`: 2 flag(s) (A1, T3); every flag awaits a human outcome.
+- `465290e8ed8d5381b929c4a88abf6b9f3f113b2db00a06f653b354c997453f78`: 1 flag(s) (A1); every flag awaits a human outcome.
+- `af55accb7bdc894ab91cc646ee8e3d39258770378645966ffb76250c19825d11`: 2 flag(s) (A4, T1); every flag awaits a human outcome.
+- `cfbf52853d26f1740a886a990abc3134b4197b557052ec158ea4c7ffcdca796e`: 2 flag(s) (A3, W1); every flag awaits a human outcome.
+- `77a0b6e27e0795373de854e9507025fc09c93c599902f37e2a1f5690df52372e`: 2 flag(s) (A3, W1); every flag awaits a human outcome.
+- `890389223f5262467ce33154dcdddf6a1f9e81ae41d55de99478a0c61fc10271`: 1 flag(s) (A4); every flag awaits a human outcome.
+- `4976d8fad742b50f42250e65da14871d9f0b4a711ca493c8737697957e86154c`: 1 flag(s) (A3); every flag awaits a human outcome.
+- `de50be7e48b196f4883367266acfbd5479cc3a8010b0ff6e0035887c35aade81`: 1 flag(s) (A2); every flag awaits a human outcome.
+- `e1cee9117e87807b1786646575ca12da2bd185117495a721a3c59ff795727135`: 1 flag(s) (A1); every flag awaits a human outcome.
+- `2dcad3c3a26eb9b4ab70527ce2f9e1162a5139ff183dddaab8a8c11ebef183f7`: 1 flag(s) (A4); every flag awaits a human outcome.
+- `9d7ddf3e07b34aa89372303361a7d1c4bd40f1b23d65ff0f07732c346f2c12dc`: 1 flag(s) (A3); every flag awaits a human outcome.
+- `6b55892b9bd7418d33b4e07ef162cca1699891c9518d5b8c77d03177c9b6ea01`: 2 flag(s) (A1, T3); every flag awaits a human outcome.
+
+## Coverage
+
+- simulation evaluation: individual status available (simulated_cohort).
+- crowdspeech all: individual status unavailable (aggregate_only).
+- dices350 removed_19: individual status unavailable (aggregate_only).
+- dices350 retained_104: individual status unavailable (aggregate_only).
+- goemotions all: individual status unavailable (aggregate_only).
+- judgmentbench all: individual status unavailable (aggregate_only).
+- measuring_hate_speech all: individual status unavailable (aggregate_only).
+- privacyalign : individual status unavailable (no_worker_ids).
+
+Model match: unavailable (no_per_annotator_score_input).
+
+## Limits
+
+- Firing rates on real datasets have no ground truth, so they are neither detection rates nor false-flag rates.
+- Real datasets are shown as aggregate coverage only; no individual result is derived from them.
+- PrivacyAlign has no worker IDs, so individual coverage is unavailable.
+- An annotator without a flag is not listed, and having no flag is not a conclusion about anyone.
+- Stage 5 hard cases remain a product limit: legitimate behaviour can match a detector pattern.

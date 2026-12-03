@@ -5,6 +5,7 @@ annotation-autopsy/
 ├── .kiro/
 │   ├── steering/        product, tech and structure rules
 │   ├── specs/           one folder per feature: requirements, design, tasks
+│   │   ├── annotator-watch-report/  Stage 6 spec: annotator watch report
 │   │   ├── app-results/  Stage 11 spec: results pages, theme and feedback in the investigation app
 │   │   ├── investigation-engine/  Stage 9 spec: investigation engine
 │   │   └── rubric-evaluation/  Stage 8B spec: rubric evaluation
@@ -16,6 +17,7 @@ annotation-autopsy/
 │                        run_model_answers.py, compare_model_answers.py and model_transport.py,
 │                        and the Stage 8B scripts rubric_make_sheet.py, rubric_run_models.py and rubric_compare.py,
 │                        and the Stage 9 scripts run_engine.py and score_engine.py
+│                        and scripts/watch_report.py, the Stage 6 offline report generator
 ├── src/annotation_autopsy/
 │   ├── ingest/          CSV, Label Studio JSON and QC sidecar import; missing-field report;
 │   │                    DICES loading and evidence report publishing; study-dataset loading,
@@ -44,6 +46,8 @@ annotation-autopsy/
 │   ├── engine/          Stage 9: investigation engine (guideline clauses, rule candidates, checks,
 │   │                    judgement, dossier assembly); imports no gold key or evaluation code
 │   ├── evaluation/      Stage 9 scorer; the only engine-side code that reads a gold key, after the runs
+│   ├── watch/           Stage 6: watch report formats, input checks, pattern flags,
+│   │                    coverage, outcomes, feedback and rule records (no web, no network)
 │   ├── timing/          timing anomaly analysis
 │   ├── report/          dossier format, format validator and dossier assembly
 │   └── app/             investigation app: dossier provider, decision file, message catalogue, view model, web layer
@@ -114,6 +118,8 @@ annotation-autopsy/
 │   ├── pattern_analysis/  committed Stage 5 results: counts, firing rates and intervals,
 │                          applicability record and report, no worker IDs
 │   ├── rubric_eval/    committed Stage 8B comparison tables and report, labels and counts only
+│   ├── watch_report/   committed Stage 6 report, readable summary, manifest and
+│   │                    constructed observations; aggregate and pseudonymous only
 │   └── study_datasets_validation/  committed evidence summary per study dataset (.json and .md),
 │                          counts and summary values only
 ├── docs/                notes on how Unsure answers and ties are handled
@@ -121,10 +127,12 @@ annotation-autopsy/
 │   ├── app/             investigation app tests
 │   ├── dossier/         dossier format and decision file tests
 │   ├── fixtures/        synthetic DICES-shaped fixture and synthetic study-dataset fixtures
+│   │   ├── watch_*.py   Stage 6 synthetic fixtures
 │   │   └── dossiers/    valid and invalid constructed dossiers and decision files
 │   ├── model_answers/   Stage 4 tests (fake providers only)
 │   ├── rubric_eval/     Stage 8B tests (synthetic items, fake providers only)
 │   ├── engine/          Stage 9 tests (synthetic fixtures, fake provider only)
+│   ├── watch/           Stage 6 tests (synthetic and constructed fixtures only)
 │   ├── activity/        event format and capture-status tests
 │   ├── patterns/        Stage 5 rules, detector, evaluation and freeze tests
 │   └── support/         test helpers
@@ -138,7 +146,7 @@ annotation-autopsy/
 
 Download and pipeline scripts live in the single top-level `scripts/` folder. The former `data/scripts/` folder is removed from the structure.
 
-`data/raw/`, `data/processed/` and `data/simulated/generated/` are listed in `.gitignore`. `data/study_datasets/`, `data/samples/`, `data/simulated/plans/`, `data/model_answers/`, `data/pattern_analysis/` and `data/rubric_eval/` are committed. `results/dices_validation/`, `results/study_datasets_validation/`, `results/model_answers/`, `results/pattern_analysis/`, `results/rubric_eval/`, `results/engine/` and `experiments/fairness_check/` are committed and must not be listed in `.gitignore`. Generated sample, count and split files of a study dataset live in version folders named after their governing plan version: `data/samples/<dataset_id>/<plan_version>/`, `data/cohorts/<dataset_id>/<plan_version>/` and `data/processed/<dataset_id>/<plan_version>/`. Tables, validation reports and research-only files stay directly in `data/processed/<dataset_id>/`. The DICES split and its record stay directly in `data/cohorts/`.
+`data/raw/`, `data/processed/` and `data/simulated/generated/` are listed in `.gitignore`. `data/study_datasets/`, `data/samples/`, `data/simulated/plans/`, `data/model_answers/`, `data/pattern_analysis/` and `data/rubric_eval/` are committed. `results/dices_validation/`, `results/study_datasets_validation/`, `results/model_answers/`, `results/pattern_analysis/`, `results/rubric_eval/`, `results/engine/`, `results/watch_report/` and `experiments/fairness_check/` are committed and must not be listed in `.gitignore`. Generated sample, count and split files of a study dataset live in version folders named after their governing plan version: `data/samples/<dataset_id>/<plan_version>/`, `data/cohorts/<dataset_id>/<plan_version>/` and `data/processed/<dataset_id>/<plan_version>/`. Tables, validation reports and research-only files stay directly in `data/processed/<dataset_id>/`. The DICES split and its record stay directly in `data/cohorts/`.
 
 The held-out test set is not part of this structure. It stays outside the repository and outside
 the development workspace.

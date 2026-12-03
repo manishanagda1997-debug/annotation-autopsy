@@ -167,12 +167,13 @@ This specification contains 112 numbered criteria.
 1. THE Stage 6 system SHALL derive annotator, QC member, task, flag, investigation case, evidence item, constructed observation, project, report and record (outcome, feedback, proposal, change, decline, reversal and release evidence) references using HMAC-SHA-256 with the applicable secret salt as the key.
 2. THE Stage 6 system SHALL define the exact HMAC-SHA-256 message as UTF-8 text of the domain tag, salt version and canonical identifier separated by the fixed character |.
 3. THE Stage 6 system SHALL trim the canonical identifier and SHALL use it without any other change.
-4. THE Stage 6 demonstration SHALL use one clearly labelled synthetic salt that is not presented as a secret. A real deployment SHALL keep a secret salt outside the repository, supply it at runtime and record its salt version in every reference set.
+4. THE Stage 6 report generator SHALL read the salt only at run time, either from a file named on the command line that resolves outside the repository, or from the environment variable `WATCH_REPORT_SALT` supplied to the generator's process, and SHALL refuse to run, writing nothing, when neither gives a salt of at least 32 characters. No salt SHALL be stored in the repository, in code or in a committed file; tests SHALL use their own made-up salt. Every reference set SHALL record its salt version, never the salt.
 5. THE Stage 6 system SHALL define a rotation rule that creates a new reference set for a new salt version and SHALL NOT change references in an existing set.
 6. THE Stage 6 system SHALL expose 64-character lowercase hexadecimal references for person, task, flag, investigation case, evidence item, constructed observation, project, report and record identities.
 7. THE Stage 6 system SHALL keep source identifiers and salt values out of reports, summaries, logs, errors and fixtures.
 8. THE Stage 6 system SHALL omit annotator identities without flags from the readable summary and per-annotator records.
 9. THE Stage 6 system SHALL use enumerated dataset, service and pattern codes for non-person taxonomies.
+10. Apart from the HMAC-SHA-256 references and the hashes of generated files in the manifest, the generated report files SHALL NOT depend on the salt: two runs on the same inputs with different salts and the same generation time SHALL produce identical content, numbers and order in every generated file once every HMAC-derived reference field, at any nesting depth, is replaced by its position in the file; only the manifest's hashes of the generated files may differ. Annotator entries SHALL be ordered by the source-row position of their first included flag, and flags within an entry by signal code, rule version and source-row order.
 
 ## Requirement 13: Privacy safeguards and release gate
 

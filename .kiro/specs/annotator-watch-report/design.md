@@ -26,7 +26,7 @@ Data flow: Stage 5 simulation predictions pass through a freeze and input verifi
 | watch/observations.py | Validate separate constructed focus, service and paste event records; merge simultaneous focus notifications; apply task-switch display state; keep worker-level pattern and model-match task expectation unavailable. |
 | watch/review.py | Validate flag-outcome, evidence-feedback, rule-proposal, rule-change, rule-decline and rule-reversal records; `load_rule_records(root)` validates a folder of rule records and their references and derives proposal statuses and groupings. |
 | watch/report.py | Build deterministic report records, aggregate-only dataset coverage and the flag-only readable summary. |
-| scripts/watch_report.py | Run the local, offline report generator and write only generated demonstration output. |
+| scripts/watch_report.py | Run the local, offline report generator and write only generated demonstration output. Takes the salt from `--salt-file PATH` (a file outside the repository) or, when that option is absent, from the environment variable `WATCH_REPORT_SALT` supplied to the generator's process; `--salt-version` (default `v1`) names the reference set. Refuses with exit code 3, writing nothing, when no salt of at least 32 characters (after trimming the line ending) is given or the salt file resolves inside the repository. Never prints, logs or writes the salt; an error names only the option or variable that failed. |
 
 The Stage 6 package imports no web, network client, model provider, Stage 4 raw-data reader, demographic reader or Stage 5 detector. It reads the frozen Stage 5 contracts as data and does not change frozen code.
 
@@ -86,7 +86,7 @@ The current Stage 4 aggregate files do not meet this contract. The generated rep
 
 ## 4. Record formats
 
-All records use strict version 1.0 models with forbidden unknown fields. All timestamps use whole-second UTC with a trailing Z. References use 64 lowercase hexadecimal characters. Each reference uses HMAC-SHA-256 with the applicable salt as the key and UTF-8 text of the domain tag, salt version and canonical identifier separated by | as the message. The identifier is trimmed and used without any other change. The demonstration uses one clearly labelled synthetic salt that is not presented as a secret. A real deployment keeps the secret salt outside the repository and supplies it at runtime. Each reference set records its salt version. Rotation creates a new reference set and leaves existing references unchanged. Dataset, service and pattern taxonomy codes remain fixed enumerated values.
+All records use strict version 1.0 models with forbidden unknown fields. All timestamps use whole-second UTC with a trailing Z. References use 64 lowercase hexadecimal characters. Each reference uses HMAC-SHA-256 with the applicable salt as the key and UTF-8 text of the domain tag, salt version and canonical identifier separated by | as the message. The identifier is trimmed and used without any other change. The salt is never in the repository: the report generator receives it at run time (see `scripts/watch_report.py` in section 2), and tests use their own made-up salt. Anyone re-running the generator can supply any salt of their own; only the references change. Each reference set records its salt version. Rotation creates a new reference set and leaves existing references unchanged. Dataset, service and pattern taxonomy codes remain fixed enumerated values.
 
 Domain tags (the first part of every HMAC message):
 
@@ -190,7 +190,7 @@ The local command writes only:
 - results/watch_report/manifest.json
 - results/watch_report/constructed_observations.json
 
-The manifest records generated file hashes, provenance and source hashes. It lists constructed_observations.json with provenance constructed_example. Constructed observation references are separate from simulated annotator references. It contains no worker IDs, raw text, model answers or demographic values. JSON uses UTF-8, two-space indentation, stable key ordering and a final newline. Flag and annotator entries sort by stable hashed reference and signal code. The generation timestamp is the only expected difference between runs.
+The manifest records generated file hashes, provenance and source hashes. It lists constructed_observations.json with provenance constructed_example. Constructed observation references are separate from simulated annotator references. It contains no worker IDs, raw text, model answers or demographic values. JSON uses UTF-8, two-space indentation, stable key ordering and a final newline. Flag and annotator entries are ordered without any hashed reference, so the order does not depend on the salt: annotator entries by the source-row position of their first included flag in the frozen prediction file, and flags within an entry (and in flag lists) by signal code, rule version and source-row order. The generation timestamp is the only expected difference between runs with the same salt. Between runs with different salts, only the references and the generated-file hashes in the manifest differ (Requirement 12.10).
 
 If input verification fails, the command writes no report file. Temporary output uses a temporary file within results/watch_report and an atomic rename after complete validation.
 
