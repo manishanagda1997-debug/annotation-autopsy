@@ -20,7 +20,7 @@ from annotation_autopsy.engine.modes import (
 )
 
 CONFIG = {"kind": "engine_configurations", "schema_version": 1, "configurations": {
-    name: {"provider": provider, "model_id": "synthetic-model", "prompt_version": "p1", "temperature": 0.0, "max_output_tokens": 1500,
+    name: {"provider": provider, "model_id": "synthetic-model", "prompt_version": "p1", "temperature": 0.0, "max_output_tokens": 1500, "reasoning_setting": "provider_default",
            "bm25_top_k": 4, "judgement_attempt_limit": 2, "transport_attempt_limit": 3}
     for name, provider in (("external", "openai"), ("local", "ollama_local"))}}
 CONFIG_RAW = json.dumps(CONFIG).encode()

@@ -32,6 +32,7 @@ class Configuration(BaseModel):
     prompt_version: Annotated[str, Field(min_length=1)]
     temperature: Annotated[float, Field(ge=0.0, le=2.0)] | None
     max_output_tokens: Annotated[int, Field(gt=0)]
+    reasoning_setting: Annotated[str, Field(min_length=1)]
     bm25_top_k: Annotated[int, Field(ge=0, le=20)]
     judgement_attempt_limit: Literal[2]
     transport_attempt_limit: Annotated[int, Field(ge=1, le=5)]
