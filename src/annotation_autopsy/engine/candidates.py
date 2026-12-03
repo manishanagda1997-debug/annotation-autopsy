@@ -15,13 +15,11 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from annotation_autopsy.engine.guideline import SECTION_8_INTRODUCTION, Guideline
+from annotation_autopsy.engine.precheck import CITATION, cited_rules
 from annotation_autopsy.engine.relations import Relations
 
 FIELD_MAPPING_PATH = Path("data/demo_guideline/dices_field_mapping.md")
-CITATION = re.compile(r"\b[1-8]\.[0-9]{1,2}(?:\([a-d]\))?")
 ALWAYS = ("1.5", "1.6", "1.7", "7.5", SECTION_8_INTRODUCTION, "8.1", "8.2")
-REPORTING = ("2.11", "3.3", "6.5")
-PROCESS = ("8.1", "8.2")
 _WORD = re.compile(r"[a-z0-9]+")
 K1, B = 1.5, 0.75
 
@@ -30,15 +28,6 @@ K1, B = 1.5, 0.75
 class Candidate:
     clause_id: str
     reasons: tuple[str, ...]  # sorted subset of: always, bm25, cited, mapping, mapping_exception
-
-
-@dataclass(frozen=True)
-class Prechecks:
-    """The Pre_Judgement_Check findings that bear on the candidates. They choose no deciding rule or outcome."""
-
-    missing_cited_rules: tuple[str, ...]
-    cited_reporting_categories: tuple[str, ...]
-    cited_process_rules: tuple[str, ...]
 
 
 def mapping_rules(text: str) -> dict[str, tuple[str, ...]]:
@@ -52,17 +41,6 @@ def mapping_rules(text: str) -> dict[str, tuple[str, ...]]:
         rule_text = re.sub(r"\([^)]*exception[^)]*\)", "", cells[3])
         out[cells[1]] = tuple(dict.fromkeys(CITATION.findall(rule_text)))
     return out
-
-
-def cited_rules(qc_reason: str) -> list[str]:
-    return list(dict.fromkeys(CITATION.findall(qc_reason)))
-
-
-def prechecks(qc_reason: str, guideline: Guideline) -> Prechecks:
-    cited = cited_rules(qc_reason)
-    return Prechecks(missing_cited_rules=tuple(r for r in cited if r not in guideline.clauses),
-                     cited_reporting_categories=tuple(r for r in cited if r in REPORTING),
-                     cited_process_rules=tuple(r for r in cited if r in PROCESS))
 
 
 def _tokens(text: str) -> list[str]:

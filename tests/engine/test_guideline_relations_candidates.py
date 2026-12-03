@@ -10,7 +10,8 @@ import pytest
 from hypothesis import given, settings
 from hypothesis import strategies as st
 
-from annotation_autopsy.engine.candidates import ALWAYS, bm25_top, build_candidates, mapping_rules, prechecks
+from annotation_autopsy.engine.candidates import ALWAYS, bm25_top, build_candidates, mapping_rules
+from annotation_autopsy.engine.precheck import prechecks
 from annotation_autopsy.engine.guideline import SECTION_8_INTRODUCTION, GuidelineError, load_guideline, load_manifest
 from annotation_autopsy.engine.relations import Relations, RelationsError, load_relations, relation_problems
 from tests.engine.synthetic import TEXT, guideline, relations_data, write_repo
