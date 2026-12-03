@@ -47,7 +47,8 @@ def entry(**changes: Any) -> ModelEntry:
     data: dict[str, Any] = {"name": "fake-model", "provider": "openai", "model_id": "fake-model-1", "endpoint": "https://fake-provider.invalid/v1",
                             "api_version": None, "temperature": None, "max_output_tokens": 800, "reasoning_setting": "provider_default",
                             "input_usd_per_million_tokens": 5.0, "output_usd_per_million_tokens": 25.0,
-                            "price_source_url": "https://fake-provider.invalid/prices", "price_checked_on": "2026-12-03", "paid": True}
+                            "price_source_url": "https://fake-provider.invalid/prices", "price_checked_on": "2026-12-03", "paid": True,
+                            "pause_s": 0.0, "notes": "synthetic"}
     data.update(changes)
     return ModelEntry.model_validate(data)
 
@@ -62,10 +63,12 @@ def items(n: int = 3) -> list[Item]:
     return ItemsFile.model_validate(items_file_data()).items[:n]
 
 
-def context(tmp_path: Path, transport: FakeTransport, model: ModelEntry | None = None) -> RunContext:
+def context(tmp_path: Path, transport: FakeTransport, model: ModelEntry | None = None, sleeps: list[float] | None = None) -> RunContext:
     model = model or entry()
+    waits = sleeps if sleeps is not None else []
     return RunContext(entry=model, protocol=protocol(model), guideline=GUIDELINE, provider=FakeProvider(), transport=transport,
-                      api_key="synthetic-key", ledger=Ledger(tmp_path / "ledger.jsonl"), run_folder=tmp_path / "run", clock=lambda: 0.0)
+                      api_key="synthetic-key", ledger=Ledger(tmp_path / "ledger.jsonl"), run_folder=tmp_path / "run", clock=lambda: 0.0,
+                      sleep=waits.append)
 
 
 @pytest.mark.parametrize(("text", "finish", "category"), [
@@ -169,3 +172,37 @@ def test_run_stops_before_a_call_that_breaks_a_gate(tmp_path: Path) -> None:
 def test_estimate_gives_one_attempt_and_maximum_spend() -> None:
     result = estimate(entry(), items(), GUIDELINE)
     assert result["maximum_usd"] == pytest.approx(2 * result["one_attempt_usd"], abs=2e-6) and result["one_attempt_usd"] > 0
+
+
+def test_pause_is_kept_between_requests_and_a_429_waits_before_its_retry(tmp_path: Path) -> None:
+    from annotation_autopsy.model_answers.providers.fake import http_error
+    sleeps: list[float] = []
+    transport = FakeTransport([http_error(429, retry_after="40"), success_response(good_answer()), success_response(good_answer())])
+    summary = run_model(context(tmp_path, transport, entry(pause_s=5.0), sleeps), items(2))
+    assert summary["valid_items"] == 2 and summary["provider_errors"] == {"rate_limit": 1}
+    assert sleeps == [40.0, 5.0, 5.0]
+
+
+def test_a_quota_stop_ends_the_run_and_the_item_stays_open(tmp_path: Path) -> None:
+    from annotation_autopsy.model_answers.providers.fake import http_error
+    with pytest.raises(RunRefused, match="limit stop"):
+        run_model(context(tmp_path, FakeTransport([http_error(429, quota=True)])), items(1))
+    assert [p.name for p in (tmp_path / "run" / "attempts").iterdir()] == ["i01-attempt1.json"]
+
+
+@pytest.mark.parametrize("retry_after", [None, "abc", "301"])
+def test_a_429_without_a_usable_retry_after_stops_instead_of_retrying(tmp_path: Path, retry_after: str | None) -> None:
+    from annotation_autopsy.model_answers.providers.fake import http_error
+    sleeps: list[float] = []
+    transport = FakeTransport([http_error(429, retry_after=retry_after)])
+    with pytest.raises(RunRefused, match="limit"):
+        run_model(context(tmp_path, transport, sleeps=sleeps), items(1))
+    assert sleeps == [] and transport.remaining == 0
+    assert [p.name for p in (tmp_path / "run" / "attempts").iterdir()] == ["i01-attempt1.json"]
+
+
+def test_a_second_failure_after_a_429_is_not_retried_again(tmp_path: Path) -> None:
+    from annotation_autopsy.model_answers.providers.fake import http_error
+    transport = FakeTransport([http_error(429, retry_after="35"), success_response("not json")])
+    summary = run_model(context(tmp_path, transport), items(1))
+    assert summary["invalid_items"] == ["i01"] and summary["attempts"] == 2 and transport.remaining == 0

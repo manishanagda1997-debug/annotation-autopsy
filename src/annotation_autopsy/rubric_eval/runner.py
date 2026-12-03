@@ -33,6 +33,9 @@ STUDY_CEILING_USD = 3.0
 STAGE9_RESERVE_USD = 4.0
 RUN_PREFIX = "rubric-"
 TASK_TYPE = "rubric_evaluation"
+LIMIT_STOPS = frozenset({ErrorClass.QUOTA.value, ErrorClass.UNCLASSIFIED_429.value, ErrorClass.RATE_LIMIT_PAUSED.value})
+RATE_LIMIT_MIN_WAIT_S = 30.0
+RATE_LIMIT_MAX_WAIT_S = 300.0
 
 
 class RunRefused(Exception):
@@ -115,7 +118,6 @@ class RunContext:
     ledger: Ledger
     run_folder: Path
     clock: Callable[[], float] = time.monotonic
-    pause_s: float = 0.0
     sleep: Callable[[float], None] = time.sleep
 
 
@@ -184,8 +186,8 @@ def run_model(ctx: RunContext, items: Sequence[Item]) -> dict[str, Any]:
                 # A run stopped earlier continues: a stored attempt is reused and never overwritten.
                 record = json.loads(path.read_text(encoding="utf-8"))
             else:
-                if ctx.pause_s and any(not r["from_cache"] for r in records):
-                    ctx.sleep(ctx.pause_s)
+                if ctx.entry.pause_s and any(not r["from_cache"] for r in records):
+                    ctx.sleep(ctx.entry.pause_s)
                 open_state = ctx.ledger.states().get(AttemptKey(run_id(ctx.entry), item.item_id, attempt))
                 record = (_interrupted(ctx, item, attempt, open_state.charged_usd) if open_state and open_state.unresolved
                           else _attempt(ctx, item, attempt, system, user))
@@ -194,6 +196,18 @@ def run_model(ctx: RunContext, items: Sequence[Item]) -> dict[str, Any]:
             records.append(record)
             if record["answer"] is not None:
                 break
+            error_class = record.get("error_class")
+            if error_class in LIMIT_STOPS and not record.get("from_cache"):
+                raise RunRefused(f"limit stop ({error_class}) at {item.item_id} attempt {attempt}; the same command continues "
+                                 "after the provider's reset, reusing every stored attempt")
+            if error_class == ErrorClass.RATE_LIMIT.value and attempt == 1 and not record.get("from_cache"):
+                # A 429 is retried only after the provider's stated Retry-After. A missing or invalid value, or one above
+                # the cap, stops the run instead, so the retry never comes earlier than the provider allows.
+                stated = record.get("retry_after_s")
+                if not isinstance(stated, (int, float)) or stated < 0 or stated > RATE_LIMIT_MAX_WAIT_S:
+                    raise RunRefused(f"rate limit at {item.item_id} without a usable Retry-After of at most "
+                                     f"{RATE_LIMIT_MAX_WAIT_S:g} seconds; the same command continues later, reusing every stored attempt")
+                ctx.sleep(max(float(stated), RATE_LIMIT_MIN_WAIT_S, ctx.entry.pause_s))
     return summarise(ctx.entry, records, [item.item_id for item in items])
 
 

@@ -104,6 +104,10 @@ class ModelEntry(_Model):
     price_source_url: Annotated[str, StringConstraints(pattern=r"^https://")]
     price_checked_on: Annotated[str, StringConstraints(pattern=r"^\d{4}-\d{2}-\d{2}$")]
     paid: bool
+    # Seconds between request starts, sized to the provider's published per-minute limit; 0 for none.
+    pause_s: Annotated[float, Field(ge=0.0, le=600.0)]
+    # Plan, tier and limit conditions recorded with the price (free-tier data use, rate limits, output-limit semantics).
+    notes: Annotated[str, StringConstraints(min_length=1)]
 
 
 class ModelProtocol(_Model):

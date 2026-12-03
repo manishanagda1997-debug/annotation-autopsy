@@ -12,7 +12,9 @@ the prices, the estimate and the maximum are shown. Raw requests and responses g
 ``data/processed/model_runs/<run_id>/``; the run summary, with counts, categories, cost and request times and no
 model text, goes to ``data/rubric_eval/runs/<run_id>.json``. A run whose summary exists is refused. A run stopped
 by a gate or a provider limit continues when started again: stored attempts are reused, never sent again or
-overwritten. ``--pause SECONDS`` waits between requests, for a free-tier rate limit.
+overwritten. The wait between requests is the ``pause_s`` of the model in the Model_Protocol; a 429 is retried once, only
+after the stated Retry-After (waiting at least 30 seconds); a 429 without a usable Retry-After, one above 300 seconds, a
+quota or an unclassified 429 stops the run.
 
 The key is read from the environment only and never printed. The network module is imported only in a live run
 that passed every check.
@@ -115,7 +117,7 @@ def _show(protocol: ModelProtocol, pending: Mapping[str, dict[str, float]], out:
         figures = pending.get(m.name)
         spend = f"one attempt {figures['one_attempt_usd']:.6f} USD, maximum {figures['maximum_usd']:.6f} USD" if figures else "-"
         out(f"{m.name}: {m.provider} {m.model_id}, {'paid' if m.paid else 'unpaid tier'}, {prices} "
-            f"(checked {m.price_checked_on}); {spend}; {state}")
+            f"(checked {m.price_checked_on}); {spend}; pause {m.pause_s:g} s; {state}")
 
 
 def _key(root: Path, provider: str, environ: Mapping[str, str]) -> str:
@@ -142,7 +144,6 @@ def run(argv: Sequence[str], *, out: Callable[[str], None] = print, ask: Callabl
     parser = argparse.ArgumentParser(prog="rubric_run_models.py", description=__doc__.split("\n")[0], allow_abbrev=False)
     parser.add_argument("--live", action="store_true")
     parser.add_argument("--model")
-    parser.add_argument("--pause", type=float, default=0.0, help="seconds between requests, for a free-tier rate limit")
     parser.add_argument("--root", type=Path, default=REPO_ROOT)
     args = parser.parse_args(argv)
     root: Path = args.root
@@ -173,7 +174,7 @@ def run(argv: Sequence[str], *, out: Callable[[str], None] = print, ask: Callabl
         raise Stop(EXIT_REFUSED, "not confirmed; nothing was sent")
     provider = (registry or default_registry()).get(entry.provider)
     ctx = RunContext(entry=entry, protocol=protocol, guideline=guideline, provider=provider, transport=transport or _real_transport(),
-                     api_key=api_key, ledger=ledger, run_folder=root / RAW / run_id(entry), pause_s=max(args.pause, 0.0))
+                     api_key=api_key, ledger=ledger, run_folder=root / RAW / run_id(entry))
     try:
         summary = run_model(ctx, items.items)
     except RunRefused as error:
