@@ -111,6 +111,10 @@ def run_engine(mode: Mode, root: Path, paths: RunPaths, configuration_name: str,
                                           checked.outcome_basis or "", checked, (), tuple(rec.missing_cited_rules))
                     rec.deciding_clauses = list(checked.deciding_clauses)
                     rec.fixed_basis, rec.model_values = checked.fixed_basis, checked.model_values
+                    if checked.judgement is not None:
+                        jj = checked.judgement
+                        rec.cited_rules = list(dict.fromkeys([*jj.deciding_rules, *jj.other_relevant_rules]))
+                        rec.quotes = [{"rule": q.rule, "text": q.text} for q in jj.rule_quotes]
             rec.path, rec.outcome, rec.outcome_basis = outcome.path, outcome.outcome, outcome.outcome_basis
             rec.engine_failure = outcome.path == "engine_failure"
             assert_final_pair(rec.outcome, rec.outcome_basis)  # every path, immediately before the record is written

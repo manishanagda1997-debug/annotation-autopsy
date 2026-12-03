@@ -36,6 +36,8 @@ class CaseRecord:
     fixed_basis: str | None = None
     model_values: dict[str, Any] = field(default_factory=dict)
     missing_cited_rules: list[str] = field(default_factory=list)
+    cited_rules: list[str] = field(default_factory=list)  # deciding and other relevant rules of the final Judgement
+    quotes: list[dict[str, str]] = field(default_factory=list)  # rule and exact text of each quote of the final Judgement
     calls: int = 0
     cache_hits: int = 0
     transport_retries: int = 0

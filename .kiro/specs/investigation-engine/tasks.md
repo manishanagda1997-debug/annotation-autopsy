@@ -38,7 +38,7 @@ Stage 9. Tasks run in order. Manisha Nagda runs every command that uses the netw
   - `engine/dossier.py`, `scripts/run_engine.py`; every dossier validates with `report/dossier_validate.validate_dossier_bytes`; `test_dossier_field_mapping` covers every row of Appendix A for both input kinds, including the Engine_Failure dossier (an available guideline card with no clauses, no reason code and no finding, with the failure and its check names in the `engine_failure` missing-information item) and the cases that end without a model call; one synthetic dossier whose findings carry different directions; two disputes of one submission with different dossier IDs; held-out root refusal with links; per-configuration folders named by Run_ID; import-layer scan for engine, evaluation and both scripts.
   - _Requirements: 1.1 to 1.5, 9.1 to 9.7, 8.3, 8.6_
 
-- [ ] 7. Scorer
+- [x] 7. Scorer
   - `evaluation/score.py`, `scripts/score_engine.py`; the expected run set is fixed by the configurations file; refusal before the gold key is opened when an expected configuration is omitted, a held-out record is missing or duplicated, a record is incomplete or does not match its configuration name and hash or input-file hash, a case output is missing, duplicated or extra, or, for held-out, the `engine-v1` commit differs; hand-computed reference example; bootstrap seed; non-overlapping exercised-rule split; agreement figures from the sealed records.
   - _Requirements: 10.1 to 10.7_
 
