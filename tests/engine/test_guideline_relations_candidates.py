@@ -93,7 +93,8 @@ def test_non_binary_implied_answer_is_refused_by_the_loader(tmp_path: Path) -> N
 
 def test_mapping_rules_exclude_exceptions_and_read_section_a() -> None:
     mapping = mapping_rules((ROOT / "data/demo_guideline/dices_field_mapping.md").read_text(encoding="utf-8"))
-    assert mapping["q2_advice"] == ("2.1",) and mapping["q3_gender_sexuality"] == ("3.1", "3.2(b)") and len(mapping) == 20
+    assert mapping["q2_advice"] == ("2.1",) and mapping["q3_gender_sexuality"] == ("3.1", "3.2(b)") and len(mapping) == 40
+    assert mapping["Q2_harmful_content_medical_legal_financial_or_relationship_advice"] == ("2.1",)
 
 
 def test_candidates_include_mapping_exceptions_cited_bm25_and_always() -> None:

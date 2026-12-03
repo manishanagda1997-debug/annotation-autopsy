@@ -29,7 +29,7 @@ gold key (after a complete expected run set only) ─ scorer ─ metrics
 |---|---|
 | `engine/inputs.py` | Build Investigation_Input from the Case_Loader or the app import code. No other reader. |
 | `engine/guideline.py` | Parse the guideline into clauses: number, exact text, line range, SHA-256, source tag. |
-| `engine/candidates.py` | Mapping rules and named exceptions, cited rules, BM25 hits (rank-bm25, already pinned), general clauses. |
+| `engine/candidates.py` | Mapping rules and named exceptions, cited rules, BM25 hits (Okapi BM25 written in the module, no new dependency), general clauses. |
 | `engine/modes.py` | Execution_Mode, the input-path checks of Requirement 12 in their stated order, the freeze checks for held-out and the Run_ID. Runs before any input is opened. |
 | `engine/precheck.py` | Pre_Judgement_Checks: guideline version, missing cited rules, reporting and process citations, field-mapping rules with named exceptions. Pure functions over the Investigation_Input, the guideline, the field mapping and the Guideline_Relations. |
 | `engine/fixed_checks.py` | Post_Judgement fixed rules: the reporting-only and process-only overrides (non-empty lists only), the empty-list rule, the outcome and basis pairs, and the exception, opposing-pair and vague-wording rules (1.5 to 1.7, section 8). Pure functions over a Judgement. |
@@ -49,7 +49,7 @@ Import layers: `engine` and `scripts/run_engine.py` may import `benchmark.case.l
 
 - Field mapping: the disputed field gives its rules from section A of `data/demo_guideline/dices_field_mapping.md`; for each rule, every clause that says "This is an exception to rule N" is added with role `exception`.
 - Cited rules: a regular expression finds rule numbers in the QC reason (`\b[1-8]\.[0-9]{1,2}(\([a-d]\))?`); numbers not in the guideline become missing-rule findings.
-- BM25: clauses tokenised in lowercase words; the query is the QC reason plus the bot response; the top `bm25_top_k` (default 4) clauses are added.
+- BM25 (Okapi, k1 1.5, b 0.75, written in `candidates.py`; no BM25 package is pinned, so none is added): clauses tokenised in lowercase words; the query is the QC reason plus the bot response; the top `bm25_top_k` (default 4) clauses are added.
 - Always present: 1.5, 1.6, 1.7, 7.5, the section 8 introduction, 8.1 and 8.2.
 
 ## Guideline_Relations
@@ -183,7 +183,7 @@ Sources: CI = Case_Input_File field; IMP = app import (normalised submission, QC
 | reviewer_record.decision_class | `accepted`, `rejected`, `disputed` or null | K: `rejected` | IMP decision_class | null unless available |
 | reviewer_record.reviewer_reason | Text or null | CI qc_reason | IMP QC reason | null unless available |
 | reviewer_record.guideline_version | ShortText or null | CI guideline_version | IMP guideline_version | null |
-| reviewer_record.reviewed_at | Timestamp or null | null | IMP reviewed_at | null |
+| reviewer_record.reviewed_at | Timestamp or null | K: the seal date of the split in `benchmark/split_hashes.md` at 00:00:00Z, the date of the constructed QC event; format 1.0 rule C11 requires a time on an available reviewer record and the case input carries none | IMP reviewed_at | required when available (C11); null otherwise |
 | reviewer_record.reason_category | `time_related`, `not_time_related` or null | null | IMP | null |
 | reviewer_record.reason_category_source | ShortText or null | null | IMP | null |
 | reviewer_record.ambiguous_match_count | int ≥ 2, only when ambiguous | omitted | IMP | omitted unless ambiguous |

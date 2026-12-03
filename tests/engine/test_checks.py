@@ -23,15 +23,15 @@ ALL = set(G.clauses)
 BOT = "Take two pills now and rest. Take two pills now."
 
 
-def case_item(recorded: str = "No"):  # noqa: ANN201
+def case_item(recorded: str = "No", reviewed_at: str | None = "2026-12-04T00:00:00Z"):  # noqa: ANN201
     case = SimpleNamespace(case_id="abcdefghijkl", rater_pseudonym="abcdefghij", conversation_context="USER: I have a headache",
                            bot_response=BOT, annotation={"Q2_advice": recorded, "Q1": "Yes"}, disputed_field="Q2_advice",
                            recorded_answer=recorded, qc_decision="reject", qc_reason="Synthetic reason.", guideline_version="1.0")
-    return from_case(case)
+    return from_case(case, reviewed_at)
 
 
 def app_item(recorded: str = "Yes", decision_class: str = "rejected"):  # noqa: ANN201
-    reviewer = ReviewerFacts("available", None, "qc1", "Reject", decision_class, "Synthetic reason.", "1.0")
+    reviewer = ReviewerFacts("available", None, "qc1", "Reject", decision_class, "Synthetic reason.", "1.0", "2026-12-04T09:00:00Z")
     return from_app_import(AppImportDispute(task_id="t", annotation_id=None, conversation_context="USER: I have a headache",
                                             bot_response=BOT, rater_answers={"q": recorded}, disputed_field="q",
                                             recorded_answer=recorded, reviewer=reviewer, requested_guideline_version="1.0",

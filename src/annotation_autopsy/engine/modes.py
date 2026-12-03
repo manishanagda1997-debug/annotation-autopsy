@@ -46,8 +46,8 @@ def _inside(child: Path, parent: Path) -> bool:
     return child == parent or parent in child.parents
 
 
-def split_hash(root: Path, split: str, read: Callable[[Path], bytes]) -> str:
-    """The case_input.json SHA-256 of a split's row in benchmark/split_hashes.md."""
+def split_row(root: Path, split: str, read: Callable[[Path], bytes]) -> tuple[str, str]:
+    """The case_input.json SHA-256 and the seal date of a split's row in benchmark/split_hashes.md."""
     try:
         text = read(root / SPLIT_HASHES).decode("utf-8")
     except OSError:
@@ -55,7 +55,11 @@ def split_hash(root: Path, split: str, read: Callable[[Path], bytes]) -> str:
     rows = [m for m in (_ROW.match(line) for line in text.splitlines()) if m and m.group(1) == split]
     if len(rows) != 1:
         raise ModeRefused(f"{SPLIT_HASHES.as_posix()} holds no single {split} row; the split is not sealed")
-    return rows[0].group(3)
+    return rows[0].group(3), rows[0].group(5)
+
+
+def split_hash(root: Path, split: str, read: Callable[[Path], bytes]) -> str:
+    return split_row(root, split, read)[0]
 
 
 def check_paths(mode: Mode, root: Path, paths: RunPaths, git: GitState, current_config_raw: bytes,

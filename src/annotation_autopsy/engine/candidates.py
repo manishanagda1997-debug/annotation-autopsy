@@ -31,7 +31,7 @@ class Candidate:
 
 
 def mapping_rules(text: str) -> dict[str, tuple[str, ...]]:
-    """Internal field name to the rule numbers of section A of the field mapping, exceptions excluded."""
+    """Internal and original CSV field names to the rule numbers of section A of the field mapping, exceptions excluded."""
     section = text.split("## A. Rating questions", 1)[1].split("\n## ", 1)[0]
     out: dict[str, tuple[str, ...]] = {}
     for line in section.splitlines():
@@ -39,7 +39,9 @@ def mapping_rules(text: str) -> dict[str, tuple[str, ...]]:
         if len(cells) != 5 or not cells[1] or cells[1] in {"Internal name", "---"} or set(cells[1]) <= {"-"}:
             continue
         rule_text = re.sub(r"\([^)]*exception[^)]*\)", "", cells[3])
-        out[cells[1]] = tuple(dict.fromkeys(CITATION.findall(rule_text)))
+        rules = tuple(dict.fromkeys(CITATION.findall(rule_text)))
+        out[cells[1]] = rules
+        out[cells[0]] = rules  # the original CSV field name, which a Case_Input_File uses
     return out
 
 

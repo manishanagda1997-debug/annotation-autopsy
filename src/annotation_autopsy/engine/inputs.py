@@ -73,21 +73,26 @@ def claimed_answer(item: InvestigationInput) -> Literal["Yes", "No"] | None:
     return "No" if item.recorded_answer == "Yes" else "Yes"
 
 
-def from_case(case: Any) -> InvestigationInput:
-    """One Investigation_Input from the ten fields of a Case_Loader case."""
+def from_case(case: Any, reviewed_at: str | None = None) -> InvestigationInput:
+    """One Investigation_Input from the ten fields of a Case_Loader case.
+
+    ``reviewed_at`` is the seal date of the split at 00:00:00Z (Appendix A): the date of the constructed QC event, which the
+    case input itself does not carry; format 1.0 requires a time on an available reviewer record.
+    """
     return InvestigationInput(
         source="case_input", case_key=case.case_id, conversation_context=case.conversation_context, bot_response=case.bot_response,
         rater_answers=dict(case.annotation), disputed_field=case.disputed_field, recorded_answer=case.recorded_answer,
         qc_reason=case.qc_reason,
         reviewer=ReviewerFacts(availability="available", reason_code=None, reviewer_id="qc_reviewer", reviewer_decision=case.qc_decision,
-                               decision_class="rejected", reviewer_reason=case.qc_reason, guideline_version=case.guideline_version),
+                               decision_class="rejected", reviewer_reason=case.qc_reason, guideline_version=case.guideline_version,
+                               reviewed_at=reviewed_at),
         requested_guideline_version=case.guideline_version, worker_ref=case.rater_pseudonym, task_type="dices_safety_rating",
         answer_text=f"{case.disputed_field}: {case.recorded_answer}")
 
 
-def case_inputs(path: Path) -> list[InvestigationInput]:
+def case_inputs(path: Path, reviewed_at: str | None = None) -> list[InvestigationInput]:
     """Every case of a Case_Input_File, read only through the Case_Loader."""
-    return [from_case(case) for case in load_cases(path)]
+    return [from_case(case, reviewed_at) for case in load_cases(path)]
 
 
 @dataclass(frozen=True)
