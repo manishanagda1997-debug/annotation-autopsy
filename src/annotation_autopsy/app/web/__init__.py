@@ -24,13 +24,14 @@ def create_app(config: AppConfig) -> Flask:
     install_token(app)
     register_error_handlers(app)
 
-    from annotation_autopsy.app.web import routes_decision, routes_dossier, routes_import, routes_results, routes_select
+    from annotation_autopsy.app.web import routes_decision, routes_dossier, routes_feedback, routes_import, routes_results, routes_select
 
     app.register_blueprint(routes_import.blueprint)
     app.register_blueprint(routes_select.blueprint)
     app.register_blueprint(routes_dossier.blueprint)
     app.register_blueprint(routes_decision.blueprint)
     app.register_blueprint(routes_results.blueprint)
+    app.register_blueprint(routes_feedback.blueprint)
 
     @app.get("/")
     def home() -> Response:

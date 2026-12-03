@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% import "results_macros.html" as rm %}
+{% block main %}
+<h1>{{ text.render('results.title.feedback') }}</h1>
+{% if not store_ready %}<p class="statement">{{ text.render('results.outcome.no_store') }}</p>
+{% elif problem %}<p class="statement" role="alert">{{ problem }}</p>
+{% elif not items %}{{ rm.pending(text, text.render('results.pending.feedback')) }}
+{% else %}
+<table>
+<thead><tr><th scope="col">{{ text.render('results.feedback.column.evidence') }}</th><th scope="col">{{ text.render('results.feedback.column.signal') }}</th><th scope="col">{{ text.render('results.outcome.case_type') }}</th><th scope="col">{{ text.render('results.outcome.reason_category') }}</th><th scope="col">{{ text.render('results.feedback.column.reviewer') }}</th></tr></thead>
+<tbody>
+{% for f in items %}
+<tr><td><code>{{ f.evidence_ref[:12] }}</code></td><td>{{ f.signal_code }}</td><td>{{ text.render('results.case_type.' ~ f.case_type) }}</td><td>{{ text.render('results.reason_category.' ~ f.reason_category) }}</td><td><code>{{ f.qc_member_ref[:12] }}</code></td></tr>
+{% endfor %}
+</tbody>
+</table>
+{% endif %}
+{% endblock %}

@@ -5,6 +5,7 @@ from __future__ import annotations
 from flask import Blueprint, abort, current_app, render_template
 
 from annotation_autopsy.app.results.engine_dev import load_engine_dev
+from annotation_autopsy.app.results.heldout import load_heldout
 from annotation_autopsy.app.results.rubric import MEASURES, load_rubric
 from annotation_autopsy.app.results.watch import load_watch
 from annotation_autopsy.app.web.layout import STATE_KEY, page
@@ -62,3 +63,12 @@ def watch() -> str:
     unit, view = load_watch(results.repo_root) if results is not None else (None, None)
     return render_template("results_watch.html", text=text, unit=unit, view=view,
                            **page(current_app, "results", "title.select") | {"page_title": text.render("results.title.watch")})
+
+
+@blueprint.get("/results/heldout")
+def heldout() -> str:
+    results, text = _results()
+    shared, views = (load_heldout(results.repo_root, results.heldout_record_folder, results.engine_v1_commit)
+                     if results is not None else (None, []))
+    return render_template("results_heldout.html", text=text, shared=shared, views=views,
+                           **page(current_app, "results", "title.select") | {"page_title": text.render("results.title.heldout")})

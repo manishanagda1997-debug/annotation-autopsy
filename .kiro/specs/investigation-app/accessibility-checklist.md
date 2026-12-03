@@ -47,3 +47,11 @@ Use one screen reader (for example NVDA with Firefox, or Narrator with Edge).
 - Browser and version: Microsoft Edge 158.0.4370.45 on Windows 11 Pro, version 25H2 (build 26200.9974)
 - Screen reader and version: Narrator, Windows 11 version 25H2 (build 26200.9974)
 - Checks that fail, with the screen and what happens: none
+
+## Stage 11 results pages and theme (app-results task 5)
+
+- Keyboard-only walk through `/results/rubric`, `/results/engine-dev`, one engine case page and `/results/watch`: every link, table and expandable signal is reachable, in reading order.
+- Visible focus at every stop with the dark theme (amber focus ring on every panel and outcome tint).
+- 200% zoom and 320 px width on each results page: tables and panels stay readable without sideways scrolling of the page.
+- One screen-reader pass on the rubric page and the watch page: each figure reads with its count, denominator and interval; the ghost reads its alternative text only in a pending state.
+- Pending and error states are announced by their text, not by colour or the ghost alone.

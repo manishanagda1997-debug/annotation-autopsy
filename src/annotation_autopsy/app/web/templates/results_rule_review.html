@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block main %}
+<h1>{{ text.render('results.title.rule_review') }}</h1>
+{% if not store_ready %}<p class="statement">{{ text.render('results.outcome.no_store') }}</p>
+{% elif problem %}<p class="statement" role="alert">{{ problem }}</p>
+{% else %}
+<section class="panel-stitched"><h2>{{ text.render('results.rules.heading.feedback') }}</h2>
+<ul>{% for key, n in review.feedback.items() %}<li>{{ key[0] }} / <code>{{ key[1] }}</code> / {{ key[2] }}: {{ n }}</li>{% endfor %}</ul></section>
+<section class="panel-stitched"><h2>{{ text.render('results.rules.heading.proposals') }}</h2>
+<p>{{ text.render('results.rules.status', approved=review.status.get('approved', 0), not_approved=review.status.get('not_approved', 0), proposed=review.status.get('proposed', 0)) }}</p></section>
+<section class="panel-stitched"><h2>{{ text.render('results.rules.heading.use') }}</h2>
+<p>{{ text.render('results.rules.use_unavailable') }}</p></section>
+{% endif %}
+{% endblock %}

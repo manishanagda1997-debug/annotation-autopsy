@@ -142,3 +142,29 @@ Pages that appear in the demonstration video come first: the watch report, the e
 2. Journey tests SHALL cover each new page in its Pending_State, Source_Error_State and loaded state on constructed fixtures, with sockets blocked.
 3. THE Stage 6 handoff items (schemas, the constructed report contract and the rule-review page) SHALL be consumed as published, and any Stage 6 item that Stage 11 does not implement SHALL be listed in the design with its reason.
 4. THE full suite SHALL pass before Stage 11 is closed.
+
+### Requirement 10: Home page with two products
+
+**User Story:** As the project owner, I want the two products of the project presented separately, so that the judges see Annotation Autopsy and the AI and behaviour watch as two clear tools in one app.
+
+#### Acceptance Criteria
+
+1. THE App SHALL open on a home page with two large cards: "Annotation Autopsy" (QC dispute investigation: import, select, dossier, decision and the engine and rubric results) and "AI and Behaviour Watch" (the watch report, the constructed annotator timeline, flag outcomes, feedback and rule review).
+2. Each card SHALL lead to its own section landing page, and each section SHALL have its own navigation; the existing Import, Select and Dossier flow SHALL stay unchanged inside the Annotation Autopsy section.
+3. Each card SHALL carry an original inline drawing (no brand artwork), a title and one short description, and SHALL be a single link reachable by keyboard.
+4. WHEN a card is hovered or receives keyboard focus, THE card SHALL rise and its accent SHALL brighten; the change SHALL be instant unless the user's system allows motion (`prefers-reduced-motion: no-preference`), where a short transition of at most 150 milliseconds MAY apply. Focus SHALL keep the visible focus ring.
+5. All card and landing-page text SHALL come from the results catalogue and render only once approved.
+6. THE Mascot MAY float gently (a vertical drift of at most 6 pixels over at least 3 seconds) only under `prefers-reduced-motion: no-preference`; for every other user it stays still. The float is the only animation besides the card transition, and both are checked by a test.
+
+### Requirement 11: Constructed annotator timeline and alert cards
+
+**User Story:** As the project owner, I want one constructed example of an annotator's activity shown as a timeline with an alert card, so that the demonstration shows how evidence builds into a flag, without presenting any real person.
+
+#### Acceptance Criteria
+
+1. THE AI and Behaviour Watch section SHALL show a timeline page built only from `results/watch_report/constructed_observations.json`, labelled on the page as a constructed example that is not observed from any person and is not linked to any simulated Stage 5 annotator.
+2. THE timeline SHALL list each constructed event in time order with its kind (focus interval with "window lost focus while the task page remained visible", listed AI-service match by service identifier, paste with its character-count change), its time and its task expectation, and SHALL never show a URL, page title, domain or clipboard text.
+3. THE watch report page SHALL show each simulated flag as an alert card that lists its evidence metrics, what the signal supports and what it cannot establish, its outcome status, and the actions of Requirement 4 (concern supported, concern not supported, under investigation).
+4. THE App SHALL never present a constructed event as an observation of a simulated or real annotator and SHALL never join constructed events and simulated flags into one conclusion.
+5. A video-watch-time signal is not part of Stage 6 or Stage 11; the App SHALL NOT show one.
+

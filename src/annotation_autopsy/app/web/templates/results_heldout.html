@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% import "results_macros.html" as rm %}
+{% block main %}
+<h1>{{ text.render('results.title.heldout') }}</h1>
+{% if shared is none or shared.state == 'pending' %}
+{{ rm.pending(text, text.render('results.pending.heldout')) }}
+{% elif shared.state == 'error' %}
+{{ rm.error(text, shared) }}
+{% else %}
+<p>{{ text.render('results.heldout.intro') }}</p>
+{% for view in views %}
+{% if view.unit.state != 'loaded' %}
+<p class="statement">{{ text.render('results.heldout.incomplete', name=view.name) }}</p>
+{% if view.unit.state == 'error' %}{{ rm.error(text, view.unit) }}{% endif %}
+{% else %}
+<section class="panel-stitched">
+<h2>{{ text.render('results.heldout.configuration', name=view.name) }}</h2>
+<dl class="figures">
+{% for key, value in view.figures.items() %}<dt>{{ key }}</dt><dd>{{ value }}</dd>{% endfor %}
+</dl>
+<ul>
+{% for group, g in view.groups.items() %}
+<li>{% if g.used_for_claims %}{{ text.render('results.heldout.group', group=group, cases=g.cases, macro_f1=g.macro_f1) }}{% else %}{{ text.render('results.heldout.group_small', group=group, cases=g.cases) }}{% endif %}</li>
+{% endfor %}
+</ul>
+</section>
+{% endif %}
+{% endfor %}
+{% endif %}
+{% endblock %}

@@ -35,7 +35,7 @@ Rules for every task:
   - Tests: `test_only_manifest_listed_files_are_read`, `test_constructed_provenance_required`, `test_constructed_ref_linked_to_simulated_annotator_is_error`, `test_manifest_hash_mismatch_is_error`, `test_each_signal_has_a_text_label`, `test_unavailable_and_expected_states_stay_visible`, `test_missing_signal_is_never_a_conclusion`, `test_real_cohorts_aggregate_only`, `test_constructed_examples_labelled_and_unlinked`, `test_limitation_statement_exact`.
   - _Requirements: 3.1 to 3.6_
 
-- [ ] 5. Theme and mascot
+- [x] 5. Theme and mascot
   - Dark lab theme, stitched-seam panels, green evidence accents, re-tuned outcome colours, original ghost SVG; contrast tests extended.
   - Files: `app/web/static/theme.css`, `app/web/static/ghost.svg`, `app/web/templates/base.html`, `tests/app/test_contrast.py` (extend), `.kiro/specs/investigation-app/accessibility-checklist.md` (extend).
   - Tests: `test_theme_text_and_states_meet_4_5_to_1`, `test_mascot_only_in_empty_loading_and_pending`, `test_mascot_has_alt_text`, `test_no_brand_artwork_in_static_files`.
@@ -46,15 +46,21 @@ Rules for every task:
   - Files: none.
   - _Requirements: 2.1 to 2.6_
 
-- [ ] 7. Held-out page
+- [x] 7. Held-out page
   - Files: `app/results/heldout.py`, `app/web/templates/results_heldout.html`, `tests/app/results/test_heldout_page.py`, fixtures.
   - Tests: `test_pending_until_metrics_exist`, `test_requires_engine_v1_commit_and_complete_records`, `test_no_case_id_in_output` (property), `test_groups_under_five_marked`.
   - _Requirements: 7.1 to 7.4_
 
-- [ ] 8. Outcome form, feedback, rule review and Protected_Store
+- [x] 8. Outcome form, feedback, rule review and Protected_Store
   - Files: `app/results/feedback.py`, `app/web/templates/results_outcome_form.html`, `results_feedback.html`, `results_rule_review.html`, `scripts/feedback_cleanup.py`, `tests/app/results/test_feedback.py`.
   - Tests: `test_csrf_required`, `test_repeat_submission_key_writes_nothing`, `test_concurrent_submission_for_a_case_is_refused`, `test_references_checked_against_the_report`, `test_partial_write_is_reported_and_completed_on_resubmission`, `test_store_with_link_or_inside_repo_is_refused`, `test_posix_mode_checked`, `test_access_log_failure_shows_and_exports_nothing`, `test_cleanup_needs_confirm`, `test_cleanup_started_record_failure_removes_nothing`, `test_interrupted_cleanup_is_completed_by_the_next_run`, `test_lock_released_after_success_and_failure`, `test_lock_released_only_with_own_token`, `test_submission_aborts_after_the_hard_limit`, `test_live_holder_lock_is_never_taken_over`, `test_other_host_lock_is_never_taken_over`, `test_missing_rule_folder_is_unavailable_and_unsafe_or_invalid_is_error_before_the_loader`, `test_stale_lock_takeover_is_atomic_and_logged`, `test_access_logged_before_each_rule_record_type_is_shown`, `test_loader_not_called_when_store_check_or_log_fails`, `test_rule_changes_and_declines_folders_required`, `test_missing_rule_record_folders_are_unavailable_not_zero`, `test_loader_failure_is_error`, `test_approved_not_approved_and_proposed_shown_apart`, `test_reversals_grouped_by_their_change`, `test_rule_use_is_unavailable_and_never_from_feedback_or_proposals`, `test_outcome_records_validated_and_append_only`, `test_reason_required_and_final_never_overwritten`, `test_feedback_box_only_for_concern_not_supported`, `test_feedback_page_shows_no_names`, `test_access_log_per_read_and_export`, `test_store_missing_or_in_repo_refuses_writes`, `test_retention_cleanup_logs_removals`, `test_rule_review_groups_by_signal_project_task_type`.
   - _Requirements: 4.1 to 4.11_
+
+- [ ] 8a. Home page, two sections and the constructed timeline
+  - Home page with two product cards, `/autopsy` and `/watch` landing pages with their own navigation, the constructed timeline page and alert cards on the watch report page.
+  - Files: `app/web/routes_results.py`, `app/web/templates/home.html`, `section_autopsy.html`, `section_watch.html`, `results_timeline.html`, `results_watch.html`, `app/web/static/theme.css`, `app/web/__init__.py`, `tests/app/results/test_home_and_sections.py`, `tests/app/test_stylesheet.py` (the card-transition exception).
+  - Tests: `test_home_has_two_product_cards_linking_to_their_sections`, `test_cards_are_keyboard_links_with_original_drawings`, `test_card_transition_only_under_reduced_motion_no_preference`, `test_existing_import_select_dossier_flow_unchanged`, `test_timeline_lists_constructed_events_in_time_order`, `test_timeline_is_labelled_constructed_and_shows_no_url_title_or_clipboard`, `test_alert_cards_list_evidence_supports_and_limits`, `test_no_video_watch_signal_is_shown`.
+  - _Requirements: 10.1 to 10.5, 11.1 to 11.5_
 
 - [ ] 9. Navigation, boundaries and journeys
   - Navigation links; import-boundary scan; journeys for every new page in each state with sockets blocked.

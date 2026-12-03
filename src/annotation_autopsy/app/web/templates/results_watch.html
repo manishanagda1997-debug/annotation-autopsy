@@ -19,7 +19,7 @@
 <p>{{ text.render('results.watch.task_expectation', value=flags[0].task_expectation) }}</p>
 <ul>
 {% for flag in flags %}
-<li><code>{{ flag.annotator_ref[:12] }}</code> {% for k, v in flag.evidence_metrics.items() %}{{ k }} {{ v }}{% if not loop.last %}, {% endif %}{% endfor %}</li>
+<li><code>{{ flag.annotator_ref[:12] }}</code> {% for k, v in flag.evidence_metrics.items() %}{{ k }} {{ v }}{% if not loop.last %}, {% endif %}{% endfor %} <a href="{{ url_for('feedback_pages.outcome', flag_ref=flag.flag_ref) }}">{{ text.render('results.watch.record_outcome') }}</a></li>
 {% endfor %}
 </ul>
 </details>

@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% import "results_macros.html" as rm %}
+{% block main %}
+<h1>{{ text.render('results.title.outcome') }}</h1>
+<section class="panel-stitched evidence">
+<p>{{ text.render('results.watch.signal', code=flag.signal_code or 'model match', count=1) }}</p>
+<p>{{ flag.supports }}</p>
+<p>{{ flag.cannot_establish }}</p>
+<p>{% for k, v in flag.evidence_metrics.items() %}{{ k }} {{ v }}{% if not loop.last %}, {% endif %}{% endfor %}</p>
+</section>
+{% if result is not none %}
+<div class="panel-stitched" role="status">
+{% if result.ok %}<p>{{ text.render('results.outcome.saved', count=result.saved | length + result.already_saved | length) }}</p>
+{% else %}
+<p>{{ text.render('results.outcome.not_saved') }}</p>
+<ul>{% for p in result.problems %}<li>{{ p }}</li>{% endfor %}{% for r in result.unsaved %}<li>{{ text.render('results.outcome.unsaved_item', ref=r[:12]) }}</li>{% endfor %}</ul>
+{% endif %}
+</div>
+{% endif %}
+{% if not store_ready %}
+<p class="statement">{{ text.render('results.outcome.no_store') }}</p>
+{% else %}
+<form method="post" class="panel-stitched">
+<input type="hidden" name="{{ token_field }}" value="{{ form_token }}">
+<input type="hidden" name="submission_key" value="{{ submission_key }}">
+<fieldset>
+<legend>{{ text.render('results.outcome.legend') }}</legend>
+{% for o in outcomes %}
+<p><label><input type="radio" name="outcome" value="{{ o }}" required> {{ text.render('results.outcome.choice.' ~ o) }}</label></p>
+{% endfor %}
+</fieldset>
+<p><label for="written_reason">{{ text.render('results.outcome.reason') }}</label><br>
+<textarea id="written_reason" name="written_reason" rows="3" cols="60"></textarea></p>
+<fieldset id="feedback-box" data-shown-for="{{ feedback_outcome }}">
+<legend>{{ text.render('results.outcome.feedback_legend') }}</legend>
+<p><label for="case_type">{{ text.render('results.outcome.case_type') }}</label>
+<select id="case_type" name="case_type"><option value=""></option>{% for c in case_types %}<option value="{{ c }}">{{ text.render('results.case_type.' ~ c) }}</option>{% endfor %}</select></p>
+<p><label for="reason_category">{{ text.render('results.outcome.reason_category') }}</label>
+<select id="reason_category" name="reason_category">{% for r in reasons %}<option value="{{ r }}">{{ text.render('results.reason_category.' ~ r) }}</option>{% endfor %}</select></p>
+<p><label for="note">{{ text.render('results.outcome.note') }}</label><br><textarea id="note" name="note" rows="2" cols="60"></textarea></p>
+</fieldset>
+<p><button type="submit">{{ text.render('results.outcome.submit') }}</button></p>
+</form>
+<script>
+(function () {
+  var box = document.getElementById("feedback-box");
+  function sync() {
+    var chosen = document.querySelector('input[name="outcome"]:checked');
+    box.hidden = !(chosen && chosen.value === box.dataset.shownFor);
+  }
+  document.querySelectorAll('input[name="outcome"]').forEach(function (r) { r.addEventListener("change", sync); });
+  sync();
+})();
+</script>
+{% endif %}
+{% endblock %}

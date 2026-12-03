@@ -1,0 +1,115 @@
+/* Annotation Autopsy dark "lab" theme (app-results task 5), loaded after app.css.
+   Neutral black panels with a thin stitched seam, green kept only for evidence, outcome tints re-tuned for the dark page. Colour stays a
+   second cue: every state keeps its text label and shape. The dotted inner seam is distinct from the dashed outline
+   that marks unavailable information. No animation, no transition, no web font, no external resource. */
+
+:root {
+  --ink: #ececee;
+  --page: #0b0c0e;
+  --card: #16181b;
+  --secondary: #b9bdc3;
+  --link: #8ccff5;
+  --focus: #ffcf5c;
+  --border: #6e737b;
+  --error-ink: #ffb8b8;
+  --error-bg: #3b1616;
+  --supported-ink: #a6dcf2;
+  --supported-bg: #0f2f3c;
+  --contradicted-ink: #d8c7f7;
+  --contradicted-bg: #2a1f42;
+  --conflicting-ink: #f3d08c;
+  --conflicting-bg: #3a2a0a;
+  --insufficient-ink: #d0d7de;
+  --insufficient-bg: #252b31;
+  --unavailable-ink: #d0d7de;
+  --unavailable-bg: #1c2227;
+  --evidence: #5fd68e;
+  --evidence-bg: #173b28;
+  --stitch: #3a3e45;
+}
+
+body {
+  background: var(--page);
+  color: var(--ink);
+}
+
+.top-bar {
+  background: #060708;
+  border-bottom: 1px solid var(--border);
+}
+
+.app-name {
+  color: var(--ink);
+  letter-spacing: 0.04em;
+}
+
+.panel-stitched,
+.panel,
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 0.6rem;
+  outline: 1px dotted var(--stitch);
+  outline-offset: -0.5rem;
+  padding: 1.25rem 1.5rem;
+  margin: 1rem 0;
+}
+
+.evidence,
+.statement {
+  border-left: 4px solid var(--evidence);
+  box-shadow: 0 0 0.75rem rgba(95, 214, 142, 0.18);
+  padding-left: 0.9rem;
+}
+
+mark {
+  background: var(--evidence-bg);
+  color: var(--ink);
+  border-bottom: 2px solid var(--evidence);
+  padding: 0 0.15em;
+}
+
+h1 {
+  color: var(--ink);
+  border-bottom: 1px solid var(--stitch);
+  padding-bottom: 0.3rem;
+}
+
+h2 {
+  color: var(--ink);
+}
+
+a {
+  color: var(--link);
+}
+
+table {
+  border-collapse: collapse;
+}
+
+th,
+td {
+  border-bottom: 1px solid var(--stitch);
+  padding: 0.35rem 0.6rem;
+  text-align: left;
+}
+
+code {
+  color: var(--evidence);
+}
+
+.results-pending,
+.results-error {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+.ghost {
+  flex: none;
+}
+
+details.signal > summary {
+  cursor: pointer;
+  font-weight: 600;
+}

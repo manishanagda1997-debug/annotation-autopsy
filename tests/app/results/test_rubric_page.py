@@ -101,4 +101,4 @@ def test_release_catalogue_refuses_unapproved_wording() -> None:
     from annotation_autopsy.app.messages import BlockedMessageError
     from annotation_autopsy.app.results.messages import RESULTS_CATALOGUE
     with pytest.raises(BlockedMessageError):
-        RESULTS_CATALOGUE.render("results.title.rubric")
+        RESULTS_CATALOGUE.render("results.title.watch")  # still proposed wording
