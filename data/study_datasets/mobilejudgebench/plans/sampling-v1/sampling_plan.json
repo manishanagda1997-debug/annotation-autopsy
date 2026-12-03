@@ -1,0 +1,38 @@
+{
+  "dataset_id": "mobilejudgebench",
+  "final_comparison_sample": {
+    "enabled": false,
+    "final_splits": []
+  },
+  "method": "sha256-order-v1",
+  "plan_kind": "sampling",
+  "plan_version": "sampling-v1",
+  "task_sample": {
+    "allocation": "equal",
+    "development_splits": [],
+    "eligible_rule": {
+      "require_fields": [],
+      "statement": "Eligible tasks are unique trajectory_id values from annotations.csv whose trajectory.json and ui_elements.json are both listed in CHECKSUMS_files.sha256 and whose benchmark is not android_arena (R23.5)."
+    },
+    "sample_size": 24,
+    "seed": 20261203,
+    "strata_fields": [
+      "task_category",
+      "label_value"
+    ]
+  },
+  "volume_group_rule": {
+    "kind": "terciles",
+    "low_max": null,
+    "medium_max": null,
+    "tie_rule": "boundary_value_to_lower_group"
+  },
+  "worker_sample": {
+    "per_group": {
+      "high": 0,
+      "low": 0,
+      "medium": 0
+    },
+    "seed": 20261203
+  }
+}
