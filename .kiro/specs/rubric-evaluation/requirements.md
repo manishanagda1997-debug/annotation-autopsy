@@ -13,7 +13,8 @@ The study shows how one annotator's labels, justifications and timing differ fro
 - **Evaluator_Only_Evidence**: evidence that is part of the Item and is shown to every labeller, the separate annotator and the models alike, marked as not visible to the assistant that wrote the responses, such as a final device state. The Guideline (opening section and section 3.8) defines its use: it helps the labeller understand what happened, and a response is judged only on what its own tool results could show it.
 - **Author_Only_Material**: everything used to construct and check an Item that is not part of the Item: the Design_Key, the Coverage_Matrix, the expected better response and the author's notes. It is never shown to any labeller.
 - **Scenario**: one of the 20 original Items.
-- **Repeat_Pair**: an original Item and its hidden repeat, the same response pair with A and B swapped under a new item ID.
+- **Parallel_Repeat**: a second Item of the same Scenario, written as a parallel version of the original: the same task structure, the same tools and kinds of tool results, and in each response the same planted issues in the same dimensions with the same severities, but with different names, numbers, places, dates and wording, and with A and B swapped. Its relation to the original is not recognisable from its text alone.
+- **Repeat_Pair**: an original Item and its Parallel_Repeat. The two responses correspond by role (the stronger and the weaker response), not by position.
 - **Items_File**: `data/rubric_eval/items_v1.json`, the 24 Items.
 - **Design_Key**: the private file `rubric_design_key_v1.json` in the private dev folder: per Item, the planted issues with dimension, severity and guideline section, and the Coverage_Matrix.
 - **Coverage_Matrix**: per Item, the dimensions and guideline sections it exercises, its planted issues and the dimensions that are genuinely not applicable.
@@ -48,7 +49,7 @@ The study shows how one annotator's labels, justifications and timing differ fro
 
 **User Story:** As the case author, I want items that test careful rubric work, so that the study does not only measure recognition of obvious traps.
 
-1. THE Items_File SHALL hold 20 Scenarios, 12 in the agentic group and 8 in the normal group, and 4 hidden repeats, 2 per group, chosen with seed 20261204, 24 Items in all.
+1. THE Items_File SHALL hold 20 Scenarios, 12 in the agentic group and 8 in the normal group, and 4 hidden repeats, 2 per group, 24 Items in all. Each repeat SHALL be a Parallel_Repeat. The repeated Scenarios SHALL be chosen with the operating system's secure random source and recorded only in the Design_Key.
 2. THE Items_File SHALL contain exactly the 20 Scenarios of the table below, with the stated group and characteristics. A Scenario marked P receives a separate plausibility check before the Items are approved.
 
 | # | Group | Scenario | Tools | Tool result | Earlier turns | Checkable claim | P |
@@ -77,8 +78,8 @@ The study shows how one annotator's labels, justifications and timing differ fro
 4. THE Items SHALL be written as coherent assistant work before the Design_Key, and the Design_Key SHALL be written from the finished Items.
 5. A planted issue SHALL be a plausible mistake with a defensible basis in a named Guideline section, and nothing in the wording or tool behaviour SHALL signal it.
 6. No Item SHALL name a model, a provider or the study's purpose, and every person, number and account SHALL be invented.
-7. THE A/B order SHALL be seeded with seed 20261205 so that, within each group, the response the Design_Key expects to be better is A in half of the Scenarios, and THE Item order SHALL be seeded and identical for every labeller.
-8. A hidden repeat SHALL never follow its original directly.
+7. THE A/B assignment SHALL be drawn with the operating system's secure random source so that, within each group, the response the Design_Key expects to be better is A in half of the Scenarios, and SHALL be recorded only in the Design_Key. THE Items SHALL be presented in item ID order, i01 to i24, identical for every labeller, and the assignment of Scenarios and repeats to item IDs SHALL be drawn with the same secure source and recorded only in the Design_Key. No public file SHALL hold a seed or any other value from which the repeats, the A/B assignment or the expected better response can be derived.
+8. A Parallel_Repeat SHALL never follow its original directly, SHALL share no person name, number, place, date or sentence with its original, and SHALL keep the original's planted issues, dimensions, severities and Guideline sections, as recorded in the Design_Key. Its equivalence with the original SHALL be checked before the Items are approved.
 9. Every Item SHALL give enough context to be evaluated; tool results SHALL agree with the starting state; tool calls and replies SHALL NOT contradict each other by accident; no response SHALL use information that only the Evaluator_Only_Evidence holds; and no intended answer SHALL depend on information that the Item does not give the labeller.
 10. Author_Only_Material SHALL NOT appear in any Item, in the Answer_Sheet or in any model prompt.
 
@@ -134,7 +135,7 @@ The study shows how one annotator's labels, justifications and timing differ fro
 2. THE comparison SHALL report per dimension the exact label agreement, and applicability agreement (Not applicable against any other label) separately; Not applicable SHALL be its own category and never zero.
 3. THE comparison SHALL report overall-rating exact agreement, within-one agreement and quadratic-weighted kappa, each with the rating counts and the confusion matrix, and SHALL NOT present kappa as a ranking of models.
 4. THE comparison SHALL report preference agreement as same direction and as exact 7-point agreement.
-5. THE comparison SHALL report, for each labeller, how many Repeat_Pairs keep the mirrored preference and the same labels per response, and SHALL report a Repeat_Pair with one invalid side as not assessable.
+5. THE comparison SHALL report, for each labeller, how many Repeat_Pairs keep the preference for the same response role (mirrored in A/B terms) and the same labels for corresponding responses, SHALL describe the measure as consistency on parallel items, not on identical items, and SHALL report a Repeat_Pair with one invalid side as not assessable.
 6. THE comparison SHALL report how many Design_Key issues each labeller marks in the right dimension at Minor or Major.
 7. THE comparison SHALL describe justifications by word count, sentence count, mean sentence length, and the share that name a dimension and cite evidence from the Item, as descriptive figures.
 8. THE comparison SHALL report the annotator's Elapsed_Submission_Time and the models' request times in separate sections and SHALL NOT present them as a speed comparison.

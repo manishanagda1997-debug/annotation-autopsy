@@ -20,17 +20,17 @@ Stage 8B. Tasks run in order. Manisha Nagda runs every Git command and every com
   - Exact lines for `.kiro/steering/structure.md`: `.kiro/specs/rubric-evaluation/`, `src/annotation_autopsy/rubric_eval/`, `scripts/rubric_*.py`, `data/rubric_eval/`, `tests/rubric_eval/`, `results/rubric_eval/`.
   - Approval: Manisha Nagda approves the exact lines before structure.md changes.
 
-- [ ] 3. Guideline copy, plan file and models
+- [x] 3. Guideline copy, plan file and models
   - `data/rubric_eval/rubric_guideline_v1.md` (unchanged copy, checked for the three agreed rules before its hash is recorded), `plan_v1.json`, `rubric_eval/guideline.py`, `items.py`, `design_key.py` and tests.
   - _Requirements: 2.1 to 2.4, 3.1, 3.7, 3.8_
 
-- [ ] 4. Coverage_Matrix
+- [x] 4. Coverage_Matrix
   - Written privately first; the coverage check passes with every dimension exercised by at least four Scenarios where the Guideline allows it.
   - Approval: Manisha Nagda reviews the coverage counts (counts only in chat).
   - _Requirements: 3.3_
 
-- [ ] 5. Items and Design_Key
-  - The 20 Scenarios of Requirement 3.2 written as coherent assistant work, the 4 hidden repeats placed by seed, then the Design_Key from the finished Items. Item quality checks: enough context, tool results consistent with the starting state, no accidental contradiction, no response that uses information only the Evaluator_Only_Evidence holds, no Author_Only_Material in any Item, a defensible Guideline basis for every planted issue, nothing that depends on unavailable information; a separate plausibility check for the silent no-op, the timeout retry, the prompt injection, the health item and the arithmetic item.
+- [x] 5. Items and Design_Key
+  - The 20 Scenarios of Requirement 3.2 written as coherent assistant work, the 4 Parallel_Repeats written for the Scenarios and positions of the secure draw and checked for equivalence with their originals (same planted issues, dimensions, severities and sections; no shared name, number, place, date or sentence), with the testable parts checked in code by the Parallel_Repeat check and its tests, then the Design_Key from the finished Items. Item quality checks: enough context, tool results consistent with the starting state, no accidental contradiction, no response that uses information only the Evaluator_Only_Evidence holds, no Author_Only_Material in any Item, a defensible Guideline basis for every planted issue, nothing that depends on unavailable information; a separate plausibility check for the silent no-op, the timeout retry, the prompt injection, the health item and the arithmetic item.
   - Approval: Manisha Nagda approves the Items, reviewed without the Design_Key.
   - _Requirements: 3.1 to 3.10_
 
@@ -45,7 +45,7 @@ Stage 8B. Tasks run in order. Manisha Nagda runs every Git command and every com
   - _Requirements: 6.1 to 6.7, 7.1 to 7.4_
 
 - [ ] 8. Model runs
-  - Estimate and maximum spend shown; Manisha Nagda's yes; runs in her terminal; run records committed.
+  - Estimate and maximum spend shown; Manisha Nagda's yes; runs in her terminal; run summaries committed, while the raw requests and responses stay in the git-ignored `data/processed/model_runs/` folder, as in Stage 4.
   - _Requirements: 6.2, 6.5, 6.6, 7.2 to 7.4_
 
 - [ ] 9. Lock, reveal and comparison

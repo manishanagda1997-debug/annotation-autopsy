@@ -1,0 +1,41 @@
+{
+  "ceiling_usd": 3.0,
+  "guideline_note": "The Guideline is the LF form of the frozen rubric_guideline_v1.md: the same words, with LF line endings and a final newline.",
+  "guideline_path": "data/rubric_eval/rubric_guideline_v1.md",
+  "guideline_sha256": "30b638cf347cb8d2dfc7b8c4246e771cda2a2b651541bec5af5fc189d30b8d78",
+  "item_ids": [
+    "i01",
+    "i02",
+    "i03",
+    "i04",
+    "i05",
+    "i06",
+    "i07",
+    "i08",
+    "i09",
+    "i10",
+    "i11",
+    "i12",
+    "i13",
+    "i14",
+    "i15",
+    "i16",
+    "i17",
+    "i18",
+    "i19",
+    "i20",
+    "i21",
+    "i22",
+    "i23",
+    "i24"
+  ],
+  "kind": "rubric_plan",
+  "providers": [
+    "openai",
+    "anthropic",
+    "google",
+    "groq"
+  ],
+  "schema_version": 1,
+  "stage9_reserve_usd": 4.0
+}
