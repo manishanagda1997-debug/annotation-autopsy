@@ -84,7 +84,7 @@
       "licence_entries": [],
       "model_id": null,
       "path": "MobileJudgeBench-v1.0.0-a3-gpt-5-mini.tar",
-      "reason": "Screenshot_Archive, not collected in this scope version. After the owner approves the total size and the sampled trajectories (task 18.9), a new scope version marks collect only the archives that hold a sampled trajectory, with the approval recorded (task 18.10). Only trajectory.json and ui_elements.json of sampled Eligible_Trajectories are then read; screenshots are stored and never opened.",
+      "reason": "No sampled trajectory is held in this archive; it remains excluded in scope-v2.",
       "role": "exclude"
     },
     {
@@ -96,7 +96,7 @@
       "licence_entries": [],
       "model_id": null,
       "path": "MobileJudgeBench-v1.0.0-a3-llama-3.3-70b.tar",
-      "reason": "Screenshot_Archive, not collected in this scope version. After the owner approves the total size and the sampled trajectories (task 18.9), a new scope version marks collect only the archives that hold a sampled trajectory, with the approval recorded (task 18.10). Only trajectory.json and ui_elements.json of sampled Eligible_Trajectories are then read; screenshots are stored and never opened.",
+      "reason": "No sampled trajectory is held in this archive; it remains excluded in scope-v2.",
       "role": "exclude"
     },
     {
@@ -108,7 +108,7 @@
       "licence_entries": [],
       "model_id": null,
       "path": "MobileJudgeBench-v1.0.0-a3-qwen2.5-vl-72b.tar",
-      "reason": "Screenshot_Archive, not collected in this scope version. After the owner approves the total size and the sampled trajectories (task 18.9), a new scope version marks collect only the archives that hold a sampled trajectory, with the approval recorded (task 18.10). Only trajectory.json and ui_elements.json of sampled Eligible_Trajectories are then read; screenshots are stored and never opened.",
+      "reason": "No sampled trajectory is held in this archive; it remains excluded in scope-v2.",
       "role": "exclude"
     },
     {
@@ -120,7 +120,7 @@
       "licence_entries": [],
       "model_id": null,
       "path": "MobileJudgeBench-v1.0.0-a3-ui-tars-72b.tar",
-      "reason": "Screenshot_Archive, not collected in this scope version. After the owner approves the total size and the sampled trajectories (task 18.9), a new scope version marks collect only the archives that hold a sampled trajectory, with the approval recorded (task 18.10). Only trajectory.json and ui_elements.json of sampled Eligible_Trajectories are then read; screenshots are stored and never opened.",
+      "reason": "No sampled trajectory is held in this archive; it remains excluded in scope-v2.",
       "role": "exclude"
     },
     {
@@ -180,7 +180,7 @@
       "licence_entries": [],
       "model_id": null,
       "path": "MobileJudgeBench-v1.0.0-android_lab-gpt-5-mini.tar",
-      "reason": "Screenshot_Archive, not collected in this scope version. After the owner approves the total size and the sampled trajectories (task 18.9), a new scope version marks collect only the archives that hold a sampled trajectory, with the approval recorded (task 18.10). Only trajectory.json and ui_elements.json of sampled Eligible_Trajectories are then read; screenshots are stored and never opened.",
+      "reason": "No sampled trajectory is held in this archive; it remains excluded in scope-v2.",
       "role": "exclude"
     },
     {
@@ -192,7 +192,7 @@
       "licence_entries": [],
       "model_id": null,
       "path": "MobileJudgeBench-v1.0.0-android_lab-llama-3.3-70b.tar",
-      "reason": "Screenshot_Archive, not collected in this scope version. After the owner approves the total size and the sampled trajectories (task 18.9), a new scope version marks collect only the archives that hold a sampled trajectory, with the approval recorded (task 18.10). Only trajectory.json and ui_elements.json of sampled Eligible_Trajectories are then read; screenshots are stored and never opened.",
+      "reason": "No sampled trajectory is held in this archive; it remains excluded in scope-v2.",
       "role": "exclude"
     },
     {
@@ -204,7 +204,7 @@
       "licence_entries": [],
       "model_id": null,
       "path": "MobileJudgeBench-v1.0.0-android_lab-qwen2.5-vl-72b.tar",
-      "reason": "Screenshot_Archive, not collected in this scope version. After the owner approves the total size and the sampled trajectories (task 18.9), a new scope version marks collect only the archives that hold a sampled trajectory, with the approval recorded (task 18.10). Only trajectory.json and ui_elements.json of sampled Eligible_Trajectories are then read; screenshots are stored and never opened.",
+      "reason": "No sampled trajectory is held in this archive; it remains excluded in scope-v2.",
       "role": "exclude"
     },
     {
@@ -216,7 +216,7 @@
       "licence_entries": [],
       "model_id": null,
       "path": "MobileJudgeBench-v1.0.0-android_lab-ui-tars-72b.tar",
-      "reason": "Screenshot_Archive, not collected in this scope version. After the owner approves the total size and the sampled trajectories (task 18.9), a new scope version marks collect only the archives that hold a sampled trajectory, with the approval recorded (task 18.10). Only trajectory.json and ui_elements.json of sampled Eligible_Trajectories are then read; screenshots are stored and never opened.",
+      "reason": "No sampled trajectory is held in this archive; it remains excluded in scope-v2.",
       "role": "exclude"
     },
     {
@@ -228,32 +228,42 @@
       "licence_entries": [],
       "model_id": null,
       "path": "MobileJudgeBench-v1.0.0-android_world-gpt-5-mini.tar",
-      "reason": "Screenshot_Archive, not collected in this scope version. After the owner approves the total size and the sampled trajectories (task 18.9), a new scope version marks collect only the archives that hold a sampled trajectory, with the approval recorded (task 18.10). Only trajectory.json and ui_elements.json of sampled Eligible_Trajectories are then read; screenshots are stored and never opened.",
+      "reason": "No sampled trajectory is held in this archive; it remains excluded in scope-v2.",
       "role": "exclude"
     },
     {
-      "approval": null,
+      "approval": {
+        "by": "Manisha Nagda",
+        "date": "2026-12-03"
+      },
       "approval_required_for_download": true,
       "delimiter": null,
       "format": "tar",
       "group": "screenshot_archives",
-      "licence_entries": [],
+      "licence_entries": [
+        "mobilejudgebench-data"
+      ],
       "model_id": null,
       "path": "MobileJudgeBench-v1.0.0-android_world-llama-3.3-70b.tar",
-      "reason": "Screenshot_Archive, not collected in this scope version. After the owner approves the total size and the sampled trajectories (task 18.9), a new scope version marks collect only the archives that hold a sampled trajectory, with the approval recorded (task 18.10). Only trajectory.json and ui_elements.json of sampled Eligible_Trajectories are then read; screenshots are stored and never opened.",
-      "role": "exclude"
+      "reason": "The owner approves this archive for the 24-trajectory sample on 2026-12-03; the approved total for the seven archives is 2,331,228,160 bytes.",
+      "role": "collect"
     },
     {
-      "approval": null,
+      "approval": {
+        "by": "Manisha Nagda",
+        "date": "2026-12-03"
+      },
       "approval_required_for_download": true,
       "delimiter": null,
       "format": "tar",
       "group": "screenshot_archives",
-      "licence_entries": [],
+      "licence_entries": [
+        "mobilejudgebench-data"
+      ],
       "model_id": null,
       "path": "MobileJudgeBench-v1.0.0-android_world-qwen2.5-vl-72b.tar",
-      "reason": "Screenshot_Archive, not collected in this scope version. After the owner approves the total size and the sampled trajectories (task 18.9), a new scope version marks collect only the archives that hold a sampled trajectory, with the approval recorded (task 18.10). Only trajectory.json and ui_elements.json of sampled Eligible_Trajectories are then read; screenshots are stored and never opened.",
-      "role": "exclude"
+      "reason": "The owner approves this archive for the 24-trajectory sample on 2026-12-03; the approved total for the seven archives is 2,331,228,160 bytes.",
+      "role": "collect"
     },
     {
       "approval": null,
@@ -264,7 +274,7 @@
       "licence_entries": [],
       "model_id": null,
       "path": "MobileJudgeBench-v1.0.0-android_world-ui-tars-72b.tar",
-      "reason": "Screenshot_Archive, not collected in this scope version. After the owner approves the total size and the sampled trajectories (task 18.9), a new scope version marks collect only the archives that hold a sampled trajectory, with the approval recorded (task 18.10). Only trajectory.json and ui_elements.json of sampled Eligible_Trajectories are then read; screenshots are stored and never opened.",
+      "reason": "No sampled trajectory is held in this archive; it remains excluded in scope-v2.",
       "role": "exclude"
     },
     {
@@ -276,32 +286,42 @@
       "licence_entries": [],
       "model_id": null,
       "path": "MobileJudgeBench-v1.0.0-bmoca-gpt-5-mini.tar",
-      "reason": "Screenshot_Archive, not collected in this scope version. After the owner approves the total size and the sampled trajectories (task 18.9), a new scope version marks collect only the archives that hold a sampled trajectory, with the approval recorded (task 18.10). Only trajectory.json and ui_elements.json of sampled Eligible_Trajectories are then read; screenshots are stored and never opened.",
+      "reason": "No sampled trajectory is held in this archive; it remains excluded in scope-v2.",
       "role": "exclude"
     },
     {
-      "approval": null,
+      "approval": {
+        "by": "Manisha Nagda",
+        "date": "2026-12-03"
+      },
       "approval_required_for_download": true,
       "delimiter": null,
       "format": "tar",
       "group": "screenshot_archives",
-      "licence_entries": [],
+      "licence_entries": [
+        "mobilejudgebench-data"
+      ],
       "model_id": null,
       "path": "MobileJudgeBench-v1.0.0-bmoca-llama-3.3-70b.tar",
-      "reason": "Screenshot_Archive, not collected in this scope version. After the owner approves the total size and the sampled trajectories (task 18.9), a new scope version marks collect only the archives that hold a sampled trajectory, with the approval recorded (task 18.10). Only trajectory.json and ui_elements.json of sampled Eligible_Trajectories are then read; screenshots are stored and never opened.",
-      "role": "exclude"
+      "reason": "The owner approves this archive for the 24-trajectory sample on 2026-12-03; the approved total for the seven archives is 2,331,228,160 bytes.",
+      "role": "collect"
     },
     {
-      "approval": null,
+      "approval": {
+        "by": "Manisha Nagda",
+        "date": "2026-12-03"
+      },
       "approval_required_for_download": true,
       "delimiter": null,
       "format": "tar",
       "group": "screenshot_archives",
-      "licence_entries": [],
+      "licence_entries": [
+        "mobilejudgebench-data"
+      ],
       "model_id": null,
       "path": "MobileJudgeBench-v1.0.0-bmoca-qwen2.5-vl-72b.tar",
-      "reason": "Screenshot_Archive, not collected in this scope version. After the owner approves the total size and the sampled trajectories (task 18.9), a new scope version marks collect only the archives that hold a sampled trajectory, with the approval recorded (task 18.10). Only trajectory.json and ui_elements.json of sampled Eligible_Trajectories are then read; screenshots are stored and never opened.",
-      "role": "exclude"
+      "reason": "The owner approves this archive for the 24-trajectory sample on 2026-12-03; the approved total for the seven archives is 2,331,228,160 bytes.",
+      "role": "collect"
     },
     {
       "approval": null,
@@ -312,44 +332,59 @@
       "licence_entries": [],
       "model_id": null,
       "path": "MobileJudgeBench-v1.0.0-bmoca-ui-tars-72b.tar",
-      "reason": "Screenshot_Archive, not collected in this scope version. After the owner approves the total size and the sampled trajectories (task 18.9), a new scope version marks collect only the archives that hold a sampled trajectory, with the approval recorded (task 18.10). Only trajectory.json and ui_elements.json of sampled Eligible_Trajectories are then read; screenshots are stored and never opened.",
+      "reason": "No sampled trajectory is held in this archive; it remains excluded in scope-v2.",
       "role": "exclude"
     },
     {
-      "approval": null,
+      "approval": {
+        "by": "Manisha Nagda",
+        "date": "2026-12-03"
+      },
       "approval_required_for_download": true,
       "delimiter": null,
       "format": "tar",
       "group": "screenshot_archives",
-      "licence_entries": [],
+      "licence_entries": [
+        "mobilejudgebench-data"
+      ],
       "model_id": null,
       "path": "MobileJudgeBench-v1.0.0-spa_bench-gpt-5-mini.tar",
-      "reason": "Screenshot_Archive, not collected in this scope version. After the owner approves the total size and the sampled trajectories (task 18.9), a new scope version marks collect only the archives that hold a sampled trajectory, with the approval recorded (task 18.10). Only trajectory.json and ui_elements.json of sampled Eligible_Trajectories are then read; screenshots are stored and never opened.",
-      "role": "exclude"
+      "reason": "The owner approves this archive for the 24-trajectory sample on 2026-12-03; the approved total for the seven archives is 2,331,228,160 bytes.",
+      "role": "collect"
     },
     {
-      "approval": null,
+      "approval": {
+        "by": "Manisha Nagda",
+        "date": "2026-12-03"
+      },
       "approval_required_for_download": true,
       "delimiter": null,
       "format": "tar",
       "group": "screenshot_archives",
-      "licence_entries": [],
+      "licence_entries": [
+        "mobilejudgebench-data"
+      ],
       "model_id": null,
       "path": "MobileJudgeBench-v1.0.0-spa_bench-llama-3.3-70b.tar",
-      "reason": "Screenshot_Archive, not collected in this scope version. After the owner approves the total size and the sampled trajectories (task 18.9), a new scope version marks collect only the archives that hold a sampled trajectory, with the approval recorded (task 18.10). Only trajectory.json and ui_elements.json of sampled Eligible_Trajectories are then read; screenshots are stored and never opened.",
-      "role": "exclude"
+      "reason": "The owner approves this archive for the 24-trajectory sample on 2026-12-03; the approved total for the seven archives is 2,331,228,160 bytes.",
+      "role": "collect"
     },
     {
-      "approval": null,
+      "approval": {
+        "by": "Manisha Nagda",
+        "date": "2026-12-03"
+      },
       "approval_required_for_download": true,
       "delimiter": null,
       "format": "tar",
       "group": "screenshot_archives",
-      "licence_entries": [],
+      "licence_entries": [
+        "mobilejudgebench-data"
+      ],
       "model_id": null,
       "path": "MobileJudgeBench-v1.0.0-spa_bench-qwen2.5-vl-72b.tar",
-      "reason": "Screenshot_Archive, not collected in this scope version. After the owner approves the total size and the sampled trajectories (task 18.9), a new scope version marks collect only the archives that hold a sampled trajectory, with the approval recorded (task 18.10). Only trajectory.json and ui_elements.json of sampled Eligible_Trajectories are then read; screenshots are stored and never opened.",
-      "role": "exclude"
+      "reason": "The owner approves this archive for the 24-trajectory sample on 2026-12-03; the approved total for the seven archives is 2,331,228,160 bytes.",
+      "role": "collect"
     },
     {
       "approval": null,
@@ -360,7 +395,7 @@
       "licence_entries": [],
       "model_id": null,
       "path": "MobileJudgeBench-v1.0.0-spa_bench-ui-tars-72b.tar",
-      "reason": "Screenshot_Archive, not collected in this scope version. After the owner approves the total size and the sampled trajectories (task 18.9), a new scope version marks collect only the archives that hold a sampled trajectory, with the approval recorded (task 18.10). Only trajectory.json and ui_elements.json of sampled Eligible_Trajectories are then read; screenshots are stored and never opened.",
+      "reason": "No sampled trajectory is held in this archive; it remains excluded in scope-v2.",
       "role": "exclude"
     },
     {
@@ -448,7 +483,7 @@
       "role": "exclude"
     }
   ],
-  "scope_version": "scope-v1",
+  "scope_version": "scope-v2",
   "source_type": "huggingface_dataset_repository",
   "task_sampling": {
     "eligibility_rule": "Eligible tasks are unique trajectory_id values from annotations.csv whose trajectory.json and ui_elements.json are both listed in CHECKSUMS_files.sha256 and whose benchmark is not android_arena (R23.5).",
