@@ -25,6 +25,7 @@ from annotation_autopsy.ingest.study.mobilejudgebench_sampling import (
     identify_sampled_archives,
 )
 from annotation_autopsy.ingest.study.sampling import Table, TaskRecord
+from tests.fixtures import study_synthetic as fx
 from record_mobilejudgebench_archive_sample import build_sampled_archive_records
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -150,8 +151,7 @@ def test_archive_without_a_published_size_is_open_item_and_never_downloaded() ->
 
 
 def test_sampled_archive_record_is_strict_and_round_trips() -> None:
-    record_path = ROOT / "data" / "study_datasets" / DATASET_ID / "dataset_record.json"
-    record = read_document(record_path, DatasetRecord)
+    record = fx.dataset_record()
     archive = SampledScreenshotArchive(
         name="synthetic.tar",
         size=10,

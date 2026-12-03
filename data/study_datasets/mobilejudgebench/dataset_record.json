@@ -2303,6 +2303,102 @@
   ],
   "revision": "2170e51c79ba52d8c8d1e0e224c8f7f42b004324",
   "revision_note": "Source revision: commit 2170e51c79ba52d8c8d1e0e224c8f7f42b004324 of the Hugging Face dataset repository WesleyWzq/MobileJudgeBench, the head of the main branch when the sources were read on 2026-12-03 (Hugging Face API field sha; lastModified 2026-10-19T18:05:41Z). It is the revision of the project Pin_File mobilejudgebench-v1, which pins the five metadata files. The name mobilejudgebench-v1 is the version of that Pin_File and is not a dataset revision. A later pin of the approved Screenshot_Archives (task 18.10) uses this revision unless the owner approves another one.",
+  "sampled_screenshot_archives": [
+    {
+      "name": "MobileJudgeBench-v1.0.0-android_world-llama-3.3-70b.tar",
+      "published_sha256": "ed8f43e2cd49bb6f615daeb22a6516e026e07ba674b5b2917b2adfc1e979f37b",
+      "sampled_trajectory_ids": [
+        "android_world/llama-3.3-70b/MarkorMoveNote",
+        "android_world/llama-3.3-70b/RecipeDeleteDuplicateRecipes"
+      ],
+      "size": 229591040,
+      "size_open_item": null,
+      "source_date": "2026-12-03",
+      "source_url": "https://huggingface.co/datasets/WesleyWzq/MobileJudgeBench/resolve/2170e51c79ba52d8c8d1e0e224c8f7f42b004324/manifest.json"
+    },
+    {
+      "name": "MobileJudgeBench-v1.0.0-android_world-qwen2.5-vl-72b.tar",
+      "published_sha256": "4bf715b17abe89e38b9c072e5980a4c98ef29b9580dc64e93184df2bd2e4f2d7",
+      "sampled_trajectory_ids": [
+        "android_world/qwen2.5-vl-72b/ContactsAddContact",
+        "android_world/qwen2.5-vl-72b/ExpenseDeleteMultiple",
+        "android_world/qwen2.5-vl-72b/OpenAppTaskEval",
+        "android_world/qwen2.5-vl-72b/RecipeDeleteMultipleRecipes"
+      ],
+      "size": 830146560,
+      "size_open_item": null,
+      "source_date": "2026-12-03",
+      "source_url": "https://huggingface.co/datasets/WesleyWzq/MobileJudgeBench/resolve/2170e51c79ba52d8c8d1e0e224c8f7f42b004324/manifest.json"
+    },
+    {
+      "name": "MobileJudgeBench-v1.0.0-bmoca-llama-3.3-70b.tar",
+      "published_sha256": "6f2fb41c4e84c828fce44bf504fcbd5d6b46f84b79804fd0c5dfc37919d679d6",
+      "sampled_trajectory_ids": [
+        "bmoca/llama-3.3-70b/wikipedia_11"
+      ],
+      "size": 74670080,
+      "size_open_item": null,
+      "source_date": "2026-12-03",
+      "source_url": "https://huggingface.co/datasets/WesleyWzq/MobileJudgeBench/resolve/2170e51c79ba52d8c8d1e0e224c8f7f42b004324/manifest.json"
+    },
+    {
+      "name": "MobileJudgeBench-v1.0.0-bmoca-qwen2.5-vl-72b.tar",
+      "published_sha256": "593f6222594ee702c1249fe6020596e39f3dd0a3050c445fbaa1b48c7137c05e",
+      "sampled_trajectory_ids": [
+        "bmoca/qwen2.5-vl-72b/settings_15"
+      ],
+      "size": 77383680,
+      "size_open_item": null,
+      "source_date": "2026-12-03",
+      "source_url": "https://huggingface.co/datasets/WesleyWzq/MobileJudgeBench/resolve/2170e51c79ba52d8c8d1e0e224c8f7f42b004324/manifest.json"
+    },
+    {
+      "name": "MobileJudgeBench-v1.0.0-spa_bench-gpt-5-mini.tar",
+      "published_sha256": "46b8d6553d9784154c26e4d1efcaf13c29d91a917c799e9e10d69b50edc1fdda",
+      "sampled_trajectory_ids": [
+        "spa_bench/gpt-5-mini/General_Tool_2_ENG",
+        "spa_bench/gpt-5-mini/Information_Management_2_ENG",
+        "spa_bench/gpt-5-mini/Media_Entertainment_2_ENG",
+        "spa_bench/gpt-5-mini/Multi_Apps_4_ENG",
+        "spa_bench/gpt-5-mini/Social_Sharing_1_ENG",
+        "spa_bench/gpt-5-mini/calculator_2",
+        "spa_bench/gpt-5-mini/google_maps_4",
+        "spa_bench/gpt-5-mini/quora_4"
+      ],
+      "size": 384778240,
+      "size_open_item": null,
+      "source_date": "2026-12-03",
+      "source_url": "https://huggingface.co/datasets/WesleyWzq/MobileJudgeBench/resolve/2170e51c79ba52d8c8d1e0e224c8f7f42b004324/manifest.json"
+    },
+    {
+      "name": "MobileJudgeBench-v1.0.0-spa_bench-llama-3.3-70b.tar",
+      "published_sha256": "917f8e496c387a975c017002848cbe0d12dc7fb47fddab58f181d55a14ae24a3",
+      "sampled_trajectory_ids": [
+        "spa_bench/llama-3.3-70b/General_Tool_2_ENG",
+        "spa_bench/llama-3.3-70b/Information_Management_2_ENG",
+        "spa_bench/llama-3.3-70b/Media_Entertainment_2_ENG"
+      ],
+      "size": 401111040,
+      "size_open_item": null,
+      "source_date": "2026-12-03",
+      "source_url": "https://huggingface.co/datasets/WesleyWzq/MobileJudgeBench/resolve/2170e51c79ba52d8c8d1e0e224c8f7f42b004324/manifest.json"
+    },
+    {
+      "name": "MobileJudgeBench-v1.0.0-spa_bench-qwen2.5-vl-72b.tar",
+      "published_sha256": "7268050f8310fb5ee759feec21c9846719b4de4821d4c811f6bee07af2aac98a",
+      "sampled_trajectory_ids": [
+        "spa_bench/qwen2.5-vl-72b/General_Tool_2_ENG",
+        "spa_bench/qwen2.5-vl-72b/Multi_Apps_4_ENG",
+        "spa_bench/qwen2.5-vl-72b/Social_Sharing_1_ENG",
+        "spa_bench/qwen2.5-vl-72b/Web_Shopping_2_ENG",
+        "spa_bench/qwen2.5-vl-72b/onenote_1"
+      ],
+      "size": 333547520,
+      "size_open_item": null,
+      "source_date": "2026-12-03",
+      "source_url": "https://huggingface.co/datasets/WesleyWzq/MobileJudgeBench/resolve/2170e51c79ba52d8c8d1e0e224c8f7f42b004324/manifest.json"
+    }
+  ],
   "screenshots": {
     "author_source": "README.md of WesleyWzq/MobileJudgeBench at commit 2170e51c79ba52d8c8d1e0e224c8f7f42b004324, section Download and table row Steps; FORMAT.md of WesleyWzq/MobileJudgeBench at commit 2170e51c79ba52d8c8d1e0e224c8f7f42b004324, sections trajectory.json, Screenshots and ui_elements.json; Paper arXiv:2608.11434 (HTML version and PDF v1), Appendix A (Annotation platform).",
     "statement": "The Screenshot_Archives hold PNG screenshots of 1080x2400 pixels next to the trajectory files. Only the archives the owner approves are downloaded. They are stored unchanged under data/raw/ and the screenshots are never opened, decoded, displayed or sent anywhere.",

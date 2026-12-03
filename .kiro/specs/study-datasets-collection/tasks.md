@@ -1412,7 +1412,7 @@ Tasks in one wave are independent. The same lists are in the Task Dependency Gra
     - Gates: G13 (this task clears it)
     - Approval: APPROVAL REQUIRED: sampling plan parameters (trajectory sample size, strata, seed; no Demographic_Field); where: before the plan file is committed
     - _Requirements: 11.1, 23.7_
-  - [ ] 18.8 MobileJudgeBench S9: Task_Sample and archive identification
+  - [x] 18.8 MobileJudgeBench S9: Task_Sample and archive identification
     - Depends on: 18.6, 18.7, 8.14
     - Gates: G13 (blocks start)
     - Approval: APPROVAL REQUIRED: commit of the plan and generated files; where: plan committed before the run

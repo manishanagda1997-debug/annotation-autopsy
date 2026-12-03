@@ -1,0 +1,137 @@
+{
+  "allocation": "equal",
+  "dataset_id": "mobilejudgebench",
+  "method": "sha256-order-v1",
+  "plan_sha256": "17a9d9088b36a778ff9b4043ef95da7937ad24208a11d99139adfe984e45a614",
+  "plan_version": "sampling-v1",
+  "sample_size": 24,
+  "seed": 20261203,
+  "shortfalls": [],
+  "strata_fields": [
+    "task_category",
+    "label_value"
+  ],
+  "tasks": [
+    {
+      "has_human_reason": false,
+      "stratum": "cross_app|0",
+      "task_id": "spa_bench/llama-3.3-70b/Media_Entertainment_2_ENG"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "cross_app|0",
+      "task_id": "spa_bench/llama-3.3-70b/General_Tool_2_ENG"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "cross_app|0",
+      "task_id": "spa_bench/qwen2.5-vl-72b/Multi_Apps_4_ENG"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "cross_app|0",
+      "task_id": "spa_bench/qwen2.5-vl-72b/Web_Shopping_2_ENG"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "cross_app|0",
+      "task_id": "spa_bench/qwen2.5-vl-72b/Social_Sharing_1_ENG"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "cross_app|0",
+      "task_id": "spa_bench/qwen2.5-vl-72b/General_Tool_2_ENG"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "cross_app|1",
+      "task_id": "spa_bench/gpt-5-mini/Social_Sharing_1_ENG"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "cross_app|1",
+      "task_id": "spa_bench/gpt-5-mini/General_Tool_2_ENG"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "cross_app|1",
+      "task_id": "spa_bench/gpt-5-mini/Media_Entertainment_2_ENG"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "cross_app|1",
+      "task_id": "spa_bench/gpt-5-mini/Multi_Apps_4_ENG"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "cross_app|1",
+      "task_id": "spa_bench/gpt-5-mini/Information_Management_2_ENG"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "cross_app|1",
+      "task_id": "spa_bench/llama-3.3-70b/Information_Management_2_ENG"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "single_app|0",
+      "task_id": "spa_bench/gpt-5-mini/calculator_2"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "single_app|0",
+      "task_id": "android_world/llama-3.3-70b/MarkorMoveNote"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "single_app|0",
+      "task_id": "android_world/qwen2.5-vl-72b/OpenAppTaskEval"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "single_app|0",
+      "task_id": "android_world/qwen2.5-vl-72b/ExpenseDeleteMultiple"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "single_app|0",
+      "task_id": "android_world/llama-3.3-70b/RecipeDeleteDuplicateRecipes"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "single_app|0",
+      "task_id": "bmoca/llama-3.3-70b/wikipedia_11"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "single_app|1",
+      "task_id": "spa_bench/qwen2.5-vl-72b/onenote_1"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "single_app|1",
+      "task_id": "bmoca/qwen2.5-vl-72b/settings_15"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "single_app|1",
+      "task_id": "android_world/qwen2.5-vl-72b/RecipeDeleteMultipleRecipes"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "single_app|1",
+      "task_id": "spa_bench/gpt-5-mini/google_maps_4"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "single_app|1",
+      "task_id": "android_world/qwen2.5-vl-72b/ContactsAddContact"
+    },
+    {
+      "has_human_reason": false,
+      "stratum": "single_app|1",
+      "task_id": "spa_bench/gpt-5-mini/quora_4"
+    }
+  ],
+  "unallocated": 0
+}

@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "dataset_id": "mobilejudgebench",
+  "plan_version": "sampling-v1",
+  "plan_sha256": "17a9d9088b36a778ff9b4043ef95da7937ad24208a11d99139adfe984e45a614",
+  "generation_base_revision": "91feda3b4d6595aa94a6ebdf125317738e1a9fc9",
+  "generated_at_utc": "2026-12-03T09:35:30Z",
+  "entries": [
+    {
+      "file": "task_sample.json",
+      "sha256": "e9e27785fd5a9043d75698fdd44dab1e697393ec07e8fb11856369e6ea78d28e",
+      "seed": 20261203
+    }
+  ]
+}
