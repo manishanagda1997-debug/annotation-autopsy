@@ -133,59 +133,51 @@
     },
     {
       "approval": null,
-      "approval_required_for_download": true,
+      "approval_required_for_download": false,
       "delimiter": null,
       "format": "tar",
-      "group": "screenshot_archives",
-      "licence_entries": [
-        "mobilejudgebench-data"
-      ],
+      "group": "excluded_androidarena",
+      "licence_entries": [],
       "model_id": null,
       "path": "MobileJudgeBench-v1.0.0-android_arena-gpt-5-mini.tar",
-      "reason": "Screenshot_Archive. Downloaded only after the owner approves the total size and the sampled trajectories (task 18.9), and then only if it holds a sampled trajectory. Only trajectory.json and ui_elements.json of sampled Eligible_Trajectories are read; screenshots are stored and never opened.",
-      "role": "collect"
+      "reason": "Screenshot_Archive of the benchmark android_arena. The AndroidArena task definitions it holds have no licence of their own (Licence_Entry mobilejudgebench-androidarena-tasks, unconfirmed). Never pinned or downloaded; android_arena trajectories are not Eligible_Trajectories (R23.3, R23.5).",
+      "role": "exclude"
     },
     {
       "approval": null,
-      "approval_required_for_download": true,
+      "approval_required_for_download": false,
       "delimiter": null,
       "format": "tar",
-      "group": "screenshot_archives",
-      "licence_entries": [
-        "mobilejudgebench-data"
-      ],
+      "group": "excluded_androidarena",
+      "licence_entries": [],
       "model_id": null,
       "path": "MobileJudgeBench-v1.0.0-android_arena-llama-3.3-70b.tar",
-      "reason": "Screenshot_Archive. Downloaded only after the owner approves the total size and the sampled trajectories (task 18.9), and then only if it holds a sampled trajectory. Only trajectory.json and ui_elements.json of sampled Eligible_Trajectories are read; screenshots are stored and never opened.",
-      "role": "collect"
+      "reason": "Screenshot_Archive of the benchmark android_arena. The AndroidArena task definitions it holds have no licence of their own (Licence_Entry mobilejudgebench-androidarena-tasks, unconfirmed). Never pinned or downloaded; android_arena trajectories are not Eligible_Trajectories (R23.3, R23.5).",
+      "role": "exclude"
     },
     {
       "approval": null,
-      "approval_required_for_download": true,
+      "approval_required_for_download": false,
       "delimiter": null,
       "format": "tar",
-      "group": "screenshot_archives",
-      "licence_entries": [
-        "mobilejudgebench-data"
-      ],
+      "group": "excluded_androidarena",
+      "licence_entries": [],
       "model_id": null,
       "path": "MobileJudgeBench-v1.0.0-android_arena-qwen2.5-vl-72b.tar",
-      "reason": "Screenshot_Archive. Downloaded only after the owner approves the total size and the sampled trajectories (task 18.9), and then only if it holds a sampled trajectory. Only trajectory.json and ui_elements.json of sampled Eligible_Trajectories are read; screenshots are stored and never opened.",
-      "role": "collect"
+      "reason": "Screenshot_Archive of the benchmark android_arena. The AndroidArena task definitions it holds have no licence of their own (Licence_Entry mobilejudgebench-androidarena-tasks, unconfirmed). Never pinned or downloaded; android_arena trajectories are not Eligible_Trajectories (R23.3, R23.5).",
+      "role": "exclude"
     },
     {
       "approval": null,
-      "approval_required_for_download": true,
+      "approval_required_for_download": false,
       "delimiter": null,
       "format": "tar",
-      "group": "screenshot_archives",
-      "licence_entries": [
-        "mobilejudgebench-data"
-      ],
+      "group": "excluded_androidarena",
+      "licence_entries": [],
       "model_id": null,
       "path": "MobileJudgeBench-v1.0.0-android_arena-ui-tars-72b.tar",
-      "reason": "Screenshot_Archive. Downloaded only after the owner approves the total size and the sampled trajectories (task 18.9), and then only if it holds a sampled trajectory. Only trajectory.json and ui_elements.json of sampled Eligible_Trajectories are read; screenshots are stored and never opened.",
-      "role": "collect"
+      "reason": "Screenshot_Archive of the benchmark android_arena. The AndroidArena task definitions it holds have no licence of their own (Licence_Entry mobilejudgebench-androidarena-tasks, unconfirmed). Never pinned or downloaded; android_arena trajectories are not Eligible_Trajectories (R23.3, R23.5).",
+      "role": "exclude"
     },
     {
       "approval": null,
