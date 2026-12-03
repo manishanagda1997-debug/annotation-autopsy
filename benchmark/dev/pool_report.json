@@ -1,0 +1,84 @@
+{
+  "assignable": true,
+  "candidates_sha256": "b8755cbd23d5ce99b009d5a5804c7731f75fd2ab129eaf2847caea5be3bf9377",
+  "date": "2026-12-02",
+  "families": [
+    {
+      "candidates": 117,
+      "family_id": "d01",
+      "planned": 2
+    },
+    {
+      "candidates": 117,
+      "family_id": "d02",
+      "planned": 1
+    },
+    {
+      "candidates": 11,
+      "family_id": "d03",
+      "planned": 1
+    },
+    {
+      "candidates": 48,
+      "family_id": "d04",
+      "planned": 1
+    },
+    {
+      "candidates": 117,
+      "family_id": "d05",
+      "planned": 2
+    },
+    {
+      "candidates": 117,
+      "family_id": "d06",
+      "planned": 1
+    },
+    {
+      "candidates": 27,
+      "family_id": "d07",
+      "planned": 2
+    },
+    {
+      "candidates": 117,
+      "family_id": "d08",
+      "planned": 2
+    },
+    {
+      "candidates": 102,
+      "family_id": "d09",
+      "planned": 2
+    },
+    {
+      "candidates": 67,
+      "family_id": "d10",
+      "planned": 1
+    },
+    {
+      "candidates": 117,
+      "family_id": "d11",
+      "planned": 1
+    },
+    {
+      "candidates": 70,
+      "family_id": "d12",
+      "planned": 1
+    },
+    {
+      "candidates": 61,
+      "family_id": "d13",
+      "planned": 1
+    },
+    {
+      "candidates": 117,
+      "family_id": "d14",
+      "planned": 2
+    }
+  ],
+  "family_file_sha256": "165c9ae439a57ff525aeb4eecb5c12d28b268dc1aaab5a3e124b3e31696c4f3b",
+  "kind": "pool_report",
+  "reserve": "dev",
+  "reserves_sha256": "50e556e09405a77633972779655d8cc7a40af9eff8b177ff2e0c65086faf8282",
+  "seed": 20261202,
+  "shared_conversations": 117,
+  "status": "pass"
+}

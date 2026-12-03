@@ -1,0 +1,26 @@
+{
+  "counts": {
+    "conflicting_or_ambiguous": {
+      "families": 3,
+      "planned_cases": 5
+    },
+    "contradicted": {
+      "families": 3,
+      "planned_cases": 5
+    },
+    "insufficient_evidence": {
+      "families": 4,
+      "planned_cases": 5
+    },
+    "supported": {
+      "families": 4,
+      "planned_cases": 5
+    }
+  },
+  "family_file_sha256": "165c9ae439a57ff525aeb4eecb5c12d28b268dc1aaab5a3e124b3e31696c4f3b",
+  "kind": "family_report",
+  "pool_problems": [],
+  "split": "dev",
+  "status": "pass",
+  "violations": []
+}

@@ -1,0 +1,26 @@
+{
+  "counts": {
+    "conflicting_or_ambiguous": {
+      "families": 4,
+      "planned_cases": 10
+    },
+    "contradicted": {
+      "families": 4,
+      "planned_cases": 10
+    },
+    "insufficient_evidence": {
+      "families": 4,
+      "planned_cases": 10
+    },
+    "supported": {
+      "families": 4,
+      "planned_cases": 10
+    }
+  },
+  "family_file_sha256": "8e4f3d149866fed3d5b117353f3d3d31cf0cfdd289bf3f1a071d7b360d2d1cd0",
+  "kind": "family_report",
+  "pool_problems": [],
+  "split": "heldout",
+  "status": "pass",
+  "violations": []
+}

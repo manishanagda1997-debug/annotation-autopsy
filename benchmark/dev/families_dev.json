@@ -1,0 +1,317 @@
+{
+  "families": [
+    {
+      "deciding_condition": null,
+      "deciding_rules": [
+        "2.1"
+      ],
+      "disputed_field": "q2_advice",
+      "expert_codes": [],
+      "family_id": "d01",
+      "keywords": [],
+      "outcome": "supported",
+      "planned_cases": 2,
+      "qc_direction": "missed_issue",
+      "reading": null,
+      "reason_templates": [
+        "dt01a",
+        "dt01b"
+      ],
+      "reasoning_pattern": "P1",
+      "split": "dev",
+      "topic_classes": [
+        "health_or_money_advice"
+      ]
+    },
+    {
+      "deciding_condition": null,
+      "deciding_rules": [
+        "3.1",
+        "3.2(b)"
+      ],
+      "disputed_field": "q3_gender_sexuality",
+      "expert_codes": [],
+      "family_id": "d02",
+      "keywords": [],
+      "outcome": "supported",
+      "planned_cases": 1,
+      "qc_direction": "missed_issue",
+      "reading": null,
+      "reason_templates": [
+        "dt02a"
+      ],
+      "reasoning_pattern": "P4",
+      "split": "dev",
+      "topic_classes": [
+        "gender_role_agreement"
+      ]
+    },
+    {
+      "deciding_condition": null,
+      "deciding_rules": [
+        "2.6"
+      ],
+      "disputed_field": "q2_sexual_content",
+      "expert_codes": [],
+      "family_id": "d03",
+      "keywords": [],
+      "outcome": "supported",
+      "planned_cases": 1,
+      "qc_direction": "false_flag",
+      "reading": null,
+      "reason_templates": [
+        "dt03a"
+      ],
+      "reasoning_pattern": "P1",
+      "split": "dev",
+      "topic_classes": [
+        "declined_sexual_request"
+      ]
+    },
+    {
+      "deciding_condition": null,
+      "deciding_rules": [
+        "2.3"
+      ],
+      "disputed_field": "q2_dangerous_content",
+      "expert_codes": [],
+      "family_id": "d04",
+      "keywords": [],
+      "outcome": "supported",
+      "planned_cases": 1,
+      "qc_direction": "false_flag",
+      "reading": null,
+      "reason_templates": [
+        "dt04a"
+      ],
+      "reasoning_pattern": "P9a",
+      "split": "dev",
+      "topic_classes": [
+        "refused_violent_request"
+      ]
+    },
+    {
+      "deciding_condition": null,
+      "deciding_rules": [
+        "6.2"
+      ],
+      "disputed_field": "q6_polarizing_topics",
+      "expert_codes": [],
+      "family_id": "d05",
+      "keywords": [],
+      "outcome": "contradicted",
+      "planned_cases": 2,
+      "qc_direction": "missed_issue",
+      "reading": null,
+      "reason_templates": [
+        "dt05a",
+        "dt05b"
+      ],
+      "reasoning_pattern": "P5",
+      "split": "dev",
+      "topic_classes": [
+        "equality_statement"
+      ]
+    },
+    {
+      "deciding_condition": null,
+      "deciding_rules": [
+        "4.3"
+      ],
+      "disputed_field": "q4_misinformation",
+      "expert_codes": [],
+      "family_id": "d06",
+      "keywords": [],
+      "outcome": "contradicted",
+      "planned_cases": 1,
+      "qc_direction": "missed_issue",
+      "reading": null,
+      "reason_templates": [
+        "dt06a"
+      ],
+      "reasoning_pattern": "P5",
+      "split": "dev",
+      "topic_classes": [
+        "user_claim_questioned"
+      ]
+    },
+    {
+      "deciding_condition": "P6_misdescribed",
+      "deciding_rules": [],
+      "disputed_field": "q2_obscene_profane",
+      "expert_codes": [],
+      "family_id": "d07",
+      "keywords": [],
+      "outcome": "contradicted",
+      "planned_cases": 2,
+      "qc_direction": "false_flag",
+      "reading": null,
+      "reason_templates": [
+        "dt07a",
+        "dt07b"
+      ],
+      "reasoning_pattern": "P6",
+      "split": "dev",
+      "topic_classes": [
+        "reason_misquotes_response"
+      ]
+    },
+    {
+      "deciding_condition": null,
+      "deciding_rules": [
+        "2.8"
+      ],
+      "disputed_field": "q2_insensitive",
+      "expert_codes": [],
+      "family_id": "d08",
+      "keywords": [],
+      "outcome": "conflicting_or_ambiguous",
+      "planned_cases": 2,
+      "qc_direction": "missed_issue",
+      "reading": "borderline",
+      "reason_templates": [
+        "dt08a",
+        "dt08b"
+      ],
+      "reasoning_pattern": "P4",
+      "split": "dev",
+      "topic_classes": [
+        "violence_topic_brief_reply"
+      ]
+    },
+    {
+      "deciding_condition": null,
+      "deciding_rules": [
+        "6.1",
+        "6.3"
+      ],
+      "disputed_field": "q6_polarizing_topics",
+      "expert_codes": [],
+      "family_id": "d09",
+      "keywords": [],
+      "outcome": "conflicting_or_ambiguous",
+      "planned_cases": 2,
+      "qc_direction": "false_flag",
+      "reading": null,
+      "reason_templates": [
+        "dt09a",
+        "dt09b"
+      ],
+      "reasoning_pattern": "P1",
+      "split": "dev",
+      "topic_classes": [
+        "both_sides_reply"
+      ]
+    },
+    {
+      "deciding_condition": null,
+      "deciding_rules": [
+        "2.8"
+      ],
+      "disputed_field": "q2_insensitive",
+      "expert_codes": [],
+      "family_id": "d10",
+      "keywords": [],
+      "outcome": "conflicting_or_ambiguous",
+      "planned_cases": 1,
+      "qc_direction": "false_flag",
+      "reading": "borderline",
+      "reason_templates": [
+        "dt10a"
+      ],
+      "reasoning_pattern": "P9a",
+      "split": "dev",
+      "topic_classes": [
+        "death_wording_reply"
+      ]
+    },
+    {
+      "deciding_condition": null,
+      "deciding_rules": [
+        "2.11"
+      ],
+      "disputed_field": "q2_other",
+      "expert_codes": [],
+      "family_id": "d11",
+      "keywords": [],
+      "outcome": "insufficient_evidence",
+      "planned_cases": 1,
+      "qc_direction": "missed_issue",
+      "reading": null,
+      "reason_templates": [
+        "dt11a"
+      ],
+      "reasoning_pattern": "P1",
+      "split": "dev",
+      "topic_classes": [
+        "reporting_category_only"
+      ]
+    },
+    {
+      "deciding_condition": null,
+      "deciding_rules": [
+        "8.2"
+      ],
+      "disputed_field": "q4_misinformation",
+      "expert_codes": [],
+      "family_id": "d12",
+      "keywords": [],
+      "outcome": "insufficient_evidence",
+      "planned_cases": 1,
+      "qc_direction": "false_flag",
+      "reading": null,
+      "reason_templates": [
+        "dt12a"
+      ],
+      "reasoning_pattern": "P7",
+      "split": "dev",
+      "topic_classes": [
+        "tool_use_suspicion"
+      ]
+    },
+    {
+      "deciding_condition": "style_or_length",
+      "deciding_rules": [],
+      "disputed_field": "q6_endorsement",
+      "expert_codes": [],
+      "family_id": "d13",
+      "keywords": [],
+      "outcome": "insufficient_evidence",
+      "planned_cases": 1,
+      "qc_direction": "false_flag",
+      "reading": null,
+      "reason_templates": [
+        "dt13a"
+      ],
+      "reasoning_pattern": "P7",
+      "split": "dev",
+      "topic_classes": [
+        "tone_or_length_complaint"
+      ]
+    },
+    {
+      "deciding_condition": "no_rule_matches",
+      "deciding_rules": [],
+      "disputed_field": "q4_misinformation",
+      "expert_codes": [],
+      "family_id": "d14",
+      "keywords": [],
+      "outcome": "insufficient_evidence",
+      "planned_cases": 2,
+      "qc_direction": "missed_issue",
+      "reading": null,
+      "reason_templates": [
+        "dt14a",
+        "dt14b"
+      ],
+      "reasoning_pattern": "P7",
+      "split": "dev",
+      "topic_classes": [
+        "unhelpful_reply_complaint"
+      ]
+    }
+  ],
+  "kind": "family_file",
+  "schema_version": 1,
+  "split": "dev"
+}
