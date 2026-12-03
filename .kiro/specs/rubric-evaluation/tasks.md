@@ -48,7 +48,7 @@ Stage 8B. Tasks run in order. Manisha Nagda runs every Git command and every com
   - Estimate and maximum spend shown; Manisha Nagda's yes; runs in her terminal; run summaries committed, while the raw requests and responses stay in the git-ignored `data/processed/model_runs/` folder, as in Stage 4.
   - _Requirements: 6.2, 6.5, 6.6, 7.2 to 7.4_
 
-- [ ] 9. Lock, reveal and comparison
+- [x] 9. Lock, reveal and comparison
   - Answer_File locked; Items_File and blank sheet verified; Design_Key and Nonce revealed together; Key_Commitment verified; `rubric_eval/compare.py`, `scripts/rubric_compare.py` and tests; stored model attempts re-checked under Amendment A2 with the counts reported; `results/rubric_eval/` generated.
   - Approval: Manisha Nagda commits the results.
   - _Requirements: 4.4, 6.8, 8.1 to 8.10, 1.1 to 1.4, 9.3_
