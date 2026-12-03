@@ -1,0 +1,43 @@
+{
+  "attempts": 26,
+  "cost_usd": 0.0,
+  "expected_items": 24,
+  "failure_categories": {
+    "unsupported_label": 4
+  },
+  "from_cache": 0,
+  "invalid_items": [
+    "i11",
+    "i16"
+  ],
+  "model_id": "openai/gpt-oss-120b",
+  "provider": "groq",
+  "provider_errors": {},
+  "request_ms": {
+    "i01": 3728,
+    "i02": 4008,
+    "i03": 3220,
+    "i04": 3828,
+    "i05": 3457,
+    "i06": 3019,
+    "i07": 3979,
+    "i08": 4351,
+    "i09": 3959,
+    "i10": 2901,
+    "i12": 3570,
+    "i13": 3608,
+    "i14": 2833,
+    "i15": 3282,
+    "i17": 3664,
+    "i18": 3283,
+    "i19": 3810,
+    "i20": 3413,
+    "i21": 3406,
+    "i22": 4265,
+    "i23": 2735,
+    "i24": 3701
+  },
+  "retries": 2,
+  "run_id": "rubric-gpt-oss-120b-r1",
+  "valid_items": 22
+}

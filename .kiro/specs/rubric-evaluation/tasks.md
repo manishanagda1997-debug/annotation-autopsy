@@ -44,7 +44,7 @@ Stage 8B. Tasks run in order. Manisha Nagda runs every Git command and every com
   - Approval: Manisha Nagda approves `model_protocol_v1.json` after the current prices are read (network yes).
   - _Requirements: 6.1 to 6.7, 7.1 to 7.4_
 
-- [ ] 8. Model runs
+- [x] 8. Model runs
   - Estimate and maximum spend shown; Manisha Nagda's yes; runs in her terminal; run summaries committed, while the raw requests and responses stay in the git-ignored `data/processed/model_runs/` folder, as in Stage 4.
   - _Requirements: 6.2, 6.5, 6.6, 7.2 to 7.4_
 

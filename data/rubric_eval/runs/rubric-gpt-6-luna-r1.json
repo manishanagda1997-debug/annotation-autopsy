@@ -1,0 +1,43 @@
+{
+  "attempts": 27,
+  "cost_usd": 0.024428,
+  "expected_items": 24,
+  "failure_categories": {
+    "unsupported_label": 6
+  },
+  "from_cache": 0,
+  "invalid_items": [
+    "i11",
+    "i16",
+    "i21"
+  ],
+  "model_id": "gpt-6-luna",
+  "provider": "openai",
+  "provider_errors": {},
+  "request_ms": {
+    "i01": 12742,
+    "i02": 14977,
+    "i03": 4911,
+    "i04": 9559,
+    "i05": 10410,
+    "i06": 5094,
+    "i07": 13748,
+    "i08": 5526,
+    "i09": 8825,
+    "i10": 7182,
+    "i12": 6032,
+    "i13": 10040,
+    "i14": 7015,
+    "i15": 4736,
+    "i17": 6874,
+    "i18": 4153,
+    "i19": 6635,
+    "i20": 10583,
+    "i22": 4246,
+    "i23": 7672,
+    "i24": 12572
+  },
+  "retries": 3,
+  "run_id": "rubric-gpt-6-luna-r1",
+  "valid_items": 21
+}

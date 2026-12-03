@@ -1,0 +1,43 @@
+{
+  "attempts": 28,
+  "cost_usd": 0.036459,
+  "expected_items": 24,
+  "failure_categories": {
+    "unsupported_label": 8
+  },
+  "from_cache": 0,
+  "invalid_items": [
+    "i02",
+    "i04",
+    "i11",
+    "i16"
+  ],
+  "model_id": "claude-haiku-5-5",
+  "provider": "anthropic",
+  "provider_errors": {},
+  "request_ms": {
+    "i01": 4722,
+    "i03": 5802,
+    "i05": 6584,
+    "i06": 5373,
+    "i07": 7189,
+    "i08": 6792,
+    "i09": 7854,
+    "i10": 5539,
+    "i12": 5545,
+    "i13": 6478,
+    "i14": 8258,
+    "i15": 4678,
+    "i17": 2478,
+    "i18": 4534,
+    "i19": 6491,
+    "i20": 5407,
+    "i21": 6373,
+    "i22": 5379,
+    "i23": 5743,
+    "i24": 11140
+  },
+  "retries": 4,
+  "run_id": "rubric-claude-haiku-5-5-r1",
+  "valid_items": 20
+}

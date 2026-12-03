@@ -1,0 +1,43 @@
+{
+  "attempts": 26,
+  "cost_usd": 0.0,
+  "expected_items": 24,
+  "failure_categories": {
+    "unsupported_label": 4
+  },
+  "from_cache": 0,
+  "invalid_items": [
+    "i11",
+    "i16"
+  ],
+  "model_id": "gemini-3.5-flash-lite",
+  "provider": "google",
+  "provider_errors": {},
+  "request_ms": {
+    "i01": 1989,
+    "i02": 1773,
+    "i03": 1624,
+    "i04": 1782,
+    "i05": 1848,
+    "i06": 1446,
+    "i07": 1808,
+    "i08": 1845,
+    "i09": 1684,
+    "i10": 2093,
+    "i12": 1688,
+    "i13": 1775,
+    "i14": 1593,
+    "i15": 1610,
+    "i17": 1651,
+    "i18": 1668,
+    "i19": 1766,
+    "i20": 1969,
+    "i21": 1762,
+    "i22": 1768,
+    "i23": 1765,
+    "i24": 1804
+  },
+  "retries": 2,
+  "run_id": "rubric-gemini-3-5-flash-lite-r1",
+  "valid_items": 22
+}
