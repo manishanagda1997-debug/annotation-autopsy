@@ -34,7 +34,9 @@ from annotation_autopsy.ingest.study.docs import (
     DatasetRecord,
     DocumentError,
     GroupLevelDataset,
+    PinFile,
     SamplingPlan,
+    ScopeDecision,
     SplitPlan,
     SplitVolumeRule,
     WorkerIdBasis,
@@ -60,6 +62,17 @@ from annotation_autopsy.ingest.study.paths import (
 )
 from annotation_autopsy.ingest.study.records import GenerationRecord, RecordEntry, RecordError, read_record, write_record
 from annotation_autopsy.ingest.study.pinning import PinError, raw_root
+from annotation_autopsy.ingest.study.pinning import check_pin_file
+from annotation_autopsy.ingest.study.mobilejudgebench import (
+    DATASET_ID as MOBILEJUDGEBENCH_ID,
+    EligibilityError as MobileJudgeBenchEligibilityError,
+    read_eligibility,
+    verify_eligibility_sources,
+)
+from annotation_autopsy.ingest.study.mobilejudgebench_sampling import (
+    MobileJudgeBenchSamplingError,
+    draw_eligible_task_sample,
+)
 from annotation_autopsy.ingest.study.sampling import (
     SamplingPlanError,
     SplitLeakError,
@@ -557,7 +570,25 @@ def generate_task_sample(
         _require_verified_load(_processed_dir(layout, dataset_id), dataset_id)
         shared, linked = _read_tables(layout, dataset_id, mapping)
         try:
-            drawn = draw_task_sample(eligible_tasks(shared, linked, plan), plan)
+            if dataset_id == MOBILEJUDGEBENCH_ID:
+                study_dir = layout.study_dir(dataset_id)
+                try:
+                    scope = read_document(study_dir / "scope_decision.json", ScopeDecision)
+                    pin = read_document(study_dir / "pin_file.json", PinFile)
+                    eligibility = read_eligibility(_processed_dir(layout, dataset_id) / "eligibility.json")
+                    pin_problems = check_pin_file(pin, scope)
+                    if pin_problems:
+                        raise InputError("the MobileJudgeBench Pin_File differs from its Scope_Decision")
+                    verify_eligibility_sources(layout, pin, eligibility)
+                    if eligibility.revision != pin.revision:
+                        raise InputError("eligibility.json and the approved Pin_File name different revisions")
+                    drawn = draw_eligible_task_sample(
+                        build_task_records(shared, linked, plan), eligibility.eligible_ids, plan, scope
+                    )
+                except (DocumentError, MobileJudgeBenchEligibilityError, MobileJudgeBenchSamplingError) as exc:
+                    raise InputError(f"MobileJudgeBench eligibility cannot be applied: {exc}") from exc
+            else:
+                drawn = draw_task_sample(eligible_tasks(shared, linked, plan), plan)
         except SamplingPlanError as exc:
             raise InputError(f"the Sampling_Plan cannot be applied: {exc}") from exc
         except SplitLeakError as exc:

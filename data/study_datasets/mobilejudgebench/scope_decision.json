@@ -449,5 +449,9 @@
     }
   ],
   "scope_version": "scope-v1",
-  "source_type": "huggingface_dataset_repository"
+  "source_type": "huggingface_dataset_repository",
+  "task_sampling": {
+    "eligibility_rule": "Eligible tasks are unique trajectory_id values from annotations.csv whose trajectory.json and ui_elements.json are both listed in CHECKSUMS_files.sha256 and whose benchmark is not android_arena (R23.5).",
+    "seed": 20261203
+  }
 }

@@ -38,6 +38,7 @@ from annotation_autopsy.ingest.study.docs import (
     DocumentError,
     GroupLevelDataset,
     WorkerIdBasis,
+    dumps_document,
     read_document,
 )
 from annotation_autopsy.ingest.study.licence import committed_route_gaps, decide_route
@@ -149,6 +150,33 @@ def test_parses_every_dataset_record() -> None:
     failures = {str(p): check_record_file(p) for p in RECORD_FILES}
     failures = {name: problems for name, problems in failures.items() if problems}
     assert not failures, "; ".join(f"{name}: {'; '.join(problems)}" for name, problems in failures.items())
+
+
+def test_other_seven_records_round_trip_without_excluded_items() -> None:
+    dataset_ids = (
+        "crowdspeech",
+        "privacyalign",
+        "goemotions",
+        "summarize_from_feedback",
+        "judgmentbench",
+        "helpsteer3",
+        "measuring_hate_speech",
+    )
+    for dataset_id in dataset_ids:
+        path = REPO_ROOT / "data" / "study_datasets" / dataset_id / "dataset_record.json"
+        before = path.read_bytes()
+        record = read_document(path, DatasetRecord)
+        assert record.excluded_items is None
+        assert dumps_document(record).encode("utf-8") == before
+
+
+def test_dataset_record_refuses_unknown_exclusion_reason_code() -> None:
+    data = build_record(
+        "mobilejudgebench",
+        excluded_items=[{"item_id": "synthetic-benchmark/synthetic-agent/synthetic-task", "reason_codes": ["unknown"]}],
+    )
+    with pytest.raises(ValidationError):
+        DatasetRecord.model_validate(data)
 
 
 # ---------------------------------------------------------------- synthetic records

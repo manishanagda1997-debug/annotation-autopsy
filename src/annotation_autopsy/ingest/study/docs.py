@@ -30,6 +30,7 @@ IdClassification = Literal["pseudonymous", "non_identifying", "other", "unknown"
 Sha256Hex = Annotated[str, StringConstraints(pattern=r"^[0-9a-f]{64}$")]
 UtcTime = Annotated[str, StringConstraints(pattern=r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$")]
 FileName = Annotated[str, StringConstraints(min_length=1, pattern=r"^[^/\\]+$")]
+ExclusionReason = Literal["androidarena_no_licence", "trajectory_not_listed", "ui_elements_not_listed"]
 
 
 class _Doc(BaseModel):
@@ -184,6 +185,52 @@ class PublishedCount(_Doc):
     definition_status: Literal["checked", "definition_unchecked"]
 
 
+class ExcludedItem(_Doc):
+    item_id: Text
+    reason_codes: Annotated[list[ExclusionReason], Field(min_length=1)]
+
+    @field_validator("reason_codes")
+    @classmethod
+    def _reason_codes_sorted_and_unique(cls, value: list[str]) -> list[str]:
+        if value != sorted(set(value)):
+            raise ValueError("reason_codes must be sorted and unique")
+        return value
+
+
+class SampledScreenshotArchive(_Doc):
+    name: FileName
+    size: Annotated[int, Field(strict=True, ge=0)] | None
+    published_sha256: Sha256Hex
+    sampled_trajectory_ids: Annotated[list[Text], Field(min_length=1)]
+    source_url: Text
+    source_date: Annotated[str, StringConstraints(pattern=r"^\d{4}-\d{2}-\d{2}$")]
+    size_open_item: Text | None = None
+
+    @field_validator("source_date")
+    @classmethod
+    def _source_date(cls, value: str) -> str:
+        try:
+            date.fromisoformat(value)
+        except ValueError as exc:
+            raise ValueError("source_date must be a real ISO date") from exc
+        return value
+
+    @field_validator("sampled_trajectory_ids")
+    @classmethod
+    def _sampled_ids_sorted_and_unique(cls, value: list[str]) -> list[str]:
+        if value != sorted(set(value)):
+            raise ValueError("sampled_trajectory_ids must be sorted and unique")
+        return value
+
+    @model_validator(mode="after")
+    def _size_open_item_matches(self) -> SampledScreenshotArchive:
+        if self.size is None and self.size_open_item is None:
+            raise ValueError("an unknown archive size needs a size_open_item")
+        if self.size is not None and self.size_open_item is not None:
+            raise ValueError("a known archive size has no size_open_item")
+        return self
+
+
 class DatasetRecord(_Doc):
     dataset_id: Text
     revision: Text
@@ -206,11 +253,32 @@ class DatasetRecord(_Doc):
     author_split: Statement | None = None
     screenshots: ScreenshotsSection | None = None
     counts: list[PublishedCount] | None = None
+    excluded_items: list[ExcludedItem] | None = None
+    sampled_screenshot_archives: list[SampledScreenshotArchive] | None = None
 
     @field_validator("dataset_id")
     @classmethod
     def _dataset_id(cls, value: str) -> str:
         return check_dataset_id(value)
+
+    @model_validator(mode="after")
+    def _excluded_items_sorted_and_unique(self) -> DatasetRecord:
+        if self.excluded_items is not None:
+            item_ids = [item.item_id for item in self.excluded_items]
+            if item_ids != sorted(set(item_ids)):
+                raise ValueError("excluded_items must be sorted by unique item_id")
+        if self.sampled_screenshot_archives is not None:
+            names = [archive.name for archive in self.sampled_screenshot_archives]
+            if names != sorted(set(names)):
+                raise ValueError("sampled_screenshot_archives must be sorted by unique name")
+            trajectory_ids = [
+                trajectory_id
+                for archive in self.sampled_screenshot_archives
+                for trajectory_id in archive.sampled_trajectory_ids
+            ]
+            if len(trajectory_ids) != len(set(trajectory_ids)):
+                raise ValueError("a sampled trajectory appears in more than one archive")
+        return self
 
 
 # ---------------------------------------------------------------- Scope_Decision
@@ -219,6 +287,11 @@ class DatasetRecord(_Doc):
 class ScopeApproval(_Doc):
     by: Text
     date: Text
+
+
+class TaskSamplingDecision(_Doc):
+    eligibility_rule: Text
+    seed: Seed
 
 
 class ScopeFile(_Doc):
@@ -267,6 +340,8 @@ class ScopeDecision(_Doc):
     source_type: Text
     files: Annotated[list[ScopeFile], Field(min_length=1)]
     audio_policy: Text | None = None
+    task_sampling: TaskSamplingDecision | None = None
+    """Optional task-sampling rule and seed required for MobileJudgeBench by R23.7."""
     allowed_redirect_hosts: list[Text] = Field(default_factory=list)
     """Host patterns a fetch may follow a redirect to (R3.43). Default empty: no redirect to another host.
     Each pattern satisfies ``urltext.validate_host_pattern`` and none repeats after lower-casing."""
@@ -362,6 +437,7 @@ class PinFile(_Doc):
 
 class EligibleRule(_Doc):
     require_fields: list[Text]
+    statement: Text | None = None
 
 
 class TaskSamplePlan(_Doc):
@@ -541,7 +617,20 @@ class DocumentError(ValueError):
 
 def dumps_document(model: BaseModel) -> str:
     """Canonical JSON text: sorted keys, 2-space indent, LF, trailing newline."""
-    data = model.model_dump(mode="json")
+    if isinstance(model, DatasetRecord):
+        exclude = {
+            name
+            for name in ("excluded_items", "sampled_screenshot_archives")
+            if getattr(model, name) is None
+        }
+        data = model.model_dump(mode="json", exclude=exclude)
+    elif isinstance(model, ScopeDecision) and model.task_sampling is None:
+        data = model.model_dump(mode="json", exclude={"task_sampling"})
+    elif isinstance(model, SamplingPlan) and model.task_sample.eligible_rule.statement is None:
+        data = model.model_dump(mode="json")
+        data["task_sample"]["eligible_rule"].pop("statement", None)
+    else:
+        data = model.model_dump(mode="json")
     return json.dumps(data, sort_keys=True, indent=2, ensure_ascii=False) + "\n"
 
 

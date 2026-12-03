@@ -54,6 +54,12 @@ if _SRC not in sys.path:
     sys.path.insert(0, _SRC)
 
 from annotation_autopsy.ingest.loader import LoadError  # noqa: E402
+from annotation_autopsy.ingest.study.mobilejudgebench import (  # noqa: E402
+    DATASET_ID as MOBILEJUDGEBENCH_ID,
+    EligibilityError,
+    build_eligibility,
+    write_eligibility,
+)
 from annotation_autopsy.ingest.study.loader import (  # noqa: E402
     LoadSummary,
     MissingRawFileError,
@@ -113,11 +119,27 @@ def _run(s: Settings, inspect: Inspector) -> int:
     check_paths(docs)
     check_gates(docs)
     check_anchor(s.root, inspect)
+    eligibility = None
+    if s.dataset_id == MOBILEJUDGEBENCH_ID:
+        try:
+            eligibility = build_eligibility(StudyPaths(s.root), docs.pin, docs.record, docs.mapping)
+        except EligibilityError as exc:
+            raise Stop(EXIT_INVALID, str(exc)) from exc
     summary = _load(s, docs)
     for name in summary.written:
         print(f"OK {name}")
     for key, value in sorted(summary.counts.items()):
         print(f"count {key}: {value}")
+    if eligibility is not None:
+        write_eligibility(summary.output_dir / "eligibility.json", eligibility)
+        print("OK eligibility.json")
+        for code, count in sorted(eligibility.counts.reason_counts.items()):
+            print(f"count eligibility.{code}: {count}")
+        for name in ("annotation_rows", "unique_annotation_ids", "duplicate_annotation_rows",
+                     "checksum_trajectory_ids", "checksum_only_trajectory_ids", "eligible_trajectory_ids",
+                     "excluded_trajectory_ids"):
+            print(f"count eligibility.{name}: {getattr(eligibility.counts, name)}")
+        print(f"count eligibility.metadata_archive_member_count: {eligibility.metadata_archive_member_count}")
     return EXIT_OK
 
 

@@ -1389,25 +1389,25 @@ Tasks in one wave are independent. The same lists are in the Task Dependency Gra
     - Gates: G5 (blocks start)
     - Approval: APPROVAL REQUIRED: network yes; where: before `pin_study.py` runs (metadata group only; no archive bytes)
     - _Requirements: 3.4 to 3.14, 3.11_
-  - [ ] 18.4 MobileJudgeBench S4: pin approval for the metadata files
+  - [x] 18.4 MobileJudgeBench S4: pin approval for the metadata files
     - Depends on: 18.3
     - Gates: G6 (this task clears it for the metadata group)
     - Approval: APPROVAL REQUIRED: approval of the committed Pin_File; where: owner commits `status: approved`
     - _Requirements: 3.7_
-  - [ ] 18.5 MobileJudgeBench S5: download the metadata files
+  - [x] 18.5 MobileJudgeBench S5: download the metadata files
     - Depends on: 18.4, 5.7
     - Gates: G5, G6 (block start)
     - Approval: APPROVAL REQUIRED: network yes; where: before `download_study.py` runs; archives stay refused
     - _Requirements: 4.1 to 4.9, 23.3_
-  - [ ] 18.6 MobileJudgeBench: load metadata and decide eligibility
+  - [x] 18.6 MobileJudgeBench: load metadata and decide eligibility
     - Depends on: 18.5, 6.18
     - Gates: none direct
     - Approval: none
-    - Read the Metadata_Archive members named in the Scope_Decision only (verify its format), load `annotations.csv`, decide Eligible_Trajectory from `CHECKSUMS_files.sha256` and the benchmark rule of R23.5, record every exclusion with its reason (R23.6) and draw unique trajectory IDs. No screenshot archive is touched.
-    - Tested by: `tests/study/test_real_mobilejudgebench.py` (`real_data`, `study_dataset("mobilejudgebench")`): raw hashes unchanged, eligibility counts.
+    - Run `python scripts/load_study.py --dataset-id mobilejudgebench`. The eligibility step reads the five pinned metadata files, checks the Metadata_Archive format and seven member names without extracting members, and writes sorted eligible IDs, excluded IDs with sorted reason codes, raw-file fingerprints and counts to `data/processed/mobilejudgebench/eligibility.json`. The annotation universe is the unique `trajectory_id` values in `annotations.csv`; duplicate rows are counted, conflicting duplicate labels and identity mismatches stop the run, and checksum-only trajectories are counted but never made eligible. Run `python scripts/record_mobilejudgebench_exclusions.py` to verify the eligibility file against the approved Pin_File and current raw-file fingerprints, then write sorted `excluded_items` and confirmed reason counts to the Dataset_Record through the docs writer. No screenshot archive is opened.
+    - Tested by: `tests/study/test_mobilejudgebench.py` (checksum parsing, eligibility reasons, duplicate and identity checks, source verification, deterministic record update and `load_study.py` output path); `tests/study/test_dataset_records.py` (the other seven records parse unchanged and unknown codes fail); and `tests/study/test_real_mobilejudgebench.py` (`real_data`, `study_dataset("mobilejudgebench")`: raw hashes unchanged, eligibility counts and record match).
     - Review item (not testable): S6 R17.6 check, mapping and loader code written from the paper, dataset card or README, none copied from a repository without an open-source licence.
     - _Requirements: 17.6, 23.2, 23.5, 23.6, 23.7, 23.20, 23.23, 23.24_
-  - [ ] 18.7 MobileJudgeBench S8: plan parameters approval
+  - [x] 18.7 MobileJudgeBench S8: plan parameters approval
     - Depends on: 18.6
     - Gates: G13 (this task clears it)
     - Approval: APPROVAL REQUIRED: sampling plan parameters (trajectory sample size, strata, seed; no Demographic_Field); where: before the plan file is committed
@@ -1450,14 +1450,14 @@ Tasks in one wave are independent. The same lists are in the Task Dependency Gra
     - Gates: G5 (licence must be confirmed)
     - Approval: APPROVAL REQUIRED: NOTICE draft; where: before `NOTICE` is edited. A requested change means a REVISED draft is shown and any earlier approval is void (R18.6). No entry for a dataset whose Licence_Status is `unconfirmed` or `blocked` (R18.4); run `test_notice_entries.py` and `test_notice_and_docs_unchanged.py` after the edit. The second test enforces that the original NOTICE bytes stay unchanged and that new entries are only appended after them.
     - _Requirements: 18.2, 18.3, 18.4, 18.6, 18.8_
-  - [ ] 18.15 MobileJudgeBench: no image library and no image processing in the pipeline
+  - [x] 18.15 MobileJudgeBench: no image library and no image processing in the pipeline
     - Depends on: 18.13, 9.5
     - Gates: none
     - Approval: none
     - Create `tests/study/test_mobilejudgebench_no_images.py` (R23.28). It scans an explicit list held in one constant `MJB_PIPELINE_FILES`, made from the files that the tasks of groups 9, 18 and the shared groups create (reconciled in this task; the test also fails when a listed file does not exist, so a renamed file cannot drop out of the scan). The list is complete for the MobileJudgeBench pipeline:
-      - Source modules under `src/annotation_autopsy/ingest/study/`: `archives.py` (9.3), `download.py`, `pinning.py`, `snapshot.py`, `licence.py`, `paths.py`, `docs.py`, `classes.py`, `field_mapping.py`, `worker_ids.py`, `tabular.py`, `tables.py`, `timing.py`, `loader.py`, `sampling.py`, `records.py`, `guard.py`, `generation.py`, `model_input.py` (9.1, with its MobileJudgeBench variant), `identity.py`, `evidence.py`, `publish.py`, `checks/base.py`, `checks/generic.py`, `checks/catalogue.py` and `checks/mobilejudgebench.py` (18.1). The Dataset_Record, Scope_Decision, Pin_File and Field_Mapping of `mobilejudgebench` are JSON and Markdown documents with no code of their own; the code that reads and writes them is `docs.py`, `pinning.py` and `field_mapping.py` above.
-      - Scripts: `scripts/fetch_study.py`, `pin_study.py`, `download_study.py`, `load_study.py`, `validate_study.py`, `sample_study.py`, `sample_study_workers.py`, `split_study.py` and `verify_study_generation.py` (the two worker scripts and the splitter run for this group-level dataset only to print the Group_Level_Dataset statement or to refuse).
-      - Fixtures, tests and helpers: `tests/fixtures/study_mobilejudgebench.py` (18.1), `tests/fixtures/study_synthetic.py` (3.1), `tests/support/study_mapping.py` (6.1), `tests/study/test_mobilejudgebench.py` (18.1), `tests/study/test_real_mobilejudgebench.py` (18.6, extended in 18.13), `tests/study/test_archives.py` including its archive-building helper (9.3) and `tests/study/test_model_input.py` (9.1). The whole file is parsed, not only the helper.
+      - Source modules under `src/annotation_autopsy/ingest/study/`: `archives.py` (9.3), `download.py`, `pinning.py`, `snapshot.py`, `licence.py`, `paths.py`, `docs.py`, `classes.py`, `field_mapping.py`, `worker_ids.py`, `tabular.py`, `tables.py`, `timing.py`, `loader.py`, `mobilejudgebench.py` (18.6), `mobilejudgebench_sampling.py` (18.8), `mobilejudgebench_pipeline.py` (18.13), `sampling.py`, `records.py`, `guard.py`, `generation.py`, `model_input.py` (9.1, with its MobileJudgeBench variant), `identity.py`, `evidence.py`, `publish.py`, `checks/base.py`, `checks/generic.py`, `checks/catalogue.py` and `checks/mobilejudgebench.py` (18.1). The Dataset_Record, Scope_Decision, Pin_File and Field_Mapping of `mobilejudgebench` are JSON and Markdown documents with no code of their own; the code that reads and writes them is `docs.py`, `pinning.py` and `field_mapping.py` above.
+      - Scripts: `scripts/fetch_study.py`, `pin_study.py`, `download_study.py`, `load_study.py`, `record_mobilejudgebench_exclusions.py` (18.6), `record_mobilejudgebench_archive_sample.py` (18.8), `validate_study.py`, `sample_study.py`, `sample_study_workers.py`, `split_study.py` and `verify_study_generation.py` (the two worker scripts and the splitter run for this group-level dataset only to print the Group_Level_Dataset statement or to refuse).
+      - Fixtures, tests and helpers: `tests/fixtures/study_mobilejudgebench.py` (18.1), `tests/fixtures/study_synthetic.py` (3.1), `tests/support/study_mapping.py` (6.1), `tests/study/test_mobilejudgebench.py` (18.1, extended in 18.6), `tests/study/test_mobilejudgebench_sampling.py` (18.7 and 18.8), `tests/study/test_mobilejudgebench_pipeline.py` (18.13), `tests/study/test_dataset_records.py` (18.6), `tests/study/test_real_mobilejudgebench.py` (18.6, extended in 18.13), `tests/study/test_archives.py` including its archive-building helper (9.3) and `tests/study/test_model_input.py` (9.1). The whole file is parsed, not only the helper.
     - Each file is parsed and fails the test on an image-library import (`PIL`, `cv2`, `imageio`, `skimage`, `pytesseract`, `wand`, `pyvips`, `easyocr`) or on a call or attribute named like an image operation (`imread`, `imdecode`, `resize`, `thumbnail`, `image_to_string`, `readtext`). This adds to the whole-tree image-library scan of 9.5. It cannot find an image operation written under another name or through generic byte parsing.
     - _Requirements: 23.28_
 

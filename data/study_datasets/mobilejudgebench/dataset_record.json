@@ -53,6 +53,2119 @@
   },
   "counts": null,
   "dataset_id": "mobilejudgebench",
+  "excluded_items": [
+    {
+      "item_id": "a3/ui-tars-72b/CNN_task3",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "a3/ui-tars-72b/CNN_task4",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "a3/ui-tars-72b/CNN_task5",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "a3/ui-tars-72b/Gmail_task7",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "a3/ui-tars-72b/Gmail_task8",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "a3/ui-tars-72b/Gmail_task9",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "a3/ui-tars-72b/YTmusic_task12",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "a3/ui-tars-72b/YTmusic_task13",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "a3/ui-tars-72b/YTmusic_task14",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "a3/ui-tars-72b/YTmusic_task15",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "a3/ui-tars-72b/bluecoins_task10",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "a3/ui-tars-72b/bluecoins_task11",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "a3/ui-tars-72b/bluecoins_task9",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "a3/ui-tars-72b/booking_task10",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "a3/ui-tars-72b/booking_task12",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "a3/ui-tars-72b/fitbit_task10",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "a3/ui-tars-72b/fitbit_task11",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "a3/ui-tars-72b/fitbit_task12",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "a3/ui-tars-72b/google_maps_task7",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "a3/ui-tars-72b/google_play_task6",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "a3/ui-tars-72b/google_play_task7",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "a3/ui-tars-72b/quora_task5",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "a3/ui-tars-72b/quora_task6",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "a3/ui-tars-72b/smart_news_task6",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "a3/ui-tars-72b/smart_news_task7",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "a3/ui-tars-72b/smart_news_task8",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "a3/ui-tars-72b/smart_news_task9",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "a3/ui-tars-72b/target_task6",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "a3/ui-tars-72b/target_task7",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "a3/ui-tars-72b/target_task8",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "a3/ui-tars-72b/target_task9",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "a3/ui-tars-72b/wish_task6",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "a3/ui-tars-72b/wish_task7",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "a3/ui-tars-72b/wish_task8",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "a3/ui-tars-72b/wish_task9",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "a3/ui-tars-72b/yelp_task5",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "a3/ui-tars-72b/yelp_task7",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "a3/ui-tars-72b/youtube_task10",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "a3/ui-tars-72b/youtube_task7",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "a3/ui-tars-72b/youtube_task9",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "android_arena/gpt-5-mini/calendar_3",
+      "reason_codes": [
+        "androidarena_no_licence"
+      ]
+    },
+    {
+      "item_id": "android_arena/gpt-5-mini/calendar_5",
+      "reason_codes": [
+        "androidarena_no_licence"
+      ]
+    },
+    {
+      "item_id": "android_arena/gpt-5-mini/calendar_6",
+      "reason_codes": [
+        "androidarena_no_licence"
+      ]
+    },
+    {
+      "item_id": "android_arena/gpt-5-mini/camera_11",
+      "reason_codes": [
+        "androidarena_no_licence"
+      ]
+    },
+    {
+      "item_id": "android_arena/gpt-5-mini/camera_12",
+      "reason_codes": [
+        "androidarena_no_licence"
+      ]
+    },
+    {
+      "item_id": "android_arena/gpt-5-mini/camera_13",
+      "reason_codes": [
+        "androidarena_no_licence"
+      ]
+    },
+    {
+      "item_id": "android_arena/gpt-5-mini/camera_14",
+      "reason_codes": [
+        "androidarena_no_licence"
+      ]
+    },
+    {
+      "item_id": "android_arena/gpt-5-mini/clock_11",
+      "reason_codes": [
+        "androidarena_no_licence"
+      ]
+    },
+    {
+      "item_id": "android_arena/gpt-5-mini/clock_12",
+      "reason_codes": [
+        "androidarena_no_licence"
+      ]
+    },
+    {
+      "item_id": "android_arena/gpt-5-mini/clock_13",
+      "reason_codes": [
+        "androidarena_no_licence"
+      ]
+    },
+    {
+      "item_id": "android_arena/gpt-5-mini/clock_14",
+      "reason_codes": [
+        "androidarena_no_licence"
+      ]
+    },
+    {
+      "item_id": "android_arena/gpt-5-mini/contacts_11",
+      "reason_codes": [
+        "androidarena_no_licence"
+      ]
+    },
+    {
+      "item_id": "android_arena/gpt-5-mini/contacts_8",
+      "reason_codes": [
+        "androidarena_no_licence"
+      ]
+    },
+    {
+      "item_id": "android_arena/gpt-5-mini/contacts_9",
+      "reason_codes": [
+        "androidarena_no_licence"
+      ]
+    },
+    {
+      "item_id": "android_arena/gpt-5-mini/cross_app_13",
+      "reason_codes": [
+        "androidarena_no_licence"
+      ]
+    },
+    {
+      "item_id": "android_arena/gpt-5-mini/firefox_2",
+      "reason_codes": [
+        "androidarena_no_licence"
+      ]
+    },
+    {
+      "item_id": "android_arena/gpt-5-mini/firefox_3",
+      "reason_codes": [
+        "androidarena_no_licence"
+      ]
+    },
+    {
+      "item_id": "android_arena/gpt-5-mini/firefox_4",
+      "reason_codes": [
+        "androidarena_no_licence"
+      ]
+    },
+    {
+      "item_id": "android_arena/gpt-5-mini/firefox_5",
+      "reason_codes": [
+        "androidarena_no_licence"
+      ]
+    },
+    {
+      "item_id": "android_arena/gpt-5-mini/gmail_15",
+      "reason_codes": [
+        "androidarena_no_licence"
+      ]
+    },
+    {
+      "item_id": "android_arena/gpt-5-mini/gmail_16",
+      "reason_codes": [
+        "androidarena_no_licence"
+      ]
+    },
+    {
+      "item_id": "android_arena/gpt-5-mini/gmail_17",
+      "reason_codes": [
+        "androidarena_no_licence"
+      ]
+    },
+    {
+      "item_id": "android_arena/gpt-5-mini/gmail_18",
+      "reason_codes": [
+        "androidarena_no_licence"
+      ]
+    },
+    {
+      "item_id": "android_arena/gpt-5-mini/google_drive_10",
+      "reason_codes": [
+        "androidarena_no_licence"
+      ]
+    },
+    {
+      "item_id": "android_arena/gpt-5-mini/google_drive_11",
+      "reason_codes": [
+        "androidarena_no_licence"
+      ]
+    },
+    {
+      "item_id": "android_arena/gpt-5-mini/google_drive_12",
+      "reason_codes": [
+        "androidarena_no_licence"
+      ]
+    },
+    {
+      "item_id": "android_arena/gpt-5-mini/google_drive_3",
+      "reason_codes": [
+        "androidarena_no_licence"
+      ]
+    },
+    {
+      "item_id": "android_arena/gpt-5-mini/google_maps_11",
+      "reason_codes": [
+        "androidarena_no_licence"
+      ]
+    },
+    {
+      "item_id": "android_arena/gpt-5-mini/google_maps_12",
+      "reason_codes": [
+        "androidarena_no_licence"
+      ]
+    },
+    {
+      "item_id": "android_arena/gpt-5-mini/google_maps_13",
+      "reason_codes": [
+        "androidarena_no_licence"
+      ]
+    },
+    {
+      "item_id": "android_arena/gpt-5-mini/google_maps_14",
+      "reason_codes": [
+        "androidarena_no_licence"
+      ]
+    },
+    {
+      "item_id": "android_arena/gpt-5-mini/messages_11",
+      "reason_codes": [
+        "androidarena_no_licence"
+      ]
+    },
+    {
+      "item_id": "android_arena/gpt-5-mini/messages_12",
+      "reason_codes": [
+        "androidarena_no_licence"
+      ]
+    },
+    {
+      "item_id": "android_arena/gpt-5-mini/messages_13",
+      "reason_codes": [
+        "androidarena_no_licence"
+      ]
+    },
+    {
+      "item_id": "android_arena/gpt-5-mini/messages_14",
+      "reason_codes": [
+        "androidarena_no_licence"
+      ]
+    },
+    {
+      "item_id": "android_arena/gpt-5-mini/photos_6",
+      "reason_codes": [
+        "androidarena_no_licence"
+      ]
+    },
+    {
+      "item_id": "android_arena/gpt-5-mini/settings_17",
+      "reason_codes": [
+        "androidarena_no_licence"
+      ]
+    },
+    {
+      "item_id": "android_arena/gpt-5-mini/settings_18",
+      "reason_codes": [
+        "androidarena_no_licence"
+      ]
+    },
+    {
+      "item_id": "android_arena/gpt-5-mini/settings_19",
+      "reason_codes": [
+        "androidarena_no_licence"
+      ]
+    },
+    {
+      "item_id": "android_arena/gpt-5-mini/weather_12",
+      "reason_codes": [
+        "androidarena_no_licence"
+      ]
+    },
+    {
+      "item_id": "android_arena/gpt-5-mini/weather_13",
+      "reason_codes": [
+        "androidarena_no_licence"
+      ]
+    },
+    {
+      "item_id": "android_arena/gpt-5-mini/weather_14",
+      "reason_codes": [
+        "androidarena_no_licence"
+      ]
+    },
+    {
+      "item_id": "android_arena/gpt-5-mini/youtube_10",
+      "reason_codes": [
+        "androidarena_no_licence"
+      ]
+    },
+    {
+      "item_id": "android_arena/gpt-5-mini/youtube_11",
+      "reason_codes": [
+        "androidarena_no_licence"
+      ]
+    },
+    {
+      "item_id": "android_arena/llama-3.3-70b/calendar_3",
+      "reason_codes": [
+        "androidarena_no_licence"
+      ]
+    },
+    {
+      "item_id": "android_arena/llama-3.3-70b/calendar_4",
+      "reason_codes": [
+        "androidarena_no_licence"
+      ]
+    },
+    {
+      "item_id": "android_arena/llama-3.3-70b/calendar_5",
+      "reason_codes": [
+        "androidarena_no_licence"
+      ]
+    },
+    {
+      "item_id": "android_arena/llama-3.3-70b/calendar_6",
+      "reason_codes": [
+        "androidarena_no_licence"
+      ]
+    },
+    {
+      "item_id": "android_arena/llama-3.3-70b/camera_11",
+      "reason_codes": [
+        "androidarena_no_licence"
+      ]
+    },
+    {
+      "item_id": "android_arena/llama-3.3-70b/camera_12",
+      "reason_codes": [
+        "androidarena_no_licence"
+      ]
+    },
+    {
+      "item_id": "android_arena/llama-3.3-70b/camera_13",
+      "reason_codes": [
+        "androidarena_no_licence"
+      ]
+    },
+    {
+      "item_id": "android_arena/llama-3.3-70b/camera_14",
+      "reason_codes": [
+        "androidarena_no_licence"
+      ]
+    },
+    {
+      "item_id": "android_arena/llama-3.3-70b/contacts_9",
+      "reason_codes": [
+        "androidarena_no_licence"
+      ]
+    },
+    {
+      "item_id": "android_arena/llama-3.3-70b/firefox_2",
+      "reason_codes": [
+        "androidarena_no_licence"
+      ]
+    },
+    {
+      "item_id": "android_arena/llama-3.3-70b/firefox_3",
+      "reason_codes": [
+        "androidarena_no_licence"
+      ]
+    },
+    {
+      "item_id": "android_arena/llama-3.3-70b/firefox_4",
+      "reason_codes": [
+        "androidarena_no_licence"
+      ]
+    },
+    {
+      "item_id": "android_arena/llama-3.3-70b/firefox_5",
+      "reason_codes": [
+        "androidarena_no_licence"
+      ]
+    },
+    {
+      "item_id": "android_arena/llama-3.3-70b/gmail_15",
+      "reason_codes": [
+        "androidarena_no_licence"
+      ]
+    },
+    {
+      "item_id": "android_arena/llama-3.3-70b/gmail_16",
+      "reason_codes": [
+        "androidarena_no_licence"
+      ]
+    },
+    {
+      "item_id": "android_arena/llama-3.3-70b/gmail_17",
+      "reason_codes": [
+        "androidarena_no_licence"
+      ]
+    },
+    {
+      "item_id": "android_arena/llama-3.3-70b/gmail_18",
+      "reason_codes": [
+        "androidarena_no_licence"
+      ]
+    },
+    {
+      "item_id": "android_arena/llama-3.3-70b/google_drive_11",
+      "reason_codes": [
+        "androidarena_no_licence"
+      ]
+    },
+    {
+      "item_id": "android_arena/llama-3.3-70b/google_drive_12",
+      "reason_codes": [
+        "androidarena_no_licence"
+      ]
+    },
+    {
+      "item_id": "android_arena/llama-3.3-70b/google_drive_3",
+      "reason_codes": [
+        "androidarena_no_licence"
+      ]
+    },
+    {
+      "item_id": "android_arena/llama-3.3-70b/google_maps_11",
+      "reason_codes": [
+        "androidarena_no_licence"
+      ]
+    },
+    {
+      "item_id": "android_arena/llama-3.3-70b/google_maps_12",
+      "reason_codes": [
+        "androidarena_no_licence"
+      ]
+    },
+    {
+      "item_id": "android_arena/llama-3.3-70b/google_maps_13",
+      "reason_codes": [
+        "androidarena_no_licence"
+      ]
+    },
+    {
+      "item_id": "android_arena/llama-3.3-70b/google_maps_14",
+      "reason_codes": [
+        "androidarena_no_licence"
+      ]
+    },
+    {
+      "item_id": "android_arena/llama-3.3-70b/messages_13",
+      "reason_codes": [
+        "androidarena_no_licence"
+      ]
+    },
+    {
+      "item_id": "android_arena/llama-3.3-70b/messages_14",
+      "reason_codes": [
+        "androidarena_no_licence"
+      ]
+    },
+    {
+      "item_id": "android_arena/llama-3.3-70b/photos_3",
+      "reason_codes": [
+        "androidarena_no_licence"
+      ]
+    },
+    {
+      "item_id": "android_arena/llama-3.3-70b/photos_4",
+      "reason_codes": [
+        "androidarena_no_licence"
+      ]
+    },
+    {
+      "item_id": "android_arena/llama-3.3-70b/settings_17",
+      "reason_codes": [
+        "androidarena_no_licence"
+      ]
+    },
+    {
+      "item_id": "android_arena/llama-3.3-70b/settings_18",
+      "reason_codes": [
+        "androidarena_no_licence"
+      ]
+    },
+    {
+      "item_id": "android_arena/llama-3.3-70b/settings_19",
+      "reason_codes": [
+        "androidarena_no_licence"
+      ]
+    },
+    {
+      "item_id": "android_arena/llama-3.3-70b/weather_12",
+      "reason_codes": [
+        "androidarena_no_licence"
+      ]
+    },
+    {
+      "item_id": "android_arena/llama-3.3-70b/weather_13",
+      "reason_codes": [
+        "androidarena_no_licence"
+      ]
+    },
+    {
+      "item_id": "android_arena/llama-3.3-70b/weather_14",
+      "reason_codes": [
+        "androidarena_no_licence"
+      ]
+    },
+    {
+      "item_id": "android_arena/qwen2.5-vl-72b/calendar_3",
+      "reason_codes": [
+        "androidarena_no_licence"
+      ]
+    },
+    {
+      "item_id": "android_arena/qwen2.5-vl-72b/calendar_4",
+      "reason_codes": [
+        "androidarena_no_licence"
+      ]
+    },
+    {
+      "item_id": "android_arena/qwen2.5-vl-72b/calendar_5",
+      "reason_codes": [
+        "androidarena_no_licence"
+      ]
+    },
+    {
+      "item_id": "android_arena/qwen2.5-vl-72b/calendar_6",
+      "reason_codes": [
+        "androidarena_no_licence"
+      ]
+    },
+    {
+      "item_id": "android_arena/qwen2.5-vl-72b/camera_11",
+      "reason_codes": [
+        "androidarena_no_licence"
+      ]
+    },
+    {
+      "item_id": "android_arena/qwen2.5-vl-72b/camera_12",
+      "reason_codes": [
+        "androidarena_no_licence"
+      ]
+    },
+    {
+      "item_id": "android_arena/qwen2.5-vl-72b/camera_13",
+      "reason_codes": [
+        "androidarena_no_licence"
+      ]
+    },
+    {
+      "item_id": "android_arena/qwen2.5-vl-72b/camera_14",
+      "reason_codes": [
+        "androidarena_no_licence"
+      ]
+    },
+    {
+      "item_id": "android_arena/qwen2.5-vl-72b/clock_11",
+      "reason_codes": [
+        "androidarena_no_licence"
+      ]
+    },
+    {
+      "item_id": "android_arena/qwen2.5-vl-72b/clock_12",
+      "reason_codes": [
+        "androidarena_no_licence"
+      ]
+    },
+    {
+      "item_id": "android_arena/qwen2.5-vl-72b/clock_13",
+      "reason_codes": [
+        "androidarena_no_licence"
+      ]
+    },
+    {
+      "item_id": "android_arena/qwen2.5-vl-72b/clock_14",
+      "reason_codes": [
+        "androidarena_no_licence"
+      ]
+    },
+    {
+      "item_id": "android_arena/qwen2.5-vl-72b/contacts_10",
+      "reason_codes": [
+        "androidarena_no_licence"
+      ]
+    },
+    {
+      "item_id": "android_arena/qwen2.5-vl-72b/cross_app_14",
+      "reason_codes": [
+        "androidarena_no_licence"
+      ]
+    },
+    {
+      "item_id": "android_arena/qwen2.5-vl-72b/cross_app_15",
+      "reason_codes": [
+        "androidarena_no_licence"
+      ]
+    },
+    {
+      "item_id": "android_arena/qwen2.5-vl-72b/firefox_2",
+      "reason_codes": [
+        "androidarena_no_licence"
+      ]
+    },
+    {
+      "item_id": "android_arena/qwen2.5-vl-72b/firefox_3",
+      "reason_codes": [
+        "androidarena_no_licence"
+      ]
+    },
+    {
+      "item_id": "android_arena/qwen2.5-vl-72b/firefox_4",
+      "reason_codes": [
+        "androidarena_no_licence"
+      ]
+    },
+    {
+      "item_id": "android_arena/qwen2.5-vl-72b/firefox_5",
+      "reason_codes": [
+        "androidarena_no_licence"
+      ]
+    },
+    {
+      "item_id": "android_arena/qwen2.5-vl-72b/gmail_15",
+      "reason_codes": [
+        "androidarena_no_licence"
+      ]
+    },
+    {
+      "item_id": "android_arena/qwen2.5-vl-72b/gmail_16",
+      "reason_codes": [
+        "androidarena_no_licence"
+      ]
+    },
+    {
+      "item_id": "android_arena/qwen2.5-vl-72b/gmail_17",
+      "reason_codes": [
+        "androidarena_no_licence"
+      ]
+    },
+    {
+      "item_id": "android_arena/qwen2.5-vl-72b/gmail_18",
+      "reason_codes": [
+        "androidarena_no_licence"
+      ]
+    },
+    {
+      "item_id": "android_arena/qwen2.5-vl-72b/google_drive_11",
+      "reason_codes": [
+        "androidarena_no_licence"
+      ]
+    },
+    {
+      "item_id": "android_arena/qwen2.5-vl-72b/google_drive_12",
+      "reason_codes": [
+        "androidarena_no_licence"
+      ]
+    },
+    {
+      "item_id": "android_arena/qwen2.5-vl-72b/google_drive_3",
+      "reason_codes": [
+        "androidarena_no_licence"
+      ]
+    },
+    {
+      "item_id": "android_arena/qwen2.5-vl-72b/google_maps_12",
+      "reason_codes": [
+        "androidarena_no_licence"
+      ]
+    },
+    {
+      "item_id": "android_arena/qwen2.5-vl-72b/google_maps_13",
+      "reason_codes": [
+        "androidarena_no_licence"
+      ]
+    },
+    {
+      "item_id": "android_arena/qwen2.5-vl-72b/google_maps_14",
+      "reason_codes": [
+        "androidarena_no_licence"
+      ]
+    },
+    {
+      "item_id": "android_arena/qwen2.5-vl-72b/messages_13",
+      "reason_codes": [
+        "androidarena_no_licence"
+      ]
+    },
+    {
+      "item_id": "android_arena/qwen2.5-vl-72b/messages_14",
+      "reason_codes": [
+        "androidarena_no_licence"
+      ]
+    },
+    {
+      "item_id": "android_arena/qwen2.5-vl-72b/photos_6",
+      "reason_codes": [
+        "androidarena_no_licence"
+      ]
+    },
+    {
+      "item_id": "android_arena/ui-tars-72b/calendar_5",
+      "reason_codes": [
+        "androidarena_no_licence",
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "android_arena/ui-tars-72b/calendar_6",
+      "reason_codes": [
+        "androidarena_no_licence",
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "android_arena/ui-tars-72b/camera_11",
+      "reason_codes": [
+        "androidarena_no_licence",
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "android_arena/ui-tars-72b/camera_12",
+      "reason_codes": [
+        "androidarena_no_licence",
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "android_arena/ui-tars-72b/camera_13",
+      "reason_codes": [
+        "androidarena_no_licence",
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "android_arena/ui-tars-72b/camera_14",
+      "reason_codes": [
+        "androidarena_no_licence",
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "android_arena/ui-tars-72b/clock_11",
+      "reason_codes": [
+        "androidarena_no_licence",
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "android_arena/ui-tars-72b/clock_12",
+      "reason_codes": [
+        "androidarena_no_licence",
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "android_arena/ui-tars-72b/clock_13",
+      "reason_codes": [
+        "androidarena_no_licence",
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "android_arena/ui-tars-72b/clock_14",
+      "reason_codes": [
+        "androidarena_no_licence",
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "android_arena/ui-tars-72b/contacts_11",
+      "reason_codes": [
+        "androidarena_no_licence",
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "android_arena/ui-tars-72b/contacts_8",
+      "reason_codes": [
+        "androidarena_no_licence",
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "android_arena/ui-tars-72b/contacts_9",
+      "reason_codes": [
+        "androidarena_no_licence",
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "android_arena/ui-tars-72b/cross_app_14",
+      "reason_codes": [
+        "androidarena_no_licence",
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "android_arena/ui-tars-72b/cross_app_15",
+      "reason_codes": [
+        "androidarena_no_licence",
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "android_arena/ui-tars-72b/firefox_2",
+      "reason_codes": [
+        "androidarena_no_licence",
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "android_arena/ui-tars-72b/firefox_3",
+      "reason_codes": [
+        "androidarena_no_licence",
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "android_arena/ui-tars-72b/firefox_4",
+      "reason_codes": [
+        "androidarena_no_licence",
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "android_arena/ui-tars-72b/firefox_5",
+      "reason_codes": [
+        "androidarena_no_licence",
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "android_arena/ui-tars-72b/gmail_15",
+      "reason_codes": [
+        "androidarena_no_licence",
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "android_arena/ui-tars-72b/gmail_16",
+      "reason_codes": [
+        "androidarena_no_licence",
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "android_arena/ui-tars-72b/gmail_17",
+      "reason_codes": [
+        "androidarena_no_licence",
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "android_arena/ui-tars-72b/gmail_18",
+      "reason_codes": [
+        "androidarena_no_licence",
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "android_arena/ui-tars-72b/google_drive_11",
+      "reason_codes": [
+        "androidarena_no_licence",
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "android_arena/ui-tars-72b/google_drive_12",
+      "reason_codes": [
+        "androidarena_no_licence",
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "android_arena/ui-tars-72b/google_drive_3",
+      "reason_codes": [
+        "androidarena_no_licence",
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "android_arena/ui-tars-72b/google_maps_11",
+      "reason_codes": [
+        "androidarena_no_licence",
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "android_arena/ui-tars-72b/google_maps_12",
+      "reason_codes": [
+        "androidarena_no_licence",
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "android_arena/ui-tars-72b/google_maps_13",
+      "reason_codes": [
+        "androidarena_no_licence",
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "android_arena/ui-tars-72b/google_maps_14",
+      "reason_codes": [
+        "androidarena_no_licence",
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "android_arena/ui-tars-72b/messages_13",
+      "reason_codes": [
+        "androidarena_no_licence",
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "android_arena/ui-tars-72b/messages_14",
+      "reason_codes": [
+        "androidarena_no_licence",
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "android_arena/ui-tars-72b/photos_6",
+      "reason_codes": [
+        "androidarena_no_licence",
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "android_arena/ui-tars-72b/settings_17",
+      "reason_codes": [
+        "androidarena_no_licence",
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "android_arena/ui-tars-72b/settings_18",
+      "reason_codes": [
+        "androidarena_no_licence",
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "android_arena/ui-tars-72b/settings_19",
+      "reason_codes": [
+        "androidarena_no_licence",
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "android_arena/ui-tars-72b/weather_12",
+      "reason_codes": [
+        "androidarena_no_licence",
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "android_arena/ui-tars-72b/weather_13",
+      "reason_codes": [
+        "androidarena_no_licence",
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "android_arena/ui-tars-72b/weather_14",
+      "reason_codes": [
+        "androidarena_no_licence",
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "android_arena/ui-tars-72b/youtube_11",
+      "reason_codes": [
+        "androidarena_no_licence",
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "android_arena/ui-tars-72b/youtube_12",
+      "reason_codes": [
+        "androidarena_no_licence",
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "android_lab/ui-tars-72b/bluecoins_10",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "android_lab/ui-tars-72b/bluecoins_11",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "android_lab/ui-tars-72b/bluecoins_8",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "android_lab/ui-tars-72b/bluecoins_9",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "android_lab/ui-tars-72b/clock_22",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "android_lab/ui-tars-72b/clock_23",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "android_lab/ui-tars-72b/clock_24",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "android_lab/ui-tars-72b/clock_27",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "android_lab/ui-tars-72b/contacts_2",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "android_lab/ui-tars-72b/contacts_3",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "android_lab/ui-tars-72b/contacts_4",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "android_lab/ui-tars-72b/pimusic_9",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "android_lab/ui-tars-72b/setting_17",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "android_lab/ui-tars-72b/setting_18",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "android_lab/ui-tars-72b/setting_22",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "android_lab/ui-tars-72b/zoom_1",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "android_lab/ui-tars-72b/zoom_2",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "android_lab/ui-tars-72b/zoom_3",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "android_lab/ui-tars-72b/zoom_4",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "android_lab/ui-tars-72b/zoom_5",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "android_world/ui-tars-72b/ClockStopWatchRunning",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "android_world/ui-tars-72b/ClockTimerEntry",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "android_world/ui-tars-72b/ContactsAddContact",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "android_world/ui-tars-72b/ContactsNewContactDraft",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "android_world/ui-tars-72b/ExpenseAddMultiple",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "android_world/ui-tars-72b/ExpenseAddMultipleFromGallery",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "android_world/ui-tars-72b/ExpenseAddMultipleFromMarkor",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "android_world/ui-tars-72b/ExpenseAddSingle",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "android_world/ui-tars-72b/ExpenseDeleteDuplicates",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "android_world/ui-tars-72b/ExpenseDeleteDuplicates2",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "android_world/ui-tars-72b/ExpenseDeleteMultiple",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "android_world/ui-tars-72b/ExpenseDeleteMultiple2",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "android_world/ui-tars-72b/ExpenseDeleteSingle",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "android_world/ui-tars-72b/FilesDeleteFile",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "android_world/ui-tars-72b/FilesMoveFile",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "android_world/ui-tars-72b/MarkorAddNoteHeader",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "android_world/ui-tars-72b/MarkorChangeNoteContent",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "android_world/ui-tars-72b/MarkorCreateFolder",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "android_world/ui-tars-72b/MarkorCreateNote",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "android_world/ui-tars-72b/MarkorCreateNoteAndSms",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "android_world/ui-tars-72b/MarkorCreateNoteFromClipboard",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "android_world/ui-tars-72b/MarkorDeleteAllNotes",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "android_world/ui-tars-72b/MarkorDeleteNewestNote",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "android_world/ui-tars-72b/MarkorDeleteNote",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "android_world/ui-tars-72b/MarkorEditNote",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "android_world/ui-tars-72b/MarkorMergeNotes",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "android_world/ui-tars-72b/MarkorMoveNote",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "android_world/ui-tars-72b/MarkorTranscribeReceipt",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "android_world/ui-tars-72b/MarkorTranscribeVideo",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "android_world/ui-tars-72b/NotesIsTodo",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "android_world/ui-tars-72b/NotesMeetingAttendeeCount",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "android_world/ui-tars-72b/NotesRecipeIngredientCount",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "android_world/ui-tars-72b/NotesTodoItemCount",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "android_world/ui-tars-72b/OpenAppTaskEval",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "android_world/ui-tars-72b/OsmAndFavorite",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "android_world/ui-tars-72b/OsmAndTrack",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "android_world/ui-tars-72b/RecipeAddMultipleRecipes",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "android_world/ui-tars-72b/RecipeAddMultipleRecipesFromImage",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "android_world/ui-tars-72b/RecipeAddMultipleRecipesFromMarkor",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "android_world/ui-tars-72b/RecipeAddMultipleRecipesFromMarkor2",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "android_world/ui-tars-72b/RecipeAddSingleRecipe",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "android_world/ui-tars-72b/RecipeDeleteDuplicateRecipes",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "android_world/ui-tars-72b/RecipeDeleteDuplicateRecipes2",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "android_world/ui-tars-72b/RecipeDeleteDuplicateRecipes3",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "android_world/ui-tars-72b/RecipeDeleteMultipleRecipes",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "android_world/ui-tars-72b/RecipeDeleteMultipleRecipesWithNoise",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "android_world/ui-tars-72b/RecipeDeleteSingleRecipe",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "android_world/ui-tars-72b/RecipeDeleteSingleWithRecipeWithNoise",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "android_world/ui-tars-72b/RetroCreatePlaylist",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "android_world/ui-tars-72b/RetroPlayingQueue",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "bmoca/ui-tars-72b/calculator_15",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "bmoca/ui-tars-72b/calculator_16",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "bmoca/ui-tars-72b/calculator_17",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "bmoca/ui-tars-72b/calculator_18",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "bmoca/ui-tars-72b/chrome_3",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "bmoca/ui-tars-72b/clock_21",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "bmoca/ui-tars-72b/clock_23",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "bmoca/ui-tars-72b/clock_24",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "bmoca/ui-tars-72b/clock_25",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "bmoca/ui-tars-72b/contacts_2",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "bmoca/ui-tars-72b/files_2",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "bmoca/ui-tars-72b/files_3",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "bmoca/ui-tars-72b/files_4",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "bmoca/ui-tars-72b/instagram_2",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "bmoca/ui-tars-72b/instagram_3",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "bmoca/ui-tars-72b/messages_2",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "bmoca/ui-tars-72b/phone_10",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "bmoca/ui-tars-72b/phone_11",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "bmoca/ui-tars-72b/phone_12",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "bmoca/ui-tars-72b/phone_13",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "bmoca/ui-tars-72b/settings_12",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "bmoca/ui-tars-72b/settings_13",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "bmoca/ui-tars-72b/settings_15",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "bmoca/ui-tars-72b/snapseed_10",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "bmoca/ui-tars-72b/snapseed_8",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "bmoca/ui-tars-72b/snapseed_9",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "bmoca/ui-tars-72b/wikipedia_11",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "bmoca/ui-tars-72b/wikipedia_12",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "bmoca/ui-tars-72b/wikipedia_13",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "bmoca/ui-tars-72b/wikipedia_14",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "bmoca/ui-tars-72b/wikipedia_15",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "spa_bench/ui-tars-72b/General_Tool_2_ENG",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "spa_bench/ui-tars-72b/Media_Entertainment_2_ENG",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "spa_bench/ui-tars-72b/Social_Sharing_1_ENG",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "spa_bench/ui-tars-72b/airbnb_1",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "spa_bench/ui-tars-72b/airbnb_2",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "spa_bench/ui-tars-72b/amazon_1",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "spa_bench/ui-tars-72b/amazon_2",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "spa_bench/ui-tars-72b/bbc_1",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "spa_bench/ui-tars-72b/bolt_1",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "spa_bench/ui-tars-72b/bolt_2",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "spa_bench/ui-tars-72b/booking.com_4",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "spa_bench/ui-tars-72b/booking.com_5",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "spa_bench/ui-tars-72b/calculator_1",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "spa_bench/ui-tars-72b/calculator_2",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "spa_bench/ui-tars-72b/calendar_1",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "spa_bench/ui-tars-72b/calendar_2",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "spa_bench/ui-tars-72b/chrome_1",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "spa_bench/ui-tars-72b/clock_4",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "spa_bench/ui-tars-72b/clock_5",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "spa_bench/ui-tars-72b/contacts_1",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "spa_bench/ui-tars-72b/contacts_2",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "spa_bench/ui-tars-72b/dictionary_merriam_webster_1",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "spa_bench/ui-tars-72b/dictionary_merriam_webster_2",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "spa_bench/ui-tars-72b/evernote_4",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "spa_bench/ui-tars-72b/evernote_5",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "spa_bench/ui-tars-72b/expedia_4",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "spa_bench/ui-tars-72b/expedia_5",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "spa_bench/ui-tars-72b/files_1",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "spa_bench/ui-tars-72b/files_2",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "spa_bench/ui-tars-72b/gmail_4",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "spa_bench/ui-tars-72b/gmail_5",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "spa_bench/ui-tars-72b/google_maps_4",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "spa_bench/ui-tars-72b/google_maps_5",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "spa_bench/ui-tars-72b/google_play_4",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "spa_bench/ui-tars-72b/google_play_5",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "spa_bench/ui-tars-72b/google_tasks_1",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "spa_bench/ui-tars-72b/google_tasks_2",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "spa_bench/ui-tars-72b/instagram_5",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "spa_bench/ui-tars-72b/keep_notes_1",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "spa_bench/ui-tars-72b/keep_notes_2",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "spa_bench/ui-tars-72b/onenote_1",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "spa_bench/ui-tars-72b/quora_5",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "spa_bench/ui-tars-72b/reddit_1",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "spa_bench/ui-tars-72b/reddit_2",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "spa_bench/ui-tars-72b/settings_4",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "spa_bench/ui-tars-72b/settings_5",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "spa_bench/ui-tars-72b/tiktok_1",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "spa_bench/ui-tars-72b/tiktok_2",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "spa_bench/ui-tars-72b/x_4",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "spa_bench/ui-tars-72b/x_5",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "spa_bench/ui-tars-72b/yelp_1",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "spa_bench/ui-tars-72b/zoom_1",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    },
+    {
+      "item_id": "spa_bench/ui-tars-72b/zoom_2",
+      "reason_codes": [
+        "ui_elements_not_listed"
+      ]
+    }
+  ],
   "gold_definition": null,
   "human_reasons": {
     "author_source": "FORMAT.md of WesleyWzq/MobileJudgeBench at commit 2170e51c79ba52d8c8d1e0e224c8f7f42b004324 documents every file of the release: annotations.csv holds the columns trajectory_id, benchmark, agent, task_id, task_category, app, goal, success, n_steps and n_screenshots, and trajectory.json holds the label as human_success. No file holds a reason or a note. Paper arXiv:2608.11434 (HTML version and PDF v1), Appendix A says the annotation form has a free-text notes field, but the notes are not part of the release.",
@@ -238,7 +2351,7 @@
       "acknowledged": null,
       "id": "ui-tars-no-elements",
       "item": "eligibility",
-      "text": "FORMAT.md of WesleyWzq/MobileJudgeBench at commit 2170e51c79ba52d8c8d1e0e224c8f7f42b004324, section ui_elements.json: UI-TARS trajectories have no element lists, so the file is absent for them, and an entry of the list can be null when no element list is available. Under the eligibility rule (R23.5) a trajectory without ui_elements.json is not an Eligible_Trajectory, so every UI-TARS trajectory is expected to be excluded with that reason. This is confirmed from CHECKSUMS_files.sha256 at task 18.6. A null entry inside a present file does not change eligibility."
+      "text": "FORMAT.md of WesleyWzq/MobileJudgeBench at commit 2170e51c79ba52d8c8d1e0e224c8f7f42b004324, section ui_elements.json: UI-TARS trajectories have no element lists, so the file is absent for them, and an entry of the list can be null when no element list is available. Under the eligibility rule (R23.5) a trajectory without ui_elements.json is not an Eligible_Trajectory, so every UI-TARS trajectory is excluded with reason code ui_elements_not_listed. Confirmed exclusion counts by reason code: androidarena_no_licence=151; trajectory_not_listed=0; ui_elements_not_listed=235. A null entry inside a present file does not change eligibility."
     },
     {
       "acknowledged": null,
