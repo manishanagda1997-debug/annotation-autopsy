@@ -38,7 +38,7 @@ from annotation_autopsy.rubric_eval.design_key import DesignKey  # noqa: E402
 from annotation_autopsy.rubric_eval.items import ItemsFile  # noqa: E402
 from annotation_autopsy.rubric_eval.protocol import ModelProtocol  # noqa: E402
 from annotation_autopsy.rubric_eval.report import render_report  # noqa: E402
-from annotation_autopsy.rubric_eval.runner import run_id  # noqa: E402
+from annotation_autopsy.rubric_eval.runner import amended_final, run_id  # noqa: E402
 
 KEY_NAME = "rubric_design_key_v1.json"
 NONCE_NAME = "rubric_design_key_nonce_v1.txt"
@@ -62,22 +62,25 @@ def _sha(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def model_labeller(run_folder: Path, name: str, item_ids: Sequence[str]) -> tuple[Labeller, dict[str, int | None]]:
-    """The final attempt of each Item: its answer, or None with the failure category as the reason."""
+def model_labeller(run_folder: Path, name: str, item_ids: Sequence[str]) -> tuple[Labeller, dict[str, int | None], int]:
+    """Each Item's answer after re-checking its stored attempts under Amendment A2, or None with the failure category.
+
+    Also returns how many Items the re-check made valid that the stored classification had left invalid.
+    """
     answers: dict[str, Answer | None] = {}
     reasons: dict[str, str] = {}
     times: dict[str, int | None] = {}
+    changed = 0
     for item_id in item_ids:
         records = [json.loads(p.read_text(encoding="utf-8")) for p in sorted((run_folder / "attempts").glob(f"{item_id}-attempt*.json"))]
-        if not records:
-            answers[item_id], reasons[item_id], times[item_id] = None, "not run", None
-            continue
-        last = max(records, key=lambda r: r["attempt"])
-        if last.get("answer") is None:
-            answers[item_id], reasons[item_id], times[item_id] = None, str(last.get("category") or "invalid"), None
+        answer, category, used, made_valid = amended_final(records)
+        if answer is None:
+            answers[item_id], reasons[item_id], times[item_id] = None, str(category), None
         else:
-            answers[item_id], times[item_id] = answer_from(last["answer"]), last.get("request_ms")
-    return Labeller(name=name, answers=answers, reasons=reasons), times
+            answers[item_id], times[item_id] = answer_from(answer), (used or {}).get("request_ms")
+            stored_final = max(records, key=lambda r: r["attempt"])
+            changed += stored_final.get("answer") is None
+    return Labeller(name=name, answers=answers, reasons=reasons), times, changed
 
 
 def run(argv: Sequence[str], *, out: Callable[[str], None] = print, committed: Callable[[Path], bool] | None = None) -> int:
@@ -126,12 +129,19 @@ def run(argv: Sequence[str], *, out: Callable[[str], None] = print, committed: C
     human = Labeller(name="Annotator A", answers={i: (answer_from(given[i].model_dump()) if i in given else None) for i in ids},
                      reasons={i: "missing from the Answer_File" for i in ids if i not in given})
     human_ms = {i: (given[i].elapsed_submission_ms if i in given else None) for i in ids}
-    models, model_ms = [], {}
+    models, model_ms, amended = [], {}, {}
     for entry in protocol.models:
-        labeller, times = model_labeller(root / RAW / run_id(entry), entry.name, ids)
+        labeller, times, changed = model_labeller(root / RAW / run_id(entry), entry.name, ids)
         models.append(labeller)
         model_ms[entry.name] = times
+        amended[entry.name] = changed
     result = compare(items, human, models, key, human_ms, model_ms)
+    result["amendment_a2"] = {
+        "rule": "Justification sentences end at sentence-ending punctuation followed by whitespace and a capital letter, digit, "
+                "quotation mark or bracket, or at the end of the text; stored model answers were re-checked without a new call.",
+        "items_made_valid_by_recheck": amended,
+        "annotator_note": "The Answer_Sheet enforced the earlier count, which also split numbers such as 3.8, and showed the annotator a live count.",
+    }
     folder = root / RESULTS
     folder.mkdir(parents=True, exist_ok=True)
     write_bytes_atomic(folder / "comparison.json", (json.dumps(result, indent=2, sort_keys=True) + "\n").encode("utf-8"))

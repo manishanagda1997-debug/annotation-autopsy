@@ -118,6 +118,8 @@ The study shows how one annotator's labels, justifications and timing differ fro
 6. THE runner SHALL allow one retry, SHALL keep the first attempt and the retry as separate run records, SHALL record an Item as invalid for that model when both fail, and SHALL NOT repair an answer by hand.
 7. THE models SHALL be one OpenAI and one Anthropic model on the project's paid credit, Gemini on the unpaid tier and the Stage 4 Groq model on the free plan; free-tier availability and any rate-limit refusal SHALL be recorded.
 
+8. AMENDMENT A2 (2026-12-03): THE runner and the comparison SHALL count the sentences of a model justification as ending at sentence-ending punctuation followed by whitespace and a capital letter, a digit, a quotation mark or a bracket, or at the end of the text, so that a full stop inside a number such as 3.8 or 12.90, or after an abbreviation followed by a lower-case word, does not end a sentence. Model answers stored before this amendment SHALL be re-checked under it without any new call; for each Item the first attempt that passes SHALL be used; no stored record or answer text SHALL change; and the report SHALL state the amendment, the number of Items it made valid per model, and that the Answer_Sheet enforced the earlier count on the annotator and showed a live count. The amendment SHALL be fixed before the Answer_File is locked and the Design_Key is revealed.
+
 ## Requirement 7: Cost
 
 **User Story:** As the project owner, I want a hard limit on spending, so that the study cannot use the engine's budget.

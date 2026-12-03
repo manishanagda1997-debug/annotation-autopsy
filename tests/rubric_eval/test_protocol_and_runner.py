@@ -206,3 +206,34 @@ def test_a_second_failure_after_a_429_is_not_retried_again(tmp_path: Path) -> No
     transport = FakeTransport([http_error(429, retry_after="35"), success_response("not json")])
     summary = run_model(context(tmp_path, transport), items(1))
     assert summary["invalid_items"] == ["i01"] and summary["attempts"] == 2 and transport.remaining == 0
+
+
+@pytest.mark.parametrize(("text", "count"), [
+    ("Response A cites section 3.8 correctly. Response B misses it.", 2),
+    ("The total is 12.90 pounds. Both say so. Only A checks it.", 3),
+    ("A is better, e.g. it checks the status. B retries blindly.", 2),
+    ("One sentence only.", 1),
+    ("First point. Second point. Third point. Fourth point. Fifth point.", 5),
+    ("No final stop. Still counts as two", 2),
+])
+def test_amended_sentence_count_ignores_numbers_and_abbreviations(text: str, count: int) -> None:
+    from annotation_autopsy.rubric_eval.protocol import count_sentences
+    assert count_sentences(text) == count
+
+
+def test_amended_recheck_uses_the_first_passing_attempt_without_changing_records() -> None:
+    from annotation_autopsy.rubric_eval.runner import amended_final
+    good = good_answer()
+    good["justification"] = "Response A follows section 3.8 and 3.10. Response B does not."
+    first = {"attempt": 1, "answer": None, "category": "unsupported_label", "answer_text": json.dumps(good), "finish_reason": "stop"}
+    second = {"attempt": 2, "answer": good_answer(), "category": None, "answer_text": json.dumps(good_answer()), "finish_reason": "stop"}
+    snapshot = json.dumps([first, second], sort_keys=True)
+    answer, category, used, newly = amended_final([second, first])
+    assert answer == good and category is None and used is first and newly is True
+    assert json.dumps([first, second], sort_keys=True) == snapshot
+    refusal = {"attempt": 1, "answer": None, "category": "refusal", "answer_text": json.dumps(good), "error_class": "refusal"}
+    assert amended_final([refusal])[:2] == (None, "refusal")
+    too_long = good_answer()
+    too_long["justification"] = "One. Two. Three. Four. Five."
+    bad = {"attempt": 1, "answer": None, "category": "unsupported_label", "answer_text": json.dumps(too_long), "finish_reason": "stop"}
+    assert amended_final([bad])[:2] == (None, "unsupported_label")

@@ -39,7 +39,7 @@ Stage 8B. Tasks run in order. Manisha Nagda runs every Git command and every com
   - Approval: Manisha Nagda commits and pushes the Guideline copy, `plan_v1.json`, the Items_File, the blank Answer_Sheet and the Commitment_Record; the release check verifies the Guideline, the plan file's Guideline hash, the Items_File and the blank Answer_Sheet against their digests and the working Commitment_Record against its committed version; only then is the sheet released to the separate annotator.
   - _Requirements: 4.1 to 4.3, 4.5, 5.1 to 5.8_
 
-- [ ] 7. Model protocol and runner
+- [x] 7. Model protocol and runner
   - `rubric_eval/protocol.py`, `runner.py`, `scripts/rubric_run_models.py` and tests with fake providers.
   - Approval: Manisha Nagda approves `model_protocol_v1.json` after the current prices are read (network yes).
   - _Requirements: 6.1 to 6.7, 7.1 to 7.4_
@@ -49,8 +49,8 @@ Stage 8B. Tasks run in order. Manisha Nagda runs every Git command and every com
   - _Requirements: 6.2, 6.5, 6.6, 7.2 to 7.4_
 
 - [ ] 9. Lock, reveal and comparison
-  - Answer_File locked; Items_File and blank sheet verified; Design_Key and Nonce revealed together; Key_Commitment verified; `rubric_eval/compare.py`, `scripts/rubric_compare.py` and tests; `results/rubric_eval/` generated.
+  - Answer_File locked; Items_File and blank sheet verified; Design_Key and Nonce revealed together; Key_Commitment verified; `rubric_eval/compare.py`, `scripts/rubric_compare.py` and tests; stored model attempts re-checked under Amendment A2 with the counts reported; `results/rubric_eval/` generated.
   - Approval: Manisha Nagda commits the results.
-  - _Requirements: 4.4, 8.1 to 8.10, 1.1 to 1.4, 9.3_
+  - _Requirements: 4.4, 6.8, 8.1 to 8.10, 1.1 to 1.4, 9.3_
 
 - [ ] 10. Checkpoint - the rubric-evaluation tests pass, and the full suite in the night batch

@@ -223,3 +223,23 @@ def summarise(entry: ModelEntry, records: Sequence[dict[str, Any]], item_ids: Se
             "provider_errors": dict(sorted(Counter(r.get("error_class") for r in records if r.get("error_class")).items())), "from_cache": sum(1 for r in records if r["from_cache"]),
             "cost_usd": round(math.fsum(r["cost_usd"] for r in records), 6),
             "request_ms": {r["item_id"]: r["request_ms"] for r in records if r["answer"] is not None}}
+
+
+def amended_final(records: Sequence[dict[str, Any]]) -> tuple[dict[str, Any] | None, str | None, dict[str, Any] | None, bool]:
+    """Re-check the stored attempts of one Item under the current validation (Amendment A2), without a new call.
+
+    Returns the answer of the first attempt that passes, or None with the category of the last attempt; the record used;
+    and whether the result differs from the stored classification. No stored record or answer text is changed.
+    """
+    ordered = sorted(records, key=lambda r: r["attempt"])
+    for record in ordered:
+        text = record.get("answer_text")
+        answer, category = validate_answer(text, record.get("finish_reason")) if text is not None else (None, record.get("category"))
+        if record.get("error_class") or record.get("category") in {"refusal", "provider_timeout", "non_evaluation"}:
+            answer, category = None, record.get("category")
+        if answer is not None:
+            return answer, None, record, record.get("answer") is None
+    last = ordered[-1] if ordered else None
+    if last is None:
+        return None, "not run", None, False
+    return None, str(last.get("category") or "invalid"), last, False

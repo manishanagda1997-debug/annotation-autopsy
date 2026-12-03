@@ -147,10 +147,12 @@ def test_model_labeller_takes_the_final_attempt(tmp_path: Path) -> None:
 
     attempts = tmp_path / "attempts"
     attempts.mkdir()
-    good = answer_data()["items"][0]
-    (attempts / "i01-attempt1.json").write_text(json.dumps({"attempt": 1, "answer": None, "category": "invalid_json"}))
-    (attempts / "i01-attempt2.json").write_text(json.dumps({"attempt": 2, "answer": good, "category": None, "request_ms": 800}))
+    raw = answer_data()["items"][0]
+    good = {k: raw[k] for k in ("labels", "ratings", "preference", "justification")}
+    (attempts / "i01-attempt1.json").write_text(json.dumps({"attempt": 1, "answer": None, "category": "invalid_json", "answer_text": "not json"}))
+    (attempts / "i01-attempt2.json").write_text(json.dumps({"attempt": 2, "answer": good, "category": None, "request_ms": 800,
+                                                            "answer_text": json.dumps(good), "finish_reason": "stop"}))
     (attempts / "i02-attempt1.json").write_text(json.dumps({"attempt": 1, "answer": None, "category": "refusal"}))
-    lab, times = script.model_labeller(tmp_path, "m1", ["i01", "i02", "i03"])
+    lab, times, _changed = script.model_labeller(tmp_path, "m1", ["i01", "i02", "i03"])
     assert lab.answers["i01"] is not None and times["i01"] == 800
     assert lab.reasons == {"i02": "refusal", "i03": "not run"}

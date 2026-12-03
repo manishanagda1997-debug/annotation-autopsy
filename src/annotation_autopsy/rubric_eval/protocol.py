@@ -9,11 +9,11 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 from typing import Annotated, Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints
 
-from annotation_autopsy.rubric_eval.answers import SENTENCE_PATTERN
 from annotation_autopsy.rubric_eval.items import DIMENSION_NAMES, DIMENSIONS
 from annotation_autopsy.rubric_eval.sheet import LABELS, PREFERENCES
 
@@ -124,6 +124,21 @@ class ModelProtocol(_Model):
     models: list[ModelEntry]
 
 
+# Amendment A2 (Requirement 6.8): a sentence ends at sentence-ending punctuation followed by whitespace and a capital
+# letter, a digit, a quotation mark or a bracket, or at the end of the text. A full stop inside a number such as 3.8 or
+# 12.90, or after an abbreviation followed by a lower-case word, does not end a sentence.
+SENTENCE_END = re.compile(r"[.!?]+(?=\s+[A-Z0-9\"'\u201c\u2018(\[]|\s*$)")
+
+
+def count_sentences(text: str) -> int:
+    """The number of sentences of a justification under Amendment A2."""
+    stripped = text.strip()
+    if not stripped:
+        return 0
+    ends = len(SENTENCE_END.findall(stripped))
+    return ends if stripped[-1] in ".!?" else ends + 1
+
+
 def validate_answer(text: str | None, finish_reason: str | None) -> tuple[dict[str, Any] | None, FailureCategory | None]:
     """The parsed answer, or the failure category. A truncated reply is ``truncated`` even when its prefix parses."""
     if text is None or not text.strip():
@@ -145,7 +160,7 @@ def validate_answer(text: str | None, finish_reason: str | None) -> tuple[dict[s
             or any(type(ratings[s]) is not int or not 1 <= ratings[s] <= 4 for s in ("A", "B")):
         return None, "unsupported_label"
     justification = value["justification"]
-    if not isinstance(justification, str) or not 2 <= len(SENTENCE_PATTERN.findall(justification)) <= 4:
+    if not isinstance(justification, str) or not 2 <= count_sentences(justification) <= 4:
         return None, "unsupported_label"
     return value, None
 

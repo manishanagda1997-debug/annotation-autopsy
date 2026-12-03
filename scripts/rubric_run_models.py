@@ -53,6 +53,7 @@ from annotation_autopsy.rubric_eval.runner import (  # noqa: E402
     STUDY_CEILING_USD,
     RunContext,
     RunRefused,
+    amended_final,
     estimate,
     run_id,
     run_model,
@@ -143,6 +144,7 @@ def run(argv: Sequence[str], *, out: Callable[[str], None] = print, ask: Callabl
         transport: Transport | None = None, committed: Callable[[Path], bool] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="rubric_run_models.py", description=__doc__.split("\n")[0], allow_abbrev=False)
     parser.add_argument("--live", action="store_true")
+    parser.add_argument("--recheck", action="store_true", help="re-check the stored attempts under Amendment A2; sends nothing")
     parser.add_argument("--model")
     parser.add_argument("--root", type=Path, default=REPO_ROOT)
     args = parser.parse_args(argv)
@@ -150,6 +152,19 @@ def run(argv: Sequence[str], *, out: Callable[[str], None] = print, ask: Callabl
     if args.live != bool(args.model):
         raise Stop(EXIT_INVALID, "--live and --model go together")
     protocol, guideline, items = _load(root)
+    if args.recheck:
+        for m in protocol.models:
+            folder = root / RAW / run_id(m) / "attempts"
+            valid = made = 0
+            for item in items.items:
+                records = [json.loads(p.read_text(encoding="utf-8")) for p in sorted(folder.glob(f"{item.item_id}-attempt*.json"))]
+                if not records:
+                    continue
+                answer, _category, _used, newly = amended_final(records)
+                valid += answer is not None
+                made += newly and max(records, key=lambda r: r["attempt"]).get("answer") is None
+            out(f"{m.name}: {valid} of {len(items.items)} Items valid after the re-check; {made} made valid by Amendment A2")
+        return EXIT_OK
     ledger = Ledger(root / LEDGER_PATH)
     pending = _pending_maximum(root, protocol, guideline, items)
     _show(protocol, pending, out)
