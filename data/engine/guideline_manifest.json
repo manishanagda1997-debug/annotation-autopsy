@@ -1,0 +1,10 @@
+{
+  "kind": "guideline_manifest",
+  "schema_version": 1,
+  "versions": {
+    "1.0": {
+      "path": "data/demo_guideline/demo_safety_guideline_v1.md",
+      "sha256": "148afc74a14b415c6e99adeac27fb497d58bcc156681d3daba2267cc7b3af7b2"
+    }
+  }
+}

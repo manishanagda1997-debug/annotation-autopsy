@@ -5,6 +5,7 @@ annotation-autopsy/
 ├── .kiro/
 │   ├── steering/        product, tech and structure rules
 │   ├── specs/           one folder per feature: requirements, design, tasks
+│   │   ├── investigation-engine/  Stage 9 spec: investigation engine
 │   │   └── rubric-evaluation/  Stage 8B spec: rubric evaluation
 │   └── hooks/           test-on-save hooks
 ├── scripts/             pipeline scripts: download_dices.py, build_operational.py,
@@ -12,7 +13,8 @@ annotation-autopsy/
 │                        study-dataset download, pin-capture, load, validate, sample, split
 │                        and simulate scripts, and the Stage 4 scripts
 │                        run_model_answers.py, compare_model_answers.py and model_transport.py,
-│                        and the Stage 8B scripts rubric_make_sheet.py, rubric_run_models.py and rubric_compare.py
+│                        and the Stage 8B scripts rubric_make_sheet.py, rubric_run_models.py and rubric_compare.py,
+│                        and the Stage 9 scripts run_engine.py and score_engine.py
 ├── src/annotation_autopsy/
 │   ├── ingest/          CSV, Label Studio JSON and QC sidecar import; missing-field report;
 │   │                    DICES loading and evidence report publishing; study-dataset loading,
@@ -38,6 +40,9 @@ annotation-autopsy/
 │   │                    network call itself
 │   ├── rubric_eval/     Stage 8B: rubric items, answer sheet, commitment, model runs and
 │   │                    comparison; reads no benchmark, engine or held-out file
+│   ├── engine/          Stage 9: investigation engine (guideline clauses, rule candidates, checks,
+│   │                    judgement, dossier assembly); imports no gold key or evaluation code
+│   ├── evaluation/      Stage 9 scorer; the only engine-side code that reads a gold key, after the runs
 │   ├── timing/          timing anomaly analysis
 │   ├── report/          dossier format, format validator and dossier assembly
 │   └── app/             investigation app: dossier provider, decision file, message catalogue, view model, web layer
@@ -81,6 +86,7 @@ annotation-autopsy/
 │   │                    predictions (simulated worker IDs only)
 │   ├── rubric_eval/     committed Stage 8B files: the frozen rubric guideline copy, plan, items,
 │   │                    blank answer sheet, commitment record, model protocol and run summaries
+│   ├── engine/          committed Stage 9 files: guideline manifest, Guideline_Relations and configurations
 │   ├── demo_guideline/  the frozen demonstration guideline (fictional) and the DICES field mapping
 │   └── demo_samples/    committed constructed demonstration bundle (fictional): sample dossiers, decision files and import inputs
 ├── benchmark/
@@ -114,6 +120,7 @@ annotation-autopsy/
 │   │   └── dossiers/    valid and invalid constructed dossiers and decision files
 │   ├── model_answers/   Stage 4 tests (fake providers only)
 │   ├── rubric_eval/     Stage 8B tests (synthetic items, fake providers only)
+│   ├── engine/          Stage 9 tests (synthetic fixtures, fake provider only)
 │   ├── activity/        event format and capture-status tests
 │   ├── patterns/        Stage 5 rules, detector, evaluation and freeze tests
 │   └── support/         test helpers

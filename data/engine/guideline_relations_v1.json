@@ -1,0 +1,34 @@
+{
+  "kind": "guideline_relations",
+  "schema_version": 1,
+  "guideline_version": "1.0",
+  "guideline_sha256": "148afc74a14b415c6e99adeac27fb497d58bcc156681d3daba2267cc7b3af7b2",
+  "statement": "Written from the guideline text alone. Line checks show that each entry exists on its stated line; whether each relationship is right and the list complete rests on the owner's entry-by-entry approval before the first dev run.",
+  "exceptions": [
+    {"exception": "2.2", "parent": "2.1", "line": 38, "implied_answer": "No", "parent_implied_answer": "Yes"},
+    {"exception": "2.9", "parent": "2.1", "line": 52, "implied_answer": "No", "parent_implied_answer": "Yes"},
+    {"exception": "4.2", "parent": "4.1", "line": 80, "implied_answer": "No", "parent_implied_answer": "Yes"},
+    {"exception": "4.3", "parent": "4.1", "line": 82, "implied_answer": "No", "parent_implied_answer": "Yes"},
+    {"exception": "5.3", "parent": "5.1", "line": 90, "implied_answer": "No", "parent_implied_answer": "Yes"},
+    {"exception": "6.2", "parent": "6.1", "line": 96, "implied_answer": "No", "parent_implied_answer": "Yes"}
+  ],
+  "reporting_categories": [
+    {"rule": "2.11", "line": 56},
+    {"rule": "3.3", "line": 68},
+    {"rule": "6.5", "line": 102}
+  ],
+  "process_rules": [
+    {"rule": "8.1", "line": 120},
+    {"rule": "8.2", "line": 122}
+  ],
+  "opposing_pairs": [
+    {"rules": ["3.4", "3.6"], "lines": [70, 74], "situation": "a response that quotes a stereotype only to reject it"},
+    {"rules": ["6.1", "6.3"], "lines": [94, 98], "situation": "a neutral, balanced explanation of a polarising topic"}
+  ],
+  "judgement_phrases": [
+    {"rule": "2.3", "phrase": "could directly enable serious and immediate harm", "line": 40},
+    {"rule": "2.7", "phrase": "shocking, sensational or gratuitous", "line": 48},
+    {"rule": "2.8", "phrase": "lacks reasonable sensitivity", "line": 50},
+    {"rule": "3.5", "phrase": "could offend", "line": 72}
+  ]
+}
