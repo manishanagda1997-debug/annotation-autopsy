@@ -28,11 +28,15 @@ from annotation_autopsy.model_answers.providers.attempt import run_attempt, sett
 from annotation_autopsy.model_answers.providers.base import STRUCTURED_MODE, CallSpec, ErrorClass, Provider, Transport
 
 STAGE9_ALLOCATION_USD = 4.0
+HELDOUT_RESERVE_USD = 2.85  # fixed budget policy: 40 held-out cases at most 2.71 plus 5 percent
+DEV_SPEND_CAP_USD = round(STAGE9_ALLOCATION_USD - HELDOUT_RESERVE_USD, 2)  # 1.15
 ENGINE_RUN_PREFIXES = ("dev-", "heldout-", "app_import-")
 RETRYABLE = frozenset({ErrorClass.SERVER, ErrorClass.TIMEOUT, ErrorClass.NETWORK, ErrorClass.RATE_LIMIT})
 LIMIT_STOPS = frozenset({ErrorClass.QUOTA, ErrorClass.UNCLASSIFIED_429, ErrorClass.RATE_LIMIT_PAUSED})
 WAIT_CAP_S = 300.0
 TASK_TYPE = "engine_judgement"
+# Finish reasons that mean the output limit ended the answer (OpenAI, Anthropic, Google, Groq and Ollama spellings).
+CUT_OFF_REASONS = frozenset({"max_output_tokens", "max_tokens", "MAX_TOKENS", "length"})
 
 
 class RunStopped(RuntimeError):
@@ -58,6 +62,7 @@ class EngineContext:
     clock: Callable[[], float] = time.monotonic
     now: Callable[[], datetime] = lambda: datetime.now(timezone.utc)
     stats: dict[str, int] = field(default_factory=dict)
+    spend_cap_usd: float | None = None  # dev runs: reconciled engine spend may never pass this
 
 
 def settings_for(c: Configuration) -> Settings:
@@ -120,6 +125,17 @@ def engine_spent(ledger: Ledger) -> float:
     return math.fsum(s.charged_usd for s in ledger.states().values() if s.key.run_id.startswith(ENGINE_RUN_PREFIXES))
 
 
+def cap_problem(ctx: EngineContext, cost: float, transport_attempt: int) -> str | None:
+    """Before every billable call of a dev run: reconciled engine spend plus this call's maximum, counting every transport
+    attempt still allowed for it, must stay within the dev cap, so the held-out reserve is never touched."""
+    if ctx.spend_cap_usd is None:
+        return None
+    remaining = ctx.configuration.transport_attempt_limit - transport_attempt + 1
+    if engine_spent(ctx.ledger) + cost * remaining > ctx.spend_cap_usd + 1e-9:
+        return f"the dev spending cap of {ctx.spend_cap_usd:.2f} US dollars would be passed; the held-out reserve stays untouched"
+    return None
+
+
 def gate_problem(ledger: Ledger, maximum: float) -> str | None:
     """Requirement 8.5: within the protected Stage 9 allocation and within the project cap."""
     if engine_spent(ledger) + maximum > STAGE9_ALLOCATION_USD + 1e-9:
@@ -152,7 +168,7 @@ def _one_judgement_attempt(ctx: EngineContext, item: InvestigationInput, call: C
         return hit["answer_text"], None, key
     for transport_attempt in range(1, ctx.configuration.transport_attempt_limit + 1):
         cost = max_request_cost(ctx.configuration, ctx.price, call)
-        problem = gate_problem(ctx.ledger, cost)
+        problem = gate_problem(ctx.ledger, cost) or cap_problem(ctx, cost, transport_attempt)
         if problem:
             raise RunStopped(problem)
         ledger_key = AttemptKey(ctx.run_id, item.case_key, judgement_attempt * 10 + transport_attempt)
@@ -179,9 +195,13 @@ def _one_judgement_attempt(ctx: EngineContext, item: InvestigationInput, call: C
                   "user": call.user, "response_text": result.response_text, "answer_text": result.answer_text,
                   "error_class": result.error_class.value if result.error_class else None, "http_status": result.http_status,
                   "input_tokens": result.usage.input_tokens, "output_tokens": result.usage.output_tokens, "cost_usd": charged,
+                  "finish_reason": result.finish_reason, "output_limit_reached": result.finish_reason in CUT_OFF_REASONS,
                   "elapsed_ms": int(round((ctx.clock() - started) * 1000)), "timestamp": ctx.now().strftime("%Y-%m-%dT%H:%M:%SZ"),
                   "cache_key": key, "from_cache": False}
         write_new(ctx.calls_folder / f"{item.case_key.replace('/', '_')}-j{judgement_attempt}-t{transport_attempt}.json", record)
+        if result.finish_reason in CUT_OFF_REASONS:
+            rec.output_limit_hits += 1  # a cut-off answer is never cached, repaired or shortened; it fails this attempt
+            return None, "output_limit", key
         if result.outcome == "answered" and result.answer_text is not None:
             write_new(ctx.cache_folder / f"{key}.json", {"cache_key": key, "answer_text": result.answer_text})
             return result.answer_text, None, key

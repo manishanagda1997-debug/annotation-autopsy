@@ -17,7 +17,7 @@ from annotation_autopsy.engine.fixed_checks import assert_final_pair
 from annotation_autopsy.engine.guideline import load_guideline, load_manifest
 from annotation_autopsy.engine.inputs import InvestigationInput, case_inputs
 from annotation_autopsy.engine.judge import (
-    EngineContext, RunStopped, cache_key, cache_validity, call_for, context_problem, gate_problem, judge_case, maximum_spend,
+    DEV_SPEND_CAP_USD, EngineContext, RunStopped, cache_key, cache_validity, call_for, context_problem, gate_problem, judge_case, maximum_spend,
 )
 from annotation_autopsy.engine.modes import Mode, RunPaths, check_paths, create_run_folders, open_checked_input, run_id, split_row
 from annotation_autopsy.engine.precheck import guideline_found, prechecks
@@ -75,7 +75,8 @@ def run_engine(mode: Mode, root: Path, paths: RunPaths, configuration_name: str,
         items = case_inputs(paths.input, reviewed_at=f"{seal_date}T00:00:00Z")
     rid = run_id(mode, configuration_name, configs.sha256, deps.now())
     ctx = EngineContext(configuration_name, configuration, configs.sha256, deps.provider, deps.transport, deps.api_key, deps.ledger,
-                        deps.price, rid, paths.cache, paths.record / rid / "calls", guideline, relations, now=deps.now)
+                        deps.price, rid, paths.cache, paths.record / rid / "calls", guideline, relations, now=deps.now,
+                        spend_cap_usd=DEV_SPEND_CAP_USD if mode is Mode.DEV else None)
     plans = []
     for item in items:
         found = guideline_found(item.requested_guideline_version, manifest)

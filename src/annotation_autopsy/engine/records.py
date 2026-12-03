@@ -43,6 +43,7 @@ class CaseRecord:
     transport_retries: int = 0
     input_tokens: int = 0
     output_tokens: int = 0
+    output_limit_hits: int = 0
     cost_usd: float = 0.0
 
     def to_json(self) -> dict[str, Any]:
@@ -68,6 +69,7 @@ class RunRecord:
     transport_retries: int = 0
     input_tokens: int = 0
     output_tokens: int = 0
+    output_limit_hits: int = 0
     cost_usd: float = 0.0
     elapsed_s: float = 0.0
     stopped_reason: str | None = None
@@ -76,7 +78,7 @@ class RunRecord:
         self.outcome_counts[case.outcome] = self.outcome_counts.get(case.outcome, 0) + 1
         self.engine_failures += case.engine_failure
         self.first_attempt_passes += case.first_attempt_passed
-        for name in ("calls", "cache_hits", "transport_retries", "input_tokens", "output_tokens"):
+        for name in ("calls", "cache_hits", "transport_retries", "input_tokens", "output_tokens", "output_limit_hits"):
             setattr(self, name, getattr(self, name) + getattr(case, name))
         self.cost_usd = round(self.cost_usd + case.cost_usd, 6)
 

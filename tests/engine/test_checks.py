@@ -66,7 +66,7 @@ def test_valid_supported_judgement_passes() -> None:
 
 @pytest.mark.parametrize("raw", ["not json", json.dumps({"outcome": "supported"}),
                                  j("supported", "rule_applies", ["2.1"], [quote("2.1", "supports_reviewer_reason")], extra_field=1),
-                                 j("supported", "rule_applies", ["2.1"], [quote("2.1", "supports_reviewer_reason")], reason="w " * 121)])
+                                 j("supported", "rule_applies", ["2.1"], [quote("2.1", "supports_reviewer_reason")], reason="w" * 721)])
 def test_schema_failures(raw: str) -> None:
     assert check(raw).failed == ("schema",)
 

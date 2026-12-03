@@ -5,7 +5,7 @@
     "external": {
       "provider": "openai",
       "model_id": "gpt-6.1-terra",
-      "prompt_version": "engine-prompt-v1",
+      "prompt_version": "engine-prompt-v2",
       "temperature": null,
       "max_output_tokens": 2048,
       "reasoning_setting": "low",
@@ -17,7 +17,7 @@
     "local": {
       "provider": "ollama_local",
       "model_id": "qwen2.5:7b",
-      "prompt_version": "engine-prompt-v1",
+      "prompt_version": "engine-prompt-v2",
       "temperature": 0.0,
       "max_output_tokens": 2048,
       "reasoning_setting": "provider_default",

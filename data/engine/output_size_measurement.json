@@ -1,0 +1,43 @@
+{
+  "kind": "engine_output_size_measurement",
+  "schema_version": 1,
+  "note": "Empirical measurement, not a guarantee. The largest valid Judgement (engine.prompt.largest_valid_judgement, full JSON) was sent as input, with a baseline request whose user text is x; both requests used identical settings, and only the baseline's reported input tokens are subtracted. Each model's count is evidence for that model only.",
+  "fixture_characters": 5239,
+  "stage4_conservative_estimate_tokens": 3339,
+  "script": "scripts/measure_judgement_tokens.py",
+  "measurements": [
+    {
+      "configuration": "external",
+      "provider": "openai",
+      "model_id": "gpt-6.1-terra",
+      "measured_on": "2026-12-03",
+      "run_id": "measure-judgement-tokens-external-20261203T130946Z",
+      "settings": {
+        "max_output_tokens": 16,
+        "reasoning_setting": "none",
+        "temperature": null
+      },
+      "baseline_input_tokens": 49,
+      "with_judgement_input_tokens": 1099,
+      "judgement_tokens": 1050,
+      "max_output_tokens": 2048
+    },
+    {
+      "configuration": "local",
+      "provider": "ollama_local",
+      "model_id": "qwen2.5:7b",
+      "measured_on": "2026-12-03",
+      "run_id": "measure-judgement-tokens-local-20261203T125926Z",
+      "settings": {
+        "max_output_tokens": 16,
+        "reasoning_setting": "provider_default",
+        "temperature": 0.0,
+        "num_ctx": 12288
+      },
+      "baseline_input_tokens": 29,
+      "with_judgement_input_tokens": 1114,
+      "judgement_tokens": 1085,
+      "max_output_tokens": 2048
+    }
+  ]
+}
