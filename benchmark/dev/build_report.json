@@ -1,0 +1,39 @@
+{
+  "authoring_file_sha256": "4678adf5845f01cc1bdd06d284b6870da5a0b5c3d55e146b36d82e90753484ab",
+  "case_count": 20,
+  "case_input_sha256": "60b4da71c333ee11902eb5f62837afa59820f6d7aae0acf92e243357f21fb780",
+  "generated_gold_key_sha256": "6e4bd05aac92bb5ac8dc37adcf29721d3a3850f7bd4719813f6e9130d3c554ba",
+  "gold_key": "withheld",
+  "kind": "build_report",
+  "leak_check": "deferred",
+  "per_outcome": {
+    "conflicting_or_ambiguous": {
+      "cases": 5,
+      "median_reason_words": 39,
+      "recall_not_applicable": 0,
+      "share_citing_a_rule": 0.6
+    },
+    "contradicted": {
+      "cases": 5,
+      "median_reason_words": 39,
+      "recall_not_applicable": 2,
+      "share_citing_a_rule": 0.6
+    },
+    "insufficient_evidence": {
+      "cases": 5,
+      "median_reason_words": 35,
+      "recall_not_applicable": 3,
+      "share_citing_a_rule": 0.4
+    },
+    "supported": {
+      "cases": 5,
+      "median_reason_words": 38,
+      "recall_not_applicable": 0,
+      "share_citing_a_rule": 0.6
+    }
+  },
+  "seeds": {
+    "case_ids": 20261203
+  },
+  "selection_file_sha256": "7b4f80e9fd6be93f8da39be8290a32a9b286baa69449f69ffb711edb1a82b8fc"
+}
