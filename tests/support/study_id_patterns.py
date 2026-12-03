@@ -41,6 +41,9 @@ ALLOWED_VALUES: dict[tuple[str, str], str] = {
     ("tests/study/test_host_patterns.py", "user@hf.co"): "URL user-info in a host-pattern test, not an address",
     ("tests/support/study_id_patterns.py", "A1B2C3D4E5F6G"): "this allow-list's own entry for the planted value above",
     ("tests/support/study_id_patterns.py", "user@hf.co"): "this allow-list's own entry for the host-pattern value above",
+    ("data/rubric_eval/items_v1.json", "dana.archive@mailbox-safe.net"):
+        "made-up address planted in a constructed rubric privacy item; the item text is frozen by the rubric commitment",
+    ("tests/support/study_id_patterns.py", "dana.archive@mailbox-safe.net"): "this allow-list's own entry for the rubric value above",
 }
 
 

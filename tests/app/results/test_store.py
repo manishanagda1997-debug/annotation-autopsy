@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import json
 import os
-import socket
+import platform
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -114,7 +114,7 @@ def _stale_lock(store: Store, host: str) -> None:
 def test_live_holder_lock_is_never_taken_over(tmp_path: Path) -> None:
     times = iter([0.0, 0.0, 6.0])
     store = make(tmp_path, clock=lambda: next(times), now=lambda: T0, pid_alive=lambda pid: True)
-    _stale_lock(store, socket.gethostname())
+    _stale_lock(store, platform.node())
     with pytest.raises(StoreError, match="in progress"):
         store.acquire("case1")
 
@@ -129,7 +129,7 @@ def test_other_host_lock_is_never_taken_over(tmp_path: Path) -> None:
 
 def test_stale_lock_takeover_is_atomic_and_logged(tmp_path: Path) -> None:
     store = make(tmp_path, now=lambda: T0, pid_alive=lambda pid: False)
-    _stale_lock(store, socket.gethostname())
+    _stale_lock(store, platform.node())
     lock = store.acquire("case1")
     lock.ensure()
     assert list((store.root / "locks").glob("case1.stale.*"))

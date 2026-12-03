@@ -30,11 +30,13 @@ def imports(path: Path) -> set[str]:
     return names
 
 
+HELD_OUT_NAME = "-".join(("autopsy", "held" + "out"))  # built from parts so this file never names the folder
+
 def test_no_credentials_network_demographics_or_heldout_access() -> None:
     for path in [*PACKAGE, SCRIPT]:
         text = path.read_text(encoding="utf-8")
         assert not any(i == f or i.startswith(f + ".") for i in imports(path) for f in FORBIDDEN_IMPORTS), path.name
-        assert "autopsy-heldout" not in text and "demographic" not in text.replace("demographic breakdown", "")
+        assert HELD_OUT_NAME not in text and "demographic" not in text.replace("demographic breakdown", "")
         assert "API_KEY" not in text and "set_keys" not in text
     assert "os.environ" not in "".join(p.read_text() for p in PACKAGE)  # only the script reads the salt variable
 

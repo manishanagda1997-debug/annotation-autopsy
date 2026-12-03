@@ -17,6 +17,7 @@ LIBRARY_INTERFACE = (
     "annotation_autopsy.ingest.study.classes",
     "annotation_autopsy.ingest.study.docs",
     "annotation_autopsy.ingest.study.field_mapping",
+    "annotation_autopsy.ingest.study.gitstate",
     "annotation_autopsy.ingest.study.licence",
     "annotation_autopsy.ingest.study.sampling",
     "annotation_autopsy.ingest.study.tables",
@@ -33,6 +34,7 @@ LIBRARY_CONSUMERS: dict[str, str] = {
     "model_answers/records.py": "Stage 4 writes its run tables with the study table writer",
     "model_answers/runner.py": "Stage 4 reads the committed plan and approvals as study documents",
     "model_answers/select.py": "Stage 4 selects Cases with the study SHA-256 ordering",
+    "rubric_eval/commitment.py": "Rubric evaluation checks that the committed answer sheet and commitment record are unchanged in Git with the study Git-state check",
 }
 
 DESIGN_LAYOUT_NAMES = ("study_attributes.py", "dices_split.py")

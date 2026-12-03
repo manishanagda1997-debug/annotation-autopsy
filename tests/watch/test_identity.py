@@ -36,7 +36,7 @@ def test_hmac_message_uses_domain_salt_version_and_trimmed_identifier() -> None:
 
 
 def test_reference_matches_hmac_sha256_expected_value() -> None:
-    key = b"0123456789abcdef0123456789abcdef"
+    key = b"made-up-test-key-for-the-hmac-check-0001"
     expected = hmac.new(key, b"aa.flag.v1|v2|w/A1/rules-v1", hashlib.sha256).hexdigest()
     assert References(Salt(key.decode()), "v2").flag("w", "A1", "rules-v1") == expected
 

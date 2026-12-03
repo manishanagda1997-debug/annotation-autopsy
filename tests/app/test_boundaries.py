@@ -183,3 +183,21 @@ def test_no_identifier_becomes_a_person_level_score_history_or_ranking(recorded:
         assert "worker-demo-01" not in page, sample_id  # the worker reference is not shown at all
         outside = page.replace(section(page, '<section id="reviewer-record"'), "")
         assert "reviewer-demo-01" not in outside, sample_id  # the reviewer appears only in the reviewer record
+
+
+def test_results_import_no_engine_evaluation_gold_provider_or_detector() -> None:
+    """app-results 1.3: the results loaders read other stages' outputs as files and import only the Stage 6 contracts."""
+    banned = ("annotation_autopsy.engine", "annotation_autopsy.evaluation", "annotation_autopsy.benchmark",
+              "annotation_autopsy.model_answers", "annotation_autopsy.watch.patterns", "annotation_autopsy.watch.coverage",
+              "annotation_autopsy.watch.model_match", "annotation_autopsy.watch.observations", "annotation_autopsy.watch.report",
+              "annotation_autopsy.watch.input")
+    contracts = {"annotation_autopsy.watch.formats", "annotation_autopsy.watch.review"}
+    results_modules = sorted((APP / "results").glob("*.py")) + sorted(WEB.glob("routes_*.py"))
+    assert results_modules
+    for path in results_modules:
+        names = first_party_imports(path)
+        assert not {n for n in names if n.startswith(banned)}, path.name
+        assert {n for n in names if n.startswith("annotation_autopsy.watch")} <= contracts, path.name
+    for contract in contracts:  # the two contracts pull in nothing but each other
+        module = REPO_ROOT / "src" / Path(*contract.split(".")).with_suffix(".py")
+        assert first_party_imports(module) <= contracts, contract

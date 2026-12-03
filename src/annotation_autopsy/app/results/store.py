@@ -16,7 +16,7 @@ from __future__ import annotations
 import json
 import os
 import secrets
-import socket
+import platform
 import stat
 import time
 from collections.abc import Callable, Iterable
@@ -126,7 +126,7 @@ class Store:
         self.check()
         path = self.root / "locks" / f"{case_ref}.lock"
         token, started = secrets.token_hex(16), self.clock()
-        body = {"token": token, "host": socket.gethostname(), "pid": os.getpid(), "created_at": _utc(self.now()),
+        body = {"token": token, "host": platform.node(), "pid": os.getpid(), "created_at": _utc(self.now()),
                 "created_monotonic": started}
         deadline = started + WAIT_S
         while True:
@@ -146,7 +146,7 @@ class Store:
             created = datetime.strptime(held["created_at"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
         except (OSError, ValueError, KeyError):
             return False
-        if held.get("host") != socket.gethostname():
+        if held.get("host") != platform.node():
             return False  # another host's lock is never taken over
         if self.now() - created < timedelta(seconds=STALE_AFTER_S) or self.pid_alive(int(held.get("pid", -1))):
             return False
