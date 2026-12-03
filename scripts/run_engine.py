@@ -15,6 +15,7 @@ budget gate, a limit stop or a provider wait.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import sys
@@ -26,7 +27,7 @@ _SRC = str(REPO_ROOT / "src")
 if _SRC not in sys.path:
     sys.path.insert(0, _SRC)
 
-from annotation_autopsy.engine.config import ENGINE_PRICES_PATH, ConfigError, LocalGit, load_configurations  # noqa: E402
+from annotation_autopsy.engine.config import ENGINE_PRICES_PATH, ConfigError, Configuration, LocalGit, load_configurations  # noqa: E402
 from annotation_autopsy.engine.guideline import GuidelineError  # noqa: E402
 from annotation_autopsy.engine.judge import RunStopped  # noqa: E402
 from annotation_autopsy.engine.modes import Mode, ModeRefused, RunPaths  # noqa: E402
@@ -38,6 +39,30 @@ from annotation_autopsy.model_answers.gates import LEDGER_PATH  # noqa: E402
 from annotation_autopsy.model_answers.providers.registry import default_registry  # noqa: E402
 
 PROVIDERS = Path("data/model_answers/providers.json")
+
+
+def engine_price(root: Path, configuration: Configuration) -> tuple[PriceRecord, str]:
+    """The one price record of the configured provider and model, and the SHA-256 of the engine price file.
+
+    A missing or malformed file, a record that breaks the Stage 4 format, or zero or several records for the configured
+    provider and model refuse the run (exit 3) before any input is opened.
+    """
+    try:
+        raw = (root / ENGINE_PRICES_PATH).read_bytes()
+        document = json.loads(raw.decode("utf-8"))
+        if not isinstance(document, dict) or set(document) != {"prices"} or not isinstance(document["prices"], list):
+            raise ValueError("expected one key, prices, holding a list")
+        records = [PriceRecord.model_validate(p) for p in document["prices"]]
+    except (OSError, ValueError) as error:
+        raise PriceRefused(f"{ENGINE_PRICES_PATH.as_posix()} is missing or malformed ({type(error).__name__})") from None
+    found = [p for p in records if p.provider == configuration.provider and p.model_id == configuration.model_id]
+    if len(found) != 1:
+        raise PriceRefused(f"{len(found)} price records for the configured provider and model; exactly one is needed")
+    return found[0], hashlib.sha256(raw).hexdigest()
+
+
+class PriceRefused(RuntimeError):
+    """The engine price file cannot back the budget of this configuration."""
 
 
 def _transport():  # noqa: ANN202
@@ -63,9 +88,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     try:
         configs = load_configurations(root)
         configuration = configs.get(args.configuration)
-        prices = json.loads((root / ENGINE_PRICES_PATH).read_text(encoding="utf-8"))["prices"]
-        price = next(PriceRecord.model_validate(p) for p in prices
-                     if p["provider"] == configuration.provider and p["model_id"] == configuration.model_id)
+        price, price_sha256 = engine_price(root, configuration)
         key = ""
         provider = default_registry().get(configuration.provider)
         if not getattr(provider, "local", False):
@@ -76,12 +99,9 @@ def main(argv: Sequence[str] | None = None) -> int:
                 return 3
         git = LocalGit(root)
         deps = RunDeps(git=git, provider=provider, transport=_LazyTransport(), api_key=key, ledger=Ledger(root / LEDGER_PATH),
-                       price=price, commit=git.head_commit())
+                       price=price, commit=git.head_commit(), price_sha256=price_sha256)
         run = run_engine(Mode(args.mode), root, paths, args.configuration, deps, print)
-    except StopIteration:
-        print("REFUSED no price record for the configured provider and model", file=sys.stderr)
-        return 2
-    except (ModeRefused, GuidelineError, RelationsError, ConfigError) as error:
+    except (ModeRefused, GuidelineError, RelationsError, ConfigError, PriceRefused) as error:
         print(f"REFUSED {error}", file=sys.stderr)
         return 3
     except RunStopped as stop:

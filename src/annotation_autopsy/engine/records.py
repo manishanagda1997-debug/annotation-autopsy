@@ -58,6 +58,7 @@ class RunRecord:
     commit: str | None
     input_sha256: str
     case_ids: list[str]
+    price_sha256: str = ""
     complete: bool = False
     outcome_counts: dict[str, int] = field(default_factory=dict)
     engine_failures: int = 0

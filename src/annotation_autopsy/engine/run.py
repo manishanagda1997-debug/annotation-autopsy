@@ -16,7 +16,9 @@ from annotation_autopsy.engine.dossier import CaseOutcome, build_dossier, dossie
 from annotation_autopsy.engine.fixed_checks import assert_final_pair
 from annotation_autopsy.engine.guideline import load_guideline, load_manifest
 from annotation_autopsy.engine.inputs import InvestigationInput, case_inputs
-from annotation_autopsy.engine.judge import EngineContext, RunStopped, call_for, cache_key, cache_validity, gate_problem, judge_case, maximum_spend
+from annotation_autopsy.engine.judge import (
+    EngineContext, RunStopped, cache_key, cache_validity, call_for, context_problem, gate_problem, judge_case, maximum_spend,
+)
 from annotation_autopsy.engine.modes import Mode, RunPaths, check_paths, create_run_folders, open_checked_input, run_id, split_row
 from annotation_autopsy.engine.precheck import guideline_found, prechecks
 from annotation_autopsy.engine.prompt import user_text
@@ -41,6 +43,7 @@ class RunDeps:
     now: Callable[[], datetime] = lambda: datetime.now(timezone.utc)
     commit: str | None = None
     app_items: list[InvestigationInput] | None = None
+    price_sha256: str = ""  # SHA-256 of the engine price file the budget used
 
 
 def completed_run_exists(configuration: str) -> Callable[[Path], bool]:
@@ -80,16 +83,22 @@ def run_engine(mode: Mode, root: Path, paths: RunPaths, configuration_name: str,
         candidates = build_candidates(item.disputed_field, item.qc_reason or "", item.bot_response, guideline, relations, mapping,
                                       configuration.bm25_top_k) if callable_case else []
         plans.append((item, found, callable_case, [c.clause_id for c in candidates]))
-    per_case = []
+    per_case, users = [], []
     for item, _found, callable_case, ids in plans:
         if callable_case:
-            call = call_for(ctx, user_text(item.judgement_view(), ids, guideline))
+            user = user_text(item.judgement_view(), ids, guideline)
+            users.append((user, ids))
+            call = call_for(ctx, user)
             per_case.append((call, cache_validity(ctx, cache_key(ctx, call))))
+    too_big = context_problem(configuration, users, guideline)
+    if too_big:
+        raise RunStopped(too_big)
     problem = gate_problem(deps.ledger, maximum_spend(configuration, deps.price, per_case))
     if problem:
         raise RunStopped(problem)
     output_folder, record_folder = create_run_folders(paths, rid)
-    run = RunRecord(rid, mode.value, configuration_name, configs.sha256, deps.commit, input_sha, [i.case_key for i, *_ in plans])
+    run = RunRecord(rid, mode.value, configuration_name, configs.sha256, deps.commit, input_sha, [i.case_key for i, *_ in plans],
+                    price_sha256=deps.price_sha256)
     generated_at = deps.now().strftime("%Y-%m-%dT%H:%M:%SZ")
     try:
         for item, found, callable_case, ids in plans:

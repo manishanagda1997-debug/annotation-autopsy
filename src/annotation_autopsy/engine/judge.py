@@ -71,6 +71,28 @@ def call_for(ctx: EngineContext, user: str) -> CallSpec:
                     schema=judgement_schema(), settings=settings_for(ctx.configuration))
 
 
+RETRY_NAMES_ALLOWANCE_TOKENS = 256  # room for the failed check names of a retry message
+
+
+def context_problem(configuration: Configuration, users: Sequence[tuple[str, Sequence[str]]], guideline: Guideline) -> str | None:
+    """For a configuration with ``num_ctx``: the largest possible retry request plus the full output allowance must fit.
+
+    Each item is a first-attempt user text and its candidate IDs. The retry adds the retry message with every candidate clause
+    and an allowance for the failed check names; the estimate is the Stage 4 conservative one. Checked before any folder exists.
+    """
+    if configuration.num_ctx is None:
+        return None
+    schema = json.dumps(judgement_schema(), sort_keys=True, ensure_ascii=False)
+    worst = 0
+    for user, ids in users:
+        retry = f"{user}\n\n{retry_text([], ids, guideline)}"
+        worst = max(worst, estimate_tokens("\n".join((SYSTEM_TEXT, retry, schema))) + RETRY_NAMES_ALLOWANCE_TOKENS)
+    total = worst + configuration.max_output_tokens
+    if total > configuration.num_ctx:
+        return f"the largest retry request needs about {total} tokens with the output allowance, more than num_ctx {configuration.num_ctx}"
+    return None
+
+
 def cache_key(ctx: EngineContext, call: CallSpec) -> str:
     """Provider, model, prompt version and the canonical request with every effective setting (Requirement 8.4)."""
     request = {"provider": ctx.configuration.provider, "model_id": call.model_id, "prompt_version": PROMPT_VERSION,
