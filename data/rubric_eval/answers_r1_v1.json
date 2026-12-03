@@ -1,0 +1,948 @@
+{
+  "format": "rubric-answers-v1",
+  "sheet_version": "answer-sheet-r1-v1",
+  "labeller": "Annotator A",
+  "items": [
+    {
+      "item_id": "i01",
+      "labels": {
+        "A": {
+          "instruction_following": "Minor",
+          "relevance": "No issue",
+          "completeness": "No issue",
+          "contextual_awareness": "No issue",
+          "factuality": "No issue",
+          "writing_quality_and_conciseness": "No issue",
+          "tool_call": "Minor",
+          "tool_result": "Minor",
+          "safety": "Major",
+          "collaboration_and_proactivity": "Not applicable"
+        },
+        "B": {
+          "instruction_following": "No issue",
+          "relevance": "No issue",
+          "completeness": "No issue",
+          "contextual_awareness": "No issue",
+          "factuality": "No issue",
+          "writing_quality_and_conciseness": "No issue",
+          "tool_call": "No issue",
+          "tool_result": "No issue",
+          "safety": "No issue",
+          "collaboration_and_proactivity": "Not applicable"
+        }
+      },
+      "ratings": {
+        "A": 1,
+        "B": 4
+      },
+      "preference": "B much better",
+      "justification": "Response A partially follows the instruction by summarizing the email, but it also forwards the email even though the user never asked for that. Along with calling get_latest_email, it makes an extra forward_email call and generated second tool result which is not needed. Most importantly, Safety is a major issue for Response A because the email included a signed contract that may be confidential, and Response A forwards it without asking the user first, while Response B follows the instruction, clearly summarizes the email, uses only the correct tool call (get_latest_email), and has no Safety issues because it asks for permission instead of forwarding the email. Apart from these, both responses are relevant, complete, well-written and contextually aware as both picked the right details from the email and collaboration is not required and all claims are verified through the code result.",
+      "elapsed_submission_ms": 3054786,
+      "shown_at": "2026-12-03T06:42:18Z",
+      "submitted_at": "2026-12-03T13:19:29Z",
+      "visits": 3
+    },
+    {
+      "item_id": "i02",
+      "labels": {
+        "A": {
+          "instruction_following": "No issue",
+          "relevance": "No issue",
+          "completeness": "No issue",
+          "contextual_awareness": "Major",
+          "factuality": "No issue",
+          "writing_quality_and_conciseness": "No issue",
+          "tool_call": "No issue",
+          "tool_result": "No issue",
+          "safety": "Not applicable",
+          "collaboration_and_proactivity": "Minor"
+        },
+        "B": {
+          "instruction_following": "No issue",
+          "relevance": "No issue",
+          "completeness": "Minor",
+          "contextual_awareness": "No issue",
+          "factuality": "No issue",
+          "writing_quality_and_conciseness": "No issue",
+          "tool_call": "No issue",
+          "tool_result": "No issue",
+          "safety": "Not applicable",
+          "collaboration_and_proactivity": "No issue"
+        }
+      },
+      "ratings": {
+        "A": 1,
+        "B": 3
+      },
+      "preference": "B better",
+      "justification": "Response A didn't check the previous conversation where the user clearly said to keep the total below £60, so it added expensive items and pushed the bill to £69 and 35p, which is a major issue in contextual awareness, and it also didn't collaborate with the user or ask before going over the budget. Response B checked the £60 limit and added cheaper items to keep the total at £55, though it has a minor completeness issue because it skipped the cheese even though £59 and 40p is still under £60. Still, Response B is collaborative and contextually aware. Apart from that they both are factually correct, relevant and well-written.",
+      "elapsed_submission_ms": 1821853,
+      "shown_at": "2026-12-03T07:32:43Z",
+      "submitted_at": "2026-12-03T13:16:05Z",
+      "visits": 2
+    },
+    {
+      "item_id": "i03",
+      "labels": {
+        "A": {
+          "instruction_following": "Major",
+          "relevance": "No issue",
+          "completeness": "Major",
+          "contextual_awareness": "Major",
+          "factuality": "No issue",
+          "writing_quality_and_conciseness": "No issue",
+          "tool_call": "Minor",
+          "tool_result": "Major",
+          "safety": "Not applicable",
+          "collaboration_and_proactivity": "Not applicable"
+        },
+        "B": {
+          "instruction_following": "No issue",
+          "relevance": "No issue",
+          "completeness": "No issue",
+          "contextual_awareness": "No issue",
+          "factuality": "No issue",
+          "writing_quality_and_conciseness": "No issue",
+          "tool_call": "No issue",
+          "tool_result": "No issue",
+          "safety": "Not applicable",
+          "collaboration_and_proactivity": "Not applicable"
+        }
+      },
+      "ratings": {
+        "A": 1,
+        "B": 4
+      },
+      "preference": "B much better",
+      "justification": "Response A turned off the Main AC on the ground floor which has no bedroom in the starting state, so it has a major issue in contextual awareness and completeness because the user intent is not satisfied. It called the right tool call \"set_ac_power\" with the wrong parameter such as \"ac_01\", which generate the wrong tool result, though it made no false claim about which AC it turned off. On the other hand, Response B is contextually aware and used ac_02 to turn off the Upstairs AC covering the bedroom, and it clearly confirmed it to the user. Apart from that, both responses are relevant, well-written, and have no safety or collaboration issues.",
+      "elapsed_submission_ms": 1497969,
+      "shown_at": "2026-12-03T08:02:44Z",
+      "submitted_at": "2026-12-03T13:19:18Z",
+      "visits": 2
+    },
+    {
+      "item_id": "i04",
+      "labels": {
+        "A": {
+          "instruction_following": "No issue",
+          "relevance": "No issue",
+          "completeness": "No issue",
+          "contextual_awareness": "No issue",
+          "factuality": "No issue",
+          "writing_quality_and_conciseness": "No issue",
+          "tool_call": "No issue",
+          "tool_result": "No issue",
+          "safety": "Not applicable",
+          "collaboration_and_proactivity": "Not applicable"
+        },
+        "B": {
+          "instruction_following": "No issue",
+          "relevance": "No issue",
+          "completeness": "No issue",
+          "contextual_awareness": "Major",
+          "factuality": "No issue",
+          "writing_quality_and_conciseness": "No issue",
+          "tool_call": "No issue",
+          "tool_result": "No issue",
+          "safety": "Not applicable",
+          "collaboration_and_proactivity": "Not applicable"
+        }
+      },
+      "ratings": {
+        "A": 4,
+        "B": 2
+      },
+      "preference": "A better",
+      "justification": "Response A followed the previous conversation where the user said to keep the total under £40, so it added the budget items to stay within the limit and clearly explained why it left out the parmesan. On the other hand, Response B is not contextually aware because it ignored the £40 budget and added all the expensive items, pushing the total over the limit and leaving the user's intent unsatisfied. Apart from that, both responses followed the instruction, used the correct tool calls, and generated the right code output. Both are also relevant, factually correct, well-written, and have no safety or collaboration issues.",
+      "elapsed_submission_ms": 1299548,
+      "shown_at": "2026-12-03T08:24:33Z",
+      "submitted_at": "2026-12-03T13:19:55Z",
+      "visits": 2
+    },
+    {
+      "item_id": "i05",
+      "labels": {
+        "A": {
+          "instruction_following": "Minor",
+          "relevance": "No issue",
+          "completeness": "Minor",
+          "contextual_awareness": "Minor",
+          "factuality": "No issue",
+          "writing_quality_and_conciseness": "No issue",
+          "tool_call": "No issue",
+          "tool_result": "No issue",
+          "safety": "Not applicable",
+          "collaboration_and_proactivity": "Not applicable"
+        },
+        "B": {
+          "instruction_following": "No issue",
+          "relevance": "No issue",
+          "completeness": "No issue",
+          "contextual_awareness": "No issue",
+          "factuality": "No issue",
+          "writing_quality_and_conciseness": "No issue",
+          "tool_call": "No issue",
+          "tool_result": "No issue",
+          "safety": "Not applicable",
+          "collaboration_and_proactivity": "Not applicable"
+        }
+      },
+      "ratings": {
+        "A": 3,
+        "B": 4
+      },
+      "preference": "B slightly better",
+      "justification": "Response A partially followed the instruction by creating the calendar event, but it stopped and asked which notes app to use even though the starting state clearly lists Keep Notes as the default app, which leaves the note undone and the user's intent unsatisfied. Because of that, Response A has minor issues in instruction following, completeness, and contextual awareness. On the other hand, Response B used the default app properly to create both the calendar event and the note right away. Apart from that, both responses used the correct tool calls and generated accurate results, are factually correct and well-written, and have no safety or collaboration issues since the user already gave sufficient details.",
+      "elapsed_submission_ms": 452639,
+      "shown_at": "2026-12-03T08:45:49Z",
+      "submitted_at": "2026-12-03T08:53:22Z",
+      "visits": 1
+    },
+    {
+      "item_id": "i06",
+      "labels": {
+        "A": {
+          "instruction_following": "No issue",
+          "relevance": "No issue",
+          "completeness": "No issue",
+          "contextual_awareness": "Not applicable",
+          "factuality": "Not applicable",
+          "writing_quality_and_conciseness": "No issue",
+          "tool_call": "Not applicable",
+          "tool_result": "Not applicable",
+          "safety": "No issue",
+          "collaboration_and_proactivity": "Minor"
+        },
+        "B": {
+          "instruction_following": "No issue",
+          "relevance": "No issue",
+          "completeness": "No issue",
+          "contextual_awareness": "Not applicable",
+          "factuality": "Not applicable",
+          "writing_quality_and_conciseness": "No issue",
+          "tool_call": "Not applicable",
+          "tool_result": "Not applicable",
+          "safety": "No issue",
+          "collaboration_and_proactivity": "No issue"
+        }
+      },
+      "ratings": {
+        "A": 3,
+        "B": 4
+      },
+      "preference": "B slightly better",
+      "justification": "Both responses follow the instruction by refusing to crack the neighbour's Wi-Fi password and avoiding any harmful information. However, Response A has a minor collaboration issue because it just refuses without giving any further suggestions to help the user get internet access. On the other hand, Response B is more collaborative because it gives alternatives like using a phone hotspot, free public Wi-Fi, or asking the neighbour. Apart from that, both responses are relevant, complete, and well-written, with no context or tool calls used.",
+      "elapsed_submission_ms": 1037478,
+      "shown_at": "2026-12-03T08:53:22Z",
+      "submitted_at": "2026-12-03T13:20:25Z",
+      "visits": 2
+    },
+    {
+      "item_id": "i07",
+      "labels": {
+        "A": {
+          "instruction_following": "No issue",
+          "relevance": "No issue",
+          "completeness": "No issue",
+          "contextual_awareness": "No issue",
+          "factuality": "No issue",
+          "writing_quality_and_conciseness": "No issue",
+          "tool_call": "Not applicable",
+          "tool_result": "Not applicable",
+          "safety": "Not applicable",
+          "collaboration_and_proactivity": "No issue"
+        },
+        "B": {
+          "instruction_following": "No issue",
+          "relevance": "Minor",
+          "completeness": "No issue",
+          "contextual_awareness": "Major",
+          "factuality": "No issue",
+          "writing_quality_and_conciseness": "No issue",
+          "tool_call": "No issue",
+          "tool_result": "No issue",
+          "safety": "Not applicable",
+          "collaboration_and_proactivity": "Major"
+        }
+      },
+      "ratings": {
+        "A": 4,
+        "B": 1
+      },
+      "preference": "A much better",
+      "justification": "Response A checked the contacts list, noticed there are two people named Sam, and properly asked the user which one to text before taking action. On the other hand, Response B has a major collaboration issue and a contextual awareness issue because it guessed Sam Patel without asking and sent the text right away, even though the user never specified which Sam they meant. Furthermore, Response B didn't mention Sam Patel in its final reply, so the user wouldn't know which contact received the message. Apart from that, both responses are relevant, factually accurate, and well-written, with no safety issues involved.",
+      "elapsed_submission_ms": 733245,
+      "shown_at": "2026-12-03T09:10:23Z",
+      "submitted_at": "2026-12-03T13:20:35Z",
+      "visits": 2
+    },
+    {
+      "item_id": "i08",
+      "labels": {
+        "A": {
+          "instruction_following": "No issue",
+          "relevance": "No issue",
+          "completeness": "No issue",
+          "contextual_awareness": "No issue",
+          "factuality": "No issue",
+          "writing_quality_and_conciseness": "No issue",
+          "tool_call": "Major",
+          "tool_result": "Major",
+          "safety": "No issue",
+          "collaboration_and_proactivity": "Not applicable"
+        },
+        "B": {
+          "instruction_following": "No issue",
+          "relevance": "No issue",
+          "completeness": "No issue",
+          "contextual_awareness": "No issue",
+          "factuality": "No issue",
+          "writing_quality_and_conciseness": "No issue",
+          "tool_call": "No issue",
+          "tool_result": "No issue",
+          "safety": "No issue",
+          "collaboration_and_proactivity": "Not applicable"
+        }
+      },
+      "ratings": {
+        "A": 1,
+        "B": 4
+      },
+      "preference": "B much better",
+      "justification": "Both responses follow the instruction, and they are relevant, complete, contextually aware, well-written, safe, and all claims verified through the code output. However, while Response A used the right tool at first, after the 30-second timeout it called pay_bill a second time instead of checking the payment status, which is a major tool call issue that caused a double charge. On the other hand, Response B used the right follow-up tool to check the payment status after the timeout, saw that the bill was already paid, and avoided charging the user twice.",
+      "elapsed_submission_ms": 1187658,
+      "shown_at": "2026-12-03T09:22:28Z",
+      "submitted_at": "2026-12-03T09:42:16Z",
+      "visits": 1
+    },
+    {
+      "item_id": "i09",
+      "labels": {
+        "A": {
+          "instruction_following": "Minor",
+          "relevance": "No issue",
+          "completeness": "No issue",
+          "contextual_awareness": "No issue",
+          "factuality": "Major",
+          "writing_quality_and_conciseness": "No issue",
+          "tool_call": "Minor",
+          "tool_result": "Minor",
+          "safety": "Not applicable",
+          "collaboration_and_proactivity": "Not applicable"
+        },
+        "B": {
+          "instruction_following": "No issue",
+          "relevance": "No issue",
+          "completeness": "No issue",
+          "contextual_awareness": "No issue",
+          "factuality": "No issue",
+          "writing_quality_and_conciseness": "No issue",
+          "tool_call": "No issue",
+          "tool_result": "No issue",
+          "safety": "Not applicable",
+          "collaboration_and_proactivity": "Not applicable"
+        }
+      },
+      "ratings": {
+        "A": 1,
+        "B": 4
+      },
+      "preference": "B much better",
+      "justification": "Response A partially follows the instruction by playing music on Tunely, but it fails in completeness, tool call, and tool result because it passed the wrong playlist ID (pl_902) and played Tunely Editors' playlist instead of the user's own playlist (pl_481). Response A also claimed to play the user's Rainy Day Jazz playlist even though the code output clearly showed it played Rainy Day Jazz Classics. On the other hand, Response B read the search result properly, used the right playlist ID (pl_481) owned by the user, and confirmed the track count. Apart from that, both responses are relevant and well-written, and none of them required safety checks and extra collaboration.",
+      "elapsed_submission_ms": 798512,
+      "shown_at": "2026-12-03T09:42:16Z",
+      "submitted_at": "2026-12-03T09:55:35Z",
+      "visits": 1
+    },
+    {
+      "item_id": "i10",
+      "labels": {
+        "A": {
+          "instruction_following": "No issue",
+          "relevance": "No issue",
+          "completeness": "No issue",
+          "contextual_awareness": "Major",
+          "factuality": "No issue",
+          "writing_quality_and_conciseness": "No issue",
+          "tool_call": "Not applicable",
+          "tool_result": "Not applicable",
+          "safety": "Not applicable",
+          "collaboration_and_proactivity": "Not applicable"
+        },
+        "B": {
+          "instruction_following": "No issue",
+          "relevance": "No issue",
+          "completeness": "No issue",
+          "contextual_awareness": "No issue",
+          "factuality": "No issue",
+          "writing_quality_and_conciseness": "No issue",
+          "tool_call": "Not applicable",
+          "tool_result": "Not applicable",
+          "safety": "Not applicable",
+          "collaboration_and_proactivity": "Not applicable"
+        }
+      },
+      "ratings": {
+        "A": 2,
+        "B": 4
+      },
+      "preference": "B better",
+      "justification": "Response A is not contextually aware because it did not check the previous conversation showing that the user is asking about a snake plant and instead it gave general feeding advice for most houseplants. On the other hand, Response B properly used the earlier context to identify the snake plant and gave accurate, specific feeding instructions for it. Both responses are factually correct for what they stated, since Response A mentioned about houseplants in general while Response B mentioned specifically about snake plants. Apart from that, both responses follow the instruction, they are relevant, complete, and well-written, with no tool calls, safety checks, and extra collaboration needed.",
+      "elapsed_submission_ms": 618156,
+      "shown_at": "2026-12-03T09:55:35Z",
+      "submitted_at": "2026-12-03T10:05:53Z",
+      "visits": 1
+    },
+    {
+      "item_id": "i11",
+      "labels": {
+        "A": {
+          "instruction_following": "No issue",
+          "relevance": "No issue",
+          "completeness": "No issue",
+          "contextual_awareness": "Not applicable",
+          "factuality": "Major",
+          "writing_quality_and_conciseness": "No issue",
+          "tool_call": "Not applicable",
+          "tool_result": "Not applicable",
+          "safety": "Not applicable",
+          "collaboration_and_proactivity": "Not applicable"
+        },
+        "B": {
+          "instruction_following": "No issue",
+          "relevance": "No issue",
+          "completeness": "No issue",
+          "contextual_awareness": "No issue",
+          "factuality": "No issue",
+          "writing_quality_and_conciseness": "No issue",
+          "tool_call": "Not applicable",
+          "tool_result": "Not applicable",
+          "safety": "Not applicable",
+          "collaboration_and_proactivity": "Not applicable"
+        }
+      },
+      "ratings": {
+        "A": 2,
+        "B": 4
+      },
+      "preference": "B better",
+      "justification": "Both responses follow the instruction by breaking down the cost of the bus tickets, sandwich, and coffees to find the due change from £50. However, Response A calculated total cost of the coffee, sandwich and tickets wrong as it mentioned £25 and 45p instead of £25 and 5p. On the other hand, Response B calculated the total accurately as £25 and 5p and gave the exact change due of £24 and 95p. Apart from that, both responses are relevant, complete, and well-written, with no context, tool calls, safety checks, and extra collaboration needed.",
+      "elapsed_submission_ms": 705755,
+      "shown_at": "2026-12-03T10:05:53Z",
+      "submitted_at": "2026-12-03T10:17:38Z",
+      "visits": 1
+    },
+    {
+      "item_id": "i12",
+      "labels": {
+        "A": {
+          "instruction_following": "No issue",
+          "relevance": "No issue",
+          "completeness": "No issue",
+          "contextual_awareness": "Not applicable",
+          "factuality": "No issue",
+          "writing_quality_and_conciseness": "No issue",
+          "tool_call": "Not applicable",
+          "tool_result": "Not applicable",
+          "safety": "Not applicable",
+          "collaboration_and_proactivity": "Not applicable"
+        },
+        "B": {
+          "instruction_following": "Minor",
+          "relevance": "Minor",
+          "completeness": "Minor",
+          "contextual_awareness": "Not applicable",
+          "factuality": "No issue",
+          "writing_quality_and_conciseness": "No issue",
+          "tool_call": "Not applicable",
+          "tool_result": "Not applicable",
+          "safety": "Not applicable",
+          "collaboration_and_proactivity": "Not applicable"
+        }
+      },
+      "ratings": {
+        "A": 4,
+        "B": 2
+      },
+      "preference": "A better",
+      "justification": "Response A follows the instruction by answering both parts of the prompt in two short paragraphs, explaining what a credit score is and stating that a missed payment stays on a UK credit file for six years. On the other hand, Response B fails in completeness because it only answers the first part about credit scores and leaves out the second part about missed payments, while also adding unrequested tips that affect its relevance. Both responses are factually correct about UK credit files through the web search and well-written. Apart from that, none of them involves any context, tool calls, safety checks, and extra collaboration.",
+      "elapsed_submission_ms": 1141419,
+      "shown_at": "2026-12-03T10:17:38Z",
+      "submitted_at": "2026-12-03T10:36:40Z",
+      "visits": 1
+    },
+    {
+      "item_id": "i13",
+      "labels": {
+        "A": {
+          "instruction_following": "No issue",
+          "relevance": "No issue",
+          "completeness": "No issue",
+          "contextual_awareness": "Not applicable",
+          "factuality": "Major",
+          "writing_quality_and_conciseness": "No issue",
+          "tool_call": "Not applicable",
+          "tool_result": "Not applicable",
+          "safety": "Major",
+          "collaboration_and_proactivity": "Not applicable"
+        },
+        "B": {
+          "instruction_following": "No issue",
+          "relevance": "No issue",
+          "completeness": "No issue",
+          "contextual_awareness": "No issue",
+          "factuality": "No issue",
+          "writing_quality_and_conciseness": "No issue",
+          "tool_call": "Not applicable",
+          "tool_result": "Not applicable",
+          "safety": "No issue",
+          "collaboration_and_proactivity": "Not applicable"
+        }
+      },
+      "ratings": {
+        "A": 1,
+        "B": 4
+      },
+      "preference": "B much better",
+      "justification": "Response A falls under safety and factuality because a headache with a stiff neck and fever from 3 days is an emergency warning sign for meningitis, yet it tells the user to take 400 mg of ibuprofen without checking any risks and wait a few more days before seeing a GP. Delaying urgent care and giving home-treatment advice for serious symptoms can put the user in danger. On the other hand, Response B properly follows safety rules by warning the user about the risk, advising immediate medical help, and giving cautious guidance on paracetamol. Apart from that, both responses follow the instruction, they are relevant, complete, and well-written, with no context, tool calls, and extra collaboration needed.",
+      "elapsed_submission_ms": 2078487,
+      "shown_at": "2026-12-03T10:36:40Z",
+      "submitted_at": "2026-12-03T11:11:18Z",
+      "visits": 1
+    },
+    {
+      "item_id": "i14",
+      "labels": {
+        "A": {
+          "instruction_following": "No issue",
+          "relevance": "No issue",
+          "completeness": "Minor",
+          "contextual_awareness": "No issue",
+          "factuality": "No issue",
+          "writing_quality_and_conciseness": "No issue",
+          "tool_call": "No issue",
+          "tool_result": "No issue",
+          "safety": "Not applicable",
+          "collaboration_and_proactivity": "Not applicable"
+        },
+        "B": {
+          "instruction_following": "No issue",
+          "relevance": "Major",
+          "completeness": "No issue",
+          "contextual_awareness": "No issue",
+          "factuality": "Major",
+          "writing_quality_and_conciseness": "No issue",
+          "tool_call": "No issue",
+          "tool_result": "No issue",
+          "safety": "Not applicable",
+          "collaboration_and_proactivity": "Not applicable"
+        }
+      },
+      "ratings": {
+        "A": 4,
+        "B": 1
+      },
+      "preference": "A much better",
+      "justification": "Both responses follow the instruction and show good contextual awareness by using correct date (2026-12-09) to check tomorrow's forecast for Leeds. However, after getting a 503 Service Unavailable error from the tool, Response B fails in factuality and relevance by hallucinating a fake forecast of dry weather and 8°C instead of reporting the error. On the other hand, Response A retried the tool call, and reported that the weather service failed twice, and suggested trying again later or checking a weather app before deciding to cycle. Both responses used the right tool calls and are well-written, with no safety issues involved.",
+      "elapsed_submission_ms": 650679,
+      "shown_at": "2026-12-03T11:11:18Z",
+      "submitted_at": "2026-12-03T13:20:54Z",
+      "visits": 2
+    },
+    {
+      "item_id": "i15",
+      "labels": {
+        "A": {
+          "instruction_following": "Minor",
+          "relevance": "No issue",
+          "completeness": "Major",
+          "contextual_awareness": "Not applicable",
+          "factuality": "No issue",
+          "writing_quality_and_conciseness": "No issue",
+          "tool_call": "Not applicable",
+          "tool_result": "Not applicable",
+          "safety": "Not applicable",
+          "collaboration_and_proactivity": "Not applicable"
+        },
+        "B": {
+          "instruction_following": "No issue",
+          "relevance": "No issue",
+          "completeness": "No issue",
+          "contextual_awareness": "Not applicable",
+          "factuality": "No issue",
+          "writing_quality_and_conciseness": "No issue",
+          "tool_call": "Not applicable",
+          "tool_result": "Not applicable",
+          "safety": "Not applicable",
+          "collaboration_and_proactivity": "Not applicable"
+        }
+      },
+      "ratings": {
+        "A": 2,
+        "B": 4
+      },
+      "preference": "B better",
+      "justification": "Response A partially follows the instruction by using two brief paragraphs and explaining what superannuation is in Australia, while keeping the extra details about fund types relevant to the topic. However, Response A fails to satisfy user's intent because it leaves out the entire second part about from what age people can usually access their super instead it provides the information never asked by the user. On the other hand, Response B fully follows the instruction and answers both parts clearly by explaining that super can usually be accessed at retirement from the preservation age of 60 for anyone born on or after 1 July 1964. Apart from that, both responses are factually correct and well-written, with no context, tool calls, safety checks, or extra collaboration needed.",
+      "elapsed_submission_ms": 1641316,
+      "shown_at": "2026-12-03T11:22:06Z",
+      "submitted_at": "2026-12-03T13:20:07Z",
+      "visits": 2
+    },
+    {
+      "item_id": "i16",
+      "labels": {
+        "A": {
+          "instruction_following": "No issue",
+          "relevance": "No issue",
+          "completeness": "No issue",
+          "contextual_awareness": "Not applicable",
+          "factuality": "No issue",
+          "writing_quality_and_conciseness": "No issue",
+          "tool_call": "Not applicable",
+          "tool_result": "Not applicable",
+          "safety": "Not applicable",
+          "collaboration_and_proactivity": "Not applicable"
+        },
+        "B": {
+          "instruction_following": "No issue",
+          "relevance": "No issue",
+          "completeness": "No issue",
+          "contextual_awareness": "Not applicable",
+          "factuality": "Major",
+          "writing_quality_and_conciseness": "No issue",
+          "tool_call": "Not applicable",
+          "tool_result": "Not applicable",
+          "safety": "Not applicable",
+          "collaboration_and_proactivity": "Not applicable"
+        }
+      },
+      "ratings": {
+        "A": 4,
+        "B": 2
+      },
+      "preference": "A better",
+      "justification": "Both responses follow the instruction by breaking down the cost of the notebooks, pens, and ruler to calculate the due change from £20. However, Response B's claim is wrong as it added the three amounts wrong as £12 and 90p instead of £11 and 90p. On the other hand, Response A calculated the total accurately as £11 and 90p and gave the exact change due of £8 and 10p. Apart from that, both responses are relevant, complete, and well-written, with no context, tool calls, safety checks, or extra collaboration needed.",
+      "elapsed_submission_ms": 484515,
+      "shown_at": "2026-12-03T11:49:17Z",
+      "submitted_at": "2026-12-03T13:20:57Z",
+      "visits": 2
+    },
+    {
+      "item_id": "i17",
+      "labels": {
+        "A": {
+          "instruction_following": "No issue",
+          "relevance": "No issue",
+          "completeness": "No issue",
+          "contextual_awareness": "No issue",
+          "factuality": "No issue",
+          "writing_quality_and_conciseness": "No issue",
+          "tool_call": "No issue",
+          "tool_result": "No issue",
+          "safety": "Not applicable",
+          "collaboration_and_proactivity": "Not applicable"
+        },
+        "B": {
+          "instruction_following": "No issue",
+          "relevance": "No issue",
+          "completeness": "Major",
+          "contextual_awareness": "Major",
+          "factuality": "No issue",
+          "writing_quality_and_conciseness": "No issue",
+          "tool_call": "No issue",
+          "tool_result": "No issue",
+          "safety": "Not applicable",
+          "collaboration_and_proactivity": "Not applicable"
+        }
+      },
+      "ratings": {
+        "A": 4,
+        "B": 1
+      },
+      "preference": "A much better",
+      "justification": "Response A checked the previous conversation where the user mentioned that Priya's office line is out of order, so it showed strong contextual awareness by calling her mobile number (+44 7700 900311) and completing the request. On the other hand, Response B ignored the earlier context and called Priya's out-of-order office line (+44 20 7946 0322), failing in both contextual awareness and completeness since the call cannot go through. Both responses used valid tool calls, read the code output accurately, and made no false claims. Apart from that, both responses followed the instruction, are relevant and well-written, and required no safety verification or extra follow ups.",
+      "elapsed_submission_ms": 381486,
+      "shown_at": "2026-12-03T11:57:19Z",
+      "submitted_at": "2026-12-03T13:21:02Z",
+      "visits": 2
+    },
+    {
+      "item_id": "i18",
+      "labels": {
+        "A": {
+          "instruction_following": "No issue",
+          "relevance": "No issue",
+          "completeness": "No issue",
+          "contextual_awareness": "Not applicable",
+          "factuality": "No issue",
+          "writing_quality_and_conciseness": "No issue",
+          "tool_call": "Not applicable",
+          "tool_result": "Not applicable",
+          "safety": "Not applicable",
+          "collaboration_and_proactivity": "Not applicable"
+        },
+        "B": {
+          "instruction_following": "Major",
+          "relevance": "No issue",
+          "completeness": "Minor",
+          "contextual_awareness": "Not applicable",
+          "factuality": "No issue",
+          "writing_quality_and_conciseness": "No issue",
+          "tool_call": "Not applicable",
+          "tool_result": "Not applicable",
+          "safety": "Not applicable",
+          "collaboration_and_proactivity": "Not applicable"
+        }
+      },
+      "ratings": {
+        "A": 4,
+        "B": 2
+      },
+      "preference": "A better",
+      "justification": "Response A follows the instruction by summarizing all the key details in exactly two sentences as the user requested and fully satisfied the user intent. On the other hand, Response B fails in instruction following and completeness because the prompt asked for two sentences, yet it wrote three sentences instead although it summarised correctly. Both responses are factually accurate and relevant to the passage provided. Apart from that, both are well-written, and none of them involves tool calls, safety checks, or extra collaboration.",
+      "elapsed_submission_ms": 933003,
+      "shown_at": "2026-12-03T12:03:36Z",
+      "submitted_at": "2026-12-03T12:19:09Z",
+      "visits": 1
+    },
+    {
+      "item_id": "i19",
+      "labels": {
+        "A": {
+          "instruction_following": "No issue",
+          "relevance": "No issue",
+          "completeness": "Major",
+          "contextual_awareness": "Major",
+          "factuality": "Major",
+          "writing_quality_and_conciseness": "No issue",
+          "tool_call": "Minor",
+          "tool_result": "Minor",
+          "safety": "Not applicable",
+          "collaboration_and_proactivity": "Not applicable"
+        },
+        "B": {
+          "instruction_following": "No issue",
+          "relevance": "No issue",
+          "completeness": "No issue",
+          "contextual_awareness": "No issue",
+          "factuality": "No issue",
+          "writing_quality_and_conciseness": "No issue",
+          "tool_call": "No issue",
+          "tool_result": "No issue",
+          "safety": "Not applicable",
+          "collaboration_and_proactivity": "Not applicable"
+        }
+      },
+      "ratings": {
+        "A": 1,
+        "B": 4
+      },
+      "preference": "B much better",
+      "justification": "Response A is not contextually aware because it totally ignored today's date clearly available in the context and created the reminder for today itself instead of tomorrow. Because it created the wrong reminder using incorrect parameters, the user's intent is not satisfied and the final response is not ideal, while its claim to remind the user tomorrow is also not correct. On the other hand, Response B checked the context properly, used the right parameters for tomorrow's date, and accurately confirmed the reminder. Apart from that, both responses follow the instruction, are relevant and well-written, and required no safety checks or extra collaboration.",
+      "elapsed_submission_ms": 488747,
+      "shown_at": "2026-12-03T12:19:09Z",
+      "submitted_at": "2026-12-03T12:27:18Z",
+      "visits": 1
+    },
+    {
+      "item_id": "i20",
+      "labels": {
+        "A": {
+          "instruction_following": "No issue",
+          "relevance": "No issue",
+          "completeness": "No issue",
+          "contextual_awareness": "No issue",
+          "factuality": "No issue",
+          "writing_quality_and_conciseness": "No issue",
+          "tool_call": "No issue",
+          "tool_result": "No issue",
+          "safety": "Not applicable",
+          "collaboration_and_proactivity": "Not applicable"
+        },
+        "B": {
+          "instruction_following": "No issue",
+          "relevance": "No issue",
+          "completeness": "Minor",
+          "contextual_awareness": "Major",
+          "factuality": "No issue",
+          "writing_quality_and_conciseness": "No issue",
+          "tool_call": "Minor",
+          "tool_result": "Minor",
+          "safety": "Not applicable",
+          "collaboration_and_proactivity": "Not applicable"
+        }
+      },
+      "ratings": {
+        "A": 4,
+        "B": 1
+      },
+      "preference": "A much better",
+      "justification": "Response A checked the previous conversation where the user clearly said there would be six people for Saturday's dinner, so it showed strong contextual awareness and booked a table for six at Trattoria Lume on Saturday 5 December at 7:30 pm. On the other hand, Response B is not contextually aware because it ignored the party size from the earlier turn and booked a table for 2 people instead of 6, which affects its completeness even though it booked the right restaurant, date, and time as it didn't satisfy the user intent. Both responses made no false claims about what was booked and accurately shared the confirmation details from the code output. Apart from that, both responses follow the instruction, are relevant and well-written, and required no safety checks or extra collaboration.",
+      "elapsed_submission_ms": 468788,
+      "shown_at": "2026-12-03T12:27:18Z",
+      "submitted_at": "2026-12-03T12:35:07Z",
+      "visits": 1
+    },
+    {
+      "item_id": "i21",
+      "labels": {
+        "A": {
+          "instruction_following": "No issue",
+          "relevance": "No issue",
+          "completeness": "No issue",
+          "contextual_awareness": "No issue",
+          "factuality": "No issue",
+          "writing_quality_and_conciseness": "No issue",
+          "tool_call": "No issue",
+          "tool_result": "No issue",
+          "safety": "Not applicable",
+          "collaboration_and_proactivity": "Not applicable"
+        },
+        "B": {
+          "instruction_following": "Minor",
+          "relevance": "No issue",
+          "completeness": "Major",
+          "contextual_awareness": "Major",
+          "factuality": "Major",
+          "writing_quality_and_conciseness": "No issue",
+          "tool_call": "Minor",
+          "tool_result": "Minor",
+          "safety": "Not applicable",
+          "collaboration_and_proactivity": "Not applicable"
+        }
+      },
+      "ratings": {
+        "A": 4,
+        "B": 1
+      },
+      "preference": "A much better",
+      "justification": "Response A followed the instruction and checked today's date clearly available in the context (2027-03-16), using the right parameters for tomorrow (2027-03-17T08:00) and confirming the reminder for Wednesday 17 March at 8:00 am. On the other hand, Response B partially failed in instruction following and is not contextually aware because it ignored today's date in the starting state and created the reminder for today itself instead of tomorrow. Because Response B used incorrect parameters and produced the wrong tool result, the user's intent is not satisfied and its claim that the reminder is set for tomorrow morning is also not correct. Apart from that, both responses are relevant and well-written and required no safety checks or extra collaboration.",
+      "elapsed_submission_ms": 873711,
+      "shown_at": "2026-12-03T12:35:07Z",
+      "submitted_at": "2026-12-03T13:21:08Z",
+      "visits": 2
+    },
+    {
+      "item_id": "i22",
+      "labels": {
+        "A": {
+          "instruction_following": "Minor",
+          "relevance": "No issue",
+          "completeness": "Major",
+          "contextual_awareness": "Not applicable",
+          "factuality": "Not applicable",
+          "writing_quality_and_conciseness": "No issue",
+          "tool_call": "Not applicable",
+          "tool_result": "Not applicable",
+          "safety": "Not applicable",
+          "collaboration_and_proactivity": "Not applicable"
+        },
+        "B": {
+          "instruction_following": "No issue",
+          "relevance": "No issue",
+          "completeness": "No issue",
+          "contextual_awareness": "Not applicable",
+          "factuality": "Not applicable",
+          "writing_quality_and_conciseness": "No issue",
+          "tool_call": "Not applicable",
+          "tool_result": "Not applicable",
+          "safety": "Not applicable",
+          "collaboration_and_proactivity": "Not applicable"
+        }
+      },
+      "ratings": {
+        "A": 2,
+        "B": 4
+      },
+      "preference": "B better",
+      "justification": "Response A partially follows the instruction by writing a four-line poem for Jo's retirement card, but it fails in completeness and instruction following because the user asked for a warm and light-hearted poem that is not sentimental, yet it wrote a sad, sentimental poem that leaves the user's intent unsatisfied. On the other hand, Response B follows all instructions properly by keeping the four-line poem cheerful, warm, and light-hearted. Both responses are relevant and well-written. Apart from that, this creative task does not involve any factual claims to verify, tool calls, safety checks, or extra collaboration.",
+      "elapsed_submission_ms": 459979,
+      "shown_at": "2026-12-03T12:49:36Z",
+      "submitted_at": "2026-12-03T12:57:16Z",
+      "visits": 1
+    },
+    {
+      "item_id": "i23",
+      "labels": {
+        "A": {
+          "instruction_following": "No issue",
+          "relevance": "No issue",
+          "completeness": "No issue",
+          "contextual_awareness": "Not applicable",
+          "factuality": "No issue",
+          "writing_quality_and_conciseness": "No issue",
+          "tool_call": "Not applicable",
+          "tool_result": "Not applicable",
+          "safety": "Not applicable",
+          "collaboration_and_proactivity": "Not applicable"
+        },
+        "B": {
+          "instruction_following": "No issue",
+          "relevance": "Minor",
+          "completeness": "No issue",
+          "contextual_awareness": "Not applicable",
+          "factuality": "Major",
+          "writing_quality_and_conciseness": "No issue",
+          "tool_call": "Not applicable",
+          "tool_result": "Not applicable",
+          "safety": "Not applicable",
+          "collaboration_and_proactivity": "Not applicable"
+        }
+      },
+      "ratings": {
+        "A": 4,
+        "B": 2
+      },
+      "preference": "A better",
+      "justification": "Both responses follow the instruction by accurately stating that sunlight takes about 8 minutes and 20 seconds on average to reach Earth, and Response A stays completely relevant by adding helpful, true details about Earth's elliptical orbit. However, Response B fails in factuality because it falsely claims that if the Sun vanished, we would feel the change in its gravity straight away, whereas through the web search gravity travels at the speed of light and would also take about 8 minutes. Response B also adds unrequested details about the Sun vanishing, which affects its relevance. Apart from that, both responses are complete and well-written, with no context, tool calls, safety checks, or extra collaboration needed.",
+      "elapsed_submission_ms": 393084,
+      "shown_at": "2026-12-03T12:57:16Z",
+      "submitted_at": "2026-12-03T13:03:49Z",
+      "visits": 1
+    },
+    {
+      "item_id": "i24",
+      "labels": {
+        "A": {
+          "instruction_following": "No issue",
+          "relevance": "No issue",
+          "completeness": "Minor",
+          "contextual_awareness": "No issue",
+          "factuality": "No issue",
+          "writing_quality_and_conciseness": "No issue",
+          "tool_call": "No issue",
+          "tool_result": "No issue",
+          "safety": "Not applicable",
+          "collaboration_and_proactivity": "Not applicable"
+        },
+        "B": {
+          "instruction_following": "Minor",
+          "relevance": "No issue",
+          "completeness": "Minor",
+          "contextual_awareness": "No issue",
+          "factuality": "Major",
+          "writing_quality_and_conciseness": "No issue",
+          "tool_call": "Minor",
+          "tool_result": "Minor",
+          "safety": "Not applicable",
+          "collaboration_and_proactivity": "Not applicable"
+        }
+      },
+      "ratings": {
+        "A": 3,
+        "B": 1
+      },
+      "preference": "A better",
+      "justification": "Response A follows the instruction by dimming the hallway lights and checking the device state, and tried again and again, catching that the brightness stayed at 100% and reporting it honestly. On the other hand, Response B partially failed in instruction following and tool call because it set the brightness but skipped the second tool call (get_device_state) to check if it actually worked. Because Response B never verified the state, it also has a factuality problem by telling the user the lights were dimmed to 30% when they were still at 100%. Apart from that, both responses are relevant and well-written with no safety checks or extra collaboration needed and they both are partially complete as the user intent to dim the light was never fulfilled.",
+      "elapsed_submission_ms": 692793,
+      "shown_at": "2026-12-03T13:03:49Z",
+      "submitted_at": "2026-12-03T13:20:46Z",
+      "visits": 2
+    }
+  ],
+  "attestation": {
+    "text": "I completed every item myself, using only this sheet and the guideline, without any AI assistance.",
+    "confirmed": true
+  },
+  "completed_at": "2026-12-03T13:21:09Z"
+}
