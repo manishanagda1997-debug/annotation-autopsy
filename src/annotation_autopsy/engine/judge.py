@@ -63,7 +63,7 @@ class EngineContext:
 def settings_for(c: Configuration) -> Settings:
     return Settings(temperature=c.temperature, max_output_tokens=c.max_output_tokens, structured_output_mode=STRUCTURED_MODE,
                     reasoning_setting=c.reasoning_setting, connect_timeout_s=20.0, read_timeout_s=180.0,
-                    max_attempts=c.transport_attempt_limit)
+                    max_attempts=c.transport_attempt_limit, num_ctx=c.num_ctx)
 
 
 def call_for(ctx: EngineContext, user: str) -> CallSpec:

@@ -13,9 +13,11 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Annotated, Any, Literal, Protocol
 
-from pydantic import BaseModel, ConfigDict, Field, ValidationError
+from pydantic import BaseModel, ConfigDict, Field, ValidationError, model_validator
 
 CONFIGURATIONS_PATH = Path("data/engine/configurations.json")
+ENGINE_PRICES_PATH = Path("data/engine/prices.json")
+LOCAL_PROVIDER = "ollama_local"
 FREEZE_TAG = "engine-v1"
 CONFIGURATION_NAMES = ("external", "local")
 
@@ -36,6 +38,14 @@ class Configuration(BaseModel):
     bm25_top_k: Annotated[int, Field(ge=0, le=20)]
     judgement_attempt_limit: Literal[2]
     transport_attempt_limit: Annotated[int, Field(ge=1, le=5)]
+    # The Ollama context size sent in every local request (Stage 4 Requirement 13.6); null for every other provider.
+    num_ctx: Annotated[int, Field(gt=0)] | None = None
+
+    @model_validator(mode="after")
+    def _num_ctx_only_local(self) -> "Configuration":
+        if (self.provider == LOCAL_PROVIDER) != (self.num_ctx is not None):
+            raise ValueError(f"num_ctx is required for {LOCAL_PROVIDER} and must be null for every other provider")
+        return self
 
 
 class ConfigurationsFile(BaseModel):

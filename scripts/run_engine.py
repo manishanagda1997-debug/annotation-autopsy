@@ -5,7 +5,8 @@ frozen configuration hash and a ``--heldout-root`` outside the repository holdin
 path checks run before any input is opened. Writes dossiers, per-case records, per-call records and the Run_Record only into
 new folders named by the Run_ID under the given folders. Prints counts, outcomes, costs and times only; never conversation
 text, QC reasons or model text. The key is read only from the environment variable that ``providers.json`` names, and the
-network module is imported only for a run that passed every check.
+network module is imported only for a run that passed every check. Prices come from ``data/engine/prices.json``, in the
+Stage 4 price record format.
 
 Exit codes: 0 complete; 2 invalid arguments or input; 3 refused by a mode, path, freeze or guideline check; 5 stopped by a
 budget gate, a limit stop or a provider wait.
@@ -25,7 +26,7 @@ _SRC = str(REPO_ROOT / "src")
 if _SRC not in sys.path:
     sys.path.insert(0, _SRC)
 
-from annotation_autopsy.engine.config import ConfigError, LocalGit, load_configurations  # noqa: E402
+from annotation_autopsy.engine.config import ENGINE_PRICES_PATH, ConfigError, LocalGit, load_configurations  # noqa: E402
 from annotation_autopsy.engine.guideline import GuidelineError  # noqa: E402
 from annotation_autopsy.engine.judge import RunStopped  # noqa: E402
 from annotation_autopsy.engine.modes import Mode, ModeRefused, RunPaths  # noqa: E402
@@ -33,7 +34,7 @@ from annotation_autopsy.engine.relations import RelationsError  # noqa: E402
 from annotation_autopsy.engine.run import RunDeps, run_engine  # noqa: E402
 from annotation_autopsy.model_answers.budget import Ledger  # noqa: E402
 from annotation_autopsy.model_answers.config import PriceRecord  # noqa: E402
-from annotation_autopsy.model_answers.gates import LEDGER_PATH, PRICES_PATH  # noqa: E402
+from annotation_autopsy.model_answers.gates import LEDGER_PATH  # noqa: E402
 from annotation_autopsy.model_answers.providers.registry import default_registry  # noqa: E402
 
 PROVIDERS = Path("data/model_answers/providers.json")
@@ -62,7 +63,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     try:
         configs = load_configurations(root)
         configuration = configs.get(args.configuration)
-        prices = json.loads((root / PRICES_PATH).read_text(encoding="utf-8"))["prices"]
+        prices = json.loads((root / ENGINE_PRICES_PATH).read_text(encoding="utf-8"))["prices"]
         price = next(PriceRecord.model_validate(p) for p in prices
                      if p["provider"] == configuration.provider and p["model_id"] == configuration.model_id)
         key = ""

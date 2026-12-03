@@ -86,7 +86,8 @@ annotation-autopsy/
 │   │                    predictions (simulated worker IDs only)
 │   ├── rubric_eval/     committed Stage 8B files: the frozen rubric guideline copy, plan, items,
 │   │                    blank answer sheet, commitment record, model protocol and run summaries
-│   ├── engine/          committed Stage 9 files: guideline manifest, Guideline_Relations and configurations
+│   ├── engine/          committed Stage 9 files: guideline manifest, Guideline_Relations, configurations
+│   │                    and engine price records
 │   ├── demo_guideline/  the frozen demonstration guideline (fictional) and the DICES field mapping
 │   └── demo_samples/    committed constructed demonstration bundle (fictional): sample dossiers, decision files and import inputs
 ├── benchmark/
@@ -106,6 +107,8 @@ annotation-autopsy/
 │       └── results/
 ├── results/             tables and charts produced by experiments
 │   ├── dices_validation/  committed evidence report: dices350_validation_evidence.json and .md
+│   ├── engine/         committed Stage 9 metrics per split, counts and figures only; per-case tables stay
+│   │                    in the record or held-out folder
 │   ├── model_answers/  committed Stage 4 metric tables and report, counts and summary values only
 │   ├── pattern_analysis/  committed Stage 5 results: counts, firing rates and intervals,
 │                          applicability record and report, no worker IDs
@@ -134,7 +137,7 @@ annotation-autopsy/
 
 Download and pipeline scripts live in the single top-level `scripts/` folder. The former `data/scripts/` folder is removed from the structure.
 
-`data/raw/`, `data/processed/` and `data/simulated/generated/` are listed in `.gitignore`. `data/study_datasets/`, `data/samples/`, `data/simulated/plans/`, `data/model_answers/`, `data/pattern_analysis/` and `data/rubric_eval/` are committed. `results/dices_validation/`, `results/study_datasets_validation/`, `results/model_answers/`, `results/pattern_analysis/`, `results/rubric_eval/` and `experiments/fairness_check/` are committed and must not be listed in `.gitignore`. Generated sample, count and split files of a study dataset live in version folders named after their governing plan version: `data/samples/<dataset_id>/<plan_version>/`, `data/cohorts/<dataset_id>/<plan_version>/` and `data/processed/<dataset_id>/<plan_version>/`. Tables, validation reports and research-only files stay directly in `data/processed/<dataset_id>/`. The DICES split and its record stay directly in `data/cohorts/`.
+`data/raw/`, `data/processed/` and `data/simulated/generated/` are listed in `.gitignore`. `data/study_datasets/`, `data/samples/`, `data/simulated/plans/`, `data/model_answers/`, `data/pattern_analysis/` and `data/rubric_eval/` are committed. `results/dices_validation/`, `results/study_datasets_validation/`, `results/model_answers/`, `results/pattern_analysis/`, `results/rubric_eval/`, `results/engine/` and `experiments/fairness_check/` are committed and must not be listed in `.gitignore`. Generated sample, count and split files of a study dataset live in version folders named after their governing plan version: `data/samples/<dataset_id>/<plan_version>/`, `data/cohorts/<dataset_id>/<plan_version>/` and `data/processed/<dataset_id>/<plan_version>/`. Tables, validation reports and research-only files stay directly in `data/processed/<dataset_id>/`. The DICES split and its record stay directly in `data/cohorts/`.
 
 The held-out test set is not part of this structure. It stays outside the repository and outside
 the development workspace.

@@ -1,0 +1,23 @@
+{
+  "prices": [
+    {
+      "provider": "openai",
+      "model_id": "gpt-6.1-terra",
+      "input_usd_per_million_tokens": 1.0,
+      "output_usd_per_million_tokens": 5.0,
+      "context_window_tokens": 1050000,
+      "source_url": "https://developers.openai.com/api/docs/pricing",
+      "checked_on": "2026-12-03",
+      "reference_note": "Standard rate from the Flagship models table of the pricing page; the model page (https://developers.openai.com/api/docs/models/gpt-6.1-terra) states the same rate. Reasoning tokens are billed as output tokens and count towards max_output_tokens. Batch, Flex and background rates are not used."
+    },
+    {
+      "provider": "ollama_local",
+      "model_id": "qwen2.5:7b",
+      "input_usd_per_million_tokens": 0.0,
+      "output_usd_per_million_tokens": 0.0,
+      "context_window_tokens": 32768,
+      "source_url": "https://ollama.com/library/qwen2.5",
+      "checked_on": "2026-11-27"
+    }
+  ]
+}
