@@ -22,7 +22,7 @@ Stage 9. Tasks run in order. Manisha Nagda runs every command that uses the netw
   - Approval (required, not a formality): Manisha Nagda approves the Guideline_Relations file, entry by entry, before the first dev run. The file states that line checks show each entry exists and that the approval covers whether each relationship is right and complete.
   - _Requirements: 3.1 to 3.6, 4.7 to 4.9_
 
-- [ ] 3. Execution modes and investigation inputs
+- [x] 3. Execution modes and investigation inputs
   - `engine/modes.py`, `engine/inputs.py`, and the first part of `engine/config.py` (loading the Configurations, the canonical configuration hash and the `engine-v1` freeze helper, which `modes.py` needs; task 5 adds the rest), with tests for both input kinds, a batch stopped by a missing or corrupt guideline manifest, a case-level unknown version that writes a no-call dossier while the run continues, the version refusal and the excluded fields; the three modes; a held-out file or folder given in dev mode, and in held-out mode before the freeze checks pass, refused before it is opened (recording opener); the dev path and SHA-256 check; held-out checks in their stated order; a second held-out run of a configuration refused; an app import refused in dev and held-out mode; Run_ID format and uniqueness, and a Run_ID folder that already exists refusing the run before anything is written.
   - _Requirements: 2.1 to 2.5, 1.3, 1.4, 1.6, 7.1, 7.3, 12.1 to 12.6, 13.1_
 
