@@ -12,6 +12,10 @@ from typing import Any
 
 OUTCOMES = ("supported", "contradicted", "conflicting_or_ambiguous", "insufficient_evidence")
 EXPECTED_CONFIGURATIONS = ("external", "local")
+AMENDMENT_KIND = "engine_scoring_amendment"
+AMENDMENT_HEADING = ("2026-12-04: local configuration not feasible on the available hardware; "
+                     "scored evaluation uses the external configuration only")
+AMENDMENT_CONFIGURATIONS = ("external",)
 BOOTSTRAP_RESAMPLES = 10_000
 BOOTSTRAP_SEED = 20261204
 MIN_GROUP_FOR_CLAIMS = 5
@@ -29,11 +33,33 @@ class RunFiles:
     duplicate_case_ids: tuple[str, ...] = ()
 
 
+class AmendmentError(ValueError):
+    """The committed scoring amendment exists but does not hold for the current configurations or protocol."""
+
+
+def amendment_configurations(doc: Mapping[str, Any], configuration_sha256: str, configuration_names: Sequence[str],
+                             protocol_text: str) -> tuple[str, ...]:
+    """The expected run set under the 2026-12-04 amendment (protocol section 11): exactly ``("external",)``. Raises
+    AmendmentError for any mismatch; never falls back to another set."""
+    if doc.get("kind") != AMENDMENT_KIND or doc.get("schema_version") != 1:
+        raise AmendmentError("the scoring amendment has the wrong kind or schema version")
+    if doc.get("scored_configurations") != list(AMENDMENT_CONFIGURATIONS):
+        raise AmendmentError("the scoring amendment does not name exactly the external configuration")
+    if doc.get("configuration_sha256") != configuration_sha256:
+        raise AmendmentError("the scoring amendment's configuration hash differs from data/engine/configurations.json")
+    if not set(AMENDMENT_CONFIGURATIONS) <= set(configuration_names):
+        raise AmendmentError("the external configuration is not in data/engine/configurations.json")
+    heading = doc.get("protocol_heading")
+    if heading != AMENDMENT_HEADING or f"### {heading}\n" not in protocol_text:
+        raise AmendmentError("the scoring amendment's heading is not in benchmark/protocol.md")
+    return AMENDMENT_CONFIGURATIONS
+
+
 def gate_problems(runs: Mapping[str, RunFiles], configuration_sha256: str, input_sha256: str, case_ids: Sequence[str],
-                  heldout_commit: str | None) -> list[str]:
+                  heldout_commit: str | None, expected: Sequence[str] = EXPECTED_CONFIGURATIONS) -> list[str]:
     """Requirement 10.1: every check that must pass before the gold key is opened. Empty when the gate opens."""
     problems: list[str] = []
-    for name in EXPECTED_CONFIGURATIONS:
+    for name in expected:
         run = runs.get(name)
         if run is None or run.run_record is None:
             problems.append(f"{name}: the expected Run_Record is missing")
@@ -51,7 +77,7 @@ def gate_problems(runs: Mapping[str, RunFiles], configuration_sha256: str, input
             problems.append(f"{name}: the case outputs do not cover exactly the input's case IDs")
         if heldout_commit is not None and rr.get("commit") != heldout_commit:
             problems.append(f"{name}: the commit is not the engine-v1 tag")
-    unexpected = sorted(set(runs) - set(EXPECTED_CONFIGURATIONS))
+    unexpected = sorted(set(runs) - set(expected))
     if unexpected:
         problems.append(f"unexpected configurations: {', '.join(unexpected)}")
     return problems

@@ -1,0 +1,8 @@
+{
+  "kind": "engine_scoring_amendment",
+  "schema_version": 1,
+  "date": "2026-12-04",
+  "protocol_heading": "2026-12-04: local configuration not feasible on the available hardware; scored evaluation uses the external configuration only",
+  "scored_configurations": ["external"],
+  "configuration_sha256": "ab892e0412dd38e53f9dac06bc084881eaaaf4671ec10664f3d03479893dfb12"
+}

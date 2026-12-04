@@ -1,8 +1,13 @@
-"""Score the two engine configurations on one split (stage 9 task 7; Requirement 10, protocol section 10).
+"""Score the engine configurations on one split (stage 9 task 7; Requirement 10, protocol section 10).
 
 The expected run set is fixed here, not by the caller: one Run_Record for each configuration of
 ``data/engine/configurations.json`` (external and local). For dev, ``--run-id-external`` and ``--run-id-local`` are both
-required; for held-out, exactly one complete Run_Record per configuration must exist in the held-out record folder. The gold
+required; for held-out, exactly one complete Run_Record per configuration must exist in the held-out record folder.
+
+Under the 2026-12-04 protocol amendment, recorded in the committed file ``data/engine/scoring_amendment.json``, the expected
+run set is exactly the external configuration, on dev and held-out: ``--run-id-local`` is refused and a local Run_Record is
+never required or scored. The amendment applies only while its configuration hash matches and its heading is in
+``benchmark/protocol.md``; an invalid amendment file is refused, never ignored. The gold
 key is opened only after every expected run is complete, matches its configuration name and hash and the input SHA-256,
 covers exactly the input's case IDs, and, for held-out, carries the ``engine-v1`` commit.
 
@@ -34,6 +39,8 @@ from annotation_autopsy.evaluation import score  # noqa: E402
 CONFIGURATIONS = Path("data/engine/configurations.json")
 GUIDELINE = Path("data/demo_guideline/demo_safety_guideline_v1.md")
 RESULTS = Path("results/engine")
+AMENDMENT = Path("data/engine/scoring_amendment.json")
+PROTOCOL = Path("benchmark/protocol.md")
 
 
 def configuration_hash(raw: bytes) -> str:
@@ -54,16 +61,34 @@ def read_run(folder: Path, configuration: str) -> score.RunFiles:
     return score.RunFiles(configuration, run_record, cases, tuple(duplicates))
 
 
-def heldout_runs(record_folder: Path) -> tuple[dict[str, score.RunFiles], list[str]]:
+def expected_configurations(root: Path, config_raw: bytes, config_sha: str) -> tuple[tuple[str, ...], dict | None]:
+    """The expected run set and the amendment document; raises score.AmendmentError for an invalid amendment file."""
+    path = root / AMENDMENT
+    if not path.is_file():
+        return score.EXPECTED_CONFIGURATIONS, None
+    doc = json.loads(path.read_text(encoding="utf-8"))
+    names = list(json.loads(config_raw.decode("utf-8")).get("configurations", {}))
+    protocol = (root / PROTOCOL).read_text(encoding="utf-8") if (root / PROTOCOL).is_file() else ""
+    return score.amendment_configurations(doc, config_sha, names, protocol), doc
+
+
+def heldout_runs(record_folder: Path, expected: tuple[str, ...] = score.EXPECTED_CONFIGURATIONS
+                 ) -> tuple[dict[str, score.RunFiles], list[str], list[str]]:
+    """Expected runs, gate problems, and notes on complete held-out runs of configurations outside the expected set."""
     found: dict[str, list[Path]] = {}
     for path in sorted(record_folder.glob("*/run_record.json")):
         data = json.loads(path.read_text(encoding="utf-8"))
         if data.get("complete") and data.get("mode") == "heldout":
             found.setdefault(data.get("configuration", ""), []).append(path.parent)
     problems = [f"{name}: {len(found.get(name, []))} complete held-out Run_Records, exactly one is required"
-                for name in score.EXPECTED_CONFIGURATIONS if len(found.get(name, [])) != 1]
-    runs = {name: read_run(folders[0], name) for name, folders in found.items() if len(folders) == 1}
-    return runs, problems
+                for name in expected if len(found.get(name, [])) != 1]
+    if expected == score.EXPECTED_CONFIGURATIONS:
+        runs = {name: read_run(folders[0], name) for name, folders in found.items() if len(folders) == 1}
+        return runs, problems, []
+    runs = {name: read_run(found[name][0], name) for name in expected if len(found.get(name, [])) == 1}
+    ignored = [f"{name}: {len(folders)} held-out Run_Records not scored under the 2026-12-04 amendment"
+               for name, folders in sorted(found.items()) if name not in expected]
+    return runs, problems, ignored
 
 
 def tag_commit(root: Path) -> str | None:
@@ -87,26 +112,38 @@ def run(argv: Sequence[str], *, out: Callable[[str], None] = print, commit_of_ta
     parser.add_argument("--root", type=Path, default=REPO_ROOT)
     args = parser.parse_args(argv)
     root: Path = args.root.resolve()
-    if args.split == "dev" and not (args.run_id_external and args.run_id_local):
+    config_raw = (root / CONFIGURATIONS).read_bytes()
+    config_sha = configuration_hash(config_raw)
+    try:
+        expected, amendment = expected_configurations(root, config_raw, config_sha)
+    except score.AmendmentError as error:
+        out(f"REFUSED {error}")
+        out("the gold key was not opened")
+        return 2
+    run_ids = {"external": args.run_id_external, "local": args.run_id_local}
+    if args.split == "dev" and amendment is None and not (args.run_id_external and args.run_id_local):
         out("REFUSED dev scoring needs both --run-id-external and --run-id-local")
+        return 2
+    if args.split == "dev" and amendment is not None and (not args.run_id_external or args.run_id_local):
+        out("REFUSED under the 2026-12-04 amendment dev scoring needs --run-id-external and takes no --run-id-local")
         return 2
     if args.split == "heldout" and (args.heldout_root is None or args.dev_gold_key is None or args.run_id_external or args.run_id_local):
         out("REFUSED held-out scoring needs --heldout-root and --dev-gold-key and takes no run IDs")
         return 2
-    config_sha = configuration_hash((root / CONFIGURATIONS).read_bytes())
     input_bytes = args.input.read_bytes()
     cases = load_cases(args.input)
     case_ids = [c.case_id for c in cases]
     if args.split == "dev":
-        runs = {"external": read_run(args.record_folder / args.run_id_external, "external"),
-                "local": read_run(args.record_folder / args.run_id_local, "local")}
+        runs = {name: read_run(args.record_folder / run_ids[name], name) for name in expected}
         problems, commit = [], None
     else:
-        runs, problems = heldout_runs(args.record_folder)
+        runs, problems, ignored = heldout_runs(args.record_folder, expected)
+        for note in ignored:
+            out(note)
         commit = commit_of_tag(root)
         if commit is None:
             problems.append("the engine-v1 tag does not exist")
-    problems += score.gate_problems(runs, config_sha, hashlib.sha256(input_bytes).hexdigest(), case_ids, commit)
+    problems += score.gate_problems(runs, config_sha, hashlib.sha256(input_bytes).hexdigest(), case_ids, commit, expected)
     if problems:
         for problem in problems:
             out(f"REFUSED {problem}")
@@ -127,6 +164,8 @@ def run(argv: Sequence[str], *, out: Callable[[str], None] = print, commit_of_ta
                                              "initial_disagreements": agreement["adjudication"]["initial_disagreements"],
                                              "rewritten": agreement["adjudication"]["rewritten"]["count"],
                                              "replaced": agreement["adjudication"]["replaced"]["count"]},
+                     "expected_configurations": list(expected),
+                     "scoring_amendment": amendment and {"date": amendment["date"], "protocol_heading": amendment["protocol_heading"]},
                      "configurations": {}}
     details: dict = {}
     dev_rules: set[str] = set()

@@ -166,7 +166,166 @@ def test_heldout_needs_exactly_one_complete_run_per_configuration_and_the_tag_co
     assert call(root, tmp_path, extra, opener, commit="c" * 40)[0] == 3 and opener.opened == []
 
 
+# ---------------------------------------------------------------- the 2026-12-04 external-only amendment
+
+DEV_ARGS = ["--split", "dev", "--run-id-external", "dev-external-1"]
+
+
+def write_amendment(root: Path, config_sha: str, *, scored: list[str] | None = None, heading_in_protocol: bool = True) -> None:
+    (root / "data" / "engine" / "scoring_amendment.json").write_text(json.dumps(
+        {"kind": score.AMENDMENT_KIND, "schema_version": 1, "date": "2026-12-04", "protocol_heading": score.AMENDMENT_HEADING,
+         "scored_configurations": ["external"] if scored is None else scored, "configuration_sha256": config_sha}))
+    (root / "benchmark").mkdir(exist_ok=True)
+    heading = f"### {score.AMENDMENT_HEADING}\n" if heading_in_protocol else "### 2026-12-02: conversation reserves\n"
+    (root / "benchmark" / "protocol.md").write_text(f"# Protocol\n\n{heading}\nReason: synthetic.\n")
+
+
+def write_stopped_run(folder: Path, name: str, case_ids: list[str]) -> None:
+    """A run stopped before its Run_Record was written: some per-case records, no run_record.json."""
+    (folder / "cases").mkdir(parents=True)
+    for c in case_ids:
+        (folder / "cases" / f"{c}.json").write_text(json.dumps({"case_key": c, "outcome": "supported", "engine_failure": False,
+                                                              "cited_rules": ["2.1"], "quotes": [], "failed_checks": []}))
+
+
+def test_amendment_scores_external_only_on_dev_with_no_local_run(tmp_path: Path) -> None:
+    root, ids, config_sha, input_sha = setup(tmp_path)
+    write_amendment(root, config_sha)
+    write_run(tmp_path / "records" / "dev-external-1", "external", ids, config_sha, input_sha)
+    opener = GoldOpener()
+    code, lines = call(root, tmp_path, DEV_ARGS, opener)
+    assert code == 0, lines
+    metrics = json.loads((root / "results" / "engine" / "dev_metrics.json").read_text())
+    assert set(metrics["configurations"]) == {"external"} and metrics["expected_configurations"] == ["external"]
+    assert metrics["scoring_amendment"] == {"date": "2026-12-04", "protocol_heading": score.AMENDMENT_HEADING}
+    details = json.loads((tmp_path / "records" / "dev_per_case_and_errors.json").read_text())
+    assert set(details) == {"external"}
+
+
+def test_amendment_never_scores_a_local_run_even_when_its_run_id_is_given(tmp_path: Path) -> None:
+    root, ids, config_sha, input_sha = setup(tmp_path)
+    write_amendment(root, config_sha)
+    write_run(tmp_path / "records" / "dev-external-1", "external", ids, config_sha, input_sha)
+    write_run(tmp_path / "records" / "dev-local-1", "local", ids, config_sha, input_sha)
+    opener = GoldOpener()
+    code, lines = call(root, tmp_path, [*DEV_ARGS, "--run-id-local", "dev-local-1"], opener)
+    assert code == 2 and opener.opened == [] and "takes no --run-id-local" in lines[0]
+    assert not (root / "results" / "engine" / "dev_metrics.json").exists()
+
+
+@pytest.mark.parametrize("with_local", [True, False], ids=["local present", "local absent"])
+def test_amendment_heldout_scores_external_only_and_ignores_local(tmp_path: Path, with_local: bool) -> None:
+    root, ids, config_sha, input_sha = setup(tmp_path)
+    write_amendment(root, config_sha)
+    held = tmp_path / "held"
+    held.mkdir()
+    (tmp_path / "heldout_gold.json").write_text(json.dumps({"schema_version": 1, "kind": "gold_key",
+                                                            "cases": [gold(i, "supported", split="heldout").model_dump(mode="json") for i in ids]}))
+    write_run(tmp_path / "records" / "heldout-external-1", "external", ids, config_sha, input_sha, mode="heldout", commit="c" * 40)
+    if with_local:
+        write_run(tmp_path / "records" / "heldout-local-1", "local", ids, config_sha, input_sha, mode="heldout", commit="c" * 40)
+    extra = ["--split", "heldout", "--heldout-root", str(held), "--dev-gold-key", str(tmp_path / "gold.json"),
+             "--gold-key", str(tmp_path / "heldout_gold.json")]
+    code, lines = call(root, tmp_path, extra, GoldOpener(), commit="c" * 40)
+    assert code == 0, lines
+    metrics = json.loads((root / "results" / "engine" / "heldout_metrics.json").read_text())
+    assert set(metrics["configurations"]) == {"external"} and metrics["expected_configurations"] == ["external"]
+    assert any("local: 1 held-out Run_Records not scored" in line for line in lines) is with_local
+
+
+@pytest.mark.parametrize("fault", ["missing run", "stopped, no Run_Record", "incomplete", "config hash", "input hash", "wrong name",
+                                   "missing case", "duplicate case", "extra case"])
+def test_amendment_refuses_a_faulty_external_run_before_opening_the_gold_key(tmp_path: Path, fault: str) -> None:
+    root, ids, config_sha, input_sha = setup(tmp_path)
+    write_amendment(root, config_sha)
+    folder = tmp_path / "records" / "dev-external-1"
+    run_ids, name, sha, in_sha, kwargs = ids, "external", config_sha, input_sha, {}
+    if fault == "incomplete":
+        kwargs["complete"] = False
+    elif fault == "config hash":
+        sha = "0" * 64
+    elif fault == "input hash":
+        in_sha = "0" * 64
+    elif fault == "wrong name":
+        name = "local"
+    elif fault == "missing case":
+        run_ids = ids[:1]
+    elif fault == "duplicate case":
+        kwargs["duplicate"] = True
+    elif fault == "extra case":
+        run_ids = [*ids, "cdefghijklmn"]
+    if fault == "stopped, no Run_Record":
+        write_stopped_run(folder, "external", ids)
+    elif fault != "missing run":
+        write_run(folder, name, run_ids, sha, in_sha, **kwargs)
+    opener = GoldOpener()
+    code, lines = call(root, tmp_path, DEV_ARGS, opener)
+    assert code == 3 and opener.opened == [] and lines[-1] == "the gold key was not opened"
+    assert all(line.startswith("REFUSED external:") for line in lines[:-1])
+
+
+@pytest.mark.parametrize("amended", [True, False], ids=["amendment", "no amendment"])
+def test_a_stopped_run_without_run_record_is_refused_even_by_run_id(tmp_path: Path, amended: bool) -> None:
+    """Like both local dev attempts of 2026-12-04: per-case records but no Run_Record."""
+    root, ids, config_sha, input_sha = setup(tmp_path)
+    write_run(tmp_path / "records" / "dev-external-1", "external", ids, config_sha, input_sha)
+    write_stopped_run(tmp_path / "records" / "dev-local-stopped", "local", ids[:1])
+    if amended:
+        write_amendment(root, config_sha)
+    opener = GoldOpener()
+    code, lines = call(root, tmp_path, [*DEV_ARGS, "--run-id-local", "dev-local-stopped"], opener)
+    assert opener.opened == [] and not (root / "results" / "engine" / "dev_metrics.json").exists()
+    if amended:
+        assert code == 2
+    else:
+        assert code == 3 and "REFUSED local: the expected Run_Record is missing" in lines
+
+
+@pytest.mark.parametrize("fault", ["config hash", "heading not in protocol", "local named", "both named"])
+def test_an_invalid_amendment_is_refused_and_never_falls_back(tmp_path: Path, fault: str) -> None:
+    root, ids, config_sha, input_sha = setup(tmp_path)
+    write_amendment(root, "0" * 64 if fault == "config hash" else config_sha, heading_in_protocol=fault != "heading not in protocol",
+                    scored={"local named": ["local"], "both named": ["external", "local"]}.get(fault))
+    write_run(tmp_path / "records" / "dev-external-1", "external", ids, config_sha, input_sha)
+    write_run(tmp_path / "records" / "dev-local-1", "local", ids, config_sha, input_sha)
+    opener = GoldOpener()
+    for args in (DEV_ARGS, [*DEV_ARGS, "--run-id-local", "dev-local-1"]):
+        code, lines = call(root, tmp_path, args, opener)
+        assert code == 2 and opener.opened == [] and lines[-1] == "the gold key was not opened"
+
+
+def test_without_the_amendment_both_configurations_are_still_required(tmp_path: Path) -> None:
+    root, ids, config_sha, input_sha = setup(tmp_path)
+    write_run(tmp_path / "records" / "dev-external-1", "external", ids, config_sha, input_sha)
+    write_run(tmp_path / "records" / "dev-local-1", "local", ids, config_sha, input_sha)
+    opener = GoldOpener()
+    code, lines = call(root, tmp_path, DEV_ARGS, opener)
+    assert code == 2 and opener.opened == [] and "needs both" in lines[0]
+    code, lines = call(root, tmp_path, [*DEV_ARGS, "--run-id-local", "dev-local-1"], opener)
+    assert code == 0, lines
+    metrics = json.loads((root / "results" / "engine" / "dev_metrics.json").read_text())
+    assert metrics["expected_configurations"] == ["external", "local"] and metrics["scoring_amendment"] is None
+
+
+def test_gate_with_external_only_flags_a_local_run_as_unexpected() -> None:
+    record = {"complete": True, "configuration": "external", "configuration_sha256": "a", "input_sha256": "b", "case_ids": ["x"]}
+    runs = {"external": score.RunFiles("external", record, {"x": {}}),
+            "local": score.RunFiles("local", {**record, "configuration": "local"}, {"x": {}})}
+    assert score.gate_problems({"external": runs["external"]}, "a", "b", ["x"], None, ("external",)) == []
+    assert score.gate_problems(runs, "a", "b", ["x"], None, ("external",)) == ["unexpected configurations: local"]
+    assert score.gate_problems({"external": runs["external"]}, "a", "b", ["x"], None) == ["local: the expected Run_Record is missing"]
+
+
 ROOT = Path(__file__).resolve().parents[2]
+
+
+def test_the_committed_amendment_holds_for_the_repository_configurations_and_protocol() -> None:
+    import score_engine as script
+
+    raw = (ROOT / "data" / "engine" / "configurations.json").read_bytes()
+    sha = script.configuration_hash(raw)
+    assert script.expected_configurations(ROOT, raw, sha)[0] == ("external",)
+    assert set(json.loads(raw)["configurations"]) == {"external", "local"}
 
 
 @pytest.mark.parametrize("path", sorted((ROOT / "src" / "annotation_autopsy" / "evaluation").glob("*.py")) + [ROOT / "scripts" / "score_engine.py"],
