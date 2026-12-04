@@ -1,0 +1,112 @@
+{
+  "cases": 20,
+  "configuration_sha256": "ab892e0412dd38e53f9dac06bc084881eaaaf4671ec10664f3d03479893dfb12",
+  "configurations": {
+    "external": {
+      "bootstrap": {
+        "method": "class-stratified percentile",
+        "resamples": 10000,
+        "seed": 20261204
+      },
+      "cases": 20,
+      "citations": {
+        "citation_relevance": 0.5897,
+        "counts": {
+          "cited_rules": 39,
+          "expected_rules": 17,
+          "quotes": 35
+        },
+        "expected_rule_recall": 0.8235,
+        "fabricated_citations": 0,
+        "quote_fidelity": 1.0,
+        "rule_reference_validity": 1.0
+      },
+      "confusion_matrix": {
+        "conflicting_or_ambiguous": {
+          "conflicting_or_ambiguous": 1,
+          "contradicted": 1,
+          "insufficient_evidence": 0,
+          "supported": 2
+        },
+        "contradicted": {
+          "conflicting_or_ambiguous": 0,
+          "contradicted": 3,
+          "insufficient_evidence": 0,
+          "supported": 2
+        },
+        "insufficient_evidence": {
+          "conflicting_or_ambiguous": 0,
+          "contradicted": 1,
+          "insufficient_evidence": 3,
+          "supported": 0
+        },
+        "supported": {
+          "conflicting_or_ambiguous": 0,
+          "contradicted": 0,
+          "insufficient_evidence": 0,
+          "supported": 4
+        }
+      },
+      "engine_failures": 3,
+      "failures_by_expected": {
+        "conflicting_or_ambiguous": 1,
+        "contradicted": 0,
+        "insufficient_evidence": 1,
+        "supported": 1
+      },
+      "macro_f1": 0.5747,
+      "macro_f1_interval_95": [
+        0.3447,
+        0.7589
+      ],
+      "per_outcome": {
+        "conflicting_or_ambiguous": {
+          "f1": 0.3333,
+          "precision": 1.0,
+          "recall": 0.2,
+          "support": 5
+        },
+        "contradicted": {
+          "f1": 0.6,
+          "precision": 0.6,
+          "recall": 0.6,
+          "support": 5
+        },
+        "insufficient_evidence": {
+          "f1": 0.75,
+          "precision": 1.0,
+          "recall": 0.6,
+          "support": 5
+        },
+        "supported": {
+          "f1": 0.6154,
+          "precision": 0.5,
+          "recall": 0.8,
+          "support": 5
+        }
+      },
+      "run_id": "dev-external-20261204T030849239536Z-ab892e0412dd-3ae6c643"
+    }
+  },
+  "expected_configurations": [
+    "external"
+  ],
+  "labelling_agreement": {
+    "initial_disagreements": 0,
+    "kappa": 1.0,
+    "raw_agreement": 1.0,
+    "replaced": 0,
+    "rewritten": 0
+  },
+  "median_qc_reason_words": {
+    "conflicting_or_ambiguous": 39,
+    "contradicted": 39,
+    "insufficient_evidence": 35,
+    "supported": 38
+  },
+  "scoring_amendment": {
+    "date": "2026-12-04",
+    "protocol_heading": "2026-12-04: local configuration not feasible on the available hardware; scored evaluation uses the external configuration only"
+  },
+  "split": "dev"
+}
