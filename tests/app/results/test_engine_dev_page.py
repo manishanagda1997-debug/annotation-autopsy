@@ -70,7 +70,7 @@ def html(c, url: str = "/results/engine-dev") -> str:  # noqa: ANN001
 
 def test_figures_are_copied_with_denominators(tmp_path: Path) -> None:
     page = html(client(tmp_path, *build(tmp_path)))
-    assert "macro_f1" in page and "0.5" in page and "synthcase0001" in page and "Configuration: external" in page
+    assert "Macro-F1" in page and "0.5" in page and "synthcase0001" in page and "Configuration: external" in page
 
 
 def test_incomplete_run_record_is_error(tmp_path: Path) -> None:

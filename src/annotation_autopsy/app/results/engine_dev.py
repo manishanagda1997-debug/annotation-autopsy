@@ -160,3 +160,15 @@ def load_engine_dev(root: Path, record_folder: Path | None, output_folder: Path 
             view.cases = {}  # a failed or pending configuration shows no figure and no case
         views.append(view)
     return shared, views
+
+
+def scoring_amendment(root: Path, metrics_file: str = METRICS) -> dict[str, str] | None:
+    """The ``scoring_amendment`` of a metrics file, copied as recorded, or None when it is absent or malformed."""
+    unit = Unit("scoring_amendment")
+    metrics = read_json(unit, root / metrics_file, metrics_file)
+    block = metrics.get("scoring_amendment") if isinstance(metrics, dict) else None
+    if not isinstance(block, dict) or not isinstance(block.get("date"), str) or not isinstance(block.get("protocol_heading"), str):
+        return None
+    heading = block["protocol_heading"]
+    prefix = block["date"] + ": "
+    return {"date": block["date"], "summary": heading[len(prefix):] if heading.startswith(prefix) else heading}

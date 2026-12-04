@@ -7,7 +7,8 @@ from flask import Blueprint, abort, current_app, render_template
 from annotation_autopsy.app.results.feedback import OUTCOMES
 from annotation_autopsy.app.results.timeline import timeline_events
 
-from annotation_autopsy.app.results.engine_dev import load_engine_dev
+from annotation_autopsy.app.results.engine_dev import load_engine_dev, scoring_amendment
+from annotation_autopsy.app.results.heldout import METRICS as HELDOUT_METRICS
 from annotation_autopsy.app.results.heldout import load_heldout
 from annotation_autopsy.app.results.rubric import MEASURES, load_rubric
 from annotation_autopsy.app.results.watch import load_watch
@@ -22,6 +23,26 @@ DECISION_OPTIONS = ("uphold_reviewer_decision", "overturn_reviewer_decision", "n
 def _results():  # noqa: ANN202
     config = current_app.extensions[STATE_KEY]["config"]
     return config.results, config.results_catalogue
+
+
+CITATION_MEASURES = ("rule_reference_validity", "fabricated_citations", "quote_fidelity", "expected_rule_recall", "citation_relevance")
+PER_OUTCOME_COLUMNS = ("precision", "recall", "f1", "support")
+# Every new Engine_Dev_Page entry; until all are approved the page keeps its earlier plain list of recorded figures.
+ENGINE_KEYS = ("results.engine.label.macro_f1", "results.engine.label.interval", "results.engine.label.cases",
+               "results.engine.label.failures", "results.engine.heading.citations", "results.engine.column.measure",
+               "results.engine.column.value", "results.engine.citation.counts", "results.engine.heading.per_outcome",
+               "results.engine.column.outcome_class", "results.engine.heading.confusion", "results.engine.confusion.note",
+               "results.engine.column.expected", "results.engine.amendment", "results.engine.bootstrap",
+               *(f"results.engine.citation.{m}" for m in CITATION_MEASURES), *(f"results.engine.column.{c}" for c in PER_OUTCOME_COLUMNS))
+ENGINE_SLOTS = {"results.engine.citation.counts": {"cited": "", "quotes": "", "expected": ""},
+                "results.engine.amendment": {"date": "", "summary": ""},
+                "results.engine.bootstrap": {"method": "", "resamples": "", "seed": ""}}
+
+
+
+def _engine_wording_ready(text) -> bool:  # noqa: ANN001
+    """True once every Engine_Dev_Page entry is approved; the dev and held-out pages share that layout."""
+    return all(pick(text, (key,), **ENGINE_SLOTS.get(key, {})) is not None for key in ENGINE_KEYS)
 
 
 def _seconds(ms: float) -> str:
@@ -57,7 +78,10 @@ def _engine():  # noqa: ANN202
 @blueprint.get("/results/engine-dev")
 def engine_dev() -> str:
     text, shared, views = _engine()
-    return render_template("results_engine_dev.html", text=text, shared=shared, views=views,
+    results, _ = _results()
+    amendment = scoring_amendment(results.repo_root) if results is not None and shared is not None and shared.state == "loaded" else None
+    return render_template("results_engine_dev.html", text=text, shared=shared, views=views, amendment=amendment,
+                           readable=_engine_wording_ready(text), citation_measures=CITATION_MEASURES, per_outcome_columns=PER_OUTCOME_COLUMNS,
                            **page(current_app, "results", "title.select") | {"page_title": text.render("results.title.engine_dev")})
 
 
@@ -85,7 +109,10 @@ def heldout() -> str:
     results, text = _results()
     shared, views = (load_heldout(results.repo_root, results.heldout_record_folder, results.engine_v1_commit)
                      if results is not None else (None, []))
-    return render_template("results_heldout.html", text=text, shared=shared, views=views,
+    amendment = (scoring_amendment(results.repo_root, HELDOUT_METRICS)
+                 if results is not None and shared is not None and shared.state == "loaded" else None)
+    return render_template("results_heldout.html", text=text, shared=shared, views=views, amendment=amendment,
+                           readable=_engine_wording_ready(text), citation_measures=CITATION_MEASURES, per_outcome_columns=PER_OUTCOME_COLUMNS,
                            **page(current_app, "results", "title.select") | {"page_title": text.render("results.title.heldout")})
 
 

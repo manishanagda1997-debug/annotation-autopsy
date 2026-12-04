@@ -15,9 +15,13 @@
 {% else %}
 <section class="panel-stitched">
 <h2>{{ text.render('results.heldout.configuration', name=view.name) }}</h2>
+{% if readable %}
+{{ rm.engine_figures(text, view.figures, amendment, citation_measures, per_outcome_columns) }}
+{% else %}
 <dl class="figures">
 {% for key, value in view.figures.items() %}<dt>{{ key }}</dt><dd>{{ value }}</dd>{% endfor %}
 </dl>
+{% endif %}
 <ul>
 {% for group, g in view.groups.items() %}
 <li>{% if g.used_for_claims %}{{ text.render('results.heldout.group', group=group, cases=g.cases, macro_f1=g.macro_f1) }}{% else %}{{ text.render('results.heldout.group_small', group=group, cases=g.cases) }}{% endif %}</li>

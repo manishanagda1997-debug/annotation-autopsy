@@ -25,3 +25,50 @@
 <span class="figure">{{ text.render('results.rubric.figure', count=f.count, denominator=f.denominator, unit=f.unit) }}</span>
 {% if f.low is not none %}<br><small class="interval">{{ text.render('results.rubric.interval_short' if short else 'results.rubric.interval', low=f.low, high=f.high) }}</small>{% endif %}
 {% endmacro %}
+
+{% macro engine_figures(text, f, amendment, citation_measures, per_outcome_columns) %}
+{% set t = text.render %}
+<dl class="engine-headline">
+{% if 'macro_f1' in f %}<div><dt>{{ t('results.engine.label.macro_f1') }}</dt><dd class="evidence-figure">{{ f.macro_f1 }}</dd></div>{% endif %}
+{% if 'macro_f1_interval_95' in f %}<div><dt>{{ t('results.engine.label.interval') }}</dt><dd>{{ t('results.rubric.interval_short', low=f.macro_f1_interval_95[0], high=f.macro_f1_interval_95[1]) }}</dd></div>{% endif %}
+{% if 'cases' in f %}<div><dt>{{ t('results.engine.label.cases') }}</dt><dd>{{ f.cases }}</dd></div>{% endif %}
+{% if 'engine_failures' in f %}<div><dt>{{ t('results.engine.label.failures') }}</dt><dd>{{ f.engine_failures }}</dd></div>{% endif %}
+</dl>
+{% if amendment %}<p class="note">{{ t('results.engine.amendment', date=amendment.date, summary=amendment.summary) }}</p>{% endif %}
+{% if 'bootstrap' in f %}<p class="note small">{{ t('results.engine.bootstrap', method=f.bootstrap.method, resamples=f.bootstrap.resamples, seed=f.bootstrap.seed) }}</p>{% endif %}
+{% if 'citations' in f %}
+<h3>{{ t('results.engine.heading.citations') }}</h3>
+<table class="data-table engine-table">
+<thead><tr><th scope="col">{{ t('results.engine.column.measure') }}</th><th scope="col">{{ t('results.engine.column.value') }}</th></tr></thead>
+<tbody>
+{% for m in citation_measures if m in f.citations %}<tr><th scope="row">{{ t('results.engine.citation.' ~ m) }}</th><td>{{ f.citations[m] }}</td></tr>
+{% endfor %}
+</tbody>
+</table>
+{% if 'counts' in f.citations %}<p class="note">{{ t('results.engine.citation.counts', cited=f.citations.counts.cited_rules, quotes=f.citations.counts.quotes, expected=f.citations.counts.expected_rules) }}</p>{% endif %}
+{% endif %}
+{% if 'per_outcome' in f %}
+<h3>{{ t('results.engine.heading.per_outcome') }}</h3>
+<table class="data-table engine-table">
+<thead><tr><th scope="col">{{ t('results.engine.column.outcome_class') }}</th>{% for c in per_outcome_columns %}<th scope="col">{{ t('results.engine.column.' ~ c) }}</th>{% endfor %}</tr></thead>
+<tbody>
+{% for outcome, row in f.per_outcome.items() %}<tr><th scope="row"><code>{{ outcome }}</code></th>{% for c in per_outcome_columns %}<td>{{ row[c] }}</td>{% endfor %}</tr>
+{% endfor %}
+</tbody>
+</table>
+{% endif %}
+{% if 'confusion_matrix' in f %}
+{% set returned = (f.confusion_matrix.values() | first).keys() | list %}
+<h3>{{ t('results.engine.heading.confusion') }}</h3>
+<p class="note">{{ t('results.engine.confusion.note') }}</p>
+<div class="table-scroll">
+<table class="data-table engine-table confusion-table">
+<thead><tr><th scope="col">{{ t('results.engine.column.expected') }}</th>{% for r in returned %}<th scope="col"><code>{{ r }}</code></th>{% endfor %}{% if 'failures_by_expected' in f %}<th scope="col">{{ t('results.engine.label.failures') }}</th>{% endif %}</tr></thead>
+<tbody>
+{% for expected, row in f.confusion_matrix.items() %}<tr><th scope="row"><code>{{ expected }}</code></th>{% for r in returned %}<td{% if r == expected %} class="diagonal"{% endif %}>{{ row[r] }}</td>{% endfor %}{% if 'failures_by_expected' in f %}<td>{{ f.failures_by_expected[expected] }}</td>{% endif %}</tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+{% endif %}
+{% endmacro %}

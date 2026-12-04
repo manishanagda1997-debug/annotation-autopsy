@@ -12,6 +12,8 @@ The app binds to the loopback address only; any other host is refused.
 from __future__ import annotations
 
 import argparse
+import dataclasses
+import os
 import shutil
 import sys
 import tempfile
@@ -72,12 +74,38 @@ def create_demo_store(root: Path, parent: Path) -> Path:
     return store
 
 
-def build_config(demo: bool, root: Path = REPO_ROOT, temp_dir: Path | None = None) -> AppConfig:
+# Results settings read from the environment. AA_PROTECTED_STORE is deliberately not read here.
+RESULTS_FOLDERS = ("engine_dev_record_folder", "engine_dev_output_folder", "heldout_record_folder")
+
+
+def results_settings(environ: "os._Environ[str] | dict[str, str] | None" = None) -> dict[str, object]:
+    """Folders from AA_ENGINE_DEV_RECORD_FOLDER, AA_ENGINE_DEV_OUTPUT_FOLDER and AA_HELDOUT_RECORD_FOLDER, and the
+    engine-v1 commit from AA_ENGINE_V1_COMMIT.
+
+    An unset or empty variable is left out, so its page stays pending or incomplete. The values are only read; every
+    check of the Engine_Dev_Page and the Heldout_Page still runs before any figure is shown.
+    """
+    from annotation_autopsy.app.results.config import ENV_ENGINE_V1_COMMIT, ENV_FOLDERS
+
+    env = os.environ if environ is None else environ
+    settings: dict[str, object] = {name: Path(env[ENV_FOLDERS[name]]) for name in RESULTS_FOLDERS if env.get(ENV_FOLDERS[name])}
+    if env.get(ENV_ENGINE_V1_COMMIT):
+        settings["engine_v1_commit"] = env[ENV_ENGINE_V1_COMMIT]
+    return settings
+
+
+def build_config(demo: bool, root: Path = REPO_ROOT, temp_dir: Path | None = None,
+                 environ: "dict[str, str] | None" = None) -> AppConfig:
     if demo:
         base = temp_dir or Path(tempfile.mkdtemp(prefix="autopsy-demo-"))
         folder = seed_demo_decisions(root, base / "decisions")
-        return demo_config(root, decisions_dir=folder, protected_store=create_demo_store(root, base))
-    return demo_config(root)
+        config = demo_config(root, decisions_dir=folder, protected_store=create_demo_store(root, base))
+    else:
+        config = demo_config(root)
+    settings = results_settings(environ)
+    if settings and config.results is not None:  # the protected store and every other results setting stay as they are
+        config = dataclasses.replace(config, results=dataclasses.replace(config.results, **settings))
+    return config
 
 
 def main(argv: list[str] | None = None) -> int:

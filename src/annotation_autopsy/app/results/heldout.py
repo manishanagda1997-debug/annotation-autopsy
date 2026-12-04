@@ -16,7 +16,8 @@ from annotation_autopsy.app.results.engine_dev import CONFIGURATIONS, configurat
 from annotation_autopsy.app.results.sources import Unit, inside, read_json
 
 METRICS = "results/engine/heldout_metrics.json"
-FIGURE_KEYS = ("cases", "engine_failures", "macro_f1", "macro_f1_interval_95", "per_outcome", "citations")
+FIGURE_KEYS = ("cases", "engine_failures", "macro_f1", "macro_f1_interval_95", "per_outcome", "citations", "confusion_matrix",
+               "failures_by_expected")
 
 
 @dataclass

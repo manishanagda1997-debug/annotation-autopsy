@@ -305,6 +305,43 @@ details.signal > summary {
   border-bottom: 2px solid var(--border);
 }
 
+.engine-headline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 2rem;
+  margin: 0.5rem 0 1rem;
+}
+
+.engine-headline dt {
+  color: var(--secondary);
+  font-size: 0.85rem;
+}
+
+.engine-headline dd {
+  margin: 0;
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.evidence-figure {
+  color: var(--evidence);
+  text-shadow: 0 0 0.6rem rgba(95, 214, 142, 0.3);
+}
+
+.note.small {
+  font-size: 0.85rem;
+  color: var(--secondary);
+}
+
+.engine-table td {
+  font-variant-numeric: tabular-nums;
+}
+
+.confusion-table td.diagonal {
+  background: var(--evidence-bg);
+  font-weight: 700;
+}
+
 .how-steps {
   padding-left: 0;
   list-style: none;

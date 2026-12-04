@@ -15,11 +15,15 @@
 {% else %}
 <section class="panel-stitched">
 <h2>{{ text.render('results.engine.configuration', name=view.name, run_id=view.run_id) }}</h2>
+{% if readable %}
+{{ rm.engine_figures(text, view.figures, amendment, citation_measures, per_outcome_columns) }}
+{% else %}
 <dl class="figures">
 {% for key, value in view.figures.items() %}
 <dt>{{ key }}</dt><dd>{{ value }}</dd>
 {% endfor %}
 </dl>
+{% endif %}
 <table>
 <thead><tr><th scope="col">{{ text.render('results.engine.column.case') }}</th><th scope="col">{{ text.render('results.engine.column.outcome') }}</th><th scope="col">{{ text.render('results.engine.column.path') }}</th></tr></thead>
 <tbody>
