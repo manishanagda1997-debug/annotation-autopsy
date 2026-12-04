@@ -125,6 +125,21 @@ def test_report_states_sample_claims_and_no_text() -> None:
     assert "Synthetic first sentence" not in text and "Synthetic first sentence" not in json.dumps(result)
 
 
+def test_report_prints_rating_counts_and_timing_as_sentences_not_dicts() -> None:
+    result = run(labeller("Annotator A"), [labeller("m1")])
+    text = render_report(result)
+    counts = result["human_vs_model"]["m1"]["ratings"]["rating_counts"]
+    expected = "; ".join(f"{who}: " + ", ".join(f"rating {k}: {v}" for k, v in c.items()) for who, c in counts.items())
+    assert f"Rating counts: {expected}. Confusion matrix" in text
+    ms = result["model_timing"]["m1"]["milliseconds"]
+    line = next(x for x in text.splitlines() if x.startswith("- m1: valid"))
+    assert line.endswith("milliseconds: " + ", ".join(f"{k} {v}" for k, v in ms.items()) + ".")
+    at = result["annotator_timing"]["milliseconds"]
+    assert "Milliseconds: " + ", ".join(f"{k} {v}" for k, v in at.items()) + "." in text
+    for x in text.splitlines():
+        if x.startswith(("Rating counts:", "- m1: valid", "Elapsed_Submission_Time")):
+            assert "{" not in x and "'" not in x
+
 def test_script_locks_once_and_refuses_compare_without_a_matching_lock(tmp_path: Path) -> None:
     import rubric_compare as script
 

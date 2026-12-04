@@ -18,6 +18,16 @@ def _base(metric: dict[str, Any]) -> str:
     return f"{metric['unit']}, expected {metric['expected']}, valid {metric['valid']}, excluded: {invalid}"
 
 
+def _rating_counts(counts: dict[str, dict[str, int]]) -> str:
+    """Plain-sentence form of the rating counts; every key and value keeps its stored order and value."""
+    return "; ".join(f"{who}: " + ", ".join(f"rating {k}: {v}" for k, v in c.items()) for who, c in counts.items())
+
+
+def _milliseconds(ms: dict[str, Any]) -> str:
+    """Plain-sentence form of a timing summary; values print exactly as stored."""
+    return ", ".join(f"{k} {v}" for k, v in ms.items())
+
+
 def render_report(result: dict[str, Any]) -> str:
     s = result["sample"]
     size = (f"Sample: {s['annotators']} annotator, {s['items']} Items, {s['scenarios']} Scenarios, {s['models']} models, "
@@ -40,7 +50,7 @@ def render_report(result: dict[str, Any]) -> str:
         lines += ["", f"Unit and counts: {_base(first)}.", "",
                   f"Overall rating, per response: exact {_frac(r['exact'])}; within one {_frac(r['within_one'])}; "
                   f"quadratic-weighted kappa {r['quadratic_weighted_kappa']} ({r['kappa_note']})",
-                  f"Rating counts: {r['rating_counts']}. Confusion matrix ({r['confusion_matrix']['rows']} by "
+                  f"Rating counts: {_rating_counts(r['rating_counts'])}. Confusion matrix ({r['confusion_matrix']['rows']} by "
                   f"{r['confusion_matrix']['columns']}): {r['confusion_matrix']['cells']}.",
                   f"Preference: same direction {_frac(p['same_direction'])}; exact 7-point {_frac(p['exact_7_point'])}.", ""]
 
@@ -82,8 +92,8 @@ def render_report(result: dict[str, Any]) -> str:
                   a2["annotator_note"]]
     t = result["annotator_timing"]
     lines += ["", "## Annotator timing", "", size, "", f"{t['measure']}. Valid {t['valid']} of {t['expected']} Items. "
-              f"Milliseconds: {t['milliseconds']}.", "", "## Model request times", "", size, ""]
+              f"Milliseconds: {_milliseconds(t['milliseconds'])}.", "", "## Model request times", "", size, ""]
     for name, mt in result["model_timing"].items():
-        lines.append(f"- {name}: valid {mt['valid']} of {mt['expected']} Items; milliseconds {mt['milliseconds']}.")
+        lines.append(f"- {name}: valid {mt['valid']} of {mt['expected']} Items; milliseconds: {_milliseconds(mt['milliseconds'])}.")
     lines += ["", result["timing_note"], ""]
     return "\n".join(lines)
