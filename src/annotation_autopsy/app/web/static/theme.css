@@ -167,7 +167,7 @@ details.signal > summary {
 
 .product-cards {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  grid-template-columns: 1fr;
   gap: 1.5rem;
 }
 
@@ -239,7 +239,7 @@ details.signal > summary {
 
 .nav-cards {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  grid-template-columns: 1fr;
   gap: 1rem;
   margin: 1.25rem 0;
 }
@@ -441,6 +441,25 @@ details.signal > summary {
 .alert-card h4 {
   color: var(--secondary);
   margin: 0.8rem 0 0.2rem;
+}
+
+/* ---------------------------------------------------------------- card grids: 1 column on phones, 2 on medium, 3 section cards on wide */
+
+@media (min-width: 40rem) {
+  .product-cards,
+  .nav-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 64rem) {
+  .nav-cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.confusion-table th[scope="col"] {
+  white-space: nowrap;
 }
 
 /* ---------------------------------------------------------------- the only motion (Requirement 10.4, 10.6, 10.7) */

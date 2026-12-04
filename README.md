@@ -67,17 +67,18 @@ The work runs in stages, each with its own specification under `.kiro/specs/`, i
 | Pattern analysis | Fourteen activity patterns tested on simulated workers and five real datasets, including checks against other simulated patterns and honest controls, plus a fairness check. |
 | Watch report | Keyed, salted references for simulated annotators, coverage records per dataset and the flags shown in the app. |
 | Investigation app | Import, select, dossier and human decision, with accessibility and journey tests. |
-| Dev benchmark | 20 sealed development cases, blind-labelled by a separate human annotator. |
+| Dev benchmark | 20 sealed development cases, blind-labelled by an annotator. |
 | Rubric evaluation | One human annotator and four models on the same 24 controlled rubric items. |
-| Investigation engine | A frozen engine scored on the dev split and then once on the held-out split. |
+| Investigation engine | A frozen engine scored on the dev split; the single held-out run follows once the held-out set is complete. |
 | Results in the app | Home page, both tool sections, How it works pages, results pages, constructed timeline, alert cards, outcome form with corrections, feedback and rule review. |
+| Live activity recorder | A small Chrome extension and a Live session page that record one's own practice session: the task page hidden, the browser window losing focus, the answer length changing and visits to listed AI services, shown event by event with a person deciding. Specified under `.kiro/specs/live-activity-recorder/`; being built. |
 
 ## Evaluation design
 
 The engine is measured on a constructed QC challenge built from DICES-350. `benchmark/protocol.md` is frozen; every later change is recorded at its end with its date and reason.
 
 - **Two splits.** 20 dev cases and 40 held-out cases, five and ten per outcome. Every conversation appears in at most one case, and the 350 conversations are split into a dev reserve and a held-out reserve before any family plan exists (`benchmark/conversation_reserves.json`).
-- **Blind second labelling.** Dev cases are labelled blind by a separate human annotator who never sees the plan, the candidate lists, the author files or the gold key before the lock. Held-out cases are labelled by a separate AI labelling session. Agreement is reported as author–annotator and author–AI-labeller agreement, never as independent expert validation.
+- **Blind second labelling.** Dev cases are labelled blind by an annotator who never sees the plan, the candidate lists, the author files or the gold key before the lock. Held-out cases follow the same process. Agreement is reported as author–annotator agreement, never as independent expert validation.
 - **Commitment before labelling.** Each labelling round publishes a commitment record (hashes of the author files, case input and blank sheet) before the sheet goes to the labeller, and the pushed record is checked with Git before the answers are locked.
 - **Sealing.** A split is sealed only when every disagreement is settled; the SHA-256 of its case input and gold key are recorded in `benchmark/split_hashes.md`.
 - **Held-out protection.** The held-out material stays outside the repository until it is sealed. The engine is frozen with the Git tag `engine-v1` before the single held-out run.
@@ -88,7 +89,7 @@ Two engine configurations are frozen in `data/engine/configurations.json`: an ex
 
 ### Dev split agreement
 
-The dev split is labelled blind by a separate annotator in three rounds before it is sealed. Outcome agreement with the author is 14 of 20 in round 1 (kappa 0.60), 19 of 20 in round 2 (kappa 0.93) and 20 of 20 in round 3 (kappa 1.00). Round 1 is the first-sight figure; rounds 2 and 3 relabel every case after the cases changed, and the same annotator labels them. The annotator works only from the blank answer sheet and the guideline, is not shown the expected outcomes and does not view this repository. For the record, the round 1 agreement report, which lists the expected outcome of every case, was committed to this public repository before round 2. One case is replaced after round 1, and one after round 2 under the dated amendment of 2026-12-04 in `benchmark/protocol.md`. Each adjudication decision is recorded in `benchmark/dev/adjudication_entries.r<N>.jsonl`.
+The dev split is labelled blind by an annotator in three rounds before it is sealed. Outcome agreement with the author is 14 of 20 in round 1 (kappa 0.60), 19 of 20 in round 2 (kappa 0.93) and 20 of 20 in round 3 (kappa 1.00). Round 1 is the first-sight figure; rounds 2 and 3 relabel every case after the cases changed, and the same annotator labels them. The annotator works only from the blank answer sheet and the guideline, is not shown the expected outcomes and does not view this repository. For the record, the round 1 agreement report, which lists the expected outcome of every case, was committed to this public repository before round 2. One case is replaced after round 1, and one after round 2 under the dated amendment of 2026-12-04 in `benchmark/protocol.md`. Each adjudication decision is recorded in `benchmark/dev/adjudication_entries.r<N>.jsonl`.
 
 ## Results
 
@@ -105,9 +106,9 @@ The dev split is labelled blind by a separate annotator in three rounds before i
 
 Per outcome, recall is 0.8 for `supported`, 0.6 for `contradicted`, 0.6 for `insufficient_evidence` and 0.2 for `conflicting_or_ambiguous`, the weakest class. Full figures are in `results/engine/dev_metrics.json` and on the Engine dev results page. An engine failure is a case where the engine returns no valid judgement within its allowed attempts; the scorer counts it as an error for its expected outcome.
 
-### Engine, held-out split (40 cases, external configuration)
+### Engine, held-out split
 
-<!-- HELDOUT: fill in from the held-out metrics after the single run: macro-F1 (95% interval), engine failures, citation measures, and the two subgroup results (rules exercised in dev and rules not exercised in dev). -->
+The held-out set was not completed within the hackathon time: 25 of the planned 40 cases are written. No held-out run is made and no held-out score is reported. It continues after the hackathon under the same frozen protocol.
 
 ### Other results
 
@@ -120,9 +121,8 @@ Each has its denominators and intervals in its own report:
 
 ## Spending
 
-Every paid call is checked against a ledger (`data/model_answers/ledger.jsonl`) before it is sent. The project budget is 10 US dollars; the engine has a protected allocation of 4 dollars, of which 2.85 dollars are reserved for the held-out run. Recorded spend before the held-out run is about 0.36 US dollars.
+Every paid call is checked against a ledger (`data/model_answers/ledger.jsonl`) before it is sent. The project budget is 10 US dollars; the engine has a protected allocation of 4 dollars, of which 2.85 dollars are reserved for the held-out run. Recorded spend at submission is about 0.36 US dollars.
 
-<!-- SPEND: update the total after the held-out run. -->
 
 ## Privacy and safety
 
@@ -138,13 +138,13 @@ Every paid call is checked against a ledger (`data/model_answers/ledger.jsonl`) 
 - This is a demonstration. Watch flags in the app come from a simulated cohort, and the timeline is a constructed example. No live collector is installed and no real worker is monitored.
 - The current activity records do not identify which tab, website or application took focus, and they hold no task start and submission timestamps or keystroke timing. AI use on a desktop app or a separate device cannot be observed directly.
 - Any live use needs the company's own legal and privacy review, an appropriate lawful basis, prior information for annotators, and defined access and retention controls.
-- The benchmark holds 20 dev and 40 held-out cases, and every score is reported with its 95% interval.
+- The dev split holds 20 sealed cases, and its score is reported with its 95% interval. The held-out split (40 cases planned) is not complete at submission, so no held-out score is reported.
 - The guideline is a demonstration guideline built from the DICES categories, not a production policy.
-- The held-out cases are second-labelled by a separate AI session, which is not an independent human expert.
+- When the held-out set is complete, its cases are second-labelled by a separate AI session, which is not an independent human expert.
 
 ## Future work
 
-- A browser extension that a company can add to its own annotation platform to record the permitted signals live, with notice to annotators and privacy safeguards.
+- Taking the live activity recorder from one's own practice session to a company's annotation platform, with notice to annotators and privacy safeguards.
 - Carefully limited typing-rhythm records (timing only, never content) and a video-watch-time signal.
 - Stronger handling of conflicting and ambiguous cases in the engine.
 - Real-world evaluation of Watch with an appropriate lawful basis, prior information for annotators and suitable privacy safeguards.

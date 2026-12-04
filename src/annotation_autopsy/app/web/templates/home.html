@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% block body_class %} class="page-wide"{% endblock %}
 {% block main %}
 <div class="home-hero">
 <div class="ghost-box"><img class="ghost ghost-float" src="{{ url_for('static', filename='ghost.svg') }}" alt="{{ text.render('results.ghost_alt') }}" width="128" height="128"></div>

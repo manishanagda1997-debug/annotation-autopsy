@@ -45,7 +45,7 @@ Stage 9. Tasks run in order. Manisha Nagda runs every command that uses the netw
 - [ ] 8. Checkpoint - full suite passes
   - _Requirements: 11.1 to 11.4_
 
-- [ ] 9. Configurations and the first dev run
+- [x] 9. Configurations and the first dev run
   - Approval: Manisha Nagda approves `data/engine/configurations.json`, including the external model and its price record, before any call.
   - She runs both configurations on the sealed dev Case_Input_File; then the scorer reads the dev gold key.
   - _Requirements: 7.2, 10.2, 10.3_

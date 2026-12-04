@@ -55,9 +55,13 @@ main:has(.panels) {
   max-width: 64rem;
 }
 
-main:has(.select-table),
-main:has(.rubric-table) {
+main:has(.select-table) {
   max-width: 80rem;
+}
+
+/* Results, section, home and How it works pages use a wider column; the dossier and the forms keep the reading width. */
+.page-wide main {
+  max-width: 72rem;
 }
 
 h1,

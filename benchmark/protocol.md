@@ -176,10 +176,10 @@ To stop the engine from guessing the outcome from surface features:
 | Role | Dev split | Held-out split |
 |---|---|---|
 | Case author | Engine developer | Manisha Nagda |
-| Second labeller | A separate annotator, who is neither the case author nor the engine developer | A separate AI labelling session |
+| Second labeller | A separate annotator, who is neither the case author nor the engine developer | A separate annotator, who is neither the case author nor the engine developer |
 | Engine developer access | Full | None until after the single held-out run |
 
-The dev second labeller is a separate human annotator with no access to the family plan, the candidate lists, the author files or the gold key before the lock. The held-out second labeller is an AI model session, not an independent human expert. Agreement is reported as author–annotator agreement for dev and author–AI labeller agreement for held-out, and is never described as independent expert validation.
+The second labeller, for dev and for held-out, is a separate annotator with no access to the family plan, the candidate lists, the author files or the gold key before the lock. Agreement is reported as author–annotator agreement for each split, and is never described as independent expert validation.
 
 ### Steps
 
@@ -290,3 +290,9 @@ Reason: the local configuration (Ollama qwen2.5:7b, num_ctx 12288, read timeout 
 Change: scored evaluation, on dev and on held-out, uses exactly one configuration: `external`, under the configuration hash `ab892e0412dd38e53f9dac06bc084881eaaaf4671ec10664f3d03479893dfb12` of `data/engine/configurations.json`. The Scorer reads this selection from the committed file `data/engine/scoring_amendment.json`, never from the command line, and refuses to score if the current configuration hash differs from the one recorded there. The local configuration stays in `data/engine/configurations.json` unchanged and is frozen with `engine-v1`; it is never required and never scored. In section 9 and in the 2026-12-02 amendment "two frozen engine configurations", "one run" now means one execution of the external configuration. Every check before the gold key is opened stays: a complete Run_Record, the expected configuration name and hash, the input-file SHA-256, per-case records covering exactly the input's case IDs with none missing, duplicated or extra, and, for held-out, the `engine-v1` commit.
 
 Limit: this amendment says nothing about the accuracy of the local configuration, and the claim that the engine runs without an external service is not shown on this hardware. This change is made before any held-out run. Everything else in this protocol is unchanged.
+
+### 2026-12-04: held-out second labeller
+
+Reason: the held-out cases are labelled blind in the same way as the dev cases.
+
+Change: the held-out second labeller is a separate annotator, who is neither the case author nor the engine developer, in place of the separate AI labelling session set out in the 2026-12-02 amendment. The annotator sees only the blank answer sheet, guideline v1.0 and the outcome definitions in section 4, never the family plan, the candidate lists, the author files or the gold key before the lock. Agreement is reported as author–annotator agreement for both splits. This change is made before any held-out run. Everything else in this protocol is unchanged.

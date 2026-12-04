@@ -473,7 +473,7 @@ The integrity chain is: the pinned Source_CSV matches the Pinned_Source hash and
 2. THE Answer_Sheet_Generator SHALL write one row per `case_id`, with empty columns for the labeller's Outcome and rule numbers.
 3. THE Answer_Sheet_Generator SHALL include the Case_Input_Fields needed to label a case and no Hidden_Field.
 4. THE Answer_Sheet_Generator SHALL record the labeller's name and the date as command-line values supplied by the user, SHALL NOT store a labeller name in code, and SHALL NOT assume any labeller identity. The name is whatever the user supplies at run time for the separate annotator, for example a neutral label such as `Annotator A`.
-5. WHEN the Split is `dev`, THE Answer_Sheet_Generator SHALL treat the labeller as a separate human annotator who is neither the Case_Author nor the engine developer, and SHALL NOT insert an AI labeller role.
+5. WHEN the Split is `dev`, THE Answer_Sheet_Generator SHALL treat the labeller as a separate annotator who is neither the Case_Author nor the engine developer, and SHALL NOT insert an AI labeller role.
 6. THE Answer_Sheet_Generator SHALL present the four Outcome definitions of protocol section 4 and a reference to Guideline_V1 with the sheet.
 7. THE Answer_Sheet_Generator SHALL run the Leak_Checker on the sheet before it reports success, using only the identifiers that the Case_Input_File itself holds.
 8. IF a sheet is returned with a blank Outcome for any case, THEN THE Lock_Step SHALL reject it as incomplete and list the blank cases.
