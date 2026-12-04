@@ -71,7 +71,7 @@ The work runs in stages, each with its own specification under `.kiro/specs/`, i
 | Rubric evaluation | One human annotator and four models on the same 24 controlled rubric items. |
 | Investigation engine | A frozen engine scored on the dev split; the single held-out run follows once the held-out set is complete. |
 | Results in the app | Home page, both tool sections, How it works pages, results pages, constructed timeline, alert cards, outcome form with corrections, feedback and rule review. |
-| Live activity recorder | A small Chrome extension and a Live session page that record one's own practice session: the task page hidden, the browser window losing focus, the answer length changing and visits to listed AI services, shown event by event with a person deciding. Specified under `.kiro/specs/live-activity-recorder/`; built and covered by automated tests (the live, extension and watch tests pass), with its wording approved. Testing the extension by hand in Chrome is the next step. |
+| Live activity recorder | A small Chrome extension and a Live session page that record one's own practice session: the task page hidden, the browser window losing focus, the answer length changing and visits to listed AI services, shown event by event with a person deciding. Specified under `.kiro/specs/live-activity-recorder/`; built and covered by automated tests (the live, extension and watch tests pass), with its wording approved. A first check in Chrome confirms that the extension loads and shows its first-run notice, popup, separate notice for each mode and settings page; the full hands-on Chrome checklist is future work. |
 
 ## Evaluation design
 
@@ -140,7 +140,7 @@ Each has its denominators and intervals in its own report:
 
 ## Future work
 
-- Taking the live activity recorder from one's own practice session to a company's annotation platform, with notice to annotators and privacy safeguards.
+- Completing the hands-on Chrome checklist for the live activity recorder (`docs/live_recorder_manual_checklist.md`), then taking it from one's own practice session to a company's annotation platform, with notice to annotators and privacy safeguards.
 - Carefully limited typing-rhythm records (timing only, never content) and a video-watch-time signal.
 - Stronger handling of conflicting and ambiguous cases in the engine.
 - Real-world evaluation of Watch with an appropriate lawful basis, prior information for annotators and suitable privacy safeguards.

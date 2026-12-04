@@ -67,7 +67,7 @@ Rules for every task:
   - Tests: `test_results_import_no_engine_evaluation_gold_provider_or_detector`, `test_opening_a_results_page_writes_nothing`, `test_journey_each_results_page_pending_error_loaded`.
   - _Requirements: 1.1 to 1.5, 9.2_
 
-- [ ] 10. Close investigation-app task 9 and the Stage 6 handoff
+- [x] 10. Close investigation-app task 9 and the Stage 6 handoff
   - Offline: run the full suite and the hook timings of investigation-app 9.6. Tick 9.6 and task 9 only for work that is done and tested; change no other checkbox.
   - Optional, network: `python scripts/make_lock.py verify` checks the lock file against the package index, so it needs the network. It runs only after the user's separate explicit yes in chat, and the offline close does not depend on it; if it is not approved, 9.6 records it as not run.
   - Record the Stage 6 items consumed and not implemented in the design.
