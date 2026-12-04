@@ -98,7 +98,11 @@ def test_opening_the_page_writes_nothing(tmp_path: Path) -> None:
 
 
 def test_release_catalogue_refuses_unapproved_wording() -> None:
-    from annotation_autopsy.app.messages import BlockedMessageError
+    from annotation_autopsy.app.messages import BlockedMessageError, Catalogue, Entry
     from annotation_autopsy.app.results.messages import RESULTS_CATALOGUE
+    proposed = Entry("results.test.proposed", "Proposed text.", "blocked", "pending approval", "test")
     with pytest.raises(BlockedMessageError):
-        RESULTS_CATALOGUE.render("results.title.watch")  # still proposed wording
+        Catalogue((proposed,)).render("results.test.proposed")
+    for key in RESULTS_CATALOGUE.blocked_keys():  # whatever is still proposed in the real catalogue is refused too
+        with pytest.raises(BlockedMessageError):
+            RESULTS_CATALOGUE.render(key)

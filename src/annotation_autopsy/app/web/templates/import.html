@@ -2,6 +2,16 @@
 {% import "macros.html" as m with context %}
 {% block main %}
 <h1>{{ heading }}</h1>
+{% if help_items %}
+<section class="panel-stitched" aria-labelledby="five-files-heading">
+<h2 id="five-files-heading">{{ help_heading }}</h2>
+{% if help_demo %}<p>{{ help_demo }}</p>{% endif %}
+<ol class="five-files">
+{% for item in help_items %}<li>{{ item }}</li>
+{% endfor %}
+</ol>
+</section>
+{% endif %}
 <form method="post" action="{{ url_for('import_page.run') }}" enctype="multipart/form-data" class="import-form">
 {{ m.token() }}
 {% if accepts_files %}

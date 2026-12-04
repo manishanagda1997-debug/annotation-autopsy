@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
+from annotation_autopsy.app.display import format_duration
 from annotation_autopsy.app.messages import Catalogue
 from annotation_autopsy.app.viewmodel import AVAILABILITY_STYLE, LabelledValue, Text, data, fixed
 from annotation_autopsy.app.vm_dossier import CARD_ANCHORS, finding_anchor, reason_message
@@ -70,6 +71,8 @@ class CardView:
 def _number(value: float | int | None, unit: str | None, catalogue: Catalogue) -> Text:
     if value is None:
         return fixed("not_provided", catalogue)
+    if unit == "ms":  # display only: the stored value stays in milliseconds
+        return data(format_duration(value))
     return data(f"{value} {unit}" if unit else f"{value}")
 
 

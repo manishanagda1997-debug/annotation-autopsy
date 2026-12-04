@@ -83,7 +83,7 @@ def test_select_view_columns_and_marks() -> None:
         "DEMO-A-001",
         "REJ",
         "Rejected",
-        "2026-01-15T11:00:00Z",
+        "15 Jan 2026, 11:00 UTC",  # stored as 2026-01-15T11:00:00Z, shown readably
     )
     ambiguous = view.rows[2]
     assert ambiguous.ambiguous and ambiguous.selectable and ambiguous.qc_message.value == CATALOGUE.render("qc_join_ambiguous")

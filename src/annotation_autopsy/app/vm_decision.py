@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
+from annotation_autopsy.app.display import format_time
 from annotation_autopsy.app.decision_summary import DecisionRecord, DecisionSummary
 from annotation_autopsy.app.messages import Catalogue
 from annotation_autopsy.app.viewmodel import LabelledValue, Text, data, fixed, optional
@@ -54,7 +55,7 @@ class HumanDecisionPanel:
 
 def _entry(record: DecisionRecord, catalogue: Catalogue) -> DecisionEntryView:
     items = (
-        LabelledValue(fixed("label.recorded_at", catalogue), data(record.recorded_at)),
+        LabelledValue(fixed("label.recorded_at", catalogue), data(format_time(record.recorded_at))),
         LabelledValue(fixed("label.decided_by_role", catalogue), fixed(f"role.{record.decided_by_role}", catalogue)),
         LabelledValue(fixed("label.rationale", catalogue), optional(record.rationale, catalogue)),
     )
@@ -77,7 +78,7 @@ def build_human_decision_panel(summary: DecisionSummary, catalogue: Catalogue) -
         history=tuple(_entry(r, catalogue) for r in summary.history),
         not_applying_heading=fixed("heading.decisions_not_applying", catalogue),
         not_applying_message=fixed("notice.N2", catalogue) if summary.not_applying else None,
-        not_applying=tuple(NotApplyingView(n.decision_id, n.file_name, data(n.recorded_at)) for n in summary.not_applying),
+        not_applying=tuple(NotApplyingView(n.decision_id, n.file_name, data(format_time(n.recorded_at))) for n in summary.not_applying),
         invalid=tuple(
             InvalidView(i.file_name, fixed("error.E6.heading", catalogue), fixed("error.E6.body", catalogue, reason=i.reason, file=i.file_name)) for i in summary.invalid
         ),

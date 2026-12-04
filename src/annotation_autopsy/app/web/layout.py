@@ -1,4 +1,4 @@
-"""Values every page needs: app name, skip link, home link, section navigation, step list, page title.
+"""Values every page needs: app name, skip link, the main navigation row, step list, page title.
 
 All text comes from the catalogues. The home link and the section navigation (app-results Requirements 1.1 and 10) use
 results-catalogue entries; while those are not approved they are left out, never shown as proposed wording.
@@ -18,15 +18,10 @@ STATE_KEY = "autopsy_state"
 AUTOPSY_BLUEPRINTS = ("import_page", "select_page", "dossier_page", "decision_page")
 SECTION_OF = {"results_pages.autopsy": "autopsy", "results_pages.engine_dev": "autopsy", "results_pages.engine_case": "autopsy",
               "results_pages.rubric": "autopsy", "results_pages.heldout": "autopsy", "results_pages.watch_section": "watch",
-              "results_pages.watch": "watch", "results_pages.timeline": "watch", "feedback_pages.outcome": "watch",
+              "results_pages.watch": "watch", "results_pages.timeline": "watch", "results_pages.how_it_works": "watch",
+              "results_pages.how_autopsy": "autopsy", "feedback_pages.outcome": "watch",
               "feedback_pages.feedback": "watch", "feedback_pages.rules": "watch"}
 SECTION_LANDING = {"autopsy": "results_pages.autopsy", "watch": "results_pages.watch_section"}
-SECTION_NAV = {
-    "autopsy": (("engine_dev", "results_pages.engine_dev"), ("rubric", "results_pages.rubric"), ("heldout", "results_pages.heldout")),
-    "watch": (("watch_report", "results_pages.watch"), ("timeline", "results_pages.timeline"), ("feedback", "feedback_pages.feedback"),
-              ("rule_review", "feedback_pages.rules")),
-}
-CURRENT_AS = {"results_pages.engine_case": "results_pages.engine_dev", "feedback_pages.outcome": "results_pages.watch"}
 
 
 @dataclass(frozen=True)
@@ -56,23 +51,17 @@ def _optional(catalogue: Catalogue | None, key: str) -> str | None:
 
 
 def navigation(results_text: Catalogue | None, endpoint: str | None) -> dict[str, object]:
-    """Home link and section navigation, or nothing for a part whose wording is not approved."""
+    """The one main navigation row: Home, Annotation Autopsy, AI and Behaviour Watch. An item whose wording is not approved is left out."""
     section = section_of(endpoint)
-    current = CURRENT_AS.get(endpoint or "", endpoint)
-    home = _optional(results_text, "results.nav.home")
-    context: dict[str, object] = {"home_label": home, "home_href": url_for("results_pages.home") if home else None,
-                                  "is_home": endpoint == "results_pages.home", "section_label": None, "section_href": None,
-                                  "section_nav": (), "show_steps": section != "watch" and endpoint != "results_pages.home"}
-    if section is None:
-        return context
-    label = _optional(results_text, f"results.nav.section.{section}")
-    items = [(_optional(results_text, f"results.nav.{name}"), target) for name, target in SECTION_NAV[section]]
-    if label is None or any(text is None for text, _ in items):
-        return context
-    context.update(section_label=label, section_href=url_for(SECTION_LANDING[section]),
-                   section_nav=tuple(NavItem(text, url_for(target), target == current) for text, target in items))
-    return context
-
+    candidates = (("results.nav.home", "results_pages.home", endpoint == "results_pages.home"),
+                  ("results.nav.section.autopsy", SECTION_LANDING["autopsy"], section == "autopsy"),
+                  ("results.nav.section.watch", SECTION_LANDING["watch"], section == "watch"))
+    items = []
+    for key, target, current in candidates:
+        label = _optional(results_text, key)
+        if label is not None:
+            items.append(NavItem(label, url_for(target), current))
+    return {"main_nav": tuple(items), "show_steps": (endpoint or "").split(".")[0] in AUTOPSY_BLUEPRINTS or (section is None and endpoint != "results_pages.home")}
 
 @dataclass(frozen=True)
 class Step:

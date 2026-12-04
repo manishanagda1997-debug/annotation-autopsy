@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block main %}
+{% set t = text.render %}
+<h1>{{ t('results.nav.how_it_works') }}</h1>
+<p>{{ t('results.howa.intro') }}</p>
+<ol class="how-steps">
+<li class="panel-stitched"><p>{{ t('results.howa.step.1') }}</p></li>
+<li class="panel-stitched"><p>{{ t('results.howa.step.2') }}</p></li>
+<li class="panel-stitched"><p>{{ t('results.howa.step.3') }}</p>
+<ul>{% for action in actions %}<li>{{ action }}</li>{% endfor %}</ul></li>
+<li class="panel-stitched"><p>{{ t('results.howa.step.4') }}</p></li>
+</ol>
+<p class="statement">{{ t('results.howa.note') }}</p>
+{% endblock %}

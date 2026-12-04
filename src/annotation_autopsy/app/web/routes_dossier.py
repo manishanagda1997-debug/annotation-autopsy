@@ -6,6 +6,7 @@ from flask import Blueprint, current_app, redirect, render_template, request, ur
 from werkzeug.wrappers import Response
 
 from annotation_autopsy.app import service
+from annotation_autopsy.app.web.cards import RENAMED, pick
 from annotation_autopsy.app.web.layout import STATE_KEY, page
 
 blueprint = Blueprint("dossier_page", __name__)
@@ -28,10 +29,17 @@ def headings() -> dict[str, str]:
     return {key: catalogue.render(f"heading.{key}") for key in HEADING_KEYS}
 
 
+def qc_relabel() -> tuple[str, str] | None:
+    """The reviewer record shows the source QC value under the "QC decision" label once that label is approved."""
+    config = current_app.extensions[STATE_KEY]["config"]
+    new = pick(config.results_catalogue, (RENAMED["reviewer_decision"],))
+    return (config.catalogue.render("label.reviewer_decision"), new) if new is not None else None
+
+
 def render_outcome(outcome: object, case: str) -> tuple[str, int]:
     """The page for any outcome of ``open_case`` or of a refused record step."""
     catalogue = current_app.extensions[STATE_KEY]["config"].catalogue
-    common = {"headings": headings(), "case": case, "labels": {"summary": catalogue.render("label.summary"), "missing_inputs": catalogue.render("label.missing_inputs")}}
+    common = {"headings": headings(), "case": case, "qc_relabel": qc_relabel(), "labels": {"summary": catalogue.render("label.summary"), "missing_inputs": catalogue.render("label.missing_inputs")}}
     if isinstance(outcome, service.CaseView):
         recorded = catalogue.render("decision.recorded_ok") if request.args.get("recorded") == "1" else None
         return render_template("dossier.html", case_view=outcome, recorded=recorded, **common, **page(current_app, "dossier", "title.dossier")), 200

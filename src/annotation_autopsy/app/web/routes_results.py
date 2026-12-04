@@ -11,9 +11,12 @@ from annotation_autopsy.app.results.engine_dev import load_engine_dev
 from annotation_autopsy.app.results.heldout import load_heldout
 from annotation_autopsy.app.results.rubric import MEASURES, load_rubric
 from annotation_autopsy.app.results.watch import load_watch
+from annotation_autopsy.app.web.cards import pick, section_cards
 from annotation_autopsy.app.web.layout import STATE_KEY, page
 
 blueprint = Blueprint("results_pages", __name__)
+# The four existing human decision options of the dossier record form, in their published order.
+DECISION_OPTIONS = ("uphold_reviewer_decision", "overturn_reviewer_decision", "need_more_information", "refer_for_second_review")
 
 
 def _results():  # noqa: ANN202
@@ -25,12 +28,21 @@ def _seconds(ms: float) -> str:
     return f"{ms / 1000:.1f}"
 
 
+def _annotator_label(view) -> str:  # noqa: ANN001
+    """The labeller name of the human row, as the comparison records it for the parallel-item figures."""
+    names = [who for who in (view.repeat if view is not None else {}) if who not in (view.models if view is not None else {})]
+    return names[0] if names else ""
+
+
 @blueprint.get("/results/rubric")
 def rubric() -> str:
     results, text = _results()
     unit, view = load_rubric(results.repo_root) if results is not None else (None, None)
     return render_template(
         "results_rubric.html", text=text, unit=unit, view=view, measures=MEASURES, seconds=_seconds,
+        table_heading=pick(text, ("results.rubric.heading.table",)), interval_note=pick(text, ("results.rubric.interval_note",)),
+        short_interval=pick(text, ("results.rubric.interval_note",)) is not None and pick(text, ("results.rubric.interval_short",), low="", high="") is not None,
+        annotator_label=_annotator_label(view),
         **page(current_app, "results", "title.select") | {"page_title": text.render("results.title.rubric")})
 
 
@@ -84,26 +96,36 @@ def _plain(text, title_key: str) -> dict:  # noqa: ANN001
 @blueprint.get("/")
 def home() -> str:
     _, text = _results()
-    return render_template("home.html", text=text, **_plain(text, "results.title.home"))
-
-
-AUTOPSY_LINKS = (("import", "import_page.show"), ("engine_dev", "results_pages.engine_dev"), ("rubric", "results_pages.rubric"),
-                 ("heldout", "results_pages.heldout"))
-WATCH_LINKS = (("watch_report", "results_pages.watch"), ("timeline", "results_pages.timeline"), ("feedback", "feedback_pages.feedback"),
-               ("rule_review", "feedback_pages.rules"))
+    return render_template("home.html", text=text, line=pick(text, ("results.home.line", "results.home.intro")),
+                           autopsy_text=pick(text, ("results.home.card.autopsy.simple", "results.home.card.autopsy.text")),
+                           watch_text=pick(text, ("results.home.card.watch.text",)), **_plain(text, "results.title.home"))
 
 
 @blueprint.get("/autopsy")
 def autopsy() -> str:
     _, text = _results()
-    return render_template("section.html", text=text, section="autopsy", links=AUTOPSY_LINKS,
+    return render_template("section.html", text=text, section="autopsy", cards=section_cards(text, "autopsy"),
                            **_plain(text, "results.nav.section.autopsy"))
 
 
 @blueprint.get("/watch")
 def watch_section() -> str:
     _, text = _results()
-    return render_template("section.html", text=text, section="watch", links=WATCH_LINKS, **_plain(text, "results.nav.section.watch"))
+    return render_template("section.html", text=text, section="watch", cards=section_cards(text, "watch"),
+                           **_plain(text, "results.nav.section.watch"))
+
+
+@blueprint.get("/autopsy/how-it-works")
+def how_autopsy() -> str:
+    config = current_app.extensions[STATE_KEY]["config"]
+    _, text = _results()
+    actions = [config.catalogue.render(f"decision.{name}") for name in DECISION_OPTIONS]
+    return render_template("results_how_autopsy.html", text=text, actions=actions, **_plain(text, "results.nav.how_it_works"))
+
+@blueprint.get("/watch/how-it-works")
+def how_it_works() -> str:
+    _, text = _results()
+    return render_template("results_how_it_works.html", text=text, **_plain(text, "results.title.how_it_works"))
 
 
 @blueprint.get("/watch/timeline")

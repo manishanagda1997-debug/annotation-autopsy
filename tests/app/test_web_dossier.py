@@ -158,4 +158,4 @@ def test_error_pages_E1_to_E5_show_nothing_from_the_refused_file(tmp_path: Path,
 def test_dossier_route_imports_only_service_and_view_model_modules() -> None:
     tree = ast.parse(Path(routes_dossier.__file__).read_text(encoding="utf-8"))
     modules = {n.module for n in ast.walk(tree) if isinstance(n, ast.ImportFrom) and n.module}
-    assert {m for m in modules if m.startswith("annotation_autopsy")} <= {"annotation_autopsy.app", "annotation_autopsy.app.web.layout"}
+    assert {m for m in modules if m.startswith("annotation_autopsy")} <= {"annotation_autopsy.app", "annotation_autopsy.app.web.cards", "annotation_autopsy.app.web.layout"}  # cards: approved-label lookup only

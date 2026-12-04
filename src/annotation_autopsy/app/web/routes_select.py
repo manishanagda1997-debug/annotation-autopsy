@@ -6,11 +6,18 @@ from flask import Blueprint, abort, current_app, redirect, render_template, requ
 from werkzeug.wrappers import Response
 
 from annotation_autopsy.app import service
+from annotation_autopsy.app.web.cards import RENAMED, pick
 from annotation_autopsy.app.web.layout import STATE_KEY, page
 
 blueprint = Blueprint("select_page", __name__)
 
 COLUMNS = ("task_id", "annotation_id", "reviewer_decision", "decision_class", "reviewed_at", "qc_evidence")
+
+
+def _column(config, name: str) -> str:  # noqa: ANN001
+    renamed = RENAMED.get(name)
+    new = pick(config.results_catalogue, (renamed,)) if renamed else None
+    return new if new is not None else config.catalogue.render(f"label.{name}")
 
 
 @blueprint.get("/select")
@@ -23,7 +30,7 @@ def show() -> str | Response:
     return render_template(
         "select.html",
         view=service.select_view(result, catalogue),
-        columns=[catalogue.render(f"label.{c}") for c in COLUMNS],
+        columns=[_column(state["config"], c) for c in COLUMNS],
         select_label=catalogue.render("button.select_submission"),
         loading=catalogue.render("status.loading"),
         back_link=catalogue.render("link.back_to_import"),

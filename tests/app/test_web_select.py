@@ -32,7 +32,7 @@ def test_select_page_lists_only_rejected_and_disputed(tmp_path: Path) -> None:
 
 def test_select_page_shows_the_required_columns(tmp_path: Path) -> None:
     _, _, page = select_page(tmp_path)
-    for column in ("Task ID", "Annotation ID", "Reviewer decision (source value)", "Decision class", "Reviewed at", "QC evidence"):
+    for column in ("Task ID", "Annotation ID", "QC decision", "Decision class", "Reviewed at", "QC evidence"):
         assert f'<th scope="col">{column}</th>' in page
 
 

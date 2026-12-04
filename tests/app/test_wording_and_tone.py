@@ -8,7 +8,9 @@ import string
 import pytest
 
 from annotation_autopsy.app.copy_lint import scan
+from annotation_autopsy.app.display import format_duration, format_time
 from annotation_autopsy.app.messages import ACTION_LABELS, CATALOGUE, ENTRIES
+from annotation_autopsy.app.results.messages import ENTRIES as RESULTS_ENTRIES
 from tests.support.journey_tools import section, text_nodes, visible_text
 from tests.support.page_corpus import Page, build_corpus
 
@@ -33,7 +35,8 @@ def template_pattern(text: str) -> re.Pattern[str]:
 
 # A template that is only a placeholder ("{reason}", "{rule}") would match any text, so it is left out:
 # its rendered text must then be found in the page's own data (the validator's message for that input).
-CATALOGUE_PATTERNS = [template_pattern(e.text) for e in ENTRIES if "".join(lit for lit, _, _, _ in string.Formatter().parse(e.text)).strip()]
+# The navigation of the results sections also appears on these pages; only its approved wording can be rendered.
+CATALOGUE_PATTERNS = [template_pattern(e.text) for e in (*ENTRIES, *(r for r in RESULTS_ENTRIES if r.status == "approved")) if "".join(lit for lit, _, _, _ in string.Formatter().parse(e.text)).strip()]
 
 
 def from_catalogue(node: str) -> bool:
@@ -44,6 +47,8 @@ def from_catalogue(node: str) -> bool:
 
 def from_data(node: str, data: set[str]) -> bool:
     if node in data:
+        return True
+    if any(node.strip("()") in (format_time(v), format_duration(v)) for v in data):  # a stored time or duration shown in readable form
         return True
     remainder = node
     for value in sorted(data, key=len, reverse=True):

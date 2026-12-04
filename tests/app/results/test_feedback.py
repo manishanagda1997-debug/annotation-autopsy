@@ -91,7 +91,7 @@ def test_feedback_page_shows_no_names(app_env) -> None:  # noqa: ANN001
                                      "case_type": "accurate_event_legitimate_explanation", "reason_category": "collector_fault"}
     client.post(f"/results/watch/{flag_ref}/outcome", data=good)
     page = client.get("/results/feedback").get_data(as_text=True)
-    assert "Fault in the platform or the collector" in page and "Synthetic Reviewer" not in page and "Reviewer code" in page
+    assert "Fault in the platform or the collector" in page and "Synthetic Reviewer" not in page and "Reviewer reference" in page
 
 
 def test_references_checked_against_the_report(app_env) -> None:  # noqa: ANN001

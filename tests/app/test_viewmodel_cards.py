@@ -137,12 +137,14 @@ def _dossier_values(value: object, found: set[str]) -> set[str]:
 def test_view_model_shows_no_number_or_sentence_absent_from_dossier_and_catalogue() -> None:
     import re
 
+    from annotation_autopsy.app.display import MONTHS, format_duration
     from tests.support.vm_tools import texts
 
     obj = minimal_valid_dossier()
     values = _dossier_values(obj, set())
     numbers = {n for v in values for n in re.findall(r"\d+", v)}
-    words = {w for v in values for w in re.findall(r"[A-Za-z]+", v)} | {"of", "ms", "s"}
+    numbers |= {n for v in values for n in re.findall(r"\d+", format_duration(v))}  # a millisecond value shown as minutes and seconds
+    words = {w for v in values for w in re.findall(r"[A-Za-z]+", v)} | {"of", "ms", "s", "min", "h", "UTC", *MONTHS}  # display formats
     for text in texts(view_of(copy.deepcopy(obj))):
         if text.origin == "catalogue":
             continue  # fixed copy, rendered from an approved or proposed entry

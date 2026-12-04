@@ -6,6 +6,7 @@ from flask import Blueprint, abort, current_app, redirect, render_template, requ
 from werkzeug.wrappers import Response
 
 from annotation_autopsy.app import service
+from annotation_autopsy.app.web.cards import pick
 from annotation_autopsy.app.web.layout import STATE_KEY, page
 
 blueprint = Blueprint("import_page", __name__)
@@ -17,9 +18,15 @@ def show() -> str:
     config = state["config"]
     catalogue = config.catalogue
     result = state["import_result"]
+    results_text = config.results_catalogue
+    help_items = [pick(results_text, (f"results.import.help.{role}",)) for role in service.FILE_ROLES]
+    help_ready = all(item is not None for item in help_items) and pick(results_text, ("results.import.help.heading",)) is not None  # all five or none: a partial list would mislead
     return render_template(
         "import.html",
         view=service.import_view(result, catalogue) if result is not None else None,
+        help_items=help_items if help_ready else [],
+        help_heading=pick(results_text, ("results.import.help.heading",)),
+        help_demo=None if getattr(config.importer, "accepts_files", True) else pick(results_text, ("results.import.help.demo",)),
         accepts_files=getattr(config.importer, "accepts_files", True),
         file_inputs=[(role, catalogue.render(f"role.{role}")) for role in service.FILE_ROLES],
         submit_label=catalogue.render("button.import"),

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
+from annotation_autopsy.app.display import shown_time
 from annotation_autopsy.app.decision_summary import EMPTY_SUMMARY, DecisionSummary
 from annotation_autopsy.app.import_result import ImportedSubmission, ImportResult, needs_mapping, selectable_submissions
 from annotation_autopsy.app.messages import Catalogue
@@ -249,7 +250,7 @@ def _row(s: ImportedSubmission, selectable: bool, catalogue: Catalogue, unmapped
         annotation_id=optional(s.annotation_id, catalogue),
         reviewer_decision=optional(s.reviewer_decision, catalogue),
         decision_class=fixed(f"class.{s.decision_class}", catalogue) if s.decision_class else fixed("not_provided", catalogue),
-        reviewed_at=optional(s.reviewed_at, catalogue),
+        reviewed_at=optional(shown_time(s.reviewed_at), catalogue),
         ambiguous=s.qc_status == "ambiguous",
         qc_message=qc_message,
         selectable=selectable,

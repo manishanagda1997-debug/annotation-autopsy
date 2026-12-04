@@ -130,21 +130,36 @@ def test_existing_import_select_dossier_flow_unchanged(env) -> None:  # noqa: AN
     client, _, _ = env
     html = get(client, "/import")
     assert '<ol class="steps">' in html and 'aria-current="step"' in html
-    assert re.search(r'<nav class="section-nav" aria-label="Annotation Autopsy">', html)
+    assert "section-nav" not in html and "Available after" not in html
 
 
-def test_section_navigation_stays_within_its_section_and_links_home(env) -> None:  # noqa: ANN001
+def test_one_main_navigation_row_with_exactly_three_items(env) -> None:  # noqa: ANN001
     client, _, _ = env
-    watch_links = {"/results/watch", "/watch/timeline", "/results/feedback", "/results/rule-review"}
-    autopsy_links = {"/results/engine-dev", "/results/rubric", "/results/heldout"}
-    for url, own, other in (("/watch", watch_links, autopsy_links), ("/results/feedback", watch_links, autopsy_links),
-                            ("/autopsy", autopsy_links, watch_links), ("/results/rubric", autopsy_links, watch_links)):
-        nav = header_of(get(client, url))
-        found = set(hrefs(nav))
-        assert own - {url} <= found and not (found & other), url
-        assert '<p class="home-link"><a href="/">Home</a></p>' in nav, url
-    watch_header = header_of(get(client, "/results/watch"))
-    assert '<ol class="steps">' not in watch_header and "/import" not in watch_header
+    for url in ("/", "/autopsy", "/watch", "/results/watch", "/results/rubric", "/import", "/watch/timeline"):
+        header = header_of(get(client, url))
+        assert header.count("<nav") == 1 and "<ol" not in header, url
+        assert re.findall(r"<li><a href=\"([^\"]+)\"[^>]*>([^<]+)</a></li>", header) == [
+            ("/", "Home"), ("/autopsy", "Annotation Autopsy"), ("/watch", "AI and Behaviour Watch")], url
+    assert 'href="/watch" aria-current="page"' in header_of(get(client, "/results/watch"))
+    assert 'href="/autopsy" aria-current="page"' in header_of(get(client, "/import"))
+    assert 'href="/" aria-current="page"' in header_of(get(client, "/"))
+
+
+def test_section_pages_use_cards_not_link_lists(env) -> None:  # noqa: ANN001
+    client, _, _ = env
+    autopsy = re.findall(r'<a class="nav-card" href="([^"]+)">', main_of(get(client, "/autopsy")))
+    watch = re.findall(r'<a class="nav-card" href="([^"]+)">', main_of(get(client, "/watch")))
+    assert autopsy == ["/import", "/results/engine-dev", "/results/rubric", "/results/heldout", "/autopsy/how-it-works"]
+    assert watch == ["/results/watch", "/watch/timeline", "/watch/how-it-works", "/results/feedback", "/results/rule-review"]
+    assert "section-links" not in main_of(get(client, "/autopsy"))
+
+
+def test_a_card_with_unapproved_wording_is_left_out(tmp_path: Path) -> None:
+    pending = Catalogue(tuple(replace(e, status="blocked") if e.key == "results.nav.how_it_works" else e for e in ENTRIES))
+    client, _, _ = _app(tmp_path, pending)
+    assert "/autopsy/how-it-works" not in main_of(get(client, "/autopsy"))
+    assert "/watch/how-it-works" not in main_of(get(client, "/watch"))
+    assert re.findall(r'<a class="nav-card" href="([^"]+)">', main_of(get(client, "/watch")))[:2] == ["/results/watch", "/watch/timeline"]
 
 
 def test_every_results_page_reachable_from_home_in_two_steps(env) -> None:  # noqa: ANN001
@@ -295,7 +310,8 @@ def test_final_outcome_not_overwritten_from_alert_action_only_corrected(env) -> 
 
 
 def test_proposed_text_hidden_and_approved_text_rendered(tmp_path: Path) -> None:
-    client, _, _ = _app(tmp_path, RESULTS_CATALOGUE)
+    proposed = Catalogue(tuple(replace(e, status="blocked") for e in ENTRIES))  # every entry proposed: nothing may show
+    client, _, _ = _app(tmp_path, proposed)
     for url in ("/", "/autopsy", "/watch", "/watch/timeline"):
         html = get(client, url)
         for entry in ENTRIES:
@@ -305,7 +321,13 @@ def test_proposed_text_hidden_and_approved_text_rendered(tmp_path: Path) -> None
     approved = Catalogue(tuple(replace(e, status="approved") for e in ENTRIES))
     client, _, _ = _app(tmp_path, approved)
     html = get(client, "/")
-    assert "Two tools in one app. Choose where to start." in html and html.count('class="product-card"') == 2
+    assert "Two tools for reviewing annotation quality and work patterns. Use either tool on its own, or both together." in html
+    assert html.count('class="product-card"') == 2
+    client, _, _ = _app(tmp_path, RESULTS_CATALOGUE)  # the released catalogue shows the approved new line
+    assert "Use either tool on its own, or both together." in get(client, "/")
+    pending = Catalogue(tuple(replace(e, status="blocked") if e.key == "results.home.line" else e for e in ENTRIES))
+    client, _, _ = _app(tmp_path, pending)  # an unapproved line falls back to the older approved one
+    assert "Two tools in one app. Choose where to start." in get(client, "/")
 
 
 def test_no_video_watch_signal_is_shown(env) -> None:  # noqa: ANN001

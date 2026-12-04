@@ -146,10 +146,10 @@ def test_no_motion_outside_the_one_reduced_motion_block() -> None:
 def test_reduced_motion_block_holds_exactly_the_card_transition_and_the_mascot_float() -> None:
     [inner] = [b for css in all_css().values() for b in split_motion(css)[1]]
     rules = _rules(inner)
-    assert set(rules) == {".product-card", ".ghost-float", "@keyframes ghost-float"}
+    assert set(rules) == {".product-card", ".nav-card", ".ghost-float", "@keyframes ghost-float"}
     for selector, body in rules.items():
         motion = MOTION_DECLARATION.findall(body)
-        if selector == ".product-card":
+        if selector in (".product-card", ".nav-card"):
             assert motion == ["transition:"]
             durations = [int(ms) for ms in re.findall(r"(\d+)ms", body)]
             assert durations and max(durations) <= 150 and "s " not in body.replace("ms", "")

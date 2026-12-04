@@ -7,6 +7,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
+from annotation_autopsy.app.display import format_time, shown_time
 from annotation_autopsy.app.messages import Catalogue
 from annotation_autopsy.app.viewmodel import OUTCOME_STYLE, LabelledValue, Notice, Text, data, fixed, optional
 from annotation_autopsy.report.dossier_format import Dossier, EvidenceRef
@@ -108,7 +109,7 @@ def build_case_header(d: Dossier, catalogue: Catalogue) -> CaseHeader:
         ("label.task_type", optional(d.case.task_type, catalogue)),
         ("label.guideline_version", optional(d.guideline_ref.resolved_version or d.guideline_ref.requested_version, catalogue)),
         ("label.dossier_id", data(d.dossier_id)),
-        ("label.generated_at", data(d.generated_at)),
+        ("label.generated_at", data(format_time(d.generated_at))),
     )
     return CaseHeader(tuple(LabelledValue(fixed(key, catalogue), value) for key, value in pairs))
 
@@ -137,7 +138,7 @@ def build_submission(d: Dossier, catalogue: Catalogue) -> SubmissionView:
     s = d.case.submission
     items = (
         LabelledValue(fixed("label.submitted_answer", catalogue), data(s.answer_text)),
-        LabelledValue(fixed("label.submitted_at", catalogue), optional(s.submitted_at, catalogue)),
+        LabelledValue(fixed("label.submitted_at", catalogue), optional(shown_time(s.submitted_at), catalogue)),
     )
     return SubmissionView(fixed("heading.submission", catalogue), items)
 
@@ -154,7 +155,7 @@ def build_reviewer_record(d: Dossier, catalogue: Catalogue) -> ReviewerRecordVie
         ("label.reviewer_decision", optional(r.reviewer_decision, catalogue)),
         ("label.decision_class", decision_class),
         ("label.reviewer_reason", optional(r.reviewer_reason, catalogue)),
-        ("label.reviewed_at", optional(r.reviewed_at, catalogue)),
+        ("label.reviewed_at", optional(shown_time(r.reviewed_at), catalogue)),
     )
     return ReviewerRecordView(heading, True, tuple(LabelledValue(fixed(key, catalogue), value) for key, value in pairs), None)
 

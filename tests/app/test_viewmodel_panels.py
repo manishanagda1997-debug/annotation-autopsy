@@ -47,7 +47,7 @@ def test_panel_state_current_shows_label_time_role_rationale_and_recorded_by_a_p
     panel = build_human_decision_panel(summary, CAT)
     assert panel.state == "current" and panel.empty_message is None
     assert panel.current.decision.value == "Uphold the reviewer's decision"
-    assert [(i.label.value, i.value.value) for i in panel.current.items] == [("Recorded at", "2026-01-16T09:00:00Z"), ("Role", "QA lead"), ("Rationale", "Fictional rationale.")]
+    assert [(i.label.value, i.value.value) for i in panel.current.items] == [("Recorded at", "16 Jan 2026, 09:00 UTC"), ("Role", "QA lead"), ("Rationale", "Fictional rationale.")]
     assert panel.recorded_by_person.value == "Recorded by a person."
 
 

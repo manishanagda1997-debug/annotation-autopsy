@@ -38,7 +38,8 @@
 <h2>{{ text.render('results.watch.heading.coverage') }}</h2>
 <ul>
 {% for c in view.report.dataset_coverage %}
-<li>{{ text.render('results.watch.coverage', dataset=c.dataset_code, cohort=c.cohort_code or '', status=c.individual_status, reason=c.reason_code) }}</li>
+{% set line = text.render('results.watch.coverage', dataset=c.dataset_code, cohort=c.cohort_code or '', status=c.individual_status, reason=c.reason_code) %}
+<li>{{ line if c.cohort_code else line.replace(' :', ':', 1) }}</li>
 {% endfor %}
 </ul>
 </section>

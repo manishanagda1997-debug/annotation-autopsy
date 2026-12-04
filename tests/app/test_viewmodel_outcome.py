@@ -83,7 +83,7 @@ def test_case_header_shows_ids_task_type_version_and_time() -> None:
         "Task type": "demo_safety_rating",
         "Guideline version": "1.0",
         "Dossier ID": "DEMO-DOSSIER-001",
-        "Generated at": "2026-01-15T12:00:00Z",
+        "Generated at": "15 Jan 2026, 12:00 UTC",  # stored as 2026-01-15T12:00:00Z
     }
 
 

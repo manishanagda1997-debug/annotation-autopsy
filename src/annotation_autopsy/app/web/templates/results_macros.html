@@ -20,3 +20,8 @@
 <span class="figure">{{ text.render('results.rubric.figure', count=f.count, denominator=f.denominator, unit=f.unit) }}</span>
 {% if f.low is not none %}<span class="interval">{{ text.render('results.rubric.interval', low=f.low, high=f.high) }}</span>{% endif %}
 {% endmacro %}
+
+{% macro cell(text, f, short) %}
+<span class="figure">{{ text.render('results.rubric.figure', count=f.count, denominator=f.denominator, unit=f.unit) }}</span>
+{% if f.low is not none %}<br><small class="interval">{{ text.render('results.rubric.interval_short' if short else 'results.rubric.interval', low=f.low, high=f.high) }}</small>{% endif %}
+{% endmacro %}

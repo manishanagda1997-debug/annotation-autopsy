@@ -77,5 +77,5 @@ def test_import_route_imports_only_service_and_view_model_modules() -> None:
     tree = ast.parse(Path(routes_import.__file__).read_text(encoding="utf-8"))
     modules = {n.module for n in ast.walk(tree) if isinstance(n, ast.ImportFrom) and n.module}
     first_party = {m for m in modules if m.startswith("annotation_autopsy")}
-    assert first_party <= {"annotation_autopsy.app", "annotation_autopsy.app.import_result", "annotation_autopsy.app.web.layout"}
+    assert first_party <= {"annotation_autopsy.app", "annotation_autopsy.app.import_result", "annotation_autopsy.app.web.cards", "annotation_autopsy.app.web.layout"}
     assert not {m for m in modules if "report" in m or "engine" in m or "research" in m}

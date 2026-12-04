@@ -74,7 +74,7 @@
 
 <section id="reviewer-record" aria-labelledby="reviewer-heading">
 <h2 id="reviewer-heading">{{ v.reviewer_record.heading.value }}</h2>
-{% if v.reviewer_record.available %}{{ m.values(v.reviewer_record.items) }}{% else %}<p class="unavailable-message">{{ v.reviewer_record.message.value if v.reviewer_record.message else "" }}</p>{% endif %}
+{% if v.reviewer_record.available %}{{ m.values(v.reviewer_record.items, qc_relabel) }}{% else %}<p class="unavailable-message">{{ v.reviewer_record.message.value if v.reviewer_record.message else "" }}</p>{% endif %}
 </section>
 
 {% set s = v.evidence_summary %}

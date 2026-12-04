@@ -64,6 +64,7 @@ ROUTE_ALLOWED = {
     "annotation_autopsy.app.web.routes_dossier",
 }
 WIRING_ALLOWED = {  # the app factory, configuration and layout wire the parts together
+    "annotation_autopsy.app.display",  # display-only time and duration formatting (template filters)
     "annotation_autopsy.app.import_result",
     "annotation_autopsy.app.messages",
     "annotation_autopsy.app.provider",

@@ -11,28 +11,26 @@
 <a class="skip-link" href="#main">{{ skip_label }}</a>
 <header class="top-bar">
 <p class="app-name">{{ app_name }}</p>
-{% if home_label %}<p class="home-link">{% if is_home %}<span aria-current="page">{{ home_label }}</span>{% else %}<a href="{{ home_href }}">{{ home_label }}</a>{% endif %}</p>{% endif %}
-{% if section_nav %}
-<nav class="section-nav" aria-label="{{ section_label }}">
-<p class="section-name"><a href="{{ section_href }}">{{ section_label }}</a></p>
+{% if main_nav %}
+<nav class="main-nav" aria-label="{{ app_name }}">
 <ul>
-{% for item in section_nav %}
-<li>{% if item.current %}<span aria-current="page">{{ item.label }}</span>{% else %}<a href="{{ item.href }}">{{ item.label }}</a>{% endif %}</li>
+{% for item in main_nav %}
+<li>{% if item.current %}<a href="{{ item.href }}" aria-current="page">{{ item.label }}</a>{% else %}<a href="{{ item.href }}">{{ item.label }}</a>{% endif %}</li>
 {% endfor %}
 </ul>
 </nav>
 {% endif %}
+</header>
+<main id="main" tabindex="-1">
 {% if show_steps is not defined or show_steps %}
-<nav>
+<nav class="flow-steps">
 <ol class="steps">
 {% for step in steps %}
-<li>{% if step.current %}<span aria-current="step">{{ step.label }}</span>{% elif step.href %}<a href="{{ step.href }}">{{ step.label }}</a>{% else %}<span class="step-locked">{{ step.label }}</span>{% if step.locked_note %} <span class="step-note">{{ step.locked_note }}</span>{% endif %}{% endif %}</li>
+<li>{% if step.current %}<span aria-current="step">{{ step.label }}</span>{% elif step.href %}<a href="{{ step.href }}">{{ step.label }}</a>{% else %}<span class="step-locked">{{ step.label }}</span>{% endif %}</li>
 {% endfor %}
 </ol>
 </nav>
 {% endif %}
-</header>
-<main id="main" tabindex="-1">
 {% block main %}{% endblock %}
 </main>
 <footer class="footer"><p>{{ app_name }}</p></footer>

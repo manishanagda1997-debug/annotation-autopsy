@@ -1,9 +1,9 @@
 {% macro token() %}<input type="hidden" name="{{ token_field }}" value="{{ form_token }}">{% endmacro %}
 
-{% macro values(items) %}
+{% macro values(items, relabel=none) %}
 <dl class="values">
 {% for item in items %}
-<div class="value-row"><dt>{{ item.label.value }}</dt><dd>{{ item.value.value }}</dd></div>
+<div class="value-row"><dt>{{ relabel[1] if relabel and item.label.value == relabel[0] else item.label.value }}</dt><dd>{{ item.value.value }}</dd></div>
 {% endfor %}
 </dl>
 {% endmacro %}

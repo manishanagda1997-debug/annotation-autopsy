@@ -96,7 +96,7 @@ def test_missing_signal_is_never_a_conclusion(tmp_path: Path) -> None:
 
 def test_real_cohorts_aggregate_only(tmp_path: Path) -> None:
     page = html(tmp_path, repo(tmp_path))
-    assert "dices350 retained_10: individual status unavailable (aggregate_only)" in page
+    assert "dices350 retained_10: individual-level coverage unavailable (aggregate_only)" in page
     assert "privacyalign" in page and "no_worker_ids" in page
 
 

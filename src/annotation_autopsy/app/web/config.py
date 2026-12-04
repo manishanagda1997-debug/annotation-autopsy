@@ -32,13 +32,17 @@ class AppConfig:
     results_catalogue: Catalogue = RESULTS_CATALOGUE
 
 
-def demo_config(root: Path = REPO_ROOT, *, decisions_dir: Path | None = None, import_name: str = "demo") -> AppConfig:
-    """The demonstration set-up: the committed bundle, the fictional guideline and a decisions folder."""
+def demo_config(root: Path = REPO_ROOT, *, decisions_dir: Path | None = None, import_name: str = "demo",
+                protected_store: Path | None = None) -> AppConfig:
+    """The demonstration set-up: the committed bundle, the fictional guideline and a decisions folder.
+
+    ``protected_store`` is given only by ``run_app.py --demo`` (a temporary folder); otherwise recording stays off.
+    """
     bundle = root / DEFAULT_BUNDLE
     return AppConfig(
         importer=SampleImporter(bundle / "import" / f"{import_name}.import.json"),
         provider=SampleProvider(bundle),
         decisions_dir=decisions_dir if decisions_dir is not None else root / DEFAULT_DECISIONS,
         guideline_lookup=file_guideline_lookup({version: root / rel for version, rel in DEFAULT_GUIDELINES.items()}),
-        results=ResultsConfig(repo_root=root),
+        results=ResultsConfig(repo_root=root, protected_store=protected_store),
     )

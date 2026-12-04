@@ -10,24 +10,19 @@
 <p>{{ text.render('results.rubric.intro') }}</p>
 <p class="statement">{{ text.render('results.rubric.no_ai_detection') }}</p>
 <section class="panel-stitched">
-<h2>{{ text.render('results.rubric.heading.annotator') }}</h2>
-<dl>
-{% for m in measures %}
-<dt>{{ text.render('results.rubric.measure.' ~ m) }}</dt>
-<dd>{{ rm.figure(text, view.annotator[m]) }}</dd>
-{% endfor %}
-</dl>
-</section>
-<section class="panel-stitched">
-<h2>{{ text.render('results.rubric.heading.models') }}</h2>
-<table>
+{% if table_heading %}<h2>{{ table_heading }}</h2>{% endif %}
+{% if interval_note %}<p class="note">{{ interval_note }}</p>{% endif %}
+<div class="table-scroll">
+<table class="rubric-table">
 <thead><tr><th scope="col">{{ text.render('results.rubric.column.labeller') }}</th>{% for m in measures %}<th scope="col">{{ text.render('results.rubric.measure.' ~ m) }}</th>{% endfor %}</tr></thead>
 <tbody>
+<tr class="rubric-annotator"><th scope="row">{{ annotator_label }}</th>{% for m in measures %}<td>{{ rm.cell(text, view.annotator[m], short_interval) }}</td>{% endfor %}</tr>
 {% for name, figures in view.models.items() %}
-<tr><th scope="row">{{ name }}</th>{% for m in measures %}<td>{{ rm.figure(text, figures[m]) }}</td>{% endfor %}</tr>
+<tr><th scope="row">{{ name }}</th>{% for m in measures %}<td>{{ rm.cell(text, figures[m], short_interval) }}</td>{% endfor %}</tr>
 {% endfor %}
 </tbody>
 </table>
+</div>
 </section>
 <section class="panel-stitched">
 <h2>{{ text.render('results.rubric.heading.a2') }}</h2>
@@ -44,7 +39,7 @@
 <dl>
 {% for who, figures in view.repeat.items() %}
 <dt>{{ who }}</dt>
-{% for key, f in figures.items() %}<dd>{{ text.render('results.rubric.measure.' ~ key) }}: {{ rm.figure(text, f) }}</dd>{% endfor %}
+{% for key, f in figures.items() %}<dd>{{ text.render('results.rubric.measure.' ~ key) }}: {{ rm.cell(text, f, short_interval) }}</dd>{% endfor %}
 {% endfor %}
 </dl>
 </section>

@@ -55,6 +55,11 @@ main:has(.panels) {
   max-width: 64rem;
 }
 
+main:has(.select-table),
+main:has(.rubric-table) {
+  max-width: 80rem;
+}
+
 h1,
 h2,
 h3,
@@ -416,6 +421,10 @@ fieldset {
 .select-table {
   width: 100%;
   border-collapse: collapse;
+}
+
+.select-table td:nth-child(5) {
+  white-space: nowrap;
 }
 
 .select-table th,

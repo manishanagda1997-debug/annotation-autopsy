@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block main %}
+{% set t = text.render %}
+<h1>{{ t('results.title.how_it_works') }}</h1>
+<p>{{ t('results.how.intro') }}</p>
+<p class="statement">{{ t('results.how.demo_notice') }}</p>
+<ol class="how-steps">
+<li class="panel-stitched">
+<h2>{{ t('results.how.step.1.title') }}</h2>
+<p>{{ t('results.how.step.1.body') }}</p>
+<figure class="illustration">
+<figcaption class="illustration-label">{{ t('results.how.illustration') }}</figcaption>
+<h3>{{ t('results.how.settings.heading') }}</h3>
+<table class="data-table">
+<thead><tr><th scope="col">{{ t('results.how.col.signal') }}</th><th scope="col">{{ t('results.how.col.setting') }}</th></tr></thead>
+<tbody>
+{% for name, on in (('task_timing', true), ('focus', true), ('service', true), ('paste', true), ('typing', false)) %}
+<tr><th scope="row">{{ t('results.how.signal.' ~ name) }}</th><td>{{ t('results.how.setting.on') if on else t('results.how.setting.off') }}</td></tr>
+{% endfor %}
+</tbody>
+</table>
+<p class="note">{{ t('results.how.settings.note') }}</p>
+<h3>{{ t('results.how.expectations.heading') }}</h3>
+<table class="data-table">
+<thead><tr><th scope="col">{{ t('results.how.col.task') }}</th><th scope="col">{{ t('results.how.col.ai_tools') }}</th><th scope="col">{{ t('results.how.col.paste') }}</th><th scope="col">{{ t('results.how.col.editor') }}</th></tr></thead>
+<tbody>
+{% for task, ai, paste, editor in (('a', true, true, false), ('b', false, false, false)) %}
+<tr><th scope="row">{{ t('results.how.task.' ~ task) }}</th>
+{% for value in (ai, paste, editor) %}<td>{{ t('results.how.yes') if value else t('results.how.no') }}</td>{% endfor %}
+</tr>
+{% endfor %}
+</tbody>
+</table>
+</figure>
+</li>
+<li class="panel-stitched"><h2>{{ t('results.how.step.2.title') }}</h2>
+<p>{{ t('results.how.step.2.body') }}</p>
+<p>{{ t('results.how.step.2.never') }}</p>
+<p>{{ t('results.how.step.2.support') }}</p></li>
+<li class="panel-stitched"><h2>{{ t('results.how.step.3.title') }}</h2><p>{{ t('results.how.step.3.body') }}</p></li>
+<li class="panel-stitched"><h2>{{ t('results.how.step.4.title') }}</h2><p>{{ t('results.how.step.4.body') }}</p></li>
+<li class="panel-stitched"><h2>{{ t('results.how.step.5.title') }}</h2><p>{{ t('results.how.step.5.body') }}</p></li>
+<li class="panel-stitched"><h2>{{ t('results.how.step.6.title') }}</h2><p>{{ t('results.how.step.6.body') }}</p></li>
+</ol>
+<section class="panel-stitched">
+<h2>{{ t('results.how.example.heading') }}</h2>
+<p>{{ t('results.how.example.intro') }}</p>
+<figure class="illustration illustration-example">
+<table class="data-table">
+<caption class="illustration-label">{{ t('results.how.illustration') }}</caption>
+<thead><tr><th scope="col">{{ t('results.how.example.col.time') }}</th><th scope="col">{{ t('results.how.example.col.event') }}</th><th scope="col">{{ t('results.timeline.column.expectation') }}</th></tr></thead>
+<tbody>
+{% for time, key, expectation in (('10:00', 'start', none), ('10:03', 'typing', none), ('10:09', 'focus', 'unknown'), ('10:12', 'service', 'not_expected'), ('10:14', 'paste', 'not_expected'), ('10:25', 'submit', none)) %}
+<tr><th scope="row">{{ time }}</th><td>{{ t('results.how.example.' ~ key) }}</td><td>{% if expectation %}<span class="tag tag-{{ expectation }}">{{ t('results.expectation.' ~ expectation) }}</span>{% else %}<span aria-hidden="true">&ndash;</span>{% endif %}</td></tr>
+{% endfor %}
+</tbody>
+</table>
+</figure>
+<p>{{ t('results.how.example.flag') }}</p>
+<p>{{ t('results.how.example.review') }}</p>
+</section>
+<section class="panel-stitched"><h2>{{ t('results.how.separate.heading') }}</h2><p>{{ t('results.how.separate.body') }}</p></section>
+<section class="panel-stitched"><h2>{{ t('results.how.limits.heading') }}</h2><p>{{ t('results.how.limits.body') }}</p></section>
+<section class="panel-stitched"><h2>{{ t('results.how.legal.heading') }}</h2><p>{{ t('results.how.legal.body') }}</p></section>
+{% endblock %}
