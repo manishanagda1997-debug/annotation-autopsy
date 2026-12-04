@@ -591,6 +591,9 @@ Facts about the datasets that were read from public pages by the requester (reco
 2. WHEN the Licence_Status of a Study_Dataset is `confirmed`, THE project SHALL present the full draft NOTICE text for that dataset in chat, covering source, Revision, licence, attribution and the changes made by this project, before creating or modifying the NOTICE file.
 3. IF the owner has not approved the most recent NOTICE draft for a dataset, THEN THE project SHALL NOT add that dataset to NOTICE.
 4. THE project SHALL NOT add a NOTICE entry for a dataset whose Licence_Status is `unconfirmed` or `blocked`.
+
+   Note (2026-12-04): For NOTICE eligibility, Licence_Status is assessed against the Licence_Entries covering files actually collected and used for the published material. An unconfirmed or blocked entry covering only files explicitly excluded from collection does not prevent a NOTICE entry for material derived solely from files covered by confirmed entries. No material covered by an unconfirmed or blocked entry may be collected or used.
+
 5. WHEN the implementation needs a further change to `.kiro/steering/structure.md` beyond the folders the owner has approved and saved (study datasets, samples, simulated plans, simulated generated output, `results/study_datasets_validation/` and the `simulation/` package), THE project SHALL present the exact proposed change in chat before editing the file, and SHALL NOT edit the file without an explicit approval message.
 6. WHEN the owner requests changes to a draft, THE project SHALL present a revised draft and SHALL treat any earlier approval of a previous version as void.
 7. IF the owner has not explicitly asked for `README.md` to be created, THEN THE project SHALL NOT create or modify `README.md`.

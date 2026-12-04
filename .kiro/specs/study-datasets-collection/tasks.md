@@ -1368,7 +1368,7 @@ Tasks in one wave are independent. The same lists are in the Task Dependency Gra
     - Approval: APPROVAL REQUIRED: NOTICE draft; where: before `NOTICE` is edited. A requested change means a REVISED draft is shown and any earlier approval is void (R18.6). No entry for a dataset whose Licence_Status is `unconfirmed` or `blocked` (R18.4); run `test_notice_entries.py` and `test_notice_and_docs_unchanged.py` after the edit. The second test enforces that the original NOTICE bytes stay unchanged and that new entries are only appended after them.
     - _Requirements: 18.2, 18.3, 18.4, 18.6, 18.8_
 
-- [ ] 18. MobileJudgeBench (group-level, tar archives, size approval)
+- [x] 18. MobileJudgeBench (group-level, tar archives, size approval)
   - Depends on: 10
   - Gates: G5, G6, G11, G13, G7 (MobileJudgeBench only)
   - Approval: APPROVAL REQUIRED: see 18.1, 18.2, 18.4, 18.7, 18.9, 18.11, 18.14 and the network steps
@@ -1443,13 +1443,13 @@ Tasks in one wave are independent. The same lists are in the Task Dependency Gra
     - Approval: APPROVAL REQUIRED: network yes; where: before `download_study.py` runs. Only the needed archives are retrieved, each verified against its published SHA-256 and stored unchanged.
     - _Requirements: 4.1 to 4.9, 23.10, 23.11_
     - Note: download_study.py verifies all 12 pinned files successfully.
-  - [ ] 18.13 MobileJudgeBench S6b and S7: load permitted members, validate, Evidence_Summary
+  - [x] 18.13 MobileJudgeBench S6b and S7: load permitted members, validate, Evidence_Summary
     - Depends on: 18.12, 7.7
     - Gates: none direct
     - Approval: APPROVAL REQUIRED: commit of the Evidence_Summary files; where: after a clean full pass
     - Verify the archive formats against the pinned manifest, read only the Permitted_Members of sampled trajectories, report unreadable or incomplete trajectories as shortfalls (never replaced), and check the Model_Input holds no image data. Real-data test `tests/study/test_real_mobilejudgebench.py` (raw hashes unchanged before and after).
     - _Requirements: 4.12, 10.12 to 10.15, 23.12, 23.14, 23.17, 23.20, 23.22_
-  - [ ] 18.14 MobileJudgeBench S12: NOTICE draft approval
+  - [x] 18.14 MobileJudgeBench S12: NOTICE draft approval
     - Depends on: 17.12, 18.13
     - Gates: G5 (licence must be confirmed)
     - Approval: APPROVAL REQUIRED: NOTICE draft; where: before `NOTICE` is edited. A requested change means a REVISED draft is shown and any earlier approval is void (R18.6). No entry for a dataset whose Licence_Status is `unconfirmed` or `blocked` (R18.4); run `test_notice_entries.py` and `test_notice_and_docs_unchanged.py` after the edit. The second test enforces that the original NOTICE bytes stay unchanged and that new entries are only appended after them.

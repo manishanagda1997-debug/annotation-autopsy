@@ -476,3 +476,53 @@ Changes made by this project:
     selected by the authors" and contains no prompt or response text.
   - results/study_datasets_validation/ holds summary counts computed
     from the dataset.
+
+------------------------------------------------------------------------
+Dataset: MobileJudgeBench
+------------------------------------------------------------------------
+
+MobileJudgeBench dataset by Ziqiang Wang, Li Gu, Zhixiang Chi, Zhi Liu,
+Seyed Mehdi Ayyoubzadeh, Yuanhao Yu and Yang Wang. Paper:
+"Benchmarking LLM Judges for Mobile Agent Evaluation", arXiv:2608.11434.
+
+  Source:  https://huggingface.co/datasets/WesleyWzq/MobileJudgeBench/blob/2170e51c79ba52d8c8d1e0e224c8f7f42b004324/README.md
+  Files:   annotations.csv
+           manifest.json
+           SHA256SUMS
+           CHECKSUMS_files.sha256
+           MobileJudgeBench-v1.0.0-metadata.tar.gz
+           MobileJudgeBench-v1.0.0-android_world-llama-3.3-70b.tar
+           MobileJudgeBench-v1.0.0-android_world-qwen2.5-vl-72b.tar
+           MobileJudgeBench-v1.0.0-bmoca-llama-3.3-70b.tar
+           MobileJudgeBench-v1.0.0-bmoca-qwen2.5-vl-72b.tar
+           MobileJudgeBench-v1.0.0-spa_bench-gpt-5-mini.tar
+           MobileJudgeBench-v1.0.0-spa_bench-llama-3.3-70b.tar
+           MobileJudgeBench-v1.0.0-spa_bench-qwen2.5-vl-72b.tar
+  Version: commit 2170e51c79ba52d8c8d1e0e224c8f7f42b004324
+  Licence: Creative Commons Attribution 4.0 International (CC BY 4.0)
+           https://creativecommons.org/licenses/by/4.0/
+
+Changes made by this project:
+  - The collected files are stored unchanged under
+    data/raw/mobilejudgebench/. The data/raw/ folder is git-ignored.
+  - The seven approved Screenshot_Archives are plain TAR files.
+  - The Metadata_Archive is a gzip-compressed TAR file.
+  - The sample contains 24 trajectory IDs. The loader reads only the
+    permitted trajectory.json and ui_elements.json members. 22
+    trajectories load successfully; 2 are recorded as shortfalls because
+    a required model-input field is missing or has the wrong shape.
+    Neither is replaced.
+  - Screenshots are retained unchanged. They are not decoded, rendered,
+    displayed or transmitted.
+  - Model inputs contain the goal, actions, agent reasoning and
+    accessibility-tree elements. Image paths and image data are excluded.
+    This is a text-and-accessibility evidence condition, not a
+    reproduction of everything the original human annotators saw.
+  - Each trajectory is independently labelled for binary success or
+    failure by 2 to 4 annotators. Where annotators disagree, they discuss
+    and finalise a single label. The released files provide the final
+    label, not individual annotator IDs, votes or notes.
+  - data/samples/mobilejudgebench/sampling-v1/ holds the 24 sampled
+    trajectory IDs and no trajectory text or screenshot data.
+  - results/study_datasets_validation/ holds summary counts computed
+    from the dataset.
