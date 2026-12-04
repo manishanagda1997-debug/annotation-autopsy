@@ -50,7 +50,7 @@ Stage 9. Tasks run in order. Manisha Nagda runs every command that uses the netw
   - She runs both configurations on the sealed dev Case_Input_File; then the scorer reads the dev gold key.
   - _Requirements: 7.2, 10.2, 10.3_
 
-- [ ] 10. Development on dev only, then freeze
+- [x] 10. Development on dev only, then freeze
   - Changes to prompts, candidates or checks are made on dev results only and recorded with their Run_IDs, the change and their dev scores. Every dev run keeps its own immutable records; none is overwritten or reused from another revision. The dossiers of the dev cases are regenerated for the app.
   - Approval: Manisha Nagda approves the freeze; she creates the `engine-v1` tag.
   - _Requirements: 7.3, 13.1 to 13.4_
