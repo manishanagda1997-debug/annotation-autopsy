@@ -32,9 +32,12 @@ def test_store_with_link_or_inside_repo_is_refused(tmp_path: Path) -> None:
     assert any("inside the repository" in p for p in store_problems(repo / "store", repo))
     real = tmp_path / "real"
     real.mkdir(mode=0o700)
-    (tmp_path / "linked").symlink_to(real)
-    assert any("link" in p for p in store_problems(tmp_path / "linked", repo))
     assert store_problems(None, repo) == ["no protected store is configured"]
+    try:
+        (tmp_path / "linked").symlink_to(real)
+    except OSError as exc:
+        pytest.skip(f"symlink not permitted on this machine: {exc}")
+    assert any("link" in p for p in store_problems(tmp_path / "linked", repo))
 
 
 @pytest.mark.skipif(os.name != "posix", reason="POSIX permissions")

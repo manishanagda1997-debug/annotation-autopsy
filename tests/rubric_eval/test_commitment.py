@@ -29,7 +29,7 @@ def _paths(tmp_path: Path) -> StudyPaths:
     data, private = tmp_path / "repo" / "data" / "rubric_eval", tmp_path / "private"
     data.mkdir(parents=True)
     private.mkdir()
-    (data / "rubric_guideline_v1.md").write_text(GUIDELINE)
+    (data / "rubric_guideline_v1.md").write_text(GUIDELINE, encoding="utf-8", newline="\n")
     write_plan(data / "plan_v1.json", build_plan(GUIDELINE))
     (data / "items_v1.json").write_text(json.dumps(items_file_data()))
     (data / "answer_sheet_r1.html").write_text("<!DOCTYPE html><p>synthetic sheet</p>\n")
@@ -102,7 +102,7 @@ def test_script_builds_the_sheet_and_record_and_refuses_a_rebuild(tmp_path: Path
     data = repo / "data" / "rubric_eval"
     data.mkdir(parents=True)
     private.mkdir()
-    (data / "rubric_guideline_v1.md").write_text(GUIDELINE)
+    (data / "rubric_guideline_v1.md").write_text(GUIDELINE, encoding="utf-8", newline="\n")
     write_plan(data / "plan_v1.json", build_plan(GUIDELINE))
     (data / "items_v1.json").write_text(json.dumps(items_file_data()))
     (private / script.KEY_NAME).write_text('{"synthetic": "key"}\n')

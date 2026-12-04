@@ -33,7 +33,7 @@ def make_repo(tmp_path: Path, model_list: list[dict[str, Any]] | None = None) ->
     repo = tmp_path / "repo"
     data = repo / "data" / "rubric_eval"
     data.mkdir(parents=True)
-    (data / "rubric_guideline_v1.md").write_text(GUIDELINE)
+    (data / "rubric_guideline_v1.md").write_text(GUIDELINE, encoding="utf-8", newline="\n")
     plan = build_plan(GUIDELINE)
     write_plan(data / "plan_v1.json", plan)
     (data / "items_v1.json").write_text(json.dumps(items_file_data()))

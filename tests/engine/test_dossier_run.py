@@ -161,11 +161,11 @@ def test_a_whole_dev_run_writes_one_valid_dossier_per_case_and_a_complete_run_re
     assert run.complete and run.engine_failures == 1 and run.outcome_counts == {"insufficient_evidence": 2, "supported": 1}
     dossiers = sorted((tmp_path / "out" / run.run_id).glob("*.dossier.json"))
     assert len(dossiers) == 3 and all(validate_dossier_bytes(p.read_bytes()).dossier is not None for p in dossiers)
-    record = json.loads((tmp_path / "records" / run.run_id / "run_record.json").read_text())
+    record = json.loads((tmp_path / "records" / run.run_id / "run_record.json").read_text(encoding="utf-8"))
     assert record["case_ids"] == ["abcdefghijkl", "bcdefghijklm", "cdefghijklmn"] and record["complete"]
     assert "Synthetic reason" not in " ".join(lines) and TEXT[:20] not in " ".join(lines)
     # The constructed QC event of a case input takes the seal date at midnight UTC (Appendix A), not an observed time.
-    assert {json.loads(p.read_text())["reviewer_record"]["reviewed_at"] for p in dossiers} == {"2026-12-04T00:00:00Z"}
+    assert {json.loads(p.read_text(encoding="utf-8"))["reviewer_record"]["reviewed_at"] for p in dossiers} == {"2026-12-04T00:00:00Z"}
 
 
 def test_an_app_import_dossier_keeps_its_own_reviewed_at() -> None:

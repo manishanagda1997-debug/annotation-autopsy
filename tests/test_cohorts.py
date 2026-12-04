@@ -171,6 +171,7 @@ def test_validator_detects_a_changed_commit_in_the_cohort_file(tmp_path: Path) -
 
 
 BOT = re.compile(r"\bbots?\b", re.IGNORECASE)
+CHATBOT_REPLY = re.compile(r"\bbot response\b", re.IGNORECASE)
 
 
 def test_removed_raters_are_never_called_bots(tmp_path: Path) -> None:
@@ -180,5 +181,6 @@ def test_removed_raters_are_never_called_bots(tmp_path: Path) -> None:
         for path in (REPO_ROOT / root).rglob("*"):
             if path.suffix in {".py", ".md"}:
                 texts[str(path.relative_to(REPO_ROOT))] = path.read_text(encoding="utf-8")
-    offenders = {name: BOT.findall(text) for name, text in texts.items() if BOT.search(text)}
+    offenders = {name: BOT.findall(CHATBOT_REPLY.sub("", text)) for name, text in texts.items()
+                 if BOT.search(CHATBOT_REPLY.sub("", text))}
     assert offenders == {}

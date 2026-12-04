@@ -96,7 +96,10 @@ def test_dev_mode_refuses_any_other_input_before_opening_it(tmp_path: Path, whic
     target = {"heldout file": held / CASE_INPUT_NAME, "heldout folder": held, "other repo file": root / SPLIT_HASHES}.get(which)
     if which == "link to heldout":
         target = root / "benchmark" / "link.json"
-        os.symlink(held / CASE_INPUT_NAME, target)
+        try:
+            os.symlink(held / CASE_INPUT_NAME, target)
+        except OSError as exc:
+            pytest.skip(f"symlink not permitted on this machine: {exc}")
     reader = Recorder()
     with pytest.raises(ModeRefused, match="dev mode accepts only"):
         checked_input(Mode.DEV, root, paths(tmp_path, target), FakeGit(), CONFIG_RAW, never, reader)

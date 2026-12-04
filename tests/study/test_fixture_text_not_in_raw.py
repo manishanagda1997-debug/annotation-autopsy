@@ -45,6 +45,7 @@ DATASETS = sorted(p.parent.name for p in (ROOT / "data" / "study_datasets").glob
 
 CS, GE, JB, MHS, PA = "crowdspeech", "goemotions", "judgmentbench", "measuring_hate_speech", "privacyalign"
 SF = "summarize_from_feedback"
+MJB = "mobilejudgebench"
 _PHRASE = "a common English phrase; in the raw files it sits inside longer, unrelated free text"
 RAW_COLLISIONS_EXPLAINED: dict[str, tuple[tuple[str, ...], str]] = {
     "cannot reach": ((JB, SF), f"first part of a planted network error in test_error_text.py; {_PHRASE}"),
@@ -63,7 +64,7 @@ RAW_COLLISIONS_EXPLAINED: dict[str, tuple[tuple[str, ...], str]] = {
     "specific reason": ((GE, JB, PA, SF), f"placeholder justification text in the route tests; {_PHRASE}"),
     "not collected": ((PA,), f"placeholder reason value in the evidence and check tests; {_PHRASE}"),
     "integrity check": ((PA,), f"expected wording of the download script's module docstring; {_PHRASE}"),
-    "elapsed time": ((JB,), f"part of the project's recorded timing meaning for JudgmentBench; {_PHRASE}"),
+    "elapsed time": ((JB, MJB), f"part of the project's recorded timing meaning for JudgmentBench; {_PHRASE}"),
     "one to three": ((CS, GE), f"expected wording of the released-subset statement in the project's HelpSteer3 record; {_PHRASE}"),
     "is fictional": ((MHS,), f"expected wording of the project's demonstration-guideline notice; {_PHRASE}"),
     "evaluation b": ((JB, PA), f"a spelling variant in the held-out-name word list of the separation test; {_PHRASE}"),
@@ -76,6 +77,7 @@ RAW_COLLISIONS_EXPLAINED: dict[str, tuple[tuple[str, ...], str]] = {
     "network used": ((SF,), f"expected wording of the download script's report in test_download_study.py; {_PHRASE}"),
     "in a different order": ((SF,), f"wording of a scan message in the study scan helpers; {_PHRASE}"),
     "very long text": ((SF,), f"name of the very-long-text rule of the Dataset_Record harness; {_PHRASE}"),
+    "file is missing": ((MJB,), f"wording of a scan message in the study scan helpers; {_PHRASE}"),
     "Data subject": ((PA,), "a role name of the PrivacyAlign task, quoted from its public documentation in the project's record; "
                             "in the raw files it is the same role name inside free text"),
 }
