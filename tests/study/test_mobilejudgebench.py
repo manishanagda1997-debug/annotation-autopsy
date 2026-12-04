@@ -127,39 +127,51 @@ def test_json_null_matches_only_the_field_specific_source_null() -> None:
         apply_missing_code(actual_json_null, goal)
 
 
+def _readable_ctx(
+    expected: int, opened: int, shortfalls: int, image_fields: int | None = 0, *,
+    record: object = None, extra: dict[str, Any] | None = None,
+) -> SimpleNamespace:
+    counts: dict[str, Any] = {
+        "mobilejudgebench.permitted_members.expected": expected,
+        "mobilejudgebench.permitted_members.opened": opened,
+        "mobilejudgebench.trajectory_shortfalls": shortfalls,
+    }
+    if image_fields is not None:
+        counts["mobilejudgebench.model_input_image_fields"] = image_fields
+    document: dict[str, Any] = {"counts": counts, **(extra or {})}
+    return SimpleNamespace(processed_dir=Path("."), record=record, cache={"load_checks": document})
+
+
+def _record_with_uncertainty(item: str, acknowledged: bool) -> SimpleNamespace:
+    ack = SimpleNamespace(on="2026-01-02", by="Synthetic Reviewer") if acknowledged else None
+    return SimpleNamespace(uncertainties=[SimpleNamespace(item=item, acknowledged=ack)])
+
+
 def test_members_readable_catalogue_uses_counts_without_reopening_archives(tmp_path: Path) -> None:
-    ctx = SimpleNamespace(
-        processed_dir=tmp_path,
-        cache={
-            "load_checks": {
-                "counts": {
-                    "mobilejudgebench.permitted_members.expected": 2,
-                    "mobilejudgebench.permitted_members.opened": 2,
-                    "mobilejudgebench.trajectory_shortfalls": 0,
-                }
-            }
-        },
-    )
+    ctx = _readable_ctx(2, 2, 0)
+    ctx.processed_dir = tmp_path
 
     result = check_members_readable(ctx)  # type: ignore[arg-type]
     specs = build_catalogue()
 
     assert [spec.names[0] for spec in specs] == [NAME_MEMBERS_READABLE]
     assert result[0].status == "pass"
-    assert result[0].observed == {"opened_members": 2, "trajectory_shortfalls": 0}
+    assert result[0].observed == {"opened_members": 2, "trajectory_shortfalls": 0, "model_input_image_fields": 0}
 
 
 def test_members_readable_reports_shortfalls() -> None:
-    ctx = SimpleNamespace(
-        processed_dir=Path("."),
-        cache={
-            "load_checks": {
-                "counts": {
-                    "mobilejudgebench.permitted_members.expected": 2,
-                    "mobilejudgebench.permitted_members.opened": 1,
-                    "mobilejudgebench.trajectory_shortfalls": 1,
-                }
-            }
+    ctx = _readable_ctx(
+        2, 1, 1,
+        extra={
+            "counts": {
+                "mobilejudgebench.permitted_members.expected": 2,
+                "mobilejudgebench.permitted_members.opened": 1,
+                "mobilejudgebench.trajectory_shortfalls": 1,
+                "mobilejudgebench.model_input_image_fields": 0,
+                "mobilejudgebench.shortfall_reason.member_missing": 1,
+                "mobilejudgebench.shortfall_reason.not_in_archive": 0,
+            },
+            "mobilejudgebench_archive_read": {"shortfalls": [{"trajectory_id": "syn/a/SynTask", "reason": "member_missing"}]},
         },
     )
 
@@ -174,7 +186,35 @@ def test_members_readable_reports_shortfalls() -> None:
         "permitted_members": 2,
         "opened_members": 1,
         "trajectory_shortfalls": 1,
+        "model_input_image_fields": 0,
+        "shortfall_reasons": {"member_missing": 1, "not_in_archive": 0},
+        "shortfalls": [{"trajectory_id": "syn/a/SynTask", "reason": "member_missing"}],
     }
+
+
+def test_members_readable_acknowledged_shortfall_is_a_reported_difference() -> None:
+    acknowledged = _record_with_uncertainty(NAME_MEMBERS_READABLE, acknowledged=True)
+    unacknowledged = _record_with_uncertainty(NAME_MEMBERS_READABLE, acknowledged=False)
+    other_item = _record_with_uncertainty("some.other_check", acknowledged=True)
+
+    assert check_members_readable(_readable_ctx(4, 4, 1, record=acknowledged))[0].status == "reported_difference"  # type: ignore[arg-type]
+    assert check_members_readable(_readable_ctx(4, 4, 1, record=unacknowledged))[0].status == "fail"  # type: ignore[arg-type]
+    assert check_members_readable(_readable_ctx(4, 4, 1, record=other_item))[0].status == "fail"  # type: ignore[arg-type]
+
+
+def test_members_readable_image_field_fails_even_when_acknowledged() -> None:
+    acknowledged = _record_with_uncertainty(NAME_MEMBERS_READABLE, acknowledged=True)
+
+    result = check_members_readable(_readable_ctx(2, 2, 0, image_fields=1, record=acknowledged))  # type: ignore[arg-type]
+
+    assert result[0].status == "fail"
+    assert "the Model_Input holds one or more fields with an image reference" in result[0].details["problems"]  # type: ignore[index]
+
+
+def test_members_readable_is_not_verifiable_without_the_image_field_count() -> None:
+    result = check_members_readable(_readable_ctx(2, 2, 0, image_fields=None))  # type: ignore[arg-type]
+
+    assert result[0].status == "not_verifiable"
 
 
 def test_members_readable_is_not_verifiable_before_loader_counts_exist(tmp_path: Path) -> None:
@@ -458,6 +498,7 @@ def test_load_study_writes_eligibility_only_under_processed(
     monkeypatch.setattr(load_study, "check_gates", lambda _documents: None)
     monkeypatch.setattr(load_study, "check_anchor", lambda *_args: None)
     monkeypatch.setattr(load_study, "build_eligibility", lambda *_args: result)
+    monkeypatch.setattr(load_study, "read_sampled_archives", lambda *_args: None)  # covered in test_load_script.py
     monkeypatch.setattr(load_study, "_load", lambda _settings, _documents: summary)
 
     settings = Settings(DATASET_ID, paths.root, paths.study_dir(DATASET_ID) / "pin_file.json", paths.study_dir(DATASET_ID) / "field_mapping.md")

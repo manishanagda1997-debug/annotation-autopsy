@@ -2302,7 +2302,7 @@
     "group-level dataset: no comparison between individual annotators is possible"
   ],
   "revision": "2170e51c79ba52d8c8d1e0e224c8f7f42b004324",
-  "revision_note": "Source revision: commit 2170e51c79ba52d8c8d1e0e224c8f7f42b004324 of the Hugging Face dataset repository WesleyWzq/MobileJudgeBench, the head of the main branch when the sources were read on 2026-12-03 (Hugging Face API field sha; lastModified 2026-10-19T18:05:41Z). It is the revision of the project Pin_File mobilejudgebench-v1, which pins the five metadata files. The name mobilejudgebench-v1 is the version of that Pin_File and is not a dataset revision. A later pin of the approved Screenshot_Archives (task 18.10) uses this revision unless the owner approves another one.",
+  "revision_note": "Source revision: commit 2170e51c79ba52d8c8d1e0e224c8f7f42b004324 of the Hugging Face dataset repository WesleyWzq/MobileJudgeBench, the head of the main branch when the sources were read on 2026-12-03 (Hugging Face API field sha; lastModified 2026-10-19T18:05:41Z). It is the revision of the approved project Pin_File mobilejudgebench-v2, which pins the 12 collect files. The earlier Pin_File mobilejudgebench-v1, which pinned only the five metadata files, is superseded by v2; both name the same commit revision. The names mobilejudgebench-v1 and mobilejudgebench-v2 are versions of the Pin_File and are not dataset revisions.",
   "sampled_screenshot_archives": [
     {
       "name": "MobileJudgeBench-v1.0.0-android_world-llama-3.3-70b.tar",
@@ -2508,6 +2508,21 @@
       "id": "sources-not-read",
       "item": "instructions",
       "text": "Read on 2026-12-03: the dataset card README.md, FORMAT.md, DATA_LICENSE, the Hugging Face API record and file list, and the paper (abstract page, HTML version and PDF v1). Not read for this record: LICENSE (the code licence), the AndroidArena repository, the code repository https://github.com/WZq975/MobileJudgeBench, manifest.json, SHA256SUMS, CHECKSUMS_files.sha256, annotations.csv and tasks.csv (pinned and downloaded in tasks 18.3 to 18.5)."
+    },
+    {
+      "acknowledged": {
+        "by": "Manisha Nagda",
+        "on": "2026-12-04"
+      },
+      "id": "members-readable-shortfalls",
+      "item": "mobilejudgebench.members_readable",
+      "text": "Of the 24 sampled trajectories, 22 load and 2 are recorded as shortfalls with reason model_input_incomplete: both permitted members were read as JSON, but a declared required Model_Input field was missing or had the wrong shape. Shortfalls are reported and never replaced."
+    },
+    {
+      "acknowledged": null,
+      "id": "author-name-spelling",
+      "item": "licence_entries",
+      "text": "The pinned README identifies the author as \"Ziqiang Wang\", while the arXiv author metadata spells the name \"Ziqiang Wan\". The project retains \"Ziqiang Wang\" as stated in the pinned README and records the difference as an unresolved source discrepancy."
     }
   ],
   "worker_id_basis": {

@@ -1,4 +1,7 @@
-"""MobileJudgeBench metadata eligibility checks (task 18.6; metadata only)."""
+"""MobileJudgeBench real-data checks: metadata eligibility (task 18.6) and the archive read (task 18.13).
+
+Failure messages hold counts and statuses only, never a trajectory ID, goal or member text.
+"""
 
 from __future__ import annotations
 
@@ -15,8 +18,15 @@ from annotation_autopsy.ingest.study.mobilejudgebench import (
     read_eligibility,
     verify_eligibility_sources,
 )
+from annotation_autopsy.ingest.study.mobilejudgebench_pipeline import (
+    SHORTFALL_REASONS,
+    count_image_fields,
+    load_sampled_trajectories,
+    sampled_archives,
+)
 from annotation_autopsy.ingest.study.paths import StudyPaths
-from annotation_autopsy.ingest.study.pinning import check_pin_file
+from annotation_autopsy.ingest.study.pinning import check_pin_file, raw_root
+import load_study
 
 pytestmark = [pytest.mark.real_data, pytest.mark.study_dataset("mobilejudgebench")]
 
@@ -66,3 +76,28 @@ def test_pin_is_approved_and_real_eligibility_matches_the_record() -> None:
     _require(result.counts.annotation_rows > 0, "annotations.csv contains no rows")
     _require(result.counts.checksum_file_lines > 0, "CHECKSUMS_files.sha256 contains no lines")
     _require(result.metadata_archive_member_count == 7, "Metadata_Archive member count differs from the recorded seven")
+
+
+def test_real_archive_read_keeps_raw_files_and_builds_no_image_field() -> None:
+    """Task 18.13: what the design guarantees, not the observed loaded or shortfall numbers."""
+    paths = StudyPaths(ROOT)
+    sampled_ids = load_study.sampled_trajectory_ids(paths, DATASET_ID)
+    _require(len(sampled_ids) == 24, f"the Task_Sample holds {len(sampled_ids)} trajectory IDs, expected 24")
+    before = _raw_fingerprints()
+    archives = sampled_archives(PIN, RECORD, sampled_ids, raw_root(paths, DATASET_ID, PIN))
+    result = load_sampled_trajectories(archives, sampled_ids, MAPPING)
+    after = _raw_fingerprints()
+
+    _require(before == after, "the raw fingerprints change during the archive read")
+    _require(result.expected_members == 48, f"expected permitted members {result.expected_members}, not 48")
+    _require(result.opened_members <= result.expected_members, "more members were opened than are permitted")
+    _require(
+        len(result.trajectory_ids) + len(result.shortfall_ids) == 24,
+        "loaded trajectories and shortfalls do not add up to the 24 sampled trajectories",
+    )
+    _require(set(result.trajectory_ids).isdisjoint(result.shortfall_ids), "a trajectory is both loaded and a shortfall")
+    _require(
+        {reason for _id, reason in result.shortfall_reasons} <= set(SHORTFALL_REASONS),
+        "a shortfall has an unknown reason category",
+    )
+    _require(count_image_fields(result.model_inputs) == 0, "the Model_Input holds a field with an image reference")

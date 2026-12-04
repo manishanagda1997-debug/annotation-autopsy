@@ -10,6 +10,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from annotation_autopsy.ingest.study.archives import ArchiveReadError, open_archive, read_permitted
+from annotation_autopsy.ingest.study.docs import DatasetRecord, PinFile
 from annotation_autopsy.ingest.study.field_mapping import ModelInputDeclaration, StudyMapping
 from annotation_autopsy.ingest.study.model_input import model_input_fields
 
@@ -23,12 +24,42 @@ class MobileJudgeBenchLoadError(ValueError):
     """A sampled archive does not match its approved metadata."""
 
 
+class ArchiveMismatchError(MobileJudgeBenchLoadError):
+    """An approved archive is present but differs from its recorded size or SHA-256."""
+
+
 @dataclass(frozen=True)
 class TrajectoryArchive:
     path: Path
     trajectory_ids: tuple[str, ...]
     size: int
     sha256: str
+
+
+SHORTFALL_NOT_IN_ARCHIVE = "not_in_archive"
+SHORTFALL_ARCHIVE_UNREADABLE = "archive_unreadable"
+SHORTFALL_MEMBER_MISSING = "member_missing"
+SHORTFALL_MEMBER_NOT_JSON_OBJECT = "member_not_json_object"
+SHORTFALL_MEMBER_ID_MISMATCH = "member_id_mismatch"
+SHORTFALL_MODEL_INPUT_INCOMPLETE = "model_input_incomplete"
+SHORTFALL_REASONS: tuple[str, ...] = (
+    SHORTFALL_NOT_IN_ARCHIVE,
+    SHORTFALL_ARCHIVE_UNREADABLE,
+    SHORTFALL_MEMBER_MISSING,
+    SHORTFALL_MEMBER_NOT_JSON_OBJECT,
+    SHORTFALL_MEMBER_ID_MISMATCH,
+    SHORTFALL_MODEL_INPUT_INCOMPLETE,
+)
+ARCHIVE_READ_KEY = "mobilejudgebench_archive_read"
+"""Top-level key of ``load_checks.json`` that holds the shortfall IDs with their reasons (working file only)."""
+COUNT_EXPECTED = "mobilejudgebench.permitted_members.expected"
+COUNT_OPENED = "mobilejudgebench.permitted_members.opened"
+COUNT_LOADED = "mobilejudgebench.trajectories_loaded"
+COUNT_SHORTFALLS = "mobilejudgebench.trajectory_shortfalls"
+COUNT_IMAGE_FIELDS = "mobilejudgebench.model_input_image_fields"
+COUNT_REASON_PREFIX = "mobilejudgebench.shortfall_reason."
+_IMAGE_EXTENSIONS = ("png", "jpg", "jpeg", "webp", "gif", "bmp", "tif", "tiff", "heic", "heif", "svg", "avif", "ico", "jfif")
+_IMAGE_PATH = re.compile(r"^[^\s]*\.(?:" + "|".join(_IMAGE_EXTENSIONS) + r")$", re.IGNORECASE)
 
 
 @dataclass(frozen=True)
@@ -38,6 +69,8 @@ class MobileJudgeBenchLoadResult:
     expected_members: int
     opened_members: int
     shortfall_ids: tuple[str, ...]
+    shortfall_reasons: tuple[tuple[str, str], ...] = ()
+    """``(trajectory ID, reason category)`` for every shortfall, sorted by ID. The first reason found is kept."""
 
 
 def _valid_trajectory_id(value: str) -> bool:
@@ -65,7 +98,7 @@ def _fingerprint(archive: TrajectoryArchive) -> None:
     except OSError as exc:
         raise MobileJudgeBenchLoadError("an approved archive is missing or unreadable") from exc
     if size != archive.size or digest.hexdigest() != archive.sha256:
-        raise MobileJudgeBenchLoadError("an approved archive differs from its recorded size or SHA-256")
+        raise ArchiveMismatchError("an approved archive differs from its recorded size or SHA-256")
 
 
 def _object(data: bytes) -> dict[str, object] | None:
@@ -234,7 +267,7 @@ def _read_sampled_members(
     archive: TrajectoryArchive,
     trajectory_ids: Sequence[str],
     members_by_id: dict[str, dict[str, dict[str, object]]],
-) -> tuple[int, set[str]]:
+) -> tuple[int, dict[str, str]]:
     _fingerprint(archive)
     permitted = {
         f"trajectories/{trajectory_id}/{name}": trajectory_id
@@ -242,7 +275,7 @@ def _read_sampled_members(
         for name in ("trajectory.json", "ui_elements.json")
     }
     opened = 0
-    shortfalls: set[str] = set()
+    shortfalls: dict[str, str] = {}
     try:
         handle = open_archive(archive.path, "tar")
         for member_name, content in read_permitted(handle, permitted, _MAX_MEMBER_BYTES):
@@ -250,19 +283,23 @@ def _read_sampled_members(
             trajectory_id = permitted[member_name]
             parsed = _object(content)
             expected_name = member_name.rsplit("/", 1)[-1]
-            if parsed is None or parsed.get("trajectory_id") != trajectory_id:
-                shortfalls.add(trajectory_id)
+            if parsed is None:
+                shortfalls.setdefault(trajectory_id, SHORTFALL_MEMBER_NOT_JSON_OBJECT)
+                continue
+            if parsed.get("trajectory_id") != trajectory_id:
+                shortfalls.setdefault(trajectory_id, SHORTFALL_MEMBER_ID_MISMATCH)
                 continue
             members_by_id.setdefault(trajectory_id, {})[expected_name] = parsed
     except ArchiveReadError:
-        shortfalls.update(trajectory_ids)
+        for trajectory_id in trajectory_ids:
+            shortfalls.setdefault(trajectory_id, SHORTFALL_ARCHIVE_UNREADABLE)
     return opened, shortfalls
 
 
 def _build_result_items(
     sample_set: set[str],
     members_by_id: Mapping[str, Mapping[str, Mapping[str, object]]],
-    shortfalls: set[str],
+    shortfalls: dict[str, str],
     mapping: StudyMapping,
     declared_fields: tuple[str, ...],
 ) -> tuple[list[str], list[tuple[str, Mapping[str, object]]]]:
@@ -275,12 +312,12 @@ def _build_result_items(
         trajectory = docs.get("trajectory.json")
         elements = docs.get("ui_elements.json")
         if trajectory is None or elements is None:
-            shortfalls.add(trajectory_id)
+            shortfalls[trajectory_id] = SHORTFALL_MEMBER_MISSING
             continue
         try:
             model_input = _build_model_input(trajectory, elements, mapping.model_input_declarations)
         except _ModelInputShortfall:
-            shortfalls.add(trajectory_id)
+            shortfalls[trajectory_id] = SHORTFALL_MODEL_INPUT_INCOMPLETE
             continue
         if tuple(model_input) != declared_fields:
             raise MobileJudgeBenchLoadError("Model_Input field order differs from Field_Mapping")
@@ -299,12 +336,13 @@ def load_sampled_trajectories(
     assigned = _assign_archives(archives, sample_set)
     paths_by_archive = _group_archives(assigned)
     members_by_id: dict[str, dict[str, dict[str, object]]] = {}
-    shortfalls: set[str] = sample_set - assigned.keys()
+    shortfalls: dict[str, str] = {item: SHORTFALL_NOT_IN_ARCHIVE for item in sample_set - assigned.keys()}
     opened = 0
     for archive, trajectory_ids in paths_by_archive.items():
         opened_here, shortfalls_here = _read_sampled_members(archive, trajectory_ids, members_by_id)
         opened += opened_here
-        shortfalls.update(shortfalls_here)
+        for trajectory_id, reason in shortfalls_here.items():
+            shortfalls.setdefault(trajectory_id, reason)
     complete_ids, model_inputs = _build_result_items(
         sample_set, members_by_id, shortfalls, mapping, declared_fields
     )
@@ -315,4 +353,83 @@ def load_sampled_trajectories(
         expected_members=2 * len(sampled_ids),
         opened_members=opened,
         shortfall_ids=tuple(sorted(shortfalls)),
+        shortfall_reasons=tuple(sorted(shortfalls.items())),
     )
+
+
+def _holds_image_reference(value: object) -> bool:
+    if isinstance(value, (bytes, bytearray, memoryview)):
+        return True
+    if isinstance(value, str):
+        lowered = value.lower()
+        return "data:image/" in lowered or "screenshots/" in lowered or _IMAGE_PATH.match(value) is not None
+    if isinstance(value, Mapping):
+        return any(_holds_image_reference(item) for item in value.values())
+    if isinstance(value, (list, tuple)):
+        return any(_holds_image_reference(item) for item in value)
+    return False
+
+
+def count_image_fields(model_inputs: Sequence[tuple[str, Mapping[str, object]]]) -> int:
+    """Number of Model_Input field names whose value, in any trajectory, holds an image reference.
+
+    An image reference is raw bytes, a ``data:image/`` text, a ``screenshots/`` path, or a text with no
+    whitespace that ends in an image file extension. This is a text scan: it cannot find image data written
+    in another form, and an on-screen file name such as ``photo.png`` in an element text also counts.
+    """
+    flagged = {
+        field
+        for _trajectory_id, model_input in model_inputs
+        for field, value in model_input.items()
+        if _holds_image_reference(value)
+    }
+    return len(flagged)
+
+
+def sampled_archives(
+    pin: PinFile, record: DatasetRecord, sampled_ids: Sequence[str], raw_base: Path
+) -> list[TrajectoryArchive]:
+    """The approved archives of the sample: path, size and SHA-256 from the Pin_File, IDs from the Dataset_Record.
+
+    Raises ``MobileJudgeBenchLoadError`` before any archive is opened when the record and the pin disagree
+    on an archive, an archive has no pin entry, or the record's IDs differ from the sampled IDs.
+    """
+    records = record.sampled_screenshot_archives
+    if not records:
+        raise MobileJudgeBenchLoadError("the Dataset_Record lists no sampled Screenshot_Archive")
+    entries = {entry.path: entry for entry in pin.entries}
+    archives: list[TrajectoryArchive] = []
+    recorded_ids: list[str] = []
+    for item in records:
+        entry = entries.get(item.name)
+        if entry is None:
+            raise MobileJudgeBenchLoadError(f"sampled archive {item.name} has no Pin_File entry")
+        if item.size != entry.size or item.published_sha256 != entry.sha256:
+            raise MobileJudgeBenchLoadError(
+                f"sampled archive {item.name}: Dataset_Record size or SHA-256 differs from the Pin_File"
+            )
+        recorded_ids.extend(item.sampled_trajectory_ids)
+        path = raw_base.joinpath(*entry.path.split("/"))
+        archives.append(TrajectoryArchive(path, tuple(item.sampled_trajectory_ids), entry.size, entry.sha256))
+    if len(recorded_ids) != len(set(recorded_ids)) or set(recorded_ids) != set(sampled_ids):
+        raise MobileJudgeBenchLoadError("the Dataset_Record archive IDs differ from the sampled trajectory IDs")
+    return archives
+
+
+def archive_read_counts(result: MobileJudgeBenchLoadResult, image_fields: int) -> dict[str, int]:
+    """The archive-read counts written into ``load_checks.json`` (counts only, no IDs or text)."""
+    counts = {
+        COUNT_EXPECTED: result.expected_members,
+        COUNT_OPENED: result.opened_members,
+        COUNT_LOADED: len(result.trajectory_ids),
+        COUNT_SHORTFALLS: len(result.shortfall_ids),
+        COUNT_IMAGE_FIELDS: image_fields,
+    }
+    for reason in SHORTFALL_REASONS:
+        counts[COUNT_REASON_PREFIX + reason] = sum(1 for _id, code in result.shortfall_reasons if code == reason)
+    return counts
+
+
+def archive_read_section(result: MobileJudgeBenchLoadResult) -> dict[str, object]:
+    """Shortfall IDs with their reason categories, for the gitignored working ``load_checks.json`` only."""
+    return {"shortfalls": [{"trajectory_id": item, "reason": reason} for item, reason in result.shortfall_reasons]}
