@@ -1,0 +1,12 @@
+{
+  "disagreements": [
+    {
+      "author_outcome": "conflicting_or_ambiguous",
+      "case_id": "yvrvycvwnzvg",
+      "labeller_outcome": "contradicted"
+    }
+  ],
+  "kind": "initial_disagreements",
+  "round": 2,
+  "schema_version": 1
+}

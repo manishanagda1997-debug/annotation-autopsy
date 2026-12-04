@@ -1,0 +1,10 @@
+{
+  "case_input_sha256": "1e1320d4cd5eb16d79d427f91b632c0855534b0bec60af16ea57d63d344ba118",
+  "commitment_confirmation_sha256": "31fb45c4185cd96715ccf53c4f552842897a5ef850ce2ecd75ae00addaa32c5b",
+  "commitment_record_sha256": "cb94a4b420d763827acaa31b94cca97ce74aba55af1cdbd77191b47125e1a3a6",
+  "kind": "lock_record",
+  "labeller_answers_sha256": "d702d313c08c9f2d5a03e9b4bc23917cb370d901218788009939232316cfeea9",
+  "locked_at_utc": "2026-12-04T02:55:07Z",
+  "round": 3,
+  "schema_version": 1
+}

@@ -3,9 +3,9 @@
   "case_count": 20,
   "case_input_sha256": "1e1320d4cd5eb16d79d427f91b632c0855534b0bec60af16ea57d63d344ba118",
   "generated_gold_key_sha256": "5601d3857a27ba60718adba272894dbd3940b72b775c64084fa31d4f007b0a72",
-  "gold_key": "withheld",
+  "gold_key": "written",
   "kind": "build_report",
-  "leak_check": "deferred",
+  "leak_check": "pass",
   "per_outcome": {
     "conflicting_or_ambiguous": {
       "cases": 5,
