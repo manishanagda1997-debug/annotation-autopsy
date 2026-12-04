@@ -1730,32 +1730,32 @@ Tasks in one wave are independent. The same lists are in the Task Dependency Gra
   - Depends on: 25
   - Gates: G13 (plan approval, 26.1 only)
   - Approval: APPROVAL REQUIRED: video test plan parameters and seeds; where: 26.1
-  - [ ] 26.1 Approval gate: Video_Test_Plan parameters
+  - [x] 26.1 Approval gate: Video_Test_Plan parameters
     - Depends on: 25
     - Gates: G13 (same kind of decision, applied to the video test plan; this task clears it)
     - Approval: APPROVAL REQUIRED: Video_Length rule, the full-video-at-normal-speed requirement, pattern and control parameters, shortfall range, and two different integer seeds; where: before the plan file is committed
     - _Requirements: 19.3_
-  - [ ] 26.2 Video test module and plan
+  - [x] 26.2 Video test module and plan
     - Depends on: 26.1, 24.5
     - Gates: G13 (blocks start)
     - Approval: APPROVAL REQUIRED: commit of `data/simulated/plans/video_test_plan_v1.json`; where: after the owner reads it
     - Create `simulation/video.py` (numbers only; separate `video_length_ms`, `playback_time_ms`, `submission_time`; `SIM-` labels; writes only into the Simulated_Folder; ground-truth table) and the plan file. No video file, no real worker, no AI call, no conversion of submission times to playback time.
     - Tested by: `tests/study/test_video_test.py` (same seed same output in two separate folders, labels, ground truth; `test_plan_requires_integer_seed`: a Video_Test_Plan whose seeds are missing, not integers or bool is rejected, R14.2; the design gives this plan no `method` field, so only seeds are checked).
     - _Requirements: 19.2 to 19.9, 19.11_
-  - [ ] 26.3 Script `scripts/simulate_video_test.py`
+  - [x] 26.3 Script `scripts/simulate_video_test.py`
     - Depends on: 26.2
     - Gates: none
     - Approval: none
     - Thin wrapper, exit codes 0 and 2. Tested by `tests/study/test_video_script.py` (output only in `data/simulated/generated/`, real-data readers reject its records).
     - _Requirements: 19.1, 19.9, 19.10_
-  - [ ] 26.4 Write property test for Video_Test timing
+  - [x] 26.4 Write property test for Video_Test timing
     - Depends on: 26.2
     - Gates: none
     - Approval: none
     - **Property 28: Video_Test timing rules**
     - File `tests/study/test_video_properties.py`.
     - **Validates: Requirements 19.5, 19.6, 19.7, 19.8, 19.12, 19.13**
-  - [ ] 26.5 Video_Test isolation tests
+  - [x] 26.5 Video_Test isolation tests
     - Depends on: 26.2
     - Gates: none
     - Approval: none

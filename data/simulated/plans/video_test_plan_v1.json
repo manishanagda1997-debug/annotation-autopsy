@@ -1,0 +1,101 @@
+{
+  "controls": {
+    "natural_pauses": {
+      "overhead_fraction_max": 0.1,
+      "pause_count_range": [
+        1,
+        3
+      ],
+      "pause_ms_range": [
+        2000,
+        20000
+      ],
+      "replay_count_range": [
+        0,
+        0
+      ],
+      "replay_fraction_range": [
+        0.1,
+        0.4
+      ]
+    },
+    "plain_full_watch": {
+      "overhead_fraction_max": 0.1,
+      "pause_count_range": [
+        0,
+        0
+      ],
+      "pause_ms_range": [
+        2000,
+        20000
+      ],
+      "replay_count_range": [
+        0,
+        0
+      ],
+      "replay_fraction_range": [
+        0.1,
+        0.4
+      ]
+    },
+    "replays": {
+      "overhead_fraction_max": 0.1,
+      "pause_count_range": [
+        0,
+        2
+      ],
+      "pause_ms_range": [
+        2000,
+        20000
+      ],
+      "replay_count_range": [
+        1,
+        2
+      ],
+      "replay_fraction_range": [
+        0.1,
+        0.4
+      ]
+    }
+  },
+  "dataset_id": "simulated_video_test",
+  "note": "Numbers only. Every record belongs to a simulated worker. No video file exists and no real worker data is read. Submission time is drawn from its own stream and carries no information about playback time.",
+  "patterns": {
+    "automation_like_short_playback": {
+      "playback_floor_ms": 1000,
+      "shortfall_fraction_range": [
+        0.2,
+        0.8
+      ]
+    }
+  },
+  "plan_version": "video_test_plan_v1",
+  "seeds": {
+    "development": 318407,
+    "evaluation": 764192,
+    "video_length": 702519
+  },
+  "stream_prefix": "video-v1",
+  "submission_time": {
+    "base_ms": 1767225600000,
+    "offset_range_ms": [
+      60000,
+      1800000
+    ],
+    "start_jitter_max_ms": 600000,
+    "task_spacing_ms": 3600000,
+    "unit": "simulated_unix_epoch_ms"
+  },
+  "task_requirement": {
+    "required_speed": 1.0,
+    "requires_full_video": true
+  },
+  "tasks_per_worker": 12,
+  "video_length": {
+    "max_ms": 600000,
+    "min_ms": 30000,
+    "rule": "uniform_integer_multiple_of_step",
+    "step_ms": 1000
+  },
+  "workers_per_pattern": 4
+}
