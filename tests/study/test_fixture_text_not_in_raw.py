@@ -78,6 +78,7 @@ RAW_COLLISIONS_EXPLAINED: dict[str, tuple[tuple[str, ...], str]] = {
     "in a different order": ((SF,), f"wording of a scan message in the study scan helpers; {_PHRASE}"),
     "very long text": ((SF,), f"name of the very-long-text rule of the Dataset_Record harness; {_PHRASE}"),
     "file is missing": ((MJB,), f"wording of a scan message in the study scan helpers; {_PHRASE}"),
+    "Copyright 2025": ((MJB,), "expected wording of a copyright line in the notice test; in the raw files it is part of an unrelated copyright line"),
     "Data subject": ((PA,), "a role name of the PrivacyAlign task, quoted from its public documentation in the project's record; "
                             "in the raw files it is the same role name inside free text"),
 }

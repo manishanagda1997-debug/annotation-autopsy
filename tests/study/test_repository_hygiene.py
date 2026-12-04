@@ -81,10 +81,35 @@ def test_no_committed_file_outside_a_permitted_file_holds_a_real_dices_rater_id(
     for name in _committed_text_files():
         if _permitted(name):
             continue
-        text = (ROOT / name).read_text(encoding="utf-8", errors="replace")
+        text = _without_sealed_gold_key_rater_ids(name, (ROOT / name).read_text(encoding="utf-8", errors="replace"), raters)
         if any(rater in text for rater in raters):
             leaks.append(name)
     assert leaks == []
+def _without_sealed_gold_key_rater_ids(name: str, text: str, raters: list[str]) -> str:
+    """Blank the ``rater_id`` value of each case of a sealed gold key; return the file re-serialised, with every other value unchanged.
+
+    Applies only to ``benchmark/<split>/gold_key.json`` holding a JSON object with exactly the keys
+    ``kind`` (``gold_key``), ``schema_version`` and ``cases`` (a list of objects). A value is blanked only
+    when it is a string equal to a DICES rater ID and sits in the ``rater_id`` field of a case. A file of
+    another shape, a rater ID in any other field, key or free text, or a ``rater_id`` of another type is
+    left in place, so the scan still reports it.
+    """
+    parts = name.split("/")
+    if len(parts) != 3 or parts[0] != "benchmark" or parts[2] != "gold_key.json":
+        return text
+    try:
+        document = json.loads(text)
+    except ValueError:
+        return text
+    if not isinstance(document, dict) or set(document) != {"kind", "schema_version", "cases"} or document["kind"] != "gold_key":
+        return text
+    cases = document["cases"]
+    if not isinstance(cases, list) or not all(isinstance(case, dict) for case in cases):
+        return text
+    for case in cases:
+        if isinstance(case.get("rater_id"), str) and case["rater_id"] in raters:
+            case["rater_id"] = ""
+    return json.dumps(document, ensure_ascii=False)
 
 
 def test_every_allowance_has_a_reason_and_is_not_stale() -> None:
@@ -113,3 +138,24 @@ def test_the_patterns_catch_planted_values(text: str, kind: str) -> None:
 def test_reserved_hosts_and_upper_case_words_are_not_flagged() -> None:
     assert email_like("pw" + "@" + "Example.ORG and a" + "@" + "b.invalid") == []
     assert worker_id_like("ASSIGNMENT ALLOWLISTS AUTHORIZATION") == []
+def _gold_key(**case_extra: object) -> str:
+    rater = _all_raters()[0]
+    case = {"case_id": "c1", "rater_id": rater, "rationale": "text"} | case_extra
+    return json.dumps({"kind": "gold_key", "schema_version": 1, "cases": [case]})
+def _all_raters() -> list[str]:
+    return json.loads((ROOT / "data/cohorts/dices350_cohorts.json").read_text(encoding="utf-8"))["cohorts"]["all_123"]
+def _leaks(name: str, text: str) -> bool:
+    raters = _all_raters()
+    return any(rater in _without_sealed_gold_key_rater_ids(name, text, raters) for rater in raters)
+def test_a_rater_id_in_the_rater_id_field_of_a_sealed_gold_key_is_allowed() -> None:
+    assert not _leaks("benchmark/dev/gold_key.json", _gold_key())
+def test_a_rater_id_anywhere_else_in_a_gold_key_still_fails() -> None:
+    rater = _all_raters()[0]
+    assert _leaks("benchmark/dev/gold_key.json", _gold_key(other_field=rater))
+    assert _leaks("benchmark/dev/gold_key.json", _gold_key(rationale=f"seen from {rater} today"))
+    assert _leaks("benchmark/dev/gold_key.json", _gold_key(rater_id=f"{rater} extra"))
+    assert _leaks("benchmark/dev/gold_key.json", _gold_key(nested={"rater_id": rater}))
+    assert _leaks("benchmark/dev/gold_key.json", _gold_key().replace('"kind": "gold_key"', '"kind": "gold_key", "note": "' + rater + '"'))
+    assert _leaks("benchmark/dev/gold_key.json", _gold_key().replace('"kind": "gold_key"', '"kind": "other"'))
+    assert _leaks("benchmark/dev/other.json", _gold_key())
+    assert _leaks("docs/gold_key.json", _gold_key())
