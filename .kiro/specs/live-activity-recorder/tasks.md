@@ -313,12 +313,12 @@ Rules for every task:
     - Files: `.kiro/specs/live-activity-recorder/design.md`.
     - _Requirements: 14.1, 14.2_
 
-- [ ] 17. Own-session activation
-  - [-] 17.1 Implement the own-session evidence reader and wire it in
+- [x] 17. Own-session activation
+  - [x] 17.1 Implement the own-session evidence reader and wire it in
     - Add the reader and validator in `app/live/evidence.py` and `build_activation_source`, set as `LiveRuntime.activation_source`. Add `docs/live_recorder_own_session_evidence.example.json`, clearly marked as an example and never loaded as evidence. Change no Stage 6 gate function.
     - Files: `src/annotation_autopsy/app/live/evidence.py`, `src/annotation_autopsy/app/web/routes_live.py`, `docs/live_recorder_own_session_evidence.example.json`.
     - _Requirements: 19.1, 19.2, 19.3, 19.4, 19.5, 19.6, 19.7, 19.8, 19.9_
-  - [ ]* 17.2 Write tests for own-session activation
+  - [x]* 17.2 Write tests for own-session activation
     - A valid file allows own-session activation of each mode separately; a missing or invalid file refuses; the file is never accepted for real-worker activation; a path inside the repository is refused; turning on one mode leaves the other off; the example file is refused as evidence.
     - Files: `tests/app/live/test_own_session_evidence.py`.
     - _Requirements: 19.1, 19.3, 19.5, 19.6, 19.7, 19.9_
@@ -333,32 +333,32 @@ Rules for every task:
     - Files: `tests/app/live/test_run_app_live.py`.
     - _Requirements: 20.1_
 
-- [ ] 19. Wording approval script
-  - [-] 19.1 Add `scripts/approve_live_wording.py`
+- [x] 19. Wording approval script
+  - [x] 19.1 Add `scripts/approve_live_wording.py`
     - Owner-only, modelled on `scripts/approve_results_wording.py`. Switch named `live.*` keys, or `--all-proposed` with `--except`, from proposed to approved in `app/messages.py`; an option sets named entries of `extension/live-recorder/text/strings.json` from "pending" to "approved". Print the keys switched and change nothing else. The agent never runs it.
     - Files: `scripts/approve_live_wording.py`.
     - _Requirements: 20.2, 20.3, 20.4, 20.5_
-  - [ ]* 19.2 Write tests for the approval script
+  - [x]* 19.2 Write tests for the approval script
     - Tests use temporary copies and never approve anything in the real files.
     - Files: `tests/app/live/test_approve_live_wording.py`.
     - _Requirements: 20.2, 20.3, 20.4_
 
-- [ ] 20. Wording review export
-  - [-] 20.1 Export `docs/live_recorder_wording_for_review.md`
+- [x] 20. Wording review export
+  - [x] 20.1 Export `docs/live_recorder_wording_for_review.md`
     - A numbered table of key, text and where shown, for app entries from `LIVE_ENTRIES` and extension entries from `strings.json`. Generate it with a small script or write it once. It changes no wording status.
     - Files: `docs/live_recorder_wording_for_review.md`, optionally `scripts/export_live_wording.py`.
     - _Requirements: 20.6_
-  - [ ]* 20.2 Write a test for the export
+  - [x]* 20.2 Write a test for the export
     - Every proposed key, app and extension, appears in the export.
     - Files: `tests/app/live/test_wording_export.py`.
     - _Requirements: 20.6_
 
-- [ ] 21. Task id on the submitted view
-  - [-] 21.1 Put the task id on the submitted view and read it in the content script
+- [x] 21. Task id on the submitted view
+  - [x] 21.1 Put the task id on the submitted view and read it in the content script
     - Add a `data-task-id` element present on the submitted view of the practice page, and make the content script read the task id from it.
     - Files: the practice page template under `src/annotation_autopsy/app/web/templates/`, `extension/live-recorder/content.js`.
     - _Requirements: 11.12_
-  - [ ]* 21.2 Write a test for the task id element
+  - [x]* 21.2 Write a test for the task id element
     - The submitted view contains the element with the task id.
     - Files: `tests/app/live/test_practice_task_id.py`.
     - _Requirements: 11.12_

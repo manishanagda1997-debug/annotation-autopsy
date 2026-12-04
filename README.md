@@ -9,7 +9,7 @@ Neither tool decides anything about a person. Every engine outcome and every wat
 
 ## Demo
 
-<!-- VIDEO: link to the demo video -->
+Demo video (under 3 minutes): https://youtu.be/Swmr8DjfClg
 
 ## Quick start
 
