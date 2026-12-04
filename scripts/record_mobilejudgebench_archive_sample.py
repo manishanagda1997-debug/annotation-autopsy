@@ -105,8 +105,9 @@ def main(argv: Sequence[str] | None = None) -> int:
     args = parser.parse_args(argv)
     layout = StudyPaths(args.root)
     study_dir = layout.study_dir(DATASET_ID)
+    record_path = study_dir / "dataset_record.json"
     try:
-        record = read_document(study_dir / "dataset_record.json", DatasetRecord)
+        record = read_document(record_path, DatasetRecord)
         scope = read_document(study_dir / "scope_decision.json", ScopeDecision)
         pin = read_document(study_dir / "pin_file.json", PinFile)
         plan_path = layout.plan_version_folder(DATASET_ID, PLAN_VERSION) / PLAN_FILE
@@ -145,7 +146,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                   f"{sum(item.size is None for item in updated_archives)}")
             return 0
         updated = record.model_copy(update={"sampled_screenshot_archives": updated_archives})
-        write_document(study_dir / "dataset_record.json", updated)
+        write_document(record_path, updated)
     except Exception as exc:
         print(f"ERROR {type(exc).__name__}: {exc}", file=sys.stderr)
         return 2

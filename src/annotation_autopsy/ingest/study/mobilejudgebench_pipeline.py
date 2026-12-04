@@ -192,12 +192,9 @@ def _build_model_input(
     return result
 
 
-def load_sampled_trajectories(
-    archives: Sequence[TrajectoryArchive],
-    sampled_ids: Sequence[str],
-    mapping: StudyMapping,
-) -> MobileJudgeBenchLoadResult:
-    """Read permitted members and build Model_Input fields from their mapping declarations."""
+def _validated_sample(
+    sampled_ids: Sequence[str], mapping: StudyMapping
+) -> tuple[tuple[str, ...], set[str]]:
     if not sampled_ids or len(sampled_ids) != len(set(sampled_ids)):
         raise MobileJudgeBenchLoadError("sampled trajectory IDs are empty or duplicated")
     declared_fields = model_input_fields(mapping)
@@ -207,7 +204,12 @@ def load_sampled_trajectories(
         raise MobileJudgeBenchLoadError("Field_Mapping mixes archive-member declarations and column targets")
     if any(not _valid_trajectory_id(item_id) for item_id in sampled_ids):
         raise MobileJudgeBenchLoadError("a sampled trajectory ID has an invalid path shape")
-    sample_set = set(sampled_ids)
+    return declared_fields, set(sampled_ids)
+
+
+def _assign_archives(
+    archives: Sequence[TrajectoryArchive], sample_set: set[str]
+) -> dict[str, TrajectoryArchive]:
     assigned: dict[str, TrajectoryArchive] = {}
     for archive in archives:
         if len(archive.trajectory_ids) != len(set(archive.trajectory_ids)):
@@ -216,35 +218,54 @@ def load_sampled_trajectories(
             if trajectory_id in assigned:
                 raise MobileJudgeBenchLoadError("a sampled trajectory appears in more than one archive")
             assigned[trajectory_id] = archive
+    return assigned
 
-    members_by_id: dict[str, dict[str, dict[str, object]]] = {}
-    opened = 0
-    shortfalls: set[str] = sample_set - assigned.keys()
-    paths_by_archive: dict[TrajectoryArchive, list[str]] = {}
+
+def _group_archives(
+    assigned: Mapping[str, TrajectoryArchive]
+) -> dict[TrajectoryArchive, list[str]]:
+    grouped: dict[TrajectoryArchive, list[str]] = {}
     for trajectory_id, archive in assigned.items():
-        paths_by_archive.setdefault(archive, []).append(trajectory_id)
+        grouped.setdefault(archive, []).append(trajectory_id)
+    return grouped
 
-    for archive, trajectory_ids in paths_by_archive.items():
-        _fingerprint(archive)
-        permitted = {
-            f"trajectories/{trajectory_id}/{name}": trajectory_id
-            for trajectory_id in trajectory_ids
-            for name in ("trajectory.json", "ui_elements.json")
-        }
-        try:
-            handle = open_archive(archive.path, "tar")
-            for member_name, content in read_permitted(handle, permitted, _MAX_MEMBER_BYTES):
-                opened += 1
-                trajectory_id = permitted[member_name]
-                parsed = _object(content)
-                expected_name = member_name.rsplit("/", 1)[-1]
-                if parsed is None or parsed.get("trajectory_id") != trajectory_id:
-                    shortfalls.add(trajectory_id)
-                    continue
-                members_by_id.setdefault(trajectory_id, {})[expected_name] = parsed
-        except ArchiveReadError:
-            shortfalls.update(trajectory_ids)
 
+def _read_sampled_members(
+    archive: TrajectoryArchive,
+    trajectory_ids: Sequence[str],
+    members_by_id: dict[str, dict[str, dict[str, object]]],
+) -> tuple[int, set[str]]:
+    _fingerprint(archive)
+    permitted = {
+        f"trajectories/{trajectory_id}/{name}": trajectory_id
+        for trajectory_id in trajectory_ids
+        for name in ("trajectory.json", "ui_elements.json")
+    }
+    opened = 0
+    shortfalls: set[str] = set()
+    try:
+        handle = open_archive(archive.path, "tar")
+        for member_name, content in read_permitted(handle, permitted, _MAX_MEMBER_BYTES):
+            opened += 1
+            trajectory_id = permitted[member_name]
+            parsed = _object(content)
+            expected_name = member_name.rsplit("/", 1)[-1]
+            if parsed is None or parsed.get("trajectory_id") != trajectory_id:
+                shortfalls.add(trajectory_id)
+                continue
+            members_by_id.setdefault(trajectory_id, {})[expected_name] = parsed
+    except ArchiveReadError:
+        shortfalls.update(trajectory_ids)
+    return opened, shortfalls
+
+
+def _build_result_items(
+    sample_set: set[str],
+    members_by_id: Mapping[str, Mapping[str, Mapping[str, object]]],
+    shortfalls: set[str],
+    mapping: StudyMapping,
+    declared_fields: tuple[str, ...],
+) -> tuple[list[str], list[tuple[str, Mapping[str, object]]]]:
     complete_ids: list[str] = []
     model_inputs: list[tuple[str, Mapping[str, object]]] = []
     for trajectory_id in sorted(sample_set):
@@ -265,6 +286,28 @@ def load_sampled_trajectories(
             raise MobileJudgeBenchLoadError("Model_Input field order differs from Field_Mapping")
         complete_ids.append(trajectory_id)
         model_inputs.append((trajectory_id, model_input))
+    return complete_ids, model_inputs
+
+
+def load_sampled_trajectories(
+    archives: Sequence[TrajectoryArchive],
+    sampled_ids: Sequence[str],
+    mapping: StudyMapping,
+) -> MobileJudgeBenchLoadResult:
+    """Read permitted members and build Model_Input fields from their mapping declarations."""
+    declared_fields, sample_set = _validated_sample(sampled_ids, mapping)
+    assigned = _assign_archives(archives, sample_set)
+    paths_by_archive = _group_archives(assigned)
+    members_by_id: dict[str, dict[str, dict[str, object]]] = {}
+    shortfalls: set[str] = sample_set - assigned.keys()
+    opened = 0
+    for archive, trajectory_ids in paths_by_archive.items():
+        opened_here, shortfalls_here = _read_sampled_members(archive, trajectory_ids, members_by_id)
+        opened += opened_here
+        shortfalls.update(shortfalls_here)
+    complete_ids, model_inputs = _build_result_items(
+        sample_set, members_by_id, shortfalls, mapping, declared_fields
+    )
 
     return MobileJudgeBenchLoadResult(
         trajectory_ids=tuple(complete_ids),

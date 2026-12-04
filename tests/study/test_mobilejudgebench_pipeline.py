@@ -80,6 +80,39 @@ def test_pipeline_opens_only_the_two_permitted_members_and_builds_text_fields(
     assert fixture.IMAGE_MARKER.decode() not in repr(result)
 
 
+@pytest.mark.parametrize(
+    "trajectory_id",
+    (fixture.SAMPLED, fixture.NOT_SAMPLED, fixture.CROSS_APP),
+    ids=("android-world", "bmoca", "spa-bench"),
+)
+def test_pipeline_reads_only_the_sampled_id_across_each_licensed_benchmark(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, trajectory_id: str
+) -> None:
+    opened = _read_member_names(monkeypatch)
+    arena_id = "android_arena/synthetic-agent/SynUnlicensedTask"
+    members = fixture.screenshot_archive_members()
+    members[fixture.member_path(arena_id, "trajectory.json")] = json.dumps(fixture.trajectory_json(arena_id)).encode()
+    members[fixture.member_path(arena_id, "ui_elements.json")] = json.dumps(fixture.ui_elements_json(arena_id)).encode()
+    archive = _archive(
+        tmp_path / "source-specific.tar",
+        members,
+        (*fixture.TRAJECTORIES, arena_id),
+    )
+
+    result = load_sampled_trajectories([archive], [trajectory_id], MAPPING)
+
+    assert opened == [
+        fixture.member_path(trajectory_id, "trajectory.json"),
+        fixture.member_path(trajectory_id, "ui_elements.json"),
+    ]
+    assert result.trajectory_ids == (trajectory_id,)
+    assert result.expected_members == result.opened_members == 2
+    assert result.shortfall_ids == ()
+    model_input_text = json.dumps(result.model_inputs)
+    assert "screenshots/step_" not in model_input_text
+    assert fixture.IMAGE_MARKER.decode() not in model_input_text
+
+
 def test_pipeline_refuses_to_build_an_empty_model_input_before_opening_members(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:

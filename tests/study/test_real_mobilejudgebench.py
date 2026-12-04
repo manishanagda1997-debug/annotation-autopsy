@@ -45,7 +45,12 @@ def _raw_fingerprints() -> tuple[tuple[str, int, str], ...]:
 
 def test_pin_is_approved_and_real_eligibility_matches_the_record() -> None:
     _require(PIN.status == "approved", "the MobileJudgeBench Pin_File is not approved")
-    _require(len(PIN.entries) == 5, f"the Pin_File contains {len(PIN.entries)} metadata files, expected 5")
+    expected_collect = {file.path for file in SCOPE.files if file.role == "collect"}
+    _require(len(PIN.entries) == 12, f"the Pin_File contains {len(PIN.entries)} entries, expected 12")
+    _require(
+        {entry.path for entry in PIN.entries} == expected_collect,
+        "the Pin_File entries differ from the 12 Scope_Decision collect files",
+    )
     _require(PIN.revision == RECORD.revision, "the Dataset_Record revision differs from the Pin_File")
     _require(check_pin_file(PIN, SCOPE) == [], "the approved Pin_File differs from the Scope_Decision")
     before = _raw_fingerprints()

@@ -973,60 +973,67 @@ def _model_input_declarations(
     declarations: list[ModelInputDeclaration] = []
     seen: set[str] = set()
     for number, row in enumerate(rows, start=1):
-        field_name, source_member, json_path, alignment_path, expected_type, required_text, missing_handling = row
-        valid = True
-        if not _MODEL_INPUT_FIELD.fullmatch(field_name):
-            problems.append(f"{MODEL_INPUT_HEADING}: row {number} has an invalid field name")
-            valid = False
-        if field_name in seen:
-            problems.append(f"{MODEL_INPUT_HEADING}: field {field_name!r} appears twice")
-            valid = False
-        seen.add(field_name)
-        if source_member not in MODEL_INPUT_MEMBERS:
-            problems.append(
-                f"{MODEL_INPUT_HEADING}: field {field_name!r} uses a member outside the permitted member set"
-            )
-            valid = False
-        if not _MODEL_INPUT_JSON_PATH.fullmatch(json_path):
-            problems.append(f"{MODEL_INPUT_HEADING}: field {field_name!r} has an invalid JSON path")
-            valid = False
-        if alignment_path and not _MODEL_INPUT_JSON_PATH.fullmatch(alignment_path):
-            problems.append(f"{MODEL_INPUT_HEADING}: field {field_name!r} has an invalid alignment path")
-            valid = False
-        if alignment_path and source_member != "trajectory.json":
-            problems.append(f"{MODEL_INPUT_HEADING}: field {field_name!r} has an alignment path outside trajectory.json")
-            valid = False
-        if not _MODEL_INPUT_TOKEN.fullmatch(expected_type):
-            problems.append(f"{MODEL_INPUT_HEADING}: field {field_name!r} has an invalid expected_type token")
-            valid = False
-        elif expected_type not in MODEL_INPUT_MISSING_HANDLING_BY_TYPE:
-            problems.append(f"{MODEL_INPUT_HEADING}: field {field_name!r} has an unsupported expected_type")
-            valid = False
-        if required_text not in {"true", "false"}:
-            problems.append(f"{MODEL_INPUT_HEADING}: field {field_name!r} required must be 'true' or 'false'")
-            valid = False
-        elif required_text != "true":
-            problems.append(f"{MODEL_INPUT_HEADING}: archive-member Model_Input fields must be required")
-            valid = False
-        if not _MODEL_INPUT_TOKEN.fullmatch(missing_handling):
-            problems.append(f"{MODEL_INPUT_HEADING}: field {field_name!r} has an invalid missing_handling token")
-            valid = False
-        elif MODEL_INPUT_MISSING_HANDLING_BY_TYPE.get(expected_type) != missing_handling:
-            problems.append(f"{MODEL_INPUT_HEADING}: field {field_name!r} has missing_handling that does not match its expected_type")
-            valid = False
-        if valid:
-            declarations.append(
-                ModelInputDeclaration(
-                    field=field_name,
-                    source_member=source_member,
-                    json_path=json_path,
-                    alignment_path=alignment_path or None,
-                    expected_type=expected_type,
-                    required=required_text == "true",
-                    missing_handling=missing_handling,
-                )
-            )
+        declaration = _model_input_declaration(row, number, seen, problems)
+        if declaration is not None:
+            declarations.append(declaration)
     return tuple(declarations)
+
+
+def _model_input_declaration(
+    row: Sequence[str], number: int, seen: set[str], problems: list[str]
+) -> ModelInputDeclaration | None:
+    field_name, source_member, json_path, alignment_path, expected_type, required_text, missing_handling = row
+    valid = True
+    if not _MODEL_INPUT_FIELD.fullmatch(field_name):
+        problems.append(f"{MODEL_INPUT_HEADING}: row {number} has an invalid field name")
+        valid = False
+    if field_name in seen:
+        problems.append(f"{MODEL_INPUT_HEADING}: field {field_name!r} appears twice")
+        valid = False
+    seen.add(field_name)
+    if source_member not in MODEL_INPUT_MEMBERS:
+        problems.append(f"{MODEL_INPUT_HEADING}: field {field_name!r} uses a member outside the permitted member set")
+        valid = False
+    if not _MODEL_INPUT_JSON_PATH.fullmatch(json_path):
+        problems.append(f"{MODEL_INPUT_HEADING}: field {field_name!r} has an invalid JSON path")
+        valid = False
+    if alignment_path and not _MODEL_INPUT_JSON_PATH.fullmatch(alignment_path):
+        problems.append(f"{MODEL_INPUT_HEADING}: field {field_name!r} has an invalid alignment path")
+        valid = False
+    if alignment_path and source_member != "trajectory.json":
+        problems.append(f"{MODEL_INPUT_HEADING}: field {field_name!r} has an alignment path outside trajectory.json")
+        valid = False
+    if not _MODEL_INPUT_TOKEN.fullmatch(expected_type):
+        problems.append(f"{MODEL_INPUT_HEADING}: field {field_name!r} has an invalid expected_type token")
+        valid = False
+    elif expected_type not in MODEL_INPUT_MISSING_HANDLING_BY_TYPE:
+        problems.append(f"{MODEL_INPUT_HEADING}: field {field_name!r} has an unsupported expected_type")
+        valid = False
+    if required_text not in {"true", "false"}:
+        problems.append(f"{MODEL_INPUT_HEADING}: field {field_name!r} required must be 'true' or 'false'")
+        valid = False
+    elif required_text != "true":
+        problems.append(f"{MODEL_INPUT_HEADING}: archive-member Model_Input fields must be required")
+        valid = False
+    if not _MODEL_INPUT_TOKEN.fullmatch(missing_handling):
+        problems.append(f"{MODEL_INPUT_HEADING}: field {field_name!r} has an invalid missing_handling token")
+        valid = False
+    elif MODEL_INPUT_MISSING_HANDLING_BY_TYPE.get(expected_type) != missing_handling:
+        problems.append(
+            f"{MODEL_INPUT_HEADING}: field {field_name!r} has missing_handling that does not match its expected_type"
+        )
+        valid = False
+    if not valid:
+        return None
+    return ModelInputDeclaration(
+        field=field_name,
+        source_member=source_member,
+        json_path=json_path,
+        alignment_path=alignment_path or None,
+        expected_type=expected_type,
+        required=required_text == "true",
+        missing_handling=missing_handling,
+    )
 
 
 def _group_columns(group_id: str, rows: list[list[str]], tables: dict[str, LinkedTableSpec], problems: list[str]) -> list[MappedColumn]:

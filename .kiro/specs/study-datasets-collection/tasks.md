@@ -1418,27 +1418,31 @@ Tasks in one wave are independent. The same lists are in the Task Dependency Gra
     - Approval: APPROVAL REQUIRED: commit of the plan and generated files; where: plan committed before the run
     - Draw the Task_Sample from the unique Eligible_Trajectory IDs. From published metadata only, record for each Screenshot_Archive that holds a sampled trajectory its name, size, published SHA-256 and sampled trajectory IDs with source URL and date. If a size cannot be obtained without downloading, list it as an open item. Worker generators report the Group_Level_Dataset statement and write nothing.
     - _Requirements: 12.8, 20.10, 23.7 to 23.9_
-  - [ ] 18.9 MobileJudgeBench: approval of archive size and sample
+  - [x] 18.9 MobileJudgeBench: approval of archive size and sample
     - Depends on: 18.8
     - Gates: G7 (this task clears it)
     - Approval: APPROVAL REQUIRED: total archive size and the sampled trajectories shown in chat; where: explicit yes, recorded in the Scope_Decision with its date and the group size, before any archive pin or download
     - If a size is unknown, ask the owner and retrieve nothing.
+    - Note: Owner approves the seven archives, 24 sampled trajectories and total size of 2,331,228,160 bytes.
     - _Requirements: 3.11, 23.8 to 23.10_
-  - [ ] 18.10 MobileJudgeBench: pin the approved Screenshot_Archives
+  - [x] 18.10 MobileJudgeBench: pin the approved Screenshot_Archives
     - Depends on: 18.9, 5.6
     - Gates: G7 (blocks start)
     - Approval: APPROVAL REQUIRED: network yes if a listing read is needed; where: before `pin_study.py` runs. New `scope_version` and `pin_version`; published SHA-256 from the manifest or checksum file, only the needed archives.
     - _Requirements: 3.4 to 3.13, 23.10_
-  - [ ] 18.11 MobileJudgeBench: pin approval for the archives
+    - Note: The approved archive pin contains only the seven approved Screenshot_Archives at the pinned commit.
+  - [x] 18.11 MobileJudgeBench: pin approval for the archives
     - Depends on: 18.10
     - Gates: G6 (this task clears it for the archive pin)
     - Approval: APPROVAL REQUIRED: approval of the new committed Pin_File version; where: owner commits `status: approved`
     - _Requirements: 3.7, 23.10_
-  - [ ] 18.12 MobileJudgeBench S5b: download the approved archives
+    - Note: Owner approves, commits and pushes the mobilejudgebench-v2 Pin_File.
+  - [x] 18.12 MobileJudgeBench S5b: download the approved archives
     - Depends on: 18.11, 5.7
     - Gates: G7, G6 (block start)
     - Approval: APPROVAL REQUIRED: network yes; where: before `download_study.py` runs. Only the needed archives are retrieved, each verified against its published SHA-256 and stored unchanged.
     - _Requirements: 4.1 to 4.9, 23.10, 23.11_
+    - Note: download_study.py verifies all 12 pinned files successfully.
   - [ ] 18.13 MobileJudgeBench S6b and S7: load permitted members, validate, Evidence_Summary
     - Depends on: 18.12, 7.7
     - Gates: none direct

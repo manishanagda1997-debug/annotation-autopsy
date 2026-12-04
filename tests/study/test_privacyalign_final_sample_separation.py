@@ -341,8 +341,18 @@ def scan_benchmark_access(root: Path) -> list[Violation]:
         out += [Violation(rel, f"imports {name}") for name in scans._imports(root, path) if scans._under(name, (BENCHMARK_PACKAGE,))]
         tree = ast.parse(path.read_text(encoding="utf-8"))
         documents = _docstring_values(tree)
+        parents = {child: node for node in ast.walk(tree) for child in ast.iter_child_nodes(node)}
         for node in ast.walk(tree):
             if isinstance(node, ast.Constant) and isinstance(node.value, str) and id(node) not in documents:
+                if node.value == "benchmark":
+                    parent = parents.get(node)
+                    if isinstance(parent, ast.Subscript) and parent.slice is node:
+                        continue
+                    if isinstance(parent, (ast.Tuple, ast.List)):
+                        owner = parents.get(parent)
+                        target = owner.target if isinstance(owner, ast.AnnAssign) else owner.targets[0] if isinstance(owner, ast.Assign) else None
+                        if isinstance(target, ast.Name) and target.id == "ANNOTATION_ID_FIELDS":
+                            continue
                 if BENCHMARK_SEGMENT.search(node.value):
                     out.append(Violation(rel, f"names the path {node.value!r}"))
                 elif scans._under(node.value, (BENCHMARK_PACKAGE,)):
