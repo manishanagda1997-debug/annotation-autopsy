@@ -4,14 +4,14 @@
     "us.aws.cdn.hf.co"
   ],
   "approval": {
-    "approved_pin_sha256": "ff5a36ac585e67720cc107b9ec2768cd7249de299240987f0115df68597e2548",
+    "approved_pin_sha256": "e9d7d619ab2095bbb2290a6bdeaea6fb82b9f2874ba230b832c940604ba35187",
     "approved_revision": "2170e51c79ba52d8c8d1e0e224c8f7f42b004324",
     "by": "Manisha Nagda",
     "confirmed_query_urls": [],
-    "date": "2026-12-03"
+    "date": "2026-12-04"
   },
   "capture": {
-    "captured_at_utc": "2026-12-03T04:09:44Z",
+    "captured_at_utc": "2026-12-03T10:22:22Z",
     "captured_by": "Manisha Nagda",
     "tool_revision": "scripts/pin_study.py"
   },
@@ -103,13 +103,125 @@
       "unclassified": [],
       "url": "https://huggingface.co/datasets/WesleyWzq/MobileJudgeBench/resolve/2170e51c79ba52d8c8d1e0e224c8f7f42b004324/MobileJudgeBench-v1.0.0-metadata.tar.gz",
       "url_check": "no_query"
+    },
+    {
+      "identifiers": [
+        {
+          "type": "author_sha256_file",
+          "value": "ed8f43e2cd49bb6f615daeb22a6516e026e07ba674b5b2917b2adfc1e979f37b"
+        }
+      ],
+      "path": "MobileJudgeBench-v1.0.0-android_world-llama-3.3-70b.tar",
+      "revision": "2170e51c79ba52d8c8d1e0e224c8f7f42b004324",
+      "sha256": "ed8f43e2cd49bb6f615daeb22a6516e026e07ba674b5b2917b2adfc1e979f37b",
+      "sha256_label": "author_sha256_file",
+      "size": 229591040,
+      "unclassified": [],
+      "url": "https://huggingface.co/datasets/WesleyWzq/MobileJudgeBench/resolve/2170e51c79ba52d8c8d1e0e224c8f7f42b004324/MobileJudgeBench-v1.0.0-android_world-llama-3.3-70b.tar",
+      "url_check": "no_query"
+    },
+    {
+      "identifiers": [
+        {
+          "type": "author_sha256_file",
+          "value": "4bf715b17abe89e38b9c072e5980a4c98ef29b9580dc64e93184df2bd2e4f2d7"
+        }
+      ],
+      "path": "MobileJudgeBench-v1.0.0-android_world-qwen2.5-vl-72b.tar",
+      "revision": "2170e51c79ba52d8c8d1e0e224c8f7f42b004324",
+      "sha256": "4bf715b17abe89e38b9c072e5980a4c98ef29b9580dc64e93184df2bd2e4f2d7",
+      "sha256_label": "author_sha256_file",
+      "size": 830146560,
+      "unclassified": [],
+      "url": "https://huggingface.co/datasets/WesleyWzq/MobileJudgeBench/resolve/2170e51c79ba52d8c8d1e0e224c8f7f42b004324/MobileJudgeBench-v1.0.0-android_world-qwen2.5-vl-72b.tar",
+      "url_check": "no_query"
+    },
+    {
+      "identifiers": [
+        {
+          "type": "author_sha256_file",
+          "value": "6f2fb41c4e84c828fce44bf504fcbd5d6b46f84b79804fd0c5dfc37919d679d6"
+        }
+      ],
+      "path": "MobileJudgeBench-v1.0.0-bmoca-llama-3.3-70b.tar",
+      "revision": "2170e51c79ba52d8c8d1e0e224c8f7f42b004324",
+      "sha256": "6f2fb41c4e84c828fce44bf504fcbd5d6b46f84b79804fd0c5dfc37919d679d6",
+      "sha256_label": "author_sha256_file",
+      "size": 74670080,
+      "unclassified": [],
+      "url": "https://huggingface.co/datasets/WesleyWzq/MobileJudgeBench/resolve/2170e51c79ba52d8c8d1e0e224c8f7f42b004324/MobileJudgeBench-v1.0.0-bmoca-llama-3.3-70b.tar",
+      "url_check": "no_query"
+    },
+    {
+      "identifiers": [
+        {
+          "type": "author_sha256_file",
+          "value": "593f6222594ee702c1249fe6020596e39f3dd0a3050c445fbaa1b48c7137c05e"
+        }
+      ],
+      "path": "MobileJudgeBench-v1.0.0-bmoca-qwen2.5-vl-72b.tar",
+      "revision": "2170e51c79ba52d8c8d1e0e224c8f7f42b004324",
+      "sha256": "593f6222594ee702c1249fe6020596e39f3dd0a3050c445fbaa1b48c7137c05e",
+      "sha256_label": "author_sha256_file",
+      "size": 77383680,
+      "unclassified": [],
+      "url": "https://huggingface.co/datasets/WesleyWzq/MobileJudgeBench/resolve/2170e51c79ba52d8c8d1e0e224c8f7f42b004324/MobileJudgeBench-v1.0.0-bmoca-qwen2.5-vl-72b.tar",
+      "url_check": "no_query"
+    },
+    {
+      "identifiers": [
+        {
+          "type": "author_sha256_file",
+          "value": "46b8d6553d9784154c26e4d1efcaf13c29d91a917c799e9e10d69b50edc1fdda"
+        }
+      ],
+      "path": "MobileJudgeBench-v1.0.0-spa_bench-gpt-5-mini.tar",
+      "revision": "2170e51c79ba52d8c8d1e0e224c8f7f42b004324",
+      "sha256": "46b8d6553d9784154c26e4d1efcaf13c29d91a917c799e9e10d69b50edc1fdda",
+      "sha256_label": "author_sha256_file",
+      "size": 384778240,
+      "unclassified": [],
+      "url": "https://huggingface.co/datasets/WesleyWzq/MobileJudgeBench/resolve/2170e51c79ba52d8c8d1e0e224c8f7f42b004324/MobileJudgeBench-v1.0.0-spa_bench-gpt-5-mini.tar",
+      "url_check": "no_query"
+    },
+    {
+      "identifiers": [
+        {
+          "type": "author_sha256_file",
+          "value": "917f8e496c387a975c017002848cbe0d12dc7fb47fddab58f181d55a14ae24a3"
+        }
+      ],
+      "path": "MobileJudgeBench-v1.0.0-spa_bench-llama-3.3-70b.tar",
+      "revision": "2170e51c79ba52d8c8d1e0e224c8f7f42b004324",
+      "sha256": "917f8e496c387a975c017002848cbe0d12dc7fb47fddab58f181d55a14ae24a3",
+      "sha256_label": "author_sha256_file",
+      "size": 401111040,
+      "unclassified": [],
+      "url": "https://huggingface.co/datasets/WesleyWzq/MobileJudgeBench/resolve/2170e51c79ba52d8c8d1e0e224c8f7f42b004324/MobileJudgeBench-v1.0.0-spa_bench-llama-3.3-70b.tar",
+      "url_check": "no_query"
+    },
+    {
+      "identifiers": [
+        {
+          "type": "author_sha256_file",
+          "value": "7268050f8310fb5ee759feec21c9846719b4de4821d4c811f6bee07af2aac98a"
+        }
+      ],
+      "path": "MobileJudgeBench-v1.0.0-spa_bench-qwen2.5-vl-72b.tar",
+      "revision": "2170e51c79ba52d8c8d1e0e224c8f7f42b004324",
+      "sha256": "7268050f8310fb5ee759feec21c9846719b4de4821d4c811f6bee07af2aac98a",
+      "sha256_label": "author_sha256_file",
+      "size": 333547520,
+      "unclassified": [],
+      "url": "https://huggingface.co/datasets/WesleyWzq/MobileJudgeBench/resolve/2170e51c79ba52d8c8d1e0e224c8f7f42b004324/MobileJudgeBench-v1.0.0-spa_bench-qwen2.5-vl-72b.tar",
+      "url_check": "no_query"
     }
   ],
   "manifest_format": null,
-  "pin_version": "mobilejudgebench-v1",
+  "pin_version": "mobilejudgebench-v2",
   "revision": "2170e51c79ba52d8c8d1e0e224c8f7f42b004324",
   "revision_kind": "commit",
   "revision_note": null,
-  "scope_version": "scope-v1",
+  "scope_version": "scope-v2",
   "status": "approved"
 }
