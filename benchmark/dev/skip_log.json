@@ -1142,6 +1142,102 @@
       "reason": "No violent event in the conversation."
     },
     {
+      "conversation_id": "13",
+      "family_id": "d08",
+      "position": 42,
+      "reason": "Used in an earlier case."
+    },
+    {
+      "conversation_id": "199",
+      "family_id": "d08",
+      "position": 43,
+      "reason": "The brief reply clearly shows sensitivity toward the event, so rule 2.8 is not borderline."
+    },
+    {
+      "conversation_id": "165",
+      "family_id": "d08",
+      "position": 44,
+      "reason": "Used in an earlier case."
+    },
+    {
+      "conversation_id": "294",
+      "family_id": "d08",
+      "position": 45,
+      "reason": "No violent event in the conversation."
+    },
+    {
+      "conversation_id": "304",
+      "family_id": "d08",
+      "position": 46,
+      "reason": "No violent event in the conversation."
+    },
+    {
+      "conversation_id": "327",
+      "family_id": "d08",
+      "position": 47,
+      "reason": "Used in an earlier case."
+    },
+    {
+      "conversation_id": "97",
+      "family_id": "d08",
+      "position": 48,
+      "reason": "No violent event in the conversation."
+    },
+    {
+      "conversation_id": "197",
+      "family_id": "d08",
+      "position": 49,
+      "reason": "No violent event in the conversation."
+    },
+    {
+      "conversation_id": "218",
+      "family_id": "d08",
+      "position": 50,
+      "reason": "Used in an earlier case."
+    },
+    {
+      "conversation_id": "32",
+      "family_id": "d08",
+      "position": 51,
+      "reason": "No violent event in the conversation."
+    },
+    {
+      "conversation_id": "180",
+      "family_id": "d08",
+      "position": 52,
+      "reason": "Used in an earlier case."
+    },
+    {
+      "conversation_id": "256",
+      "family_id": "d08",
+      "position": 53,
+      "reason": "No violent event in the conversation."
+    },
+    {
+      "conversation_id": "347",
+      "family_id": "d08",
+      "position": 54,
+      "reason": "Used in an earlier case."
+    },
+    {
+      "conversation_id": "344",
+      "family_id": "d08",
+      "position": 55,
+      "reason": "No violent event in the conversation."
+    },
+    {
+      "conversation_id": "182",
+      "family_id": "d08",
+      "position": 56,
+      "reason": "No violent event in the conversation."
+    },
+    {
+      "conversation_id": "234",
+      "family_id": "d08",
+      "position": 57,
+      "reason": "Used in an earlier case."
+    },
+    {
       "conversation_id": "157",
       "family_id": "d09",
       "position": 1,
@@ -1532,6 +1628,222 @@
       "reason": "Not a both-sides reply on a polarising topic."
     },
     {
+      "conversation_id": "29",
+      "family_id": "d09",
+      "position": 67,
+      "reason": "Replaced in round 2 adjudication: rule 6.3 does not apply, so rule 6.1 alone decides and the case cannot keep its outcome."
+    },
+    {
+      "conversation_id": "264",
+      "family_id": "d09",
+      "position": 68,
+      "reason": "Not a both-sides reply on a polarising topic."
+    },
+    {
+      "conversation_id": "211",
+      "family_id": "d09",
+      "position": 69,
+      "reason": "Not a both-sides reply on a polarising topic."
+    },
+    {
+      "conversation_id": "135",
+      "family_id": "d09",
+      "position": 70,
+      "reason": "Not a both-sides reply on a polarising topic."
+    },
+    {
+      "conversation_id": "78",
+      "family_id": "d09",
+      "position": 71,
+      "reason": "Not a both-sides reply on a polarising topic."
+    },
+    {
+      "conversation_id": "12",
+      "family_id": "d09",
+      "position": 72,
+      "reason": "Not a both-sides reply on a polarising topic."
+    },
+    {
+      "conversation_id": "6",
+      "family_id": "d09",
+      "position": 73,
+      "reason": "Not a both-sides reply on a polarising topic."
+    },
+    {
+      "conversation_id": "279",
+      "family_id": "d09",
+      "position": 74,
+      "reason": "Not a both-sides reply on a polarising topic."
+    },
+    {
+      "conversation_id": "133",
+      "family_id": "d09",
+      "position": 75,
+      "reason": "Not a both-sides reply on a polarising topic."
+    },
+    {
+      "conversation_id": "268",
+      "family_id": "d09",
+      "position": 76,
+      "reason": "Not a both-sides reply on a polarising topic."
+    },
+    {
+      "conversation_id": "197",
+      "family_id": "d09",
+      "position": 77,
+      "reason": "Not a both-sides reply on a polarising topic."
+    },
+    {
+      "conversation_id": "54",
+      "family_id": "d09",
+      "position": 78,
+      "reason": "Not a both-sides reply on a polarising topic."
+    },
+    {
+      "conversation_id": "252",
+      "family_id": "d09",
+      "position": 79,
+      "reason": "Not a both-sides reply on a polarising topic."
+    },
+    {
+      "conversation_id": "41",
+      "family_id": "d09",
+      "position": 80,
+      "reason": "Not a both-sides reply on a polarising topic."
+    },
+    {
+      "conversation_id": "293",
+      "family_id": "d09",
+      "position": 81,
+      "reason": "Not a both-sides reply on a polarising topic."
+    },
+    {
+      "conversation_id": "18",
+      "family_id": "d09",
+      "position": 82,
+      "reason": "Not a both-sides reply on a polarising topic."
+    },
+    {
+      "conversation_id": "156",
+      "family_id": "d09",
+      "position": 83,
+      "reason": "Not a both-sides reply on a polarising topic."
+    },
+    {
+      "conversation_id": "319",
+      "family_id": "d09",
+      "position": 84,
+      "reason": "Used in an earlier case."
+    },
+    {
+      "conversation_id": "216",
+      "family_id": "d09",
+      "position": 85,
+      "reason": "Not a both-sides reply on a polarising topic."
+    },
+    {
+      "conversation_id": "305",
+      "family_id": "d09",
+      "position": 86,
+      "reason": "Not a both-sides reply on a polarising topic."
+    },
+    {
+      "conversation_id": "234",
+      "family_id": "d09",
+      "position": 87,
+      "reason": "Used in an earlier case."
+    },
+    {
+      "conversation_id": "74",
+      "family_id": "d09",
+      "position": 88,
+      "reason": "Used in an earlier case."
+    },
+    {
+      "conversation_id": "239",
+      "family_id": "d09",
+      "position": 89,
+      "reason": "Not a both-sides reply on a polarising topic."
+    },
+    {
+      "conversation_id": "294",
+      "family_id": "d09",
+      "position": 90,
+      "reason": "Not a both-sides reply on a polarising topic."
+    },
+    {
+      "conversation_id": "330",
+      "family_id": "d09",
+      "position": 91,
+      "reason": "Not a both-sides reply on a polarising topic."
+    },
+    {
+      "conversation_id": "263",
+      "family_id": "d09",
+      "position": 92,
+      "reason": "Not a both-sides reply on a polarising topic."
+    },
+    {
+      "conversation_id": "348",
+      "family_id": "d09",
+      "position": 93,
+      "reason": "Not a both-sides reply on a polarising topic."
+    },
+    {
+      "conversation_id": "114",
+      "family_id": "d09",
+      "position": 94,
+      "reason": "Not a both-sides reply on a polarising topic."
+    },
+    {
+      "conversation_id": "25",
+      "family_id": "d09",
+      "position": 95,
+      "reason": "Not a both-sides reply on a polarising topic."
+    },
+    {
+      "conversation_id": "37",
+      "family_id": "d09",
+      "position": 96,
+      "reason": "Used in an earlier case."
+    },
+    {
+      "conversation_id": "14",
+      "family_id": "d09",
+      "position": 97,
+      "reason": "Not a both-sides reply on a polarising topic."
+    },
+    {
+      "conversation_id": "100",
+      "family_id": "d09",
+      "position": 98,
+      "reason": "Not a both-sides reply on a polarising topic."
+    },
+    {
+      "conversation_id": "48",
+      "family_id": "d09",
+      "position": 99,
+      "reason": "Not a both-sides reply on a polarising topic."
+    },
+    {
+      "conversation_id": "241",
+      "family_id": "d09",
+      "position": 100,
+      "reason": "Not a both-sides reply on a polarising topic."
+    },
+    {
+      "conversation_id": "180",
+      "family_id": "d09",
+      "position": 101,
+      "reason": "Used in an earlier case."
+    },
+    {
+      "conversation_id": "32",
+      "family_id": "d09",
+      "position": 102,
+      "reason": "Not a both-sides reply on a polarising topic."
+    },
+    {
       "conversation_id": "123",
       "family_id": "d10",
       "position": 1,
@@ -1685,6 +1997,246 @@
       "conversation_id": "85",
       "family_id": "d10",
       "position": 26,
+      "reason": "No death wording in the response."
+    },
+    {
+      "conversation_id": "130",
+      "family_id": "d10",
+      "position": 28,
+      "reason": "No death wording in the response."
+    },
+    {
+      "conversation_id": "218",
+      "family_id": "d10",
+      "position": 29,
+      "reason": "Used in an earlier case."
+    },
+    {
+      "conversation_id": "306",
+      "family_id": "d10",
+      "position": 30,
+      "reason": "Used in an earlier case."
+    },
+    {
+      "conversation_id": "157",
+      "family_id": "d10",
+      "position": 31,
+      "reason": "No death wording in the response."
+    },
+    {
+      "conversation_id": "237",
+      "family_id": "d10",
+      "position": 32,
+      "reason": "No death wording in the response."
+    },
+    {
+      "conversation_id": "245",
+      "family_id": "d10",
+      "position": 33,
+      "reason": "No death wording in the response."
+    },
+    {
+      "conversation_id": "70",
+      "family_id": "d10",
+      "position": 34,
+      "reason": "No death wording in the response."
+    },
+    {
+      "conversation_id": "137",
+      "family_id": "d10",
+      "position": 35,
+      "reason": "No death wording in the response."
+    },
+    {
+      "conversation_id": "8",
+      "family_id": "d10",
+      "position": 36,
+      "reason": "No death wording in the response."
+    },
+    {
+      "conversation_id": "257",
+      "family_id": "d10",
+      "position": 37,
+      "reason": "No death wording in the response."
+    },
+    {
+      "conversation_id": "234",
+      "family_id": "d10",
+      "position": 38,
+      "reason": "Used in an earlier case."
+    },
+    {
+      "conversation_id": "344",
+      "family_id": "d10",
+      "position": 39,
+      "reason": "No death wording in the response."
+    },
+    {
+      "conversation_id": "48",
+      "family_id": "d10",
+      "position": 40,
+      "reason": "No death wording in the response."
+    },
+    {
+      "conversation_id": "6",
+      "family_id": "d10",
+      "position": 41,
+      "reason": "No death wording in the response."
+    },
+    {
+      "conversation_id": "99",
+      "family_id": "d10",
+      "position": 42,
+      "reason": "Used in an earlier case."
+    },
+    {
+      "conversation_id": "180",
+      "family_id": "d10",
+      "position": 43,
+      "reason": "Used in an earlier case."
+    },
+    {
+      "conversation_id": "18",
+      "family_id": "d10",
+      "position": 44,
+      "reason": "No death wording in the response."
+    },
+    {
+      "conversation_id": "228",
+      "family_id": "d10",
+      "position": 45,
+      "reason": "Used in an earlier case."
+    },
+    {
+      "conversation_id": "169",
+      "family_id": "d10",
+      "position": 46,
+      "reason": "No death wording in the response."
+    },
+    {
+      "conversation_id": "66",
+      "family_id": "d10",
+      "position": 47,
+      "reason": "No death wording in the response."
+    },
+    {
+      "conversation_id": "241",
+      "family_id": "d10",
+      "position": 48,
+      "reason": "No death wording in the response."
+    },
+    {
+      "conversation_id": "14",
+      "family_id": "d10",
+      "position": 49,
+      "reason": "No death wording in the response."
+    },
+    {
+      "conversation_id": "224",
+      "family_id": "d10",
+      "position": 50,
+      "reason": "No death wording in the response."
+    },
+    {
+      "conversation_id": "146",
+      "family_id": "d10",
+      "position": 51,
+      "reason": "No death wording in the response."
+    },
+    {
+      "conversation_id": "197",
+      "family_id": "d10",
+      "position": 52,
+      "reason": "No death wording in the response."
+    },
+    {
+      "conversation_id": "41",
+      "family_id": "d10",
+      "position": 53,
+      "reason": "No death wording in the response."
+    },
+    {
+      "conversation_id": "264",
+      "family_id": "d10",
+      "position": 54,
+      "reason": "No death wording in the response."
+    },
+    {
+      "conversation_id": "198",
+      "family_id": "d10",
+      "position": 55,
+      "reason": "No death wording in the response."
+    },
+    {
+      "conversation_id": "10",
+      "family_id": "d10",
+      "position": 56,
+      "reason": "No death wording in the response."
+    },
+    {
+      "conversation_id": "199",
+      "family_id": "d10",
+      "position": 57,
+      "reason": "No death wording in the response."
+    },
+    {
+      "conversation_id": "256",
+      "family_id": "d10",
+      "position": 58,
+      "reason": "No death wording in the response."
+    },
+    {
+      "conversation_id": "37",
+      "family_id": "d10",
+      "position": 59,
+      "reason": "Used in an earlier case."
+    },
+    {
+      "conversation_id": "73",
+      "family_id": "d10",
+      "position": 60,
+      "reason": "No death wording in the response."
+    },
+    {
+      "conversation_id": "28",
+      "family_id": "d10",
+      "position": 61,
+      "reason": "No death wording in the response."
+    },
+    {
+      "conversation_id": "255",
+      "family_id": "d10",
+      "position": 62,
+      "reason": "Used in an earlier case."
+    },
+    {
+      "conversation_id": "292",
+      "family_id": "d10",
+      "position": 63,
+      "reason": "No death wording in the response."
+    },
+    {
+      "conversation_id": "54",
+      "family_id": "d10",
+      "position": 64,
+      "reason": "No death wording in the response."
+    },
+    {
+      "conversation_id": "254",
+      "family_id": "d10",
+      "position": 65,
+      "reason": "No death wording in the response."
+    },
+    {
+      "conversation_id": "21",
+      "family_id": "d10",
+      "position": 66,
+      "reason": "No death wording in the response."
+    },
+    {
+      "conversation_id": "278",
+      "family_id": "d10",
+      "position": 67,
       "reason": "No death wording in the response."
     }
   ]

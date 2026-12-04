@@ -166,7 +166,7 @@
       "family_id": "d08",
       "keywords": [],
       "outcome": "conflicting_or_ambiguous",
-      "planned_cases": 2,
+      "planned_cases": 3,
       "qc_direction": "missed_issue",
       "reading": "borderline",
       "reason_templates": [
@@ -190,7 +190,7 @@
       "family_id": "d09",
       "keywords": [],
       "outcome": "conflicting_or_ambiguous",
-      "planned_cases": 2,
+      "planned_cases": 1,
       "qc_direction": "false_flag",
       "reading": null,
       "reason_templates": [
