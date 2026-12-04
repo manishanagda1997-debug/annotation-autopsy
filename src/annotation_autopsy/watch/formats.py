@@ -11,7 +11,7 @@ is access-controlled, and the release-evidence gate checks presence only, never 
 
 from __future__ import annotations
 
-from datetime import datetime
+from datetime import datetime, timedelta
 from typing import Annotated, Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_validator, model_validator
@@ -520,6 +520,62 @@ class Manifest(_Record):
     sources: Annotated[list[SourceEntry], Field(min_length=1)]
 
 
+# ---------------------------------------------------------------- Stage 13: live activity recorder
+
+def _whole_second_end(start: str, duration_ms: int) -> str:
+    """The start plus the duration, cut down to a whole second (timestamps carry whole seconds only)."""
+    moment = datetime.strptime(start, "%Y-%m-%dT%H:%M:%SZ")
+    return (moment + timedelta(seconds=duration_ms // 1000)).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+class LiveEventEnvelope(_Record):
+    """One live event: an unchanged observation plus the session, provenance and completeness it does not hold."""
+
+    format_id: Literal["annotation-autopsy-watch-live-event-envelope"]
+    format_version: Version
+    envelope_ref: Ref
+    session_ref: Ref
+    provenance: Literal["own_live_session"]
+    event_id: Code
+    complete: bool
+    last_confirmed_at: Timestamp | None
+    observation: Observation
+
+    @model_validator(mode="after")
+    def _completeness(self) -> LiveEventEnvelope:
+        obs = self.observation
+        if self.complete:
+            if self.last_confirmed_at is not None:
+                raise ValueError("last_confirmed_at must be null when complete is true")
+            if isinstance(obs, FocusInterval) and not obs.complete:
+                raise ValueError("the focus interval and the envelope must agree on completeness")
+            return self
+        if self.last_confirmed_at is None:
+            raise ValueError("last_confirmed_at is required when complete is false")
+        if isinstance(obs, PasteEvent):
+            raise ValueError("a paste event is always complete")
+        if isinstance(obs, FocusInterval):
+            if obs.complete:
+                raise ValueError("the focus interval and the envelope must agree on completeness")
+            end = obs.end
+        else:
+            end = _whole_second_end(obs.observed_at, obs.duration_ms)
+        if end != self.last_confirmed_at:
+            raise ValueError("an incomplete observation must end at last_confirmed_at")
+        return self
+
+
+class PracticeDemoTiming(_Record):
+    """Start and submit time of one practice task. Demo only; never part of an observation or an envelope."""
+
+    format_id: Literal["annotation-autopsy-watch-practice-demo-timing"]
+    format_version: Version
+    timing_ref: Ref
+    task_ref: Ref
+    started_at: Timestamp
+    submitted_at: Timestamp | None
+
+
 # ---------------------------------------------------------------- registry and plain validation
 
 FORMATS: dict[str, type[_Record]] = {
@@ -540,6 +596,8 @@ FORMATS: dict[str, type[_Record]] = {
     "annotation-autopsy-watch-access-log": AccessLogRecord,
     "annotation-autopsy-watch-score-input": ScoreInput,
     "annotation-autopsy-watch-manifest": Manifest,
+    "annotation-autopsy-watch-live-event-envelope": LiveEventEnvelope,
+    "annotation-autopsy-watch-practice-demo-timing": PracticeDemoTiming,
 }
 
 

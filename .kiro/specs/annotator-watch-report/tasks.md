@@ -62,7 +62,7 @@ Stage 6 verifies frozen inputs, creates pseudonymous flags from the simulated St
   - Tests: test_person_refs_use_hmac_sha256_with_secret_salt_key, test_no_salt_value_in_repository_code_or_committed_files, test_hmac_message_uses_domain_salt_version_and_trimmed_identifier, test_reference_matches_hmac_sha256_expected_value, test_salt_rotation_creates_new_reference_set, test_source_ids_never_enter_output, test_each_firing_row_creates_one_flag, test_nonfiring_and_insufficient_states_stay_distinct, test_pattern_metrics_follow_allowlist, test_reason_and_frame_text_never_enter_output, test_real_coverage_has_no_person_ref, test_privacyalign_has_no_individual_record, test_coverage_figures_match_committed_stage5_sources, test_aggregate_only_adds_no_individual_record_or_breakdown, test_disclosure_boundary_review_reopens_after_source_level_or_frequency_change, test_firing_rate_is_not_detection_or_false_flag_rate, test_property_person_refs_are_domain_separated_and_keyed, test_property_missing_signals_never_become_no_flag.
   - _Requirements: 1.1 to 1.4, 3.1 to 3.5, 4.1 to 4.7, 12.1 to 12.10_
 
-- [ ] 5. Checkpoint after task 4
+- [x] 5. Checkpoint after task 4
   - Run the full test suite with python -m pytest after tasks 1 to 4.
   - Record the result and stop on failure before task 6.
   - Files: none.
@@ -106,7 +106,7 @@ Stage 6 verifies frozen inputs, creates pseudonymous flags from the simulated St
   - Tests: test_report_contains_only_flagged_simulated_annotators, test_real_cohorts_remain_aggregate_only, test_coverage_has_no_group_or_demographic_breakdown, test_coverage_figures_match_committed_stage5_sources, test_constructed_observations_are_separate_and_unlinked, test_manifest_lists_constructed_observation_provenance, test_model_match_is_unavailable, test_limitation_text_matches_exactly, test_serialization_is_deterministic, test_manifest_hashes_outputs, test_failed_generation_writes_no_report, test_command_runs_offline, test_outputs_stay_in_watch_report, test_no_credentials_network_demographics_or_heldout_access, test_no_dossier_or_decision_change, test_no_combined_score_or_ranking, test_property_report_serialization_is_deterministic, test_real_use_blocked_for_each_missing_release_evidence_field, test_notice_is_not_consent_or_lawful_basis, test_stage11_owns_access_logging_retention_and_cleanup, test_release_evidence_contains_retention_deletion_and_access_controls, test_four_secondary_uses_are_refused.
   - _Requirements: 1.1 to 1.4, 2.1 to 2.5, 4.6 to 4.7, 5.1 to 5.7, 8.6 to 8.8, 10.1 to 10.8, 12.1 to 12.10, 13.1 to 13.8, 14.1 to 14.6, 15.1 to 15.4, 16.1 to 16.5, 17.1 to 17.2_
 
-- [ ] 10. Checkpoint after task 9
+- [x] 10. Checkpoint after task 9
   - Run the full test suite with python -m pytest after tasks 1 to 9.
   - Record the result and stop on failure before Stage 11 handoff.
   - Files: none.

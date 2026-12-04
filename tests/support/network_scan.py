@@ -65,6 +65,10 @@ NETWORK_IMPORT_ALLOWED_TESTS: tuple[str, ...] = (
     "tests/app/test_boundaries.py",
     # Stage 6 watch report script test: it replaces socket functions only to prove the script opens no connection.
     "tests/watch/test_watch_report_script.py",
+    # Live recorder and published-summary tests: they replace socket functions only to prove no connection is opened.
+    "tests/app/live/test_boundaries.py",
+    "tests/app/live/test_journeys.py",
+    "tests/app/results/test_engine_dev_summary.py",
 )
 
 _SPLIT = re.compile(r"[\s;&|\"'`(),]+")

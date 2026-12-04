@@ -53,4 +53,4 @@ Stage 8B. Tasks run in order. Manisha Nagda runs every Git command and every com
   - Approval: Manisha Nagda commits the results.
   - _Requirements: 4.4, 6.8, 8.1 to 8.10, 1.1 to 1.4, 9.3_
 
-- [ ] 10. Checkpoint - the rubric-evaluation tests pass, and the full suite in the night batch
+- [x] 10. Checkpoint - the rubric-evaluation tests pass, and the full suite in the night batch

@@ -24,7 +24,7 @@ def create_app(config: AppConfig) -> Flask:
     register_error_handlers(app)
     register_pending_wording_handler(app)
 
-    from annotation_autopsy.app.web import routes_decision, routes_dossier, routes_feedback, routes_import, routes_results, routes_select
+    from annotation_autopsy.app.web import routes_decision, routes_dossier, routes_feedback, routes_import, routes_live, routes_results, routes_select
 
     app.register_blueprint(routes_import.blueprint)
     app.register_blueprint(routes_select.blueprint)
@@ -32,5 +32,7 @@ def create_app(config: AppConfig) -> Flask:
     app.register_blueprint(routes_decision.blueprint)
     app.register_blueprint(routes_results.blueprint)
     app.register_blueprint(routes_feedback.blueprint)
+    app.register_blueprint(routes_live.blueprint)
+    routes_live.install(app)
 
     return app

@@ -6,7 +6,7 @@ Stage 11 adds read-only results pages, the Stage 6 outcome and feedback flow, th
 
 ## 2. Configuration
 
-`AppConfig` gains one optional field, `results: ResultsConfig | None`. `ResultsConfig` holds:
+`AppConfig` gains two fields: `results: ResultsConfig | None` (default None) and `results_catalogue` (default the release results catalogue). `ResultsConfig` holds:
 
 | Field | Default | Meaning |
 |---|---|---|
@@ -17,10 +17,24 @@ Stage 11 adds read-only results pages, the Stage 6 outcome and feedback flow, th
 | `protected_store` | None | folder outside the repository for outcome, feedback and access-log records |
 | `retention_days` | 30 | retention for outcome and feedback records |
 | `access_log_retention_days` | 365 | retention for access-log records |
+| `engine_v1_commit` | None | the commit of the `engine-v1` tag, supplied by the owner (the App runs no Git) |
+| `engine_dev_published_summary` | False | turns on the Published_Summary_Page; `scripts/run_app.py` sets it only with `--demo` (section 10a) |
+
+Constructing a `ResultsConfig` whose `protected_store` resolves inside `repo_root` raises `ResultsConfigError`.
 
 The Protected_Store layout is fixed: `outcomes/`, `feedback/`, `rule_proposals/`, `rule_changes/`, `rule_declines/`, `rule_reversals/`, `access_log/` and `locks/`, one JSON file per record named `<ref>.json`. Stage 11 never creates proposal, change, decline or reversal records; the owner places them in their subfolders outside the App.
 
-A None folder makes the page that needs it show the Pending_State. `demo_config` leaves every folder None, so the constructed demonstration set-up shows pending results pages and still passes its journeys. A new `results_config_from_env()` reads the folders from environment variables named in `docs/` and refuses a Protected_Store inside the repository.
+A None folder or commit makes the page that needs it show the Pending_State, or the incomplete line for a configuration. `demo_config(root, decisions_dir=None, import_name="demo", protected_store=None)` builds a `ResultsConfig` with `repo_root=root` and the given `protected_store`; every other folder and the commit stay None. Called without `protected_store`, as the tests do, it leaves recording off.
+
+`results_config_from_env(repo_root)` in `app/results/config.py` reads `AA_ENGINE_DEV_RECORD_FOLDER`, `AA_ENGINE_DEV_OUTPUT_FOLDER`, `AA_HELDOUT_RECORD_FOLDER`, `AA_PROTECTED_STORE` and `AA_ENGINE_V1_COMMIT`, leaving unset or empty variables as None. The running App does not call it; its `ENV_FOLDERS` and `ENV_ENGINE_V1_COMMIT` names are reused by `scripts/run_app.py`.
+
+`scripts/run_app.py` builds the configuration as follows:
+
+- With `--demo` it creates a temporary folder (`autopsy-demo-*` in the user's temporary folder), copies the bundle's decision files into `decisions/` and creates an empty `protected_store/` beside it. The store must pass `store_problems` and `Store.check()`; otherwise the script prints the error, starts nothing and exits with code 1, and never falls back to another folder. It then calls `demo_config` with that decisions folder and store.
+- Without `--demo` it calls `demo_config(root)`: decision files go to `data/processed/decisions/` and no protected store is configured, so recording is off.
+- In both cases it then reads `AA_ENGINE_DEV_RECORD_FOLDER`, `AA_ENGINE_DEV_OUTPUT_FOLDER`, `AA_HELDOUT_RECORD_FOLDER` and `AA_ENGINE_V1_COMMIT`, and sets each one that is set and non-empty on the `ResultsConfig`. It does not read `AA_PROTECTED_STORE`, so the store stays the demo store or none.
+
+Setting these values changes no check: the Engine_Dev_Page and Heldout_Page show figures only after their Run_Record, hash and commit checks pass.
 
 ## 3. Modules
 
@@ -29,6 +43,7 @@ A None folder makes the page that needs it show the Pending_State. `demo_config`
 | `app/results/sources.py` | `SourceState` (`pending`, `error`, `loaded`), `load_json_checked(path, model)`, `sha256_file`; every loader returns a state, never raises to a route. |
 | `app/results/watch.py` | Loads the Stage 6 report and manifest through the Stage 6 published schemas (`watch/formats.py` as data contract), checks manifest hashes, builds `WatchView`. |
 | `app/results/engine_dev.py` | Loads `results/engine/dev_metrics.json`, the dev Run_Record of each configuration named in it, its per-case records and dossiers; checks completeness, configuration hash and input SHA-256; builds `EngineDevView` and `JudgementView`. |
+| `app/results/engine_dev_summary.py` | Loads only `results/engine/dev_metrics.json` for the Published_Summary_Page (section 10a); reads no record, case or dossier file. |
 | `app/results/rubric.py` | Loads `results/rubric_eval/comparison.json` and `report.md`, checks that the locked answer file still has the SHA-256 in the lock record, builds `RubricView`. |
 | `app/results/heldout.py` | Loads `results/engine/heldout_metrics.json` and the two frozen Run_Records (counts only), checks completeness, `engine-v1` commit and configuration hash; builds `HeldoutView` with no case IDs. |
 | `app/results/feedback.py` | Writes outcome and evidence feedback records through the Stage 6 strict models into the Protected_Store (append-only, one file per record, atomic create), appends access-log records, lists feedback, counts rule-review groups, and runs retention cleanup. |
@@ -89,8 +104,40 @@ Two separate demonstration views (Requirement 11): `/watch/timeline` reads `cons
 
 ## 10. Stage 6 handoff
 
-Consumed as published: the report, manifest and constructed observations; the outcome, evidence-feedback, rule-proposal, rule-change, rule-decline, rule-reversal and access-log record formats, their validators and `load_rule_records`; the limitation statement and message catalogue; the rule-review grouping. Not implemented in Stage 11, with reasons: rule-proposal approval and rule reversal workflows (owner-only process, records stay valid through the Stage 6 validator; the Rule_Review_Page shows counts only); activation and release-evidence records for real-worker use (real-worker use stays blocked by the Stage 6 release gate).
+Consumed from Stage 6, as published and without changes to it:
+
+- `results/watch_report/manifest.json`: read first, validated with `watch.formats.validate_record`; only the files it lists are read.
+- `results/watch_report/watch_report.json`: validated as `WatchReport`; its flags, coverage records, model-match availability and limitations are shown as recorded.
+- `results/watch_report/constructed_observations.json`: validated as `ConstructedObservations`; its focus intervals, service matches and paste events drive `/watch/timeline` only.
+- `results/watch_report/readable_summary.md`: checked against the manifest hash and provenance; not shown.
+- The limitation statement and Stage 5 limits: taken from the report's `limitations` block, not from the Stage 6 message catalogue.
+- The flag format (`Flag`): signal code, evidence metrics, supports, cannot establish, task expectation and outcome status fill each alert card.
+- The four outcomes (`watch.formats.Outcome`) and the final outcomes (`FINAL_OUTCOMES`): the outcome form and alert actions use them directly.
+- The outcome record format (`OutcomeRecord`): every outcome is built and validated with it before it is written.
+- The evidence-feedback record format (`EvidenceFeedback`): every feedback record is built and validated with it before it is written.
+- The outcome transition rules (`watch.review.outcome_history_problems`): checked on the history plus the new record before any write.
+- The rule-record loader (`watch.review.load_rule_records`): the only source of proposal, rule-change, rule-decline and rule-reversal records and their derived status on the Rule_Review_Page.
+- The access-log record layout (`annotation-autopsy-watch-access-log`, version 1.0): followed for every read, write, cleanup and stale-lock record.
+- The case types and reason categories of evidence feedback: offered in the feedback box with the published values.
+
+Not implemented in Stage 11:
+
+- Rule-proposal approval, decline and reversal workflows: owner-only process; the app never creates those records and shows counts only.
+- Rule use: no Rule_Use_Record format exists, so the rule-use section shows unavailable with no number.
+- Activation and release-evidence records for real-worker use: real-worker use stays blocked by the Stage 6 release gate.
+- The task-switches record (`TaskSwitches`): not read; task expectations come only from the flag and observation records.
+- The service list (`ServiceList`): not read; the timeline shows the service identifier only, never a domain.
+- The Stage 6 message catalogue (`watch/messages.py`): not imported; all app text comes from the results catalogue.
+- Feedback or record export: no export route exists, so no access-log record carries an export scope.
+- Model-match flags: none exist in the report; the page shows only the recorded model-match availability.
+- Task start and submission times, keystroke timing, tab, website or application identity and application switching: not in the Stage 6 constructed format; they appear only in the labelled illustration on the How it works page.
+
+## 10a. Published development summary and section back link (Requirements 12 and 13)
+
+**Summary page.** `ResultsConfig` gains `engine_dev_published_summary: bool = False`. `build_config` in `scripts/run_app.py` sets it to True only when `--demo` is used; `demo_config`, the folder environment variables and every check of the Engine_Dev_Page stay as they are. The route `GET /results/engine-dev/published` (`results_pages.engine_dev_published`, section `autopsy`) gives a not-found page when the setting is off or when any entry of its wording is still proposed. The loader `app/results/engine_dev_summary.py` is one Validation_Unit over `results/engine/dev_metrics.json` only: absent gives the Pending_State; unreadable, `split` other than `dev`, no configurations, or a block that does not have the shape the figure layout needs gives the Source_Error_State. It returns each configuration's block without `run_id`, and the page passes it with the file's `scoring_amendment` to the existing `engine_figures` macro and approved labels. Nothing is computed, rounded or relabelled. The page shows no case table, case link, Run_ID or configuration hash, and states that it has not checked the run records. The Engine_Dev_Page gets one conditional link, on the same line as its heading so that its output is unchanged when the link is absent. The page is a separate, labelled display; it does not claim the Run_Record, hash and input checks of section 4 and Requirement 5.
+
+**Back link.** `layout.navigation()` returns `back_link` (label and target) for every endpoint whose section is known and that is not the section's own landing page; the home page has no section. `base.html` prints it as the first element of `<main>`, a plain `<p><a href>` with no class, key handler or `tabindex`. The labels are the proposed entries `results.nav.back.autopsy` and `results.nav.back.watch`; an unapproved label leaves the link out, like the main navigation.
 
 ## 11. Testing
 
-Constructed fixtures only, under `tests/fixtures/results/`. For each page: pending, error (each check), loaded. Property tests: no number appears in a pending page; a changed byte in a Source_File gives the error state; no held-out page output contains a case ID from its fixture. Route tests: traversal strings, unknown IDs and links outside the folder give not found; hostile dossier text renders escaped; mismatched spans are unmatched. Precedence tests: missing plus invalid gives error regardless of loader order; one failed configuration hides all its figures. Submission tests: CSRF refused, repeat key writes nothing, concurrent submission refused, partial write reported and completed by resubmission. Store tests: link in path, path inside repository, POSIX mode, access-log failure shows nothing, lock released after success and failure, stale lock removed and logged, cleanup started-record failure removes nothing, interrupted cleanup completed by the next run. Rule review tests: missing subfolder unavailable, invalid proposal or reversal gives error, never zero. Feedback tests: outcome transitions through the Stage 6 validator, feedback opens only for `concern_not_supported`, no name rendered, access-log record per read and export, refusal when the Protected_Store is inside the repository, retention cleanup. Boundary scan for imports. Contrast tests for the Theme. Journey tests with sockets blocked.
+Constructed fixtures only, under `tests/fixtures/results/`. For each page: pending, error (each check), loaded. Property tests: no number appears in a pending page; a changed byte in a Source_File gives the error state; no held-out page output contains a case ID from its fixture. Route tests: traversal strings, unknown IDs and links outside the folder give not found; hostile dossier text renders escaped; mismatched spans are unmatched. Precedence tests: missing plus invalid gives error regardless of loader order; one failed configuration hides all its figures. Submission tests: CSRF refused, repeat key writes nothing, concurrent submission refused, partial write reported and completed by resubmission. Store tests: link in path, path inside repository, POSIX mode, access-log failure shows nothing, lock released after success and failure, stale lock removed and logged, cleanup started-record failure removes nothing, interrupted cleanup completed by the next run. Rule review tests: missing subfolder unavailable, invalid proposal or reversal gives error, never zero. Feedback tests: outcome transitions through the Stage 6 validator, feedback opens only for `concern_not_supported`, no name rendered, access-log record per read and export, refusal when the Protected_Store is inside the repository, retention cleanup. Boundary scan for imports. Contrast tests for the Theme. Journey tests with sockets blocked. Summary page tests: every figure shown equals the recorded value; not found without the setting and while wording is proposed; no case ID, Run_ID or hash; works with no record folders; pending and error states; escaping; the Engine_Dev_Page output unchanged with the setting off. Back link tests: present with the right target on every in-section page, absent on the home page and both section card pages, a plain keyboard-reachable link, left out while its wording is proposed.

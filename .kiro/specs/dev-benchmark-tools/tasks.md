@@ -344,7 +344,7 @@ Rules for every task:
 - [x] 28. Final checkpoint - Ensure all tests pass
   - Run the full suite (`python -m pytest`). Ask the user if questions arise.
 
-- [ ] 30. Conversation reserves
+- [x] 30. Conversation reserves
   - [x] 30.1 Implement `plan/reserves.py` and `commands/make_reserves.py` with `scripts/make_reserves.py`
     - The seeded SHA-256 split, the Reserve_File model, the structure and table checks, and the count of ids outside a reserve. Add `conversation_reserves.json` to the fixed layout names and the three reserve messages to the catalogue.
     - _Requirements: 29.1 to 29.6_
@@ -359,7 +359,7 @@ Rules for every task:
   - [x] 30.4 Generate and commit the production Reserve_File (owner step)
     - The owner runs `python scripts/make_reserves.py --seed 20261202 --dev-count 117 --output-folder benchmark` and commits `benchmark/conversation_reserves.json` before any Family_File of either split. `test_the_committed_split_holds_117_dev_and_233_heldout_conversations` checks the committed file.
     - _Requirements: 29.14_
-  - [ ] 30.5 Checkpoint - Ensure all tests pass
+  - [x] 30.5 Checkpoint - Ensure all tests pass
     - Run the full suite (`python -m pytest`).
 
 ## Notes

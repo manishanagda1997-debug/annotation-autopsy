@@ -22,6 +22,7 @@
 {% endif %}
 </header>
 <main id="main" tabindex="-1">
+{% if section_back_link %}<p><a href="{{ section_back_link.href }}">{{ section_back_link.label }}</a></p>{% endif %}
 {% if show_steps is not defined or show_steps %}
 <nav class="flow-steps">
 <ol class="steps">

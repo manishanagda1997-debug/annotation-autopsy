@@ -1,0 +1,92 @@
+{
+  "example_only": true,
+  "example_note": "EXAMPLE ONLY. This file is never loaded as evidence: the reader refuses any file with the example_only or example_note field. Every value below is made up. To use it, copy it to a folder outside the repository, remove these two fields, replace every value with your own release evidence, and set AA_LIVE_OWN_SESSION_EVIDENCE to that copy. It covers the owner's own practice session only and is never accepted for real workers.",
+  "scope": "own_session",
+  "session_label": "example practice session",
+  "modes": {
+    "focus_mode": {
+      "activation": {
+        "format_id": "annotation-autopsy-watch-activation",
+        "format_version": "1.0",
+        "project_ref": "0000000000000000000000000000000000000000000000000000000000000000",
+        "mode": "focus_mode",
+        "activating_owner_ref": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "activated_at": "2026-01-01T00:00:00Z",
+        "notice_version": "example-focus-notice-1",
+        "release_evidence_ref": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+      },
+      "release_evidence": {
+        "format_id": "annotation-autopsy-watch-release-evidence",
+        "format_version": "1.0",
+        "release_evidence_ref": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "project_ref": "0000000000000000000000000000000000000000000000000000000000000000",
+        "mode": "focus_mode",
+        "lawful_basis_ref": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "purpose_ref": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "necessity_and_proportionality_ref": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "less_intrusive_options_ref": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "privacy_assessment_ref": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "privacy_assessment_result": "Example result for the owner's own practice session.",
+        "notice_version": "example-focus-notice-1",
+        "notice_given_at": "2026-01-01T00:00:00Z",
+        "consultation_ref": null,
+        "consultation_not_done_reason": "Example reason: the owner is the only person observed.",
+        "controller_processor_roles_ref": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "processing_agreements_ref": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "retention_duration": "p30d",
+        "deletion_procedure_ref": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "access_controls_ref": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "export_controls_ref": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "jurisdiction": "example",
+        "legal_review_ref": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "data_rights_route_ref": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "challenge_route_ref": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "complaint_route_ref": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "international_transfer_applies": "no",
+        "international_transfer_assessment_ref": null
+      }
+    },
+    "ai_tool_mode": {
+      "activation": {
+        "format_id": "annotation-autopsy-watch-activation",
+        "format_version": "1.0",
+        "project_ref": "0000000000000000000000000000000000000000000000000000000000000000",
+        "mode": "ai_tool_mode",
+        "activating_owner_ref": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "activated_at": "2026-01-01T00:00:00Z",
+        "notice_version": "example-ai-tool-notice-1",
+        "release_evidence_ref": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+      },
+      "release_evidence": {
+        "format_id": "annotation-autopsy-watch-release-evidence",
+        "format_version": "1.0",
+        "release_evidence_ref": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "project_ref": "0000000000000000000000000000000000000000000000000000000000000000",
+        "mode": "ai_tool_mode",
+        "lawful_basis_ref": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "purpose_ref": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "necessity_and_proportionality_ref": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "less_intrusive_options_ref": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "privacy_assessment_ref": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "privacy_assessment_result": "Example result for the owner's own practice session.",
+        "notice_version": "example-ai-tool-notice-1",
+        "notice_given_at": "2026-01-01T00:00:00Z",
+        "consultation_ref": null,
+        "consultation_not_done_reason": "Example reason: the owner is the only person observed.",
+        "controller_processor_roles_ref": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "processing_agreements_ref": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "retention_duration": "p30d",
+        "deletion_procedure_ref": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "access_controls_ref": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "export_controls_ref": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "jurisdiction": "example",
+        "legal_review_ref": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "data_rights_route_ref": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "challenge_route_ref": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "complaint_route_ref": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "international_transfer_applies": "no",
+        "international_transfer_assessment_ref": null
+      }
+    }
+  }
+}

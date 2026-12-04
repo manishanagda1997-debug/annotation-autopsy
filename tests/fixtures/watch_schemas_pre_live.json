@@ -1,0 +1,2624 @@
+{
+ "annotation-autopsy-watch-access-log": {
+  "additionalProperties": false,
+  "properties": {
+   "access_ref": {
+    "pattern": "^[0-9a-f]{64}$",
+    "title": "Access Ref",
+    "type": "string"
+   },
+   "action": {
+    "enum": [
+     "read",
+     "export",
+     "write",
+     "cleanup_started",
+     "cleanup_completed",
+     "stale_lock_taken_over"
+    ],
+    "title": "Action",
+    "type": "string"
+   },
+   "actor_ref": {
+    "pattern": "^[0-9a-f]{64}$",
+    "title": "Actor Ref",
+    "type": "string"
+   },
+   "export_scope": {
+    "anyOf": [
+     {
+      "pattern": "^[a-z0-9][a-z0-9_.-]{0,63}$",
+      "type": "string"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "title": "Export Scope"
+   },
+   "format_id": {
+    "const": "annotation-autopsy-watch-access-log",
+    "title": "Format Id",
+    "type": "string"
+   },
+   "format_version": {
+    "pattern": "^1\\.[0-9]+$",
+    "title": "Format Version",
+    "type": "string"
+   },
+   "record_refs": {
+    "items": {
+     "pattern": "^[0-9a-f]{64}$",
+     "type": "string"
+    },
+    "title": "Record Refs",
+    "type": "array"
+   },
+   "recorded_at": {
+    "maxLength": 20,
+    "minLength": 20,
+    "title": "Recorded At",
+    "type": "string"
+   }
+  },
+  "required": [
+   "format_id",
+   "format_version",
+   "access_ref",
+   "actor_ref",
+   "action",
+   "record_refs",
+   "recorded_at",
+   "export_scope"
+  ],
+  "title": "AccessLogRecord",
+  "type": "object"
+ },
+ "annotation-autopsy-watch-activation": {
+  "additionalProperties": false,
+  "properties": {
+   "activated_at": {
+    "maxLength": 20,
+    "minLength": 20,
+    "title": "Activated At",
+    "type": "string"
+   },
+   "activating_owner_ref": {
+    "pattern": "^[0-9a-f]{64}$",
+    "title": "Activating Owner Ref",
+    "type": "string"
+   },
+   "format_id": {
+    "const": "annotation-autopsy-watch-activation",
+    "title": "Format Id",
+    "type": "string"
+   },
+   "format_version": {
+    "pattern": "^1\\.[0-9]+$",
+    "title": "Format Version",
+    "type": "string"
+   },
+   "mode": {
+    "enum": [
+     "focus_mode",
+     "ai_tool_mode"
+    ],
+    "title": "Mode",
+    "type": "string"
+   },
+   "notice_version": {
+    "pattern": "^[a-z0-9][a-z0-9_.-]{0,63}$",
+    "title": "Notice Version",
+    "type": "string"
+   },
+   "project_ref": {
+    "pattern": "^[0-9a-f]{64}$",
+    "title": "Project Ref",
+    "type": "string"
+   },
+   "release_evidence_ref": {
+    "pattern": "^[0-9a-f]{64}$",
+    "title": "Release Evidence Ref",
+    "type": "string"
+   }
+  },
+  "required": [
+   "format_id",
+   "format_version",
+   "project_ref",
+   "mode",
+   "activating_owner_ref",
+   "activated_at",
+   "notice_version",
+   "release_evidence_ref"
+  ],
+  "title": "ActivationRecord",
+  "type": "object"
+ },
+ "annotation-autopsy-watch-constructed-observations": {
+  "$defs": {
+   "FocusInterval": {
+    "additionalProperties": false,
+    "properties": {
+     "complete": {
+      "title": "Complete",
+      "type": "boolean"
+     },
+     "end": {
+      "maxLength": 20,
+      "minLength": 20,
+      "title": "End",
+      "type": "string"
+     },
+     "evidence_ref": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Evidence Ref",
+      "type": "string"
+     },
+     "kind": {
+      "const": "focus_interval",
+      "title": "Kind",
+      "type": "string"
+     },
+     "monotonic_duration_ms": {
+      "minimum": 0,
+      "title": "Monotonic Duration Ms",
+      "type": "integer"
+     },
+     "observation_ref": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Observation Ref",
+      "type": "string"
+     },
+     "reason": {
+      "enum": [
+       "document_hidden",
+       "window_blur",
+       "both"
+      ],
+      "title": "Reason",
+      "type": "string"
+     },
+     "start": {
+      "maxLength": 20,
+      "minLength": 20,
+      "title": "Start",
+      "type": "string"
+     },
+     "task_expectation": {
+      "enum": [
+       "expected",
+       "not_expected",
+       "unknown",
+       "unavailable"
+      ],
+      "title": "Task Expectation",
+      "type": "string"
+     },
+     "task_ref": {
+      "anyOf": [
+       {
+        "pattern": "^[0-9a-f]{64}$",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Task Ref"
+     }
+    },
+    "required": [
+     "kind",
+     "observation_ref",
+     "evidence_ref",
+     "task_ref",
+     "start",
+     "end",
+     "monotonic_duration_ms",
+     "reason",
+     "complete",
+     "task_expectation"
+    ],
+    "title": "FocusInterval",
+    "type": "object"
+   },
+   "PasteEvent": {
+    "additionalProperties": false,
+    "properties": {
+     "character_count_after": {
+      "minimum": 0,
+      "title": "Character Count After",
+      "type": "integer"
+     },
+     "character_count_before": {
+      "minimum": 0,
+      "title": "Character Count Before",
+      "type": "integer"
+     },
+     "computed_change": {
+      "title": "Computed Change",
+      "type": "integer"
+     },
+     "evidence_ref": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Evidence Ref",
+      "type": "string"
+     },
+     "kind": {
+      "const": "paste_event",
+      "title": "Kind",
+      "type": "string"
+     },
+     "observation_ref": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Observation Ref",
+      "type": "string"
+     },
+     "observed_at": {
+      "maxLength": 20,
+      "minLength": 20,
+      "title": "Observed At",
+      "type": "string"
+     },
+     "task_expectation": {
+      "enum": [
+       "expected",
+       "not_expected",
+       "unknown",
+       "unavailable"
+      ],
+      "title": "Task Expectation",
+      "type": "string"
+     },
+     "task_ref": {
+      "anyOf": [
+       {
+        "pattern": "^[0-9a-f]{64}$",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Task Ref"
+     }
+    },
+    "required": [
+     "kind",
+     "observation_ref",
+     "evidence_ref",
+     "task_ref",
+     "observed_at",
+     "character_count_before",
+     "character_count_after",
+     "computed_change",
+     "task_expectation"
+    ],
+    "title": "PasteEvent",
+    "type": "object"
+   },
+   "ServiceMatch": {
+    "additionalProperties": false,
+    "properties": {
+     "duration_ms": {
+      "minimum": 0,
+      "title": "Duration Ms",
+      "type": "integer"
+     },
+     "evidence_ref": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Evidence Ref",
+      "type": "string"
+     },
+     "kind": {
+      "const": "service_match",
+      "title": "Kind",
+      "type": "string"
+     },
+     "list_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "List Sha256",
+      "type": "string"
+     },
+     "list_version": {
+      "pattern": "^[a-z0-9][a-z0-9_.-]{0,63}$",
+      "title": "List Version",
+      "type": "string"
+     },
+     "observation_ref": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Observation Ref",
+      "type": "string"
+     },
+     "observed_at": {
+      "maxLength": 20,
+      "minLength": 20,
+      "title": "Observed At",
+      "type": "string"
+     },
+     "service_id": {
+      "pattern": "^[a-z0-9][a-z0-9_.-]{0,63}$",
+      "title": "Service Id",
+      "type": "string"
+     },
+     "task_expectation": {
+      "enum": [
+       "expected",
+       "not_expected",
+       "unknown",
+       "unavailable"
+      ],
+      "title": "Task Expectation",
+      "type": "string"
+     },
+     "task_ref": {
+      "anyOf": [
+       {
+        "pattern": "^[0-9a-f]{64}$",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Task Ref"
+     }
+    },
+    "required": [
+     "kind",
+     "observation_ref",
+     "evidence_ref",
+     "task_ref",
+     "service_id",
+     "observed_at",
+     "duration_ms",
+     "list_version",
+     "list_sha256",
+     "task_expectation"
+    ],
+    "title": "ServiceMatch",
+    "type": "object"
+   }
+  },
+  "additionalProperties": false,
+  "properties": {
+   "format_id": {
+    "const": "annotation-autopsy-watch-constructed-observations",
+    "title": "Format Id",
+    "type": "string"
+   },
+   "format_version": {
+    "pattern": "^1\\.[0-9]+$",
+    "title": "Format Version",
+    "type": "string"
+   },
+   "observations": {
+    "items": {
+     "discriminator": {
+      "mapping": {
+       "focus_interval": "#/$defs/FocusInterval",
+       "paste_event": "#/$defs/PasteEvent",
+       "service_match": "#/$defs/ServiceMatch"
+      },
+      "propertyName": "kind"
+     },
+     "oneOf": [
+      {
+       "$ref": "#/$defs/FocusInterval"
+      },
+      {
+       "$ref": "#/$defs/ServiceMatch"
+      },
+      {
+       "$ref": "#/$defs/PasteEvent"
+      }
+     ]
+    },
+    "title": "Observations",
+    "type": "array"
+   },
+   "provenance": {
+    "const": "constructed_example",
+    "title": "Provenance",
+    "type": "string"
+   },
+   "salt_version": {
+    "pattern": "^[a-z0-9][a-z0-9_.-]{0,63}$",
+    "title": "Salt Version",
+    "type": "string"
+   },
+   "unavailable_service_matches": {
+    "minimum": 0,
+    "title": "Unavailable Service Matches",
+    "type": "integer"
+   }
+  },
+  "required": [
+   "format_id",
+   "format_version",
+   "provenance",
+   "salt_version",
+   "observations",
+   "unavailable_service_matches"
+  ],
+  "title": "ConstructedObservations",
+  "type": "object"
+ },
+ "annotation-autopsy-watch-coverage": {
+  "additionalProperties": false,
+  "properties": {
+   "applicable_pattern_codes": {
+    "items": {
+     "enum": [
+      "A1",
+      "A2",
+      "A3",
+      "A4",
+      "L1",
+      "L2",
+      "L3",
+      "T1",
+      "T2",
+      "T3",
+      "T4",
+      "T5",
+      "W1",
+      "W2"
+     ],
+     "type": "string"
+    },
+    "title": "Applicable Pattern Codes",
+    "type": "array"
+   },
+   "cohort_code": {
+    "anyOf": [
+     {
+      "pattern": "^[a-z0-9][a-z0-9_.-]{0,63}$",
+      "type": "string"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "title": "Cohort Code"
+   },
+   "dataset_code": {
+    "enum": [
+     "crowdspeech",
+     "dices350",
+     "goemotions",
+     "judgmentbench",
+     "measuring_hate_speech",
+     "privacyalign",
+     "simulation"
+    ],
+    "title": "Dataset Code",
+    "type": "string"
+   },
+   "figures": {
+    "additionalProperties": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "integer"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "title": "Figures",
+    "type": "object"
+   },
+   "format_id": {
+    "const": "annotation-autopsy-watch-coverage",
+    "title": "Format Id",
+    "type": "string"
+   },
+   "format_version": {
+    "pattern": "^1\\.[0-9]+$",
+    "title": "Format Version",
+    "type": "string"
+   },
+   "individual_status": {
+    "enum": [
+     "available",
+     "unavailable",
+     "not_applicable",
+     "insufficient_data"
+    ],
+    "title": "Individual Status",
+    "type": "string"
+   },
+   "reason_code": {
+    "anyOf": [
+     {
+      "pattern": "^[a-z0-9][a-z0-9_.-]{0,63}$",
+      "type": "string"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "title": "Reason Code"
+   }
+  },
+  "required": [
+   "format_id",
+   "format_version",
+   "dataset_code",
+   "cohort_code",
+   "individual_status",
+   "reason_code",
+   "applicable_pattern_codes",
+   "figures"
+  ],
+  "title": "CoverageRecord",
+  "type": "object"
+ },
+ "annotation-autopsy-watch-evidence-feedback": {
+  "additionalProperties": false,
+  "properties": {
+   "case_type": {
+    "enum": [
+     "accurate_event_legitimate_explanation",
+     "inappropriate_interpretation",
+     "incorrectly_recorded_or_attributed",
+     "cannot_assess_missing_context"
+    ],
+    "title": "Case Type",
+    "type": "string"
+   },
+   "evidence_ref": {
+    "pattern": "^[0-9a-f]{64}$",
+    "title": "Evidence Ref",
+    "type": "string"
+   },
+   "feedback_ref": {
+    "pattern": "^[0-9a-f]{64}$",
+    "title": "Feedback Ref",
+    "type": "string"
+   },
+   "flag_ref": {
+    "anyOf": [
+     {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "title": "Flag Ref"
+   },
+   "format_id": {
+    "const": "annotation-autopsy-watch-evidence-feedback",
+    "title": "Format Id",
+    "type": "string"
+   },
+   "format_version": {
+    "pattern": "^1\\.[0-9]+$",
+    "title": "Format Version",
+    "type": "string"
+   },
+   "investigation_case_ref": {
+    "pattern": "^[0-9a-f]{64}$",
+    "title": "Investigation Case Ref",
+    "type": "string"
+   },
+   "optional_note": {
+    "anyOf": [
+     {
+      "maxLength": 2000,
+      "minLength": 1,
+      "type": "string"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "title": "Optional Note"
+   },
+   "project_ref": {
+    "pattern": "^[0-9a-f]{64}$",
+    "title": "Project Ref",
+    "type": "string"
+   },
+   "qc_member_name": {
+    "pattern": "^Synthetic [A-Za-z ]{1,60}$",
+    "title": "Qc Member Name",
+    "type": "string"
+   },
+   "qc_member_ref": {
+    "pattern": "^[0-9a-f]{64}$",
+    "title": "Qc Member Ref",
+    "type": "string"
+   },
+   "reason_category": {
+    "enum": [
+     "permitted_reference_material",
+     "assistive_input",
+     "reading_instructions",
+     "task_design",
+     "collector_fault",
+     "other"
+    ],
+    "title": "Reason Category",
+    "type": "string"
+   },
+   "recorded_at": {
+    "maxLength": 20,
+    "minLength": 20,
+    "title": "Recorded At",
+    "type": "string"
+   },
+   "signal_code": {
+    "enum": [
+     "A1",
+     "A2",
+     "A3",
+     "A4",
+     "L1",
+     "L2",
+     "L3",
+     "T1",
+     "T2",
+     "T3",
+     "T4",
+     "T5",
+     "W1",
+     "W2"
+    ],
+    "title": "Signal Code",
+    "type": "string"
+   },
+   "task_type": {
+    "pattern": "^[a-z0-9][a-z0-9_.-]{0,63}$",
+    "title": "Task Type",
+    "type": "string"
+   }
+  },
+  "required": [
+   "format_id",
+   "format_version",
+   "feedback_ref",
+   "investigation_case_ref",
+   "evidence_ref",
+   "flag_ref",
+   "signal_code",
+   "project_ref",
+   "task_type",
+   "case_type",
+   "reason_category",
+   "optional_note",
+   "qc_member_ref",
+   "qc_member_name",
+   "recorded_at"
+  ],
+  "title": "EvidenceFeedback",
+  "type": "object"
+ },
+ "annotation-autopsy-watch-flag": {
+  "additionalProperties": false,
+  "properties": {
+   "annotator_ref": {
+    "pattern": "^[0-9a-f]{64}$",
+    "title": "Annotator Ref",
+    "type": "string"
+   },
+   "cannot_establish": {
+    "maxLength": 2000,
+    "minLength": 1,
+    "title": "Cannot Establish",
+    "type": "string"
+   },
+   "cohort_code": {
+    "pattern": "^[a-z0-9][a-z0-9_.-]{0,63}$",
+    "title": "Cohort Code",
+    "type": "string"
+   },
+   "dataset_code": {
+    "enum": [
+     "crowdspeech",
+     "dices350",
+     "goemotions",
+     "judgmentbench",
+     "measuring_hate_speech",
+     "privacyalign",
+     "simulation"
+    ],
+    "title": "Dataset Code",
+    "type": "string"
+   },
+   "evidence_metrics": {
+    "additionalProperties": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "integer"
+      }
+     ]
+    },
+    "title": "Evidence Metrics",
+    "type": "object"
+   },
+   "evidence_refs": {
+    "items": {
+     "pattern": "^[0-9a-f]{64}$",
+     "type": "string"
+    },
+    "title": "Evidence Refs",
+    "type": "array"
+   },
+   "flag_ref": {
+    "pattern": "^[0-9a-f]{64}$",
+    "title": "Flag Ref",
+    "type": "string"
+   },
+   "format_id": {
+    "const": "annotation-autopsy-watch-flag",
+    "title": "Format Id",
+    "type": "string"
+   },
+   "format_version": {
+    "pattern": "^1\\.[0-9]+$",
+    "title": "Format Version",
+    "type": "string"
+   },
+   "match_configuration_sha256": {
+    "anyOf": [
+     {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "default": null,
+    "title": "Match Configuration Sha256"
+   },
+   "outcome_status": {
+    "enum": [
+     "awaiting_human_outcome",
+     "under_investigation",
+     "concern_supported",
+     "concern_not_supported",
+     "inconclusive"
+    ],
+    "title": "Outcome Status",
+    "type": "string"
+   },
+   "rule_version": {
+    "anyOf": [
+     {
+      "pattern": "^[a-z0-9][a-z0-9_.-]{0,63}$",
+      "type": "string"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "title": "Rule Version"
+   },
+   "scorer_id": {
+    "anyOf": [
+     {
+      "pattern": "^[a-z0-9][a-z0-9_.-]{0,63}$",
+      "type": "string"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "default": null,
+    "title": "Scorer Id"
+   },
+   "signal_code": {
+    "anyOf": [
+     {
+      "enum": [
+       "A1",
+       "A2",
+       "A3",
+       "A4",
+       "L1",
+       "L2",
+       "L3",
+       "T1",
+       "T2",
+       "T3",
+       "T4",
+       "T5",
+       "W1",
+       "W2"
+      ],
+      "type": "string"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "title": "Signal Code"
+   },
+   "signal_type": {
+    "enum": [
+     "stage5_pattern",
+     "model_match"
+    ],
+    "title": "Signal Type",
+    "type": "string"
+   },
+   "supports": {
+    "maxLength": 2000,
+    "minLength": 1,
+    "title": "Supports",
+    "type": "string"
+   },
+   "task_expectation": {
+    "enum": [
+     "expected",
+     "not_expected",
+     "unknown",
+     "unavailable"
+    ],
+    "title": "Task Expectation",
+    "type": "string"
+   }
+  },
+  "required": [
+   "format_id",
+   "format_version",
+   "flag_ref",
+   "annotator_ref",
+   "dataset_code",
+   "cohort_code",
+   "signal_type",
+   "signal_code",
+   "rule_version",
+   "evidence_refs",
+   "evidence_metrics",
+   "task_expectation",
+   "supports",
+   "cannot_establish",
+   "outcome_status"
+  ],
+  "title": "Flag",
+  "type": "object"
+ },
+ "annotation-autopsy-watch-flag-outcome": {
+  "additionalProperties": false,
+  "properties": {
+   "correction_of_ref": {
+    "anyOf": [
+     {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "title": "Correction Of Ref"
+   },
+   "flag_ref": {
+    "anyOf": [
+     {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "title": "Flag Ref"
+   },
+   "format_id": {
+    "const": "annotation-autopsy-watch-flag-outcome",
+    "title": "Format Id",
+    "type": "string"
+   },
+   "format_version": {
+    "pattern": "^1\\.[0-9]+$",
+    "title": "Format Version",
+    "type": "string"
+   },
+   "investigation_case_ref": {
+    "pattern": "^[0-9a-f]{64}$",
+    "title": "Investigation Case Ref",
+    "type": "string"
+   },
+   "outcome": {
+    "enum": [
+     "under_investigation",
+     "concern_supported",
+     "concern_not_supported",
+     "inconclusive"
+    ],
+    "title": "Outcome",
+    "type": "string"
+   },
+   "outcome_ref": {
+    "pattern": "^[0-9a-f]{64}$",
+    "title": "Outcome Ref",
+    "type": "string"
+   },
+   "person_ref": {
+    "pattern": "^[0-9a-f]{64}$",
+    "title": "Person Ref",
+    "type": "string"
+   },
+   "person_role": {
+    "enum": [
+     "qc_member",
+     "reviewer",
+     "project_owner"
+    ],
+    "title": "Person Role",
+    "type": "string"
+   },
+   "recorded_at": {
+    "maxLength": 20,
+    "minLength": 20,
+    "title": "Recorded At",
+    "type": "string"
+   },
+   "written_reason": {
+    "anyOf": [
+     {
+      "maxLength": 2000,
+      "minLength": 1,
+      "type": "string"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "title": "Written Reason"
+   }
+  },
+  "required": [
+   "format_id",
+   "format_version",
+   "outcome_ref",
+   "investigation_case_ref",
+   "flag_ref",
+   "outcome",
+   "person_role",
+   "person_ref",
+   "recorded_at",
+   "written_reason",
+   "correction_of_ref"
+  ],
+  "title": "OutcomeRecord",
+  "type": "object"
+ },
+ "annotation-autopsy-watch-manifest": {
+  "$defs": {
+   "ManifestFile": {
+    "additionalProperties": false,
+    "properties": {
+     "name": {
+      "pattern": "^[a-z_]+\\.(json|md)$",
+      "title": "Name",
+      "type": "string"
+     },
+     "provenance": {
+      "enum": [
+       "constructed_demonstration",
+       "constructed_example"
+      ],
+      "title": "Provenance",
+      "type": "string"
+     },
+     "sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Sha256",
+      "type": "string"
+     }
+    },
+    "required": [
+     "name",
+     "sha256",
+     "provenance"
+    ],
+    "title": "ManifestFile",
+    "type": "object"
+   },
+   "SourceEntry": {
+    "additionalProperties": false,
+    "properties": {
+     "name": {
+      "pattern": "^[A-Za-z0-9_./-]{1,200}$",
+      "title": "Name",
+      "type": "string"
+     },
+     "sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Sha256",
+      "type": "string"
+     }
+    },
+    "required": [
+     "name",
+     "sha256"
+    ],
+    "title": "SourceEntry",
+    "type": "object"
+   }
+  },
+  "additionalProperties": false,
+  "properties": {
+   "created_at": {
+    "maxLength": 20,
+    "minLength": 20,
+    "title": "Created At",
+    "type": "string"
+   },
+   "files": {
+    "items": {
+     "$ref": "#/$defs/ManifestFile"
+    },
+    "minItems": 1,
+    "title": "Files",
+    "type": "array"
+   },
+   "format_id": {
+    "const": "annotation-autopsy-watch-manifest",
+    "title": "Format Id",
+    "type": "string"
+   },
+   "format_version": {
+    "pattern": "^1\\.[0-9]+$",
+    "title": "Format Version",
+    "type": "string"
+   },
+   "sources": {
+    "items": {
+     "$ref": "#/$defs/SourceEntry"
+    },
+    "minItems": 1,
+    "title": "Sources",
+    "type": "array"
+   }
+  },
+  "required": [
+   "format_id",
+   "format_version",
+   "created_at",
+   "files",
+   "sources"
+  ],
+  "title": "Manifest",
+  "type": "object"
+ },
+ "annotation-autopsy-watch-release-evidence": {
+  "additionalProperties": false,
+  "description": "Presence-only release gate for one mode. A field may be null; a null required field keeps real use blocked.",
+  "properties": {
+   "access_controls_ref": {
+    "anyOf": [
+     {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "title": "Access Controls Ref"
+   },
+   "challenge_route_ref": {
+    "anyOf": [
+     {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "title": "Challenge Route Ref"
+   },
+   "complaint_route_ref": {
+    "anyOf": [
+     {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "title": "Complaint Route Ref"
+   },
+   "consultation_not_done_reason": {
+    "anyOf": [
+     {
+      "maxLength": 2000,
+      "minLength": 1,
+      "type": "string"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "title": "Consultation Not Done Reason"
+   },
+   "consultation_ref": {
+    "anyOf": [
+     {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "title": "Consultation Ref"
+   },
+   "controller_processor_roles_ref": {
+    "anyOf": [
+     {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "title": "Controller Processor Roles Ref"
+   },
+   "data_rights_route_ref": {
+    "anyOf": [
+     {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "title": "Data Rights Route Ref"
+   },
+   "deletion_procedure_ref": {
+    "anyOf": [
+     {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "title": "Deletion Procedure Ref"
+   },
+   "export_controls_ref": {
+    "anyOf": [
+     {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "title": "Export Controls Ref"
+   },
+   "format_id": {
+    "const": "annotation-autopsy-watch-release-evidence",
+    "title": "Format Id",
+    "type": "string"
+   },
+   "format_version": {
+    "pattern": "^1\\.[0-9]+$",
+    "title": "Format Version",
+    "type": "string"
+   },
+   "international_transfer_applies": {
+    "enum": [
+     "yes",
+     "no",
+     "unknown"
+    ],
+    "title": "International Transfer Applies",
+    "type": "string"
+   },
+   "international_transfer_assessment_ref": {
+    "anyOf": [
+     {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "title": "International Transfer Assessment Ref"
+   },
+   "jurisdiction": {
+    "anyOf": [
+     {
+      "pattern": "^[a-z0-9][a-z0-9_.-]{0,63}$",
+      "type": "string"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "title": "Jurisdiction"
+   },
+   "lawful_basis_ref": {
+    "anyOf": [
+     {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "title": "Lawful Basis Ref"
+   },
+   "legal_review_ref": {
+    "anyOf": [
+     {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "title": "Legal Review Ref"
+   },
+   "less_intrusive_options_ref": {
+    "anyOf": [
+     {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "title": "Less Intrusive Options Ref"
+   },
+   "mode": {
+    "enum": [
+     "focus_mode",
+     "ai_tool_mode"
+    ],
+    "title": "Mode",
+    "type": "string"
+   },
+   "necessity_and_proportionality_ref": {
+    "anyOf": [
+     {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "title": "Necessity And Proportionality Ref"
+   },
+   "notice_given_at": {
+    "anyOf": [
+     {
+      "maxLength": 20,
+      "minLength": 20,
+      "type": "string"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "title": "Notice Given At"
+   },
+   "notice_version": {
+    "anyOf": [
+     {
+      "pattern": "^[a-z0-9][a-z0-9_.-]{0,63}$",
+      "type": "string"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "title": "Notice Version"
+   },
+   "privacy_assessment_ref": {
+    "anyOf": [
+     {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "title": "Privacy Assessment Ref"
+   },
+   "privacy_assessment_result": {
+    "anyOf": [
+     {
+      "maxLength": 2000,
+      "minLength": 1,
+      "type": "string"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "title": "Privacy Assessment Result"
+   },
+   "processing_agreements_ref": {
+    "anyOf": [
+     {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "title": "Processing Agreements Ref"
+   },
+   "project_ref": {
+    "pattern": "^[0-9a-f]{64}$",
+    "title": "Project Ref",
+    "type": "string"
+   },
+   "purpose_ref": {
+    "anyOf": [
+     {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "title": "Purpose Ref"
+   },
+   "release_evidence_ref": {
+    "pattern": "^[0-9a-f]{64}$",
+    "title": "Release Evidence Ref",
+    "type": "string"
+   },
+   "retention_duration": {
+    "anyOf": [
+     {
+      "pattern": "^[a-z0-9][a-z0-9_.-]{0,63}$",
+      "type": "string"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "title": "Retention Duration"
+   }
+  },
+  "required": [
+   "format_id",
+   "format_version",
+   "release_evidence_ref",
+   "project_ref",
+   "mode",
+   "lawful_basis_ref",
+   "purpose_ref",
+   "necessity_and_proportionality_ref",
+   "less_intrusive_options_ref",
+   "privacy_assessment_ref",
+   "privacy_assessment_result",
+   "notice_version",
+   "notice_given_at",
+   "consultation_ref",
+   "consultation_not_done_reason",
+   "controller_processor_roles_ref",
+   "processing_agreements_ref",
+   "retention_duration",
+   "deletion_procedure_ref",
+   "access_controls_ref",
+   "export_controls_ref",
+   "jurisdiction",
+   "legal_review_ref",
+   "data_rights_route_ref",
+   "challenge_route_ref",
+   "complaint_route_ref",
+   "international_transfer_applies",
+   "international_transfer_assessment_ref"
+  ],
+  "title": "ReleaseEvidence",
+  "type": "object"
+ },
+ "annotation-autopsy-watch-report": {
+  "$defs": {
+   "AnnotatorReport": {
+    "additionalProperties": false,
+    "properties": {
+     "annotator_ref": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Annotator Ref",
+      "type": "string"
+     },
+     "flags": {
+      "items": {
+       "$ref": "#/$defs/Flag"
+      },
+      "minItems": 1,
+      "title": "Flags",
+      "type": "array"
+     }
+    },
+    "required": [
+     "annotator_ref",
+     "flags"
+    ],
+    "title": "AnnotatorReport",
+    "type": "object"
+   },
+   "CoverageRecord": {
+    "additionalProperties": false,
+    "properties": {
+     "applicable_pattern_codes": {
+      "items": {
+       "enum": [
+        "A1",
+        "A2",
+        "A3",
+        "A4",
+        "L1",
+        "L2",
+        "L3",
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "W1",
+        "W2"
+       ],
+       "type": "string"
+      },
+      "title": "Applicable Pattern Codes",
+      "type": "array"
+     },
+     "cohort_code": {
+      "anyOf": [
+       {
+        "pattern": "^[a-z0-9][a-z0-9_.-]{0,63}$",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Cohort Code"
+     },
+     "dataset_code": {
+      "enum": [
+       "crowdspeech",
+       "dices350",
+       "goemotions",
+       "judgmentbench",
+       "measuring_hate_speech",
+       "privacyalign",
+       "simulation"
+      ],
+      "title": "Dataset Code",
+      "type": "string"
+     },
+     "figures": {
+      "additionalProperties": {
+       "anyOf": [
+        {
+         "type": "number"
+        },
+        {
+         "type": "integer"
+        },
+        {
+         "type": "null"
+        }
+       ]
+      },
+      "title": "Figures",
+      "type": "object"
+     },
+     "format_id": {
+      "const": "annotation-autopsy-watch-coverage",
+      "title": "Format Id",
+      "type": "string"
+     },
+     "format_version": {
+      "pattern": "^1\\.[0-9]+$",
+      "title": "Format Version",
+      "type": "string"
+     },
+     "individual_status": {
+      "enum": [
+       "available",
+       "unavailable",
+       "not_applicable",
+       "insufficient_data"
+      ],
+      "title": "Individual Status",
+      "type": "string"
+     },
+     "reason_code": {
+      "anyOf": [
+       {
+        "pattern": "^[a-z0-9][a-z0-9_.-]{0,63}$",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Reason Code"
+     }
+    },
+    "required": [
+     "format_id",
+     "format_version",
+     "dataset_code",
+     "cohort_code",
+     "individual_status",
+     "reason_code",
+     "applicable_pattern_codes",
+     "figures"
+    ],
+    "title": "CoverageRecord",
+    "type": "object"
+   },
+   "Flag": {
+    "additionalProperties": false,
+    "properties": {
+     "annotator_ref": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Annotator Ref",
+      "type": "string"
+     },
+     "cannot_establish": {
+      "maxLength": 2000,
+      "minLength": 1,
+      "title": "Cannot Establish",
+      "type": "string"
+     },
+     "cohort_code": {
+      "pattern": "^[a-z0-9][a-z0-9_.-]{0,63}$",
+      "title": "Cohort Code",
+      "type": "string"
+     },
+     "dataset_code": {
+      "enum": [
+       "crowdspeech",
+       "dices350",
+       "goemotions",
+       "judgmentbench",
+       "measuring_hate_speech",
+       "privacyalign",
+       "simulation"
+      ],
+      "title": "Dataset Code",
+      "type": "string"
+     },
+     "evidence_metrics": {
+      "additionalProperties": {
+       "anyOf": [
+        {
+         "type": "number"
+        },
+        {
+         "type": "integer"
+        }
+       ]
+      },
+      "title": "Evidence Metrics",
+      "type": "object"
+     },
+     "evidence_refs": {
+      "items": {
+       "pattern": "^[0-9a-f]{64}$",
+       "type": "string"
+      },
+      "title": "Evidence Refs",
+      "type": "array"
+     },
+     "flag_ref": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Flag Ref",
+      "type": "string"
+     },
+     "format_id": {
+      "const": "annotation-autopsy-watch-flag",
+      "title": "Format Id",
+      "type": "string"
+     },
+     "format_version": {
+      "pattern": "^1\\.[0-9]+$",
+      "title": "Format Version",
+      "type": "string"
+     },
+     "match_configuration_sha256": {
+      "anyOf": [
+       {
+        "pattern": "^[0-9a-f]{64}$",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Match Configuration Sha256"
+     },
+     "outcome_status": {
+      "enum": [
+       "awaiting_human_outcome",
+       "under_investigation",
+       "concern_supported",
+       "concern_not_supported",
+       "inconclusive"
+      ],
+      "title": "Outcome Status",
+      "type": "string"
+     },
+     "rule_version": {
+      "anyOf": [
+       {
+        "pattern": "^[a-z0-9][a-z0-9_.-]{0,63}$",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Rule Version"
+     },
+     "scorer_id": {
+      "anyOf": [
+       {
+        "pattern": "^[a-z0-9][a-z0-9_.-]{0,63}$",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Scorer Id"
+     },
+     "signal_code": {
+      "anyOf": [
+       {
+        "enum": [
+         "A1",
+         "A2",
+         "A3",
+         "A4",
+         "L1",
+         "L2",
+         "L3",
+         "T1",
+         "T2",
+         "T3",
+         "T4",
+         "T5",
+         "W1",
+         "W2"
+        ],
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Signal Code"
+     },
+     "signal_type": {
+      "enum": [
+       "stage5_pattern",
+       "model_match"
+      ],
+      "title": "Signal Type",
+      "type": "string"
+     },
+     "supports": {
+      "maxLength": 2000,
+      "minLength": 1,
+      "title": "Supports",
+      "type": "string"
+     },
+     "task_expectation": {
+      "enum": [
+       "expected",
+       "not_expected",
+       "unknown",
+       "unavailable"
+      ],
+      "title": "Task Expectation",
+      "type": "string"
+     }
+    },
+    "required": [
+     "format_id",
+     "format_version",
+     "flag_ref",
+     "annotator_ref",
+     "dataset_code",
+     "cohort_code",
+     "signal_type",
+     "signal_code",
+     "rule_version",
+     "evidence_refs",
+     "evidence_metrics",
+     "task_expectation",
+     "supports",
+     "cannot_establish",
+     "outcome_status"
+    ],
+    "title": "Flag",
+    "type": "object"
+   },
+   "Limitations": {
+    "additionalProperties": false,
+    "properties": {
+     "stage5_limits": {
+      "items": {
+       "maxLength": 2000,
+       "minLength": 1,
+       "type": "string"
+      },
+      "title": "Stage5 Limits",
+      "type": "array"
+     },
+     "statement": {
+      "maxLength": 2000,
+      "minLength": 1,
+      "title": "Statement",
+      "type": "string"
+     }
+    },
+    "required": [
+     "statement",
+     "stage5_limits"
+    ],
+    "title": "Limitations",
+    "type": "object"
+   },
+   "ModelMatchAvailability": {
+    "additionalProperties": false,
+    "properties": {
+     "reason": {
+      "anyOf": [
+       {
+        "pattern": "^[a-z0-9][a-z0-9_.-]{0,63}$",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Reason"
+     },
+     "status": {
+      "enum": [
+       "available",
+       "unavailable"
+      ],
+      "title": "Status",
+      "type": "string"
+     }
+    },
+    "required": [
+     "status",
+     "reason"
+    ],
+    "title": "ModelMatchAvailability",
+    "type": "object"
+   },
+   "SourceEntry": {
+    "additionalProperties": false,
+    "properties": {
+     "name": {
+      "pattern": "^[A-Za-z0-9_./-]{1,200}$",
+      "title": "Name",
+      "type": "string"
+     },
+     "sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Sha256",
+      "type": "string"
+     }
+    },
+    "required": [
+     "name",
+     "sha256"
+    ],
+    "title": "SourceEntry",
+    "type": "object"
+   },
+   "SourceManifest": {
+    "additionalProperties": false,
+    "properties": {
+     "evaluation_chain_ref": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Evaluation Chain Ref",
+      "type": "string"
+     },
+     "rules_version": {
+      "pattern": "^[a-z0-9][a-z0-9_.-]{0,63}$",
+      "title": "Rules Version",
+      "type": "string"
+     },
+     "sources": {
+      "items": {
+       "$ref": "#/$defs/SourceEntry"
+      },
+      "minItems": 1,
+      "title": "Sources",
+      "type": "array"
+     }
+    },
+    "required": [
+     "sources",
+     "rules_version",
+     "evaluation_chain_ref"
+    ],
+    "title": "SourceManifest",
+    "type": "object"
+   }
+  },
+  "additionalProperties": false,
+  "properties": {
+   "annotator_reports": {
+    "items": {
+     "$ref": "#/$defs/AnnotatorReport"
+    },
+    "title": "Annotator Reports",
+    "type": "array"
+   },
+   "created_at": {
+    "maxLength": 20,
+    "minLength": 20,
+    "title": "Created At",
+    "type": "string"
+   },
+   "dataset_coverage": {
+    "items": {
+     "$ref": "#/$defs/CoverageRecord"
+    },
+    "title": "Dataset Coverage",
+    "type": "array"
+   },
+   "format_id": {
+    "const": "annotation-autopsy-watch-report",
+    "title": "Format Id",
+    "type": "string"
+   },
+   "format_version": {
+    "pattern": "^1\\.[0-9]+$",
+    "title": "Format Version",
+    "type": "string"
+   },
+   "limitations": {
+    "$ref": "#/$defs/Limitations"
+   },
+   "model_match_availability": {
+    "$ref": "#/$defs/ModelMatchAvailability"
+   },
+   "provenance": {
+    "const": "constructed_demonstration",
+    "title": "Provenance",
+    "type": "string"
+   },
+   "report_ref": {
+    "pattern": "^[0-9a-f]{64}$",
+    "title": "Report Ref",
+    "type": "string"
+   },
+   "salt_version": {
+    "pattern": "^[a-z0-9][a-z0-9_.-]{0,63}$",
+    "title": "Salt Version",
+    "type": "string"
+   },
+   "source_manifest": {
+    "$ref": "#/$defs/SourceManifest"
+   }
+  },
+  "required": [
+   "format_id",
+   "format_version",
+   "report_ref",
+   "salt_version",
+   "created_at",
+   "provenance",
+   "source_manifest",
+   "dataset_coverage",
+   "annotator_reports",
+   "model_match_availability",
+   "limitations"
+  ],
+  "title": "WatchReport",
+  "type": "object"
+ },
+ "annotation-autopsy-watch-rule-change": {
+  "additionalProperties": false,
+  "properties": {
+   "approved_at": {
+    "maxLength": 20,
+    "minLength": 20,
+    "title": "Approved At",
+    "type": "string"
+   },
+   "approver_ref": {
+    "pattern": "^[0-9a-f]{64}$",
+    "title": "Approver Ref",
+    "type": "string"
+   },
+   "change_kind": {
+    "enum": [
+     "disable_signal",
+     "add_exception",
+     "adjust_threshold"
+    ],
+    "title": "Change Kind",
+    "type": "string"
+   },
+   "change_ref": {
+    "pattern": "^[0-9a-f]{64}$",
+    "title": "Change Ref",
+    "type": "string"
+   },
+   "effective_date": {
+    "maxLength": 20,
+    "minLength": 20,
+    "title": "Effective Date",
+    "type": "string"
+   },
+   "format_id": {
+    "const": "annotation-autopsy-watch-rule-change",
+    "title": "Format Id",
+    "type": "string"
+   },
+   "format_version": {
+    "pattern": "^1\\.[0-9]+$",
+    "title": "Format Version",
+    "type": "string"
+   },
+   "new_rule_version": {
+    "pattern": "^[a-z0-9][a-z0-9_.-]{0,63}$",
+    "title": "New Rule Version",
+    "type": "string"
+   },
+   "previous_rule_version": {
+    "pattern": "^[a-z0-9][a-z0-9_.-]{0,63}$",
+    "title": "Previous Rule Version",
+    "type": "string"
+   },
+   "project_ref": {
+    "pattern": "^[0-9a-f]{64}$",
+    "title": "Project Ref",
+    "type": "string"
+   },
+   "proposal_ref": {
+    "pattern": "^[0-9a-f]{64}$",
+    "title": "Proposal Ref",
+    "type": "string"
+   },
+   "signal_code": {
+    "enum": [
+     "A1",
+     "A2",
+     "A3",
+     "A4",
+     "L1",
+     "L2",
+     "L3",
+     "T1",
+     "T2",
+     "T3",
+     "T4",
+     "T5",
+     "W1",
+     "W2"
+    ],
+    "title": "Signal Code",
+    "type": "string"
+   },
+   "task_type": {
+    "pattern": "^[a-z0-9][a-z0-9_.-]{0,63}$",
+    "title": "Task Type",
+    "type": "string"
+   }
+  },
+  "required": [
+   "format_id",
+   "format_version",
+   "change_ref",
+   "proposal_ref",
+   "change_kind",
+   "signal_code",
+   "project_ref",
+   "task_type",
+   "previous_rule_version",
+   "new_rule_version",
+   "approver_ref",
+   "approved_at",
+   "effective_date"
+  ],
+  "title": "RuleChange",
+  "type": "object"
+ },
+ "annotation-autopsy-watch-rule-decline": {
+  "additionalProperties": false,
+  "properties": {
+   "decided_at": {
+    "maxLength": 20,
+    "minLength": 20,
+    "title": "Decided At",
+    "type": "string"
+   },
+   "decider_ref": {
+    "pattern": "^[0-9a-f]{64}$",
+    "title": "Decider Ref",
+    "type": "string"
+   },
+   "decline_ref": {
+    "pattern": "^[0-9a-f]{64}$",
+    "title": "Decline Ref",
+    "type": "string"
+   },
+   "format_id": {
+    "const": "annotation-autopsy-watch-rule-decline",
+    "title": "Format Id",
+    "type": "string"
+   },
+   "format_version": {
+    "pattern": "^1\\.[0-9]+$",
+    "title": "Format Version",
+    "type": "string"
+   },
+   "proposal_ref": {
+    "pattern": "^[0-9a-f]{64}$",
+    "title": "Proposal Ref",
+    "type": "string"
+   },
+   "reason": {
+    "maxLength": 2000,
+    "minLength": 1,
+    "title": "Reason",
+    "type": "string"
+   }
+  },
+  "required": [
+   "format_id",
+   "format_version",
+   "decline_ref",
+   "proposal_ref",
+   "decider_ref",
+   "decided_at",
+   "reason"
+  ],
+  "title": "RuleDecline",
+  "type": "object"
+ },
+ "annotation-autopsy-watch-rule-proposal": {
+  "$defs": {
+   "CheckEntry": {
+    "additionalProperties": false,
+    "properties": {
+     "checked_at": {
+      "maxLength": 20,
+      "minLength": 20,
+      "title": "Checked At",
+      "type": "string"
+     },
+     "evidence_set_ref": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Evidence Set Ref",
+      "type": "string"
+     },
+     "result": {
+      "maxLength": 2000,
+      "minLength": 1,
+      "title": "Result",
+      "type": "string"
+     },
+     "rule_versions": {
+      "items": {
+       "pattern": "^[a-z0-9][a-z0-9_.-]{0,63}$",
+       "type": "string"
+      },
+      "minItems": 1,
+      "title": "Rule Versions",
+      "type": "array"
+     }
+    },
+    "required": [
+     "rule_versions",
+     "evidence_set_ref",
+     "result",
+     "checked_at"
+    ],
+    "title": "CheckEntry",
+    "type": "object"
+   }
+  },
+  "additionalProperties": false,
+  "properties": {
+   "change_kind": {
+    "enum": [
+     "disable_signal",
+     "add_exception",
+     "adjust_threshold"
+    ],
+    "title": "Change Kind",
+    "type": "string"
+   },
+   "distinct_case_count": {
+    "minimum": 5,
+    "title": "Distinct Case Count",
+    "type": "integer"
+   },
+   "distinct_qc_member_count": {
+    "minimum": 2,
+    "title": "Distinct Qc Member Count",
+    "type": "integer"
+   },
+   "effective_date": {
+    "maxLength": 20,
+    "minLength": 20,
+    "title": "Effective Date",
+    "type": "string"
+   },
+   "format_id": {
+    "const": "annotation-autopsy-watch-rule-proposal",
+    "title": "Format Id",
+    "type": "string"
+   },
+   "format_version": {
+    "pattern": "^1\\.[0-9]+$",
+    "title": "Format Version",
+    "type": "string"
+   },
+   "fresh_evidence_entry": {
+    "anyOf": [
+     {
+      "$ref": "#/$defs/CheckEntry"
+     },
+     {
+      "type": "null"
+     }
+    ]
+   },
+   "previous_rule_version": {
+    "pattern": "^[a-z0-9][a-z0-9_.-]{0,63}$",
+    "title": "Previous Rule Version",
+    "type": "string"
+   },
+   "project_ref": {
+    "pattern": "^[0-9a-f]{64}$",
+    "title": "Project Ref",
+    "type": "string"
+   },
+   "proposal_ref": {
+    "pattern": "^[0-9a-f]{64}$",
+    "title": "Proposal Ref",
+    "type": "string"
+   },
+   "proposed_rule_version": {
+    "pattern": "^[a-z0-9][a-z0-9_.-]{0,63}$",
+    "title": "Proposed Rule Version",
+    "type": "string"
+   },
+   "proposed_scope": {
+    "pattern": "^[a-z0-9][a-z0-9_.-]{0,63}$",
+    "title": "Proposed Scope",
+    "type": "string"
+   },
+   "proposer_ref": {
+    "pattern": "^[0-9a-f]{64}$",
+    "title": "Proposer Ref",
+    "type": "string"
+   },
+   "reason": {
+    "maxLength": 2000,
+    "minLength": 1,
+    "title": "Reason",
+    "type": "string"
+   },
+   "recorded_at": {
+    "maxLength": 20,
+    "minLength": 20,
+    "title": "Recorded At",
+    "type": "string"
+   },
+   "signal_code": {
+    "enum": [
+     "A1",
+     "A2",
+     "A3",
+     "A4",
+     "L1",
+     "L2",
+     "L3",
+     "T1",
+     "T2",
+     "T3",
+     "T4",
+     "T5",
+     "W1",
+     "W2"
+    ],
+    "title": "Signal Code",
+    "type": "string"
+   },
+   "simulated_check_entry": {
+    "anyOf": [
+     {
+      "$ref": "#/$defs/CheckEntry"
+     },
+     {
+      "type": "null"
+     }
+    ]
+   },
+   "state": {
+    "const": "proposed",
+    "title": "State",
+    "type": "string"
+   },
+   "supporting_feedback_refs": {
+    "items": {
+     "pattern": "^[0-9a-f]{64}$",
+     "type": "string"
+    },
+    "minItems": 5,
+    "title": "Supporting Feedback Refs",
+    "type": "array"
+   },
+   "task_type": {
+    "pattern": "^[a-z0-9][a-z0-9_.-]{0,63}$",
+    "title": "Task Type",
+    "type": "string"
+   }
+  },
+  "required": [
+   "format_id",
+   "format_version",
+   "proposal_ref",
+   "state",
+   "change_kind",
+   "signal_code",
+   "project_ref",
+   "task_type",
+   "proposed_scope",
+   "reason",
+   "proposer_ref",
+   "recorded_at",
+   "supporting_feedback_refs",
+   "distinct_case_count",
+   "distinct_qc_member_count",
+   "previous_rule_version",
+   "proposed_rule_version",
+   "simulated_check_entry",
+   "fresh_evidence_entry",
+   "effective_date"
+  ],
+  "title": "RuleProposal",
+  "type": "object"
+ },
+ "annotation-autopsy-watch-rule-reversal": {
+  "additionalProperties": false,
+  "properties": {
+   "author_ref": {
+    "pattern": "^[0-9a-f]{64}$",
+    "title": "Author Ref",
+    "type": "string"
+   },
+   "change_ref": {
+    "pattern": "^[0-9a-f]{64}$",
+    "title": "Change Ref",
+    "type": "string"
+   },
+   "format_id": {
+    "const": "annotation-autopsy-watch-rule-reversal",
+    "title": "Format Id",
+    "type": "string"
+   },
+   "format_version": {
+    "pattern": "^1\\.[0-9]+$",
+    "title": "Format Version",
+    "type": "string"
+   },
+   "new_rule_version": {
+    "pattern": "^[a-z0-9][a-z0-9_.-]{0,63}$",
+    "title": "New Rule Version",
+    "type": "string"
+   },
+   "reason": {
+    "maxLength": 2000,
+    "minLength": 1,
+    "title": "Reason",
+    "type": "string"
+   },
+   "recorded_at": {
+    "maxLength": 20,
+    "minLength": 20,
+    "title": "Recorded At",
+    "type": "string"
+   },
+   "reversal_ref": {
+    "pattern": "^[0-9a-f]{64}$",
+    "title": "Reversal Ref",
+    "type": "string"
+   }
+  },
+  "required": [
+   "format_id",
+   "format_version",
+   "reversal_ref",
+   "change_ref",
+   "reason",
+   "author_ref",
+   "recorded_at",
+   "new_rule_version"
+  ],
+  "title": "RuleReversal",
+  "type": "object"
+ },
+ "annotation-autopsy-watch-score-input": {
+  "$defs": {
+   "ScoreCandidate": {
+    "additionalProperties": false,
+    "properties": {
+     "adjusted_score": {
+      "title": "Adjusted Score",
+      "type": "number"
+     },
+     "annotator_ref": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Annotator Ref",
+      "type": "string"
+     },
+     "eligible_task_count": {
+      "minimum": 0,
+      "title": "Eligible Task Count",
+      "type": "integer"
+     },
+     "min_other_annotators": {
+      "minimum": 0,
+      "title": "Min Other Annotators",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "annotator_ref",
+     "adjusted_score",
+     "eligible_task_count",
+     "min_other_annotators"
+    ],
+    "title": "ScoreCandidate",
+    "type": "object"
+   }
+  },
+  "additionalProperties": false,
+  "properties": {
+   "candidates": {
+    "items": {
+     "$ref": "#/$defs/ScoreCandidate"
+    },
+    "title": "Candidates",
+    "type": "array"
+   },
+   "cohort_code": {
+    "pattern": "^[a-z0-9][a-z0-9_.-]{0,63}$",
+    "title": "Cohort Code",
+    "type": "string"
+   },
+   "dataset_code": {
+    "enum": [
+     "crowdspeech",
+     "dices350",
+     "goemotions",
+     "judgmentbench",
+     "measuring_hate_speech",
+     "privacyalign",
+     "simulation"
+    ],
+    "title": "Dataset Code",
+    "type": "string"
+   },
+   "format_id": {
+    "const": "annotation-autopsy-watch-score-input",
+    "title": "Format Id",
+    "type": "string"
+   },
+   "format_version": {
+    "pattern": "^1\\.[0-9]+$",
+    "title": "Format Version",
+    "type": "string"
+   },
+   "match_configuration_sha256": {
+    "pattern": "^[0-9a-f]{64}$",
+    "title": "Match Configuration Sha256",
+    "type": "string"
+   },
+   "scorer_id": {
+    "pattern": "^[a-z0-9][a-z0-9_.-]{0,63}$",
+    "title": "Scorer Id",
+    "type": "string"
+   },
+   "scorer_sha256": {
+    "pattern": "^[0-9a-f]{64}$",
+    "title": "Scorer Sha256",
+    "type": "string"
+   },
+   "task_type": {
+    "pattern": "^[a-z0-9][a-z0-9_.-]{0,63}$",
+    "title": "Task Type",
+    "type": "string"
+   }
+  },
+  "required": [
+   "format_id",
+   "format_version",
+   "dataset_code",
+   "cohort_code",
+   "task_type",
+   "scorer_id",
+   "scorer_sha256",
+   "match_configuration_sha256",
+   "candidates"
+  ],
+  "title": "ScoreInput",
+  "type": "object"
+ },
+ "annotation-autopsy-watch-service-list": {
+  "$defs": {
+   "ServiceEntry": {
+    "additionalProperties": false,
+    "properties": {
+     "disclosed_at": {
+      "maxLength": 20,
+      "minLength": 20,
+      "title": "Disclosed At",
+      "type": "string"
+     },
+     "domain": {
+      "pattern": "^[a-z0-9]([a-z0-9-]*[a-z0-9])?(\\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)+$",
+      "title": "Domain",
+      "type": "string"
+     },
+     "service_id": {
+      "pattern": "^[a-z0-9][a-z0-9_.-]{0,63}$",
+      "title": "Service Id",
+      "type": "string"
+     }
+    },
+    "required": [
+     "service_id",
+     "domain",
+     "disclosed_at"
+    ],
+    "title": "ServiceEntry",
+    "type": "object"
+   }
+  },
+  "additionalProperties": false,
+  "description": "The separately versioned AI-services-only exact-domain list. Domains live here, never in an event.",
+  "properties": {
+   "entries": {
+    "items": {
+     "$ref": "#/$defs/ServiceEntry"
+    },
+    "minItems": 1,
+    "title": "Entries",
+    "type": "array"
+   },
+   "format_id": {
+    "const": "annotation-autopsy-watch-service-list",
+    "title": "Format Id",
+    "type": "string"
+   },
+   "format_version": {
+    "pattern": "^1\\.[0-9]+$",
+    "title": "Format Version",
+    "type": "string"
+   },
+   "list_sha256": {
+    "pattern": "^[0-9a-f]{64}$",
+    "title": "List Sha256",
+    "type": "string"
+   },
+   "list_version": {
+    "pattern": "^[a-z0-9][a-z0-9_.-]{0,63}$",
+    "title": "List Version",
+    "type": "string"
+   },
+   "published_at": {
+    "maxLength": 20,
+    "minLength": 20,
+    "title": "Published At",
+    "type": "string"
+   }
+  },
+  "required": [
+   "format_id",
+   "format_version",
+   "list_version",
+   "published_at",
+   "list_sha256",
+   "entries"
+  ],
+  "title": "ServiceList",
+  "type": "object"
+ },
+ "annotation-autopsy-watch-task-switches": {
+  "additionalProperties": false,
+  "properties": {
+   "ai_tools_part_of_task": {
+    "enum": [
+     "true",
+     "false",
+     "unknown"
+    ],
+    "title": "Ai Tools Part Of Task",
+    "type": "string"
+   },
+   "copy_paste_expected": {
+    "enum": [
+     "true",
+     "false",
+     "unknown"
+    ],
+    "title": "Copy Paste Expected",
+    "type": "string"
+   },
+   "format_id": {
+    "const": "annotation-autopsy-watch-task-switches",
+    "title": "Format Id",
+    "type": "string"
+   },
+   "format_version": {
+    "pattern": "^1\\.[0-9]+$",
+    "title": "Format Version",
+    "type": "string"
+   },
+   "outside_editor_allowed": {
+    "enum": [
+     "true",
+     "false",
+     "unknown"
+    ],
+    "title": "Outside Editor Allowed",
+    "type": "string"
+   },
+   "task_ref": {
+    "pattern": "^[0-9a-f]{64}$",
+    "title": "Task Ref",
+    "type": "string"
+   }
+  },
+  "required": [
+   "format_id",
+   "format_version",
+   "task_ref",
+   "ai_tools_part_of_task",
+   "copy_paste_expected",
+   "outside_editor_allowed"
+  ],
+  "title": "TaskSwitches",
+  "type": "object"
+ }
+}

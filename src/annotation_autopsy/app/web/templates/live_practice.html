@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% import "results_macros.html" as rm %}
+{% block main %}
+<h1>{{ live.render('live.title.practice') }}</h1>
+{% if pending_text %}
+{{ rm.pending(text, pending_text) }}
+{% else %}
+<div id="live-practice"{% if attempt %} data-live-task-id="{{ attempt.task_id }}"{% endif %}>
+<p class="statement">{{ live.render('live.practice.own_session') }}</p>
+
+<section class="panel-stitched" aria-labelledby="modes-heading">
+<h2 id="modes-heading">{{ live.render('live.practice.modes.heading') }}</h2>
+<ul>
+{% for mode in modes_order %}
+<li>{{ live.render('live.practice.mode.' ~ mode) }}: <strong>{{ live.render('live.practice.mode.on' if modes[mode] else 'live.practice.mode.off') }}</strong></li>
+{% endfor %}
+</ul>
+<h3>{{ live.render('live.practice.signals.heading') }}</h3>
+<ul>
+{% for key, mode in signals %}
+<li>{{ live.render(key) }}: <strong>{{ live.render('live.practice.signal.recorded' if modes[mode] else 'live.practice.signal.not_recorded') }}</strong></li>
+{% endfor %}
+</ul>
+<p>{{ live.render('live.practice.notice.intro') }}</p>
+<ol>
+{% for n in (1, 2, 3, 4) %}
+<li>{{ live.render('live.practice.notice.item.' ~ n) }}</li>
+{% endfor %}
+</ol>
+<p>{{ live.render('live.practice.notice.never') }}</p>
+</section>
+
+<p><a href="{{ url_for('live_pages.session_index') }}">{{ live.render('live.page.link_session_page') }}</a></p>
+
+{% if submitted %}
+<p class="statement" role="status">{{ live.render('live.practice.submitted') }}</p>
+<p>{{ live.render('live.practice.timing_scope') }}</p>
+<p><a href="{{ url_for('live_pages.practice') }}">{{ live.render('live.practice.again') }}</a></p>
+{% else %}
+<section class="panel-stitched" aria-labelledby="switches-heading">
+<h2 id="switches-heading">{{ live.render('live.practice.switches.heading') }}</h2>
+<form method="get" action="{{ url_for('live_pages.practice') }}">
+{% for form_name, label_key in switch_rows %}
+<p><label for="sw-{{ form_name }}">{{ live.render(label_key) }}</label>
+<select id="sw-{{ form_name }}" name="{{ form_name }}">
+{% for value in switch_values %}<option value="{{ value }}"{% if values[form_name] == value %} selected{% endif %}>{{ live.render('live.practice.switch.value.' ~ value) }}</option>{% endfor %}
+</select></p>
+{% endfor %}
+<p>{{ live.render('live.practice.switches.note') }}</p>
+<p><button type="submit">{{ live.render('live.practice.switches.apply') }}</button></p>
+</form>
+</section>
+
+<section class="panel-stitched" aria-labelledby="question-heading">
+<h2 id="question-heading">{{ live.render('live.practice.question') }}</h2>
+<form method="post" action="{{ url_for('live_pages.practice_submit') }}">
+<input type="hidden" name="{{ token_field }}" value="{{ form_token }}">
+<input type="hidden" name="task_id" value="{{ attempt.task_id }}">
+<p><label for="answer">{{ live.render('live.practice.answer_label') }}</label><br>
+<textarea id="answer" rows="4" cols="60" data-live-task-id="{{ attempt.task_id }}" aria-describedby="answer-note"></textarea></p>
+<p id="answer-note">{{ live.render('live.practice.answer_not_stored') }}</p>
+<p>{{ live.render('live.practice.timing_scope') }}</p>
+<p><button type="submit">{{ live.render('live.practice.submit') }}</button></p>
+</form>
+</section>
+{% endif %}
+</div>
+{% endif %}
+{% endblock %}

@@ -8,7 +8,6 @@ Rules for every task:
 - No network use in any task except the one optional, separately approved step in task 10. No model, engine or scorer run. Constructed fixtures only in tests.
 - Tasks that run `git commit` ask the user first. Never create or change anything under `src/annotation_autopsy/engine`, `src/annotation_autopsy/evaluation`, `src/annotation_autopsy/watch`, `.kiro/specs/investigation-engine` or `.kiro/specs/annotator-watch-report`.
 - Never open, list or read the held-out folder in a test; the Heldout_Page reads it only at run time from the configured path.
-- UK spelling, present tense, LF line endings.
 
 - [x] 1. Sources and configuration
   - `ResultsConfig`, `results_config_from_env`, `SourceState`, `load_json_checked`, `sha256_file`.
@@ -41,7 +40,7 @@ Rules for every task:
   - Tests: `test_theme_text_and_states_meet_4_5_to_1`, `test_mascot_only_in_empty_loading_and_pending`, `test_mascot_has_alt_text`, `test_no_brand_artwork_in_static_files`.
   - _Requirements: 8.1 to 8.5_
 
-- [ ] 6. Checkpoint: the three video pages on real results
+- [x] 6. Checkpoint: the three video pages on real results
   - The user approves the exact source paths in chat before they are set. The step only reads existing results: it runs no engine, scorer or model, opens no held-out case content and changes or regenerates no source file. Open each page with the user and record the state shown.
   - Files: none.
   - _Requirements: 2.1 to 2.6_
@@ -74,3 +73,13 @@ Rules for every task:
   - Record the Stage 6 items consumed and not implemented in the design.
   - Files: `.kiro/specs/investigation-app/tasks.md`, `.kiro/specs/app-results/design.md`.
   - _Requirements: 9.1, 9.3, 9.4_
+
+- [x] 11. Published development summary in `--demo`
+  - New loader and template first, then the shared files: `ResultsConfig.engine_dev_published_summary`, `scripts/run_app.py`, `messages.py` (proposed entries), `routes_results.py`, `layout.py`, `results_engine_dev.html`.
+  - Files: `app/results/engine_dev_summary.py`, `app/web/templates/results_engine_dev_summary.html`, `app/results/config.py`, `scripts/run_app.py`, `app/results/messages.py`, `app/web/routes_results.py`, `app/web/layout.py`, `app/web/templates/results_engine_dev.html`, `tests/app/results/test_engine_dev_summary.py`, `tests/app/test_run_app_script.py` (extend).
+  - Tests: `test_every_figure_shown_equals_the_recorded_value`, `test_route_is_not_found_without_the_setting`, `test_no_case_run_id_or_hash_on_the_page`, `test_page_does_not_need_record_folders`, `test_pending_and_error_states`, `test_unapproved_wording_hides_page_and_link`, `test_full_page_unchanged_with_setting_off`, `test_demo_build_config_sets_the_setting`.
+  - _Requirements: 12.1 to 12.9_
+- [x] 12. Back link to the section page
+  - Files: `app/web/layout.py`, `app/web/templates/base.html`, `app/results/messages.py`, `tests/app/test_back_link.py`, `tests/app/test_a11y_screens.py` (extend).
+  - Tests: `test_back_link_on_every_in_section_page`, `test_no_back_link_on_home_and_section_pages`, `test_back_link_is_a_plain_keyboard_link`, `test_back_link_hidden_while_wording_is_proposed`.
+  - _Requirements: 13.1 to 13.5_

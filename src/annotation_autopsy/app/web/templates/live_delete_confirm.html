@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block main %}
+<h1>{{ live.render('live.title.delete') }}</h1>
+<section class="panel-stitched" aria-labelledby="delete-facts">
+<h2 id="delete-facts">{{ live.render('live.delete.facts', ref=session_ref, start=start, count=count) }}</h2>
+<p class="statement" role="alert">{{ live.render('live.delete.warning') }}</p>
+<form method="post" action="{{ url_for('live_pages.delete_confirmed', session_ref=session_ref) }}">
+<input type="hidden" name="{{ token_field }}" value="{{ form_token }}">
+<p><button type="submit">{{ live.render('live.delete.confirm') }}</button>
+<a class="button" href="{{ url_for('live_pages.session_detail', session_ref=session_ref) }}">{{ live.render('live.delete.cancel') }}</a></p>
+</form>
+</section>
+{% endblock %}

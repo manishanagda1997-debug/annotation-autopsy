@@ -57,6 +57,7 @@ def test_watch_schemas_match_design() -> None:
     expected = {"report", "flag", "coverage", "task-switches", "constructed-observations", "service-list", "flag-outcome",
                 "evidence-feedback", "rule-proposal", "rule-change", "rule-decline", "rule-reversal", "release-evidence",
                 "activation", "access-log", "score-input", "manifest"}
+    expected |= {"live-event-envelope", "practice-demo-timing"}  # Stage 13 additions; the 17 above are unchanged
     assert set(schemas) == {f"annotation-autopsy-watch-{name}" for name in expected}
     for name, model in f.FORMATS.items():
         assert model.model_config["extra"] == "forbid" and "format_version" in model.model_fields, name

@@ -150,7 +150,7 @@ def test_section_pages_use_cards_not_link_lists(env) -> None:  # noqa: ANN001
     autopsy = re.findall(r'<a class="nav-card" href="([^"]+)">', main_of(get(client, "/autopsy")))
     watch = re.findall(r'<a class="nav-card" href="([^"]+)">', main_of(get(client, "/watch")))
     assert autopsy == ["/import", "/results/engine-dev", "/results/rubric", "/results/heldout", "/autopsy/how-it-works"]
-    assert watch == ["/results/watch", "/watch/timeline", "/watch/how-it-works", "/results/feedback", "/results/rule-review"]
+    assert watch == ["/results/watch", "/watch/timeline", "/watch/how-it-works", "/results/feedback", "/results/rule-review", "/watch/live"]
     assert "section-links" not in main_of(get(client, "/autopsy"))
 
 

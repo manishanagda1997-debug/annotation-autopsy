@@ -1,4 +1,4 @@
-﻿"""Engine dev page: folders from the environment, and figures shown readably exactly as recorded (constructed outputs)."""
+"""Engine dev page: folders from the environment, and figures shown readably exactly as recorded (constructed outputs)."""
 
 from __future__ import annotations
 

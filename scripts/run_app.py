@@ -4,7 +4,8 @@ Usage: python scripts/run_app.py [--demo] [--port PORT] [--host 127.0.0.1]
 
 --demo   use the constructed demonstration bundle, a temporary decisions folder seeded with
          copies of the bundle's decision files, and a separate empty temporary protected store for
-         demo outcomes, feedback and rule records. Nothing in the repository is written.
+         demo outcomes, feedback and rule records. Nothing in the repository is written. It also turns on
+         the published development summary page, which shows results/engine/dev_metrics.json without the run records.
 Without --demo, decision files are written to data/processed/decisions/ (gitignored).
 The app binds to the loopback address only; any other host is refused.
 """
@@ -105,6 +106,8 @@ def build_config(demo: bool, root: Path = REPO_ROOT, temp_dir: Path | None = Non
     settings = results_settings(environ)
     if settings and config.results is not None:  # the protected store and every other results setting stay as they are
         config = dataclasses.replace(config, results=dataclasses.replace(config.results, **settings))
+    if demo and config.results is not None:  # the summary-only Engine dev page exists only in the demo
+        config = dataclasses.replace(config, results=dataclasses.replace(config.results, engine_dev_published_summary=True))
     return config
 
 

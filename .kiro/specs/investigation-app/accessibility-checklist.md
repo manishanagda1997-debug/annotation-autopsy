@@ -55,3 +55,48 @@ Use one screen reader (for example NVDA with Firefox, or Narrator with Edge).
 - 200% zoom and 320 px width on each results page: tables and panels stay readable without sideways scrolling of the page.
 - One screen-reader pass on the rubric page and the watch page: each figure reads with its count, denominator and interval; the ghost reads its alternative text only in a pending state.
 - Pending and error states are announced by their text, not by colour or the ghost alone.
+
+## Stage 11 home, section, How it works and results pages (app-results task 10)
+
+Run with `python scripts/run_app.py --demo`. For the Engine dev, single-case and held-out pages, also set the result folders and commit through their environment variables, so the loaded state can be checked as well as the pending state.
+
+### Keyboard-only walkthrough
+
+- [x] Home: the skip link is the first stop; the main navigation (Home, Annotation Autopsy, AI and Behaviour Watch) and both product cards are reachable, and each card opens its section.
+- [x] Annotation Autopsy section: each navigation card (Import, Engine dev results, Rubric comparison, Held-out result, How it works) is one stop and opens its page.
+- [x] AI and Behaviour Watch section: each navigation card (Watch report, Example activity timeline, How it works, Feedback, Rule Review) is one stop and opens its page.
+- [x] How it works (Annotation Autopsy): the steps and the list of decision options are read in order; there is no interactive element apart from the navigation.
+- [x] How it works (AI and Behaviour Watch): the six steps, the settings and expectations tables, and the worked-example table are reached in reading order; the illustration label is read before the worked-example rows.
+- [x] Engine dev results: the case links in the case table are reachable; the citation, per-outcome and confusion tables are read row by row; a wide confusion table scrolls inside its own box.
+- [x] Engine single-case page: the back link, rules, quotes and spans are reachable in reading order.
+- [x] Held-out result: each configuration's tables and subgroup lines are read in order; pending and incomplete states are read as text.
+- [x] Rubric comparison: the comparison table is read with each figure followed by its interval.
+- [x] Watch report: every signal group opens with Enter or Space; within an alert card, the four outcome links are reachable in order.
+- [x] Example activity timeline: each event is read as time, event and task expectation, in time order.
+- [x] Feedback: the feedback table is read row by row; no name is shown.
+- [x] Rule Review: the three sections (feedback counts, rule proposals, rule use) are read in order.
+- [x] No keyboard trap on any of these pages.
+
+### Visible focus
+
+- [x] Every stop above shows the amber focus ring, including the product cards, the navigation cards (with their green glow) and the main navigation links.
+
+### 200% zoom and 320 px width
+
+- [x] At 200% zoom every page above stays usable and its reading text does not need sideways scrolling.
+- [x] At 320 px width the product and navigation cards stack to one per row, the main navigation wraps, and only wide tables (rubric, confusion matrix) scroll inside their own box.
+
+### Screen-reader pass
+
+- [x] Home and both section pages: the h1, the card headings and the main navigation landmark are announced, and the current section is announced as the current page.
+- [x] How it works (AI and Behaviour Watch): the label "Illustration of a company integration, not recorded data" is announced as the caption of the worked-example table.
+- [x] Engine dev and held-out: the headline figures are read with their labels (Macro-F1, 95 percent interval, Cases, No engine answer), and each table has its column headers announced.
+- [x] Watch report and timeline: each expectation and outcome status is announced by its text, not by colour.
+
+### Results
+
+- Date: 5 December 2026
+- Browser and version: Google Chrome (device view for the 320 px check); version not recorded
+- Screen reader and version: Narrator; version not recorded
+- Checks run by the owner and passed: keyboard only (Tab, Shift+Tab, Enter); no keyboard trap; the amber focus ring always visible; 200% zoom without sideways scrolling; 320 px width in Chrome's device view; Narrator reads headings, labelled figures and statuses as text; on Home and the section pages Narrator announces the navigation landmark and the current page; on the AI and Behaviour Watch How it works page it announces the illustration label as the table caption; on the Engine dev and held-out pages it announces the table column headers.
+- Checks that fail, with the screen and what happens: none. One finding: there was no one-step way back from a page inside a section to the section card page. It is fixed by the back link of app-results task 12.

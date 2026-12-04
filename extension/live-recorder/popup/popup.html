@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <title></title>
+  <link rel="stylesheet" href="../ui/pages.css">
+</head>
+<body class="popup">
+  <header>
+    <img src="../icons/icon-48.png" alt="">
+    <h1 data-text="popup.title"></h1>
+  </header>
+
+  <div class="row">
+    <input type="checkbox" id="recording" role="switch" aria-describedby="recording-state">
+    <label for="recording" data-text="popup.switch_label"></label>
+  </div>
+  <p id="recording-state"></p>
+  <p id="notice-needed" hidden data-text="popup.needs_notice"></p>
+
+  <fieldset>
+    <legend data-text="popup.modes_heading"></legend>
+    <div class="row">
+      <input type="checkbox" id="mode-focus" role="switch" aria-describedby="mode-focus-state">
+      <label for="mode-focus" data-text="popup.mode_focus_label"></label>
+      <span id="mode-focus-state"></span>
+    </div>
+    <div class="row">
+      <input type="checkbox" id="mode-ai-tool" role="switch" aria-describedby="mode-ai-tool-state">
+      <label for="mode-ai-tool" data-text="popup.mode_ai_tool_label"></label>
+      <span id="mode-ai-tool-state"></span>
+    </div>
+  </fieldset>
+
+  <section class="panel" id="mode-panel" hidden aria-labelledby="mode-panel-title">
+    <h2 id="mode-panel-title"></h2>
+    <p data-text="popup.mode_needs_ack"></p>
+    <p id="mode-panel-text"></p>
+    <p data-text="notice.not_consent"></p>
+    <div class="row">
+      <button type="button" id="mode-ack" data-text="notice.mode_acknowledge"></button>
+      <button type="button" class="secondary" id="mode-cancel" data-text="popup.mode_cancel"></button>
+    </div>
+  </section>
+
+  <form id="code-form" autocomplete="off">
+    <label for="code" data-text="popup.code_label"></label>
+    <div class="row">
+      <input type="text" id="code" name="code" autocomplete="off" spellcheck="false">
+      <button type="submit" data-text="popup.code_submit"></button>
+    </div>
+  </form>
+  <p id="connection"></p>
+  <p id="unconfirmed"></p>
+
+  <p class="message" id="message" role="status"></p>
+
+  <div class="links">
+    <a href="../notice/notice.html" target="_blank" rel="noopener" data-text="popup.link_notice"></a>
+    <a href="#" id="open-settings" data-text="popup.link_settings"></a>
+  </div>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

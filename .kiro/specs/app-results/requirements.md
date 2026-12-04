@@ -25,6 +25,7 @@ Pages that appear in the demonstration video come first: the watch report, the e
 - **Protected_Store**: the folder outside the repository, named in the app configuration, that holds outcome, feedback and access-log records.
 - **Theme**: the visual style of every App page.
 - **Mascot**: an original ghost drawing used only in empty, loading and pending states.
+- **Published_Summary_Page**: the `--demo` page that shows the recorded aggregate figures of `results/engine/dev_metrics.json` without the run records behind them (Requirement 12).
 
 ## Requirements
 
@@ -170,3 +171,26 @@ Pages that appear in the demonstration video come first: the watch report, the e
 5. A video-watch-time signal is not part of Stage 6 or Stage 11; the App SHALL NOT show one.
 6. Each alert-card action SHALL be a plain link (GET) that opens the existing Outcome_Form for that flag with the matching outcome preselected. An action SHALL never submit an outcome itself; every submission goes through the Outcome_Form with its written-reason, CSRF, one-time submission key, lock and validation rules of Requirement 4. A preselection value that is not one of the four Stage 6 outcomes SHALL be ignored, and the form SHALL then show no outcome preselected. Opening an action link SHALL write and change nothing in the Protected_Store. When the flag already has a final outcome, the action SHALL NOT bypass Requirement 4.3 and 4.5: a conflicting new final outcome is refused, and any change is made only as a correction, a new record referring to the corrected one with its written reason.
 
+### Requirement 12: Published development summary in the demo
+**User Story:** As a visitor to a fresh clone of the public repository, I want to see the recorded development results of the engine, so that the demo shows the published figures even though the run records behind them are not in the repository.
+
+#### Acceptance Criteria
+1. WHEN the App is started with `--demo`, THE App SHALL offer a Published_Summary_Page at `/results/engine-dev/published`. Without `--demo` the route SHALL give a not-found page. The setting that turns it on SHALL be one field of the App configuration, `engine_dev_published_summary`, whose default is off.
+2. THE Published_Summary_Page SHALL read only `results/engine/dev_metrics.json`. It SHALL read no Run_Record, per-case record, dossier, call record, case input or configurations file, and SHALL need no record or output folder in the App configuration.
+3. THE page SHALL show each configuration's recorded aggregate figures in the existing readable figure layout of the Engine_Dev_Page, with the existing approved labels. Every figure shown SHALL equal the value in the metrics file, with no rounding, no recomputation and no added figure.
+4. THE page SHALL be labelled as showing published development results, SHALL state that the supporting run records and per-case audit details are not included in the public demo, and SHALL state that the demo has not checked those records and does not independently verify the figures.
+5. THE page SHALL show no case table, case ID, case link, Judgement view, dossier, QC reason or span, and SHALL NOT show a Run_ID or a configuration hash.
+6. IF the metrics file is absent, THEN THE page SHALL show the Pending_State. IF it is unreadable or does not follow the metrics format, THEN THE page SHALL show the Source_Error_State with the file and check name only. Neither state shows a figure.
+7. WHILE any entry of the page's wording is not approved, THE route SHALL give a not-found page and THE Engine_Dev_Page SHALL show no link to it.
+8. THE Engine_Dev_Page SHALL carry one link to the Published_Summary_Page only when the setting of 12.1 is on and the wording is approved. With the setting off, the Engine_Dev_Page output SHALL be unchanged. Requirements 5.1 to 5.7, the folder configuration and every Run_Record, hash and input check SHALL be unchanged. The Published_Summary_Page is not the Engine_Dev_Page and does not claim the checks of Requirement 5.
+9. Opening the page SHALL write no file, start no process and make no network connection.
+
+### Requirement 13: Back link to the section page
+**User Story:** As a user inside one of the two products, I want a link at the top of every page back to that product's card page, so that I can always return to the section without using the browser.
+
+#### Acceptance Criteria
+1. THE App SHALL show, at the top of the main content of every page that sits inside a section, one ordinary link to the card page of that section: "Back to Annotation Autopsy" (`/autopsy`) on Annotation Autopsy pages, including Import, Select, the dossier and decision pages and the engine, rubric, held-out, Published_Summary and How it works pages of that section; and "Back to AI and Behaviour Watch" (`/watch`) on Watch pages, including the live session and practice pages.
+2. THE link SHALL NOT appear on the home page or on the two section card pages.
+3. THE link SHALL be a plain `<a href>` reachable with Tab and opened with Enter, with the existing focus ring. THE App SHALL add no keyboard shortcut and SHALL NOT use the Backspace key.
+4. THE two link texts SHALL come from the results catalogue as proposed wording. WHILE a text is not approved, THE link SHALL be left out and never shown as proposed wording.
+5. THE link SHALL use the existing styles and add no colour.

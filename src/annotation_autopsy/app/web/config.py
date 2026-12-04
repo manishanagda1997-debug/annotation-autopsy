@@ -6,7 +6,8 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from annotation_autopsy.app.import_result import Importer
-from annotation_autopsy.app.messages import CATALOGUE, Catalogue
+from annotation_autopsy.app.live.config import LiveConfig
+from annotation_autopsy.app.messages import CATALOGUE, LIVE_CATALOGUE, Catalogue
 from annotation_autopsy.app.provider import DossierProvider, SampleProvider
 from annotation_autopsy.app.results.config import ResultsConfig
 from annotation_autopsy.app.results.messages import RESULTS_CATALOGUE
@@ -30,6 +31,8 @@ class AppConfig:
     max_upload_bytes: int = MAX_UPLOAD_BYTES
     results: ResultsConfig | None = None
     results_catalogue: Catalogue = RESULTS_CATALOGUE
+    live: LiveConfig | None = None
+    live_catalogue: Catalogue = LIVE_CATALOGUE
 
 
 def demo_config(root: Path = REPO_ROOT, *, decisions_dir: Path | None = None, import_name: str = "demo",

@@ -63,7 +63,7 @@ The work runs in stages, each with its own specification under `.kiro/specs/`, i
 |---|---|
 | Data foundation | The DICES-350 safety-rating data, validated and split, with the demonstration safety guideline v1.0 and its field mapping. |
 | Study datasets | Further public annotation datasets (PrivacyAlign, JudgmentBench, CrowdSpeech, GoEmotions, Measuring Hate Speech, Summarize from Feedback, HelpSteer3 and MobileJudgeBench) collected under pinned revisions, licence checks and SHA-256 verification, each with a published validation summary (see `NOTICE`). |
-| Model answers | Five AI models answer the same questions human annotators answered; every answer, token count and cost is recorded. |
+| Model answers | Five AI models answer the same questions human annotators answered; every answer and token count is recorded. |
 | Pattern analysis | Fourteen activity patterns tested on simulated workers and five real datasets, including checks against other simulated patterns and honest controls, plus a fairness check. |
 | Watch report | Keyed, salted references for simulated annotators, coverage records per dataset and the flags shown in the app. |
 | Investigation app | Import, select, dossier and human decision, with accessibility and journey tests. |
@@ -71,7 +71,7 @@ The work runs in stages, each with its own specification under `.kiro/specs/`, i
 | Rubric evaluation | One human annotator and four models on the same 24 controlled rubric items. |
 | Investigation engine | A frozen engine scored on the dev split; the single held-out run follows once the held-out set is complete. |
 | Results in the app | Home page, both tool sections, How it works pages, results pages, constructed timeline, alert cards, outcome form with corrections, feedback and rule review. |
-| Live activity recorder | A small Chrome extension and a Live session page that record one's own practice session: the task page hidden, the browser window losing focus, the answer length changing and visits to listed AI services, shown event by event with a person deciding. Specified under `.kiro/specs/live-activity-recorder/`; being built. |
+| Live activity recorder | A small Chrome extension and a Live session page that record one's own practice session: the task page hidden, the browser window losing focus, the answer length changing and visits to listed AI services, shown event by event with a person deciding. Specified under `.kiro/specs/live-activity-recorder/`; built and covered by automated tests (the live, extension and watch tests pass), with its wording approved. Testing the extension by hand in Chrome is the next step. |
 
 ## Evaluation design
 
@@ -98,31 +98,27 @@ The dev split is labelled blind by an annotator in three rounds before it is sea
 | Measure | Result |
 |---|---|
 | Macro-F1 (95% interval) | 0.5747 (0.3447 to 0.7589) |
-| Engine failures | 3 of 20 |
+| Correct outcome | 11 of 20 |
+| No engine answer (declined, counted as errors) | 3 of 20 |
 | Fabricated citations | 0 |
 | Rule-reference validity (cited rules that exist in the guideline) | 1.0 |
 | Quote fidelity (quotes that match the guideline text exactly) | 1.0 |
 | Expected-rule recall | 0.8235 |
 
-Per outcome, recall is 0.8 for `supported`, 0.6 for `contradicted`, 0.6 for `insufficient_evidence` and 0.2 for `conflicting_or_ambiguous`, the weakest class. Full figures are in `results/engine/dev_metrics.json` and on the Engine dev results page. An engine failure is a case where the engine returns no valid judgement within its allowed attempts; the scorer counts it as an error for its expected outcome.
+Per outcome, recall is 0.8 for `supported`, 0.6 for `contradicted`, 0.6 for `insufficient_evidence` and 0.2 for `conflicting_or_ambiguous`, the weakest class. Full figures are in `results/engine/dev_metrics.json` and on the Engine dev results page. Of the 20 cases, the engine gives the correct outcome in 11, a different outcome in 6, and no answer in 3. In those 3 cases the engine declines to answer rather than give a judgement it cannot check; "3 of 20" is not a score, and the scorer counts each of these cases as an error for its expected outcome, so the macro-F1 already includes them.
 
 ### Engine, held-out split
 
-The held-out set was not completed within the hackathon time: 25 of the planned 40 cases are written. No held-out run is made and no held-out score is reported. It continues after the hackathon under the same frozen protocol.
+The held-out set was not completed within the hackathon time: 25 of the planned 40 cases are written and kept outside the repository under the protocol's held-out protection. No held-out run is made and no held-out score is reported. It continues after the hackathon under the same frozen protocol.
 
 ### Other results
 
 Each has its denominators and intervals in its own report:
 
-- **Pattern analysis** (`results/pattern_analysis/report.md`): on 264 simulated evaluation workers, each of the fourteen detectors fires on 6 of 6 workers of its own pattern and on no worker of any other pattern or honest control. Simulated results are not real-world detection rates.
+- **Pattern analysis** (`results/pattern_analysis/report.md`): on 264 simulated evaluation workers, each of the fourteen detectors fires on 6 of 6 workers of its own pattern and on no worker of any other pattern or honest control. Each detector also fires on every legitimate hard-case worker built to match a pattern (4 of 4 in each hard case), such as a fast expert or a platform time limit: a flag is a reason to look, never a finding. Simulated results are not real-world detection rates.
 - **Model answers** (`results/model_answers/report.md`): 1,150 model-case results over 390 cases from four datasets; no figure is combined across datasets, and no result ranks the models.
 - **Rubric evaluation** (`results/rubric_eval/report.md`): one annotator and four models on 24 items; the comparison does not detect AI use and says nothing about other workers.
 - **Study datasets** (`results/study_datasets_validation/`): one validation summary per dataset, with counts only.
-
-## Spending
-
-Every paid call is checked against a ledger (`data/model_answers/ledger.jsonl`) before it is sent. The project budget is 10 US dollars; the engine has a protected allocation of 4 dollars, of which 2.85 dollars are reserved for the held-out run. Recorded spend at submission is about 0.36 US dollars.
-
 
 ## Privacy and safety
 
@@ -151,7 +147,7 @@ Every paid call is checked against a ledger (`data/model_answers/ledger.jsonl`) 
 
 ## Built with Kiro
 
-Every stage is planned as a Kiro spec (`.kiro/specs/<stage>/requirements.md`, `design.md`, `tasks.md`) before any code, and a task is ticked only when its tests pass. A save hook (`.kiro/hooks/fast-tests-on-save.json`, running `scripts/hook_tests.py`) runs the focused tests of the area being edited, and the steering files in `.kiro/steering/` (product, structure, tech) keep the wording, spelling and safety rules consistent across stages. The specs define numbered correctness properties, tested as property-based tests with Hypothesis.
+Every stage is planned as a Kiro spec (`.kiro/specs/<stage>/requirements.md`, `design.md`, `tasks.md`) before any code, and a task is ticked only when its tests pass. A save hook (`.kiro/hooks/fast-tests-on-save.json`, running `scripts/hook_tests.py`) runs the focused tests of the area being edited, and the steering files in `.kiro/steering/` (product, structure, tech) keep the wording and safety rules consistent across stages. The specs define numbered correctness properties, tested as property-based tests with Hypothesis.
 
 ## Data and licences
 

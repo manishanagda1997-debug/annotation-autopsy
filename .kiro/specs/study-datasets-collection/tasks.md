@@ -1726,7 +1726,7 @@ Tasks in one wave are independent. The same lists are in the Task Dependency Gra
   - Approval: none
   - Run `python -m pytest`. Ensure all tests pass, ask the user if questions arise.
 
-- [ ] 26. Video_Test (after-core activity, last group)
+- [x] 26. Video_Test (after-core activity, last group)
   - Depends on: 25
   - Gates: G13 (plan approval, 26.1 only)
   - Approval: APPROVAL REQUIRED: video test plan parameters and seeds; where: 26.1

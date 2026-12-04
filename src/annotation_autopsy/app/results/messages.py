@@ -207,7 +207,7 @@ ENTRIES: tuple[Entry, ...] = (
     _a("results.engine.label.macro_f1", "Macro-F1", "Engine dev page, headline"),
     _a("results.engine.label.interval", "95 percent interval", "Engine dev page, headline"),
     _a("results.engine.label.cases", "Cases", "Engine dev page, headline"),
-    _a("results.engine.label.failures", "Engine failures", "Engine dev page, headline and confusion table"),
+    _a("results.engine.label.failures", "No engine answer", "Engine dev page, headline and confusion table"),
     _a("results.engine.heading.citations", "Citation checks", "Engine dev page"),
     _a("results.engine.column.measure", "Measure", "Engine dev page, citation table"),
     _a("results.engine.column.value", "Value", "Engine dev page, citation table"),
@@ -285,6 +285,15 @@ ENTRIES: tuple[Entry, ...] = (
     _a("results.how.limits.body", "The current Watch records do not contain task start and submission timestamps, keystroke timing, tab or website identity, application identity, or application-switching events. Writing-pattern information appears only as pre-generated pattern flags on the Watch report, not as recorded typing or writing events.", "How it works, end of page"),
     _a("results.how.legal.heading", "Before any live use", "How it works, end of page"),
     _a("results.how.legal.body", "Any live deployment requires the company's own legal and privacy review. This includes documenting an appropriate lawful basis and purpose, assessing necessity and proportionality, completing the relevant privacy assessment, informing annotators before collection, defining access and retention controls, and addressing the applicable worker consultation and contractual requirements. Where consent is the appropriate lawful basis, it must be obtained. Notice does not establish a lawful basis, and consent does not remove the need for other safeguards.", "How it works, end of page"),
+    _a("results.engine.summary.title", "Published development results", "Published summary page (demo), title"),
+    _a("results.engine.summary.label", "These figures are copied exactly from the published development results file.", "Published summary page (demo)"),
+    _a("results.engine.summary.not_included", "The public demo does not include the original records or detailed information for each case behind these figures.", "Published summary page (demo)"),
+    _a("results.engine.summary.not_verified", "This demo has not checked those records and does not independently verify these figures.", "Published summary page (demo)"),
+    _a("results.engine.summary.configuration", "Configuration: {name}", "Published summary page (demo)"),
+    _a("results.engine.summary.pending", "the published development results file is missing", "Published summary page (demo), pending state"),
+    _a("results.engine.summary.link", "Show the published development results", "Engine dev page, link to the published summary (demo)"),
+    _a("results.nav.back.autopsy", "Back to Annotation Autopsy", "Top of every Annotation Autopsy page except its card page"),
+    _a("results.nav.back.watch", "Back to AI and Behaviour Watch", "Top of every Watch page except its card page"),
 )
 
 RESULTS_CATALOGUE = Catalogue(ENTRIES)

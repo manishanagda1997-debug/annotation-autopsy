@@ -8,6 +8,7 @@ from annotation_autopsy.app.results.feedback import OUTCOMES
 from annotation_autopsy.app.results.timeline import timeline_events
 
 from annotation_autopsy.app.results.engine_dev import load_engine_dev, scoring_amendment
+from annotation_autopsy.app.results.engine_dev_summary import load_published_summary
 from annotation_autopsy.app.results.heldout import METRICS as HELDOUT_METRICS
 from annotation_autopsy.app.results.heldout import load_heldout
 from annotation_autopsy.app.results.rubric import MEASURES, load_rubric
@@ -45,6 +46,16 @@ def _engine_wording_ready(text) -> bool:  # noqa: ANN001
     return all(pick(text, (key,), **ENGINE_SLOTS.get(key, {})) is not None for key in ENGINE_KEYS)
 
 
+# Wording of the Published_Summary_Page (design section 10a); until every entry is approved the page and its link do not exist.
+SUMMARY_SLOTS = {"configuration": {"name": ""}}
+SUMMARY_KEYS = ("title", "label", "not_included", "not_verified", "configuration", "pending", "link")
+
+
+def _summary_wording_ready(text) -> bool:  # noqa: ANN001
+    own = all(pick(text, (f"results.engine.summary.{key}",), **SUMMARY_SLOTS.get(key, {})) is not None for key in SUMMARY_KEYS)
+    return own and _engine_wording_ready(text) and pick(text, ("results.engine.back",)) is not None
+
+
 def _seconds(ms: float) -> str:
     return f"{ms / 1000:.1f}"
 
@@ -80,9 +91,23 @@ def engine_dev() -> str:
     text, shared, views = _engine()
     results, _ = _results()
     amendment = scoring_amendment(results.repo_root) if results is not None and shared is not None and shared.state == "loaded" else None
-    return render_template("results_engine_dev.html", text=text, shared=shared, views=views, amendment=amendment,
+    summary_link = (text.render("results.engine.summary.link") if results is not None and results.engine_dev_published_summary
+                    and _summary_wording_ready(text) else None)
+    return render_template("results_engine_dev.html", text=text, shared=shared, views=views, amendment=amendment, summary_link=summary_link,
                            readable=_engine_wording_ready(text), citation_measures=CITATION_MEASURES, per_outcome_columns=PER_OUTCOME_COLUMNS,
                            **page(current_app, "results", "title.select") | {"page_title": text.render("results.title.engine_dev")})
+
+
+@blueprint.get("/results/engine-dev/published")
+def engine_dev_published() -> str:
+    results, text = _results()
+    if results is None or not results.engine_dev_published_summary or not _summary_wording_ready(text):
+        abort(404)
+    unit, configurations = load_published_summary(results.repo_root)
+    amendment = scoring_amendment(results.repo_root) if unit.state == "loaded" else None
+    return render_template("results_engine_dev_summary.html", text=text, unit=unit, configurations=configurations, amendment=amendment,
+                           citation_measures=CITATION_MEASURES, per_outcome_columns=PER_OUTCOME_COLUMNS,
+                           **page(current_app, "results", "title.select") | {"page_title": text.render("results.engine.summary.title")})
 
 
 @blueprint.get("/results/engine-dev/<configuration>/<case_id>")
@@ -138,7 +163,8 @@ def autopsy() -> str:
 @blueprint.get("/watch")
 def watch_section() -> str:
     _, text = _results()
-    return render_template("section.html", text=text, section="watch", cards=section_cards(text, "watch"),
+    live_text = current_app.extensions[STATE_KEY]["config"].live_catalogue
+    return render_template("section.html", text=text, section="watch", cards=section_cards(text, "watch", live_text),
                            **_plain(text, "results.nav.section.watch"))
 
 

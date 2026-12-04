@@ -44,7 +44,9 @@ def test_app_imports_no_engine_module() -> None:
         for name in first_party_imports(path):
             # Stage 11: the results loaders may read the Stage 6 data contracts (formats and the rule-record loader).
             contracts = ("annotation_autopsy.watch.formats", "annotation_autopsy.watch.review") if "results" in path.parts else ()
-            assert name.startswith(("annotation_autopsy.app", "annotation_autopsy.report")) or name in contracts, (path.name, name)
+            # Stage 13: the live recorder reuses the Stage 6 watch formats, identity and observation helpers (no engine).
+            live_ok = ("live" in path.parts or path.name == "routes_live.py") and name.startswith("annotation_autopsy.watch.")
+            assert name.startswith(("annotation_autopsy.app", "annotation_autopsy.report")) or name in contracts or live_ok, (path.name, name)
 
 
 def test_app_imports_nothing_from_the_research_package() -> None:
@@ -66,6 +68,7 @@ ROUTE_ALLOWED = {
 WIRING_ALLOWED = {  # the app factory, configuration and layout wire the parts together
     "annotation_autopsy.app.display",  # display-only time and duration formatting (template filters)
     "annotation_autopsy.app.import_result",
+    "annotation_autopsy.app.live.config",  # Stage 13: the live recorder configuration
     "annotation_autopsy.app.messages",
     "annotation_autopsy.app.provider",
     "annotation_autopsy.app.sample_importer",
@@ -79,7 +82,9 @@ def test_web_package_imports_only_service_viewmodel_and_config_modules() -> None
         assert not {n for n in names if n.startswith("annotation_autopsy.report")}, path.name
         assert "annotation_autopsy.app.decision_file" not in names, path.name
         # Stage 11: the read-only results loaders are a service layer for the results pages and their configuration.
-        own = {n for n in names if not n.startswith(("annotation_autopsy.app.web", "annotation_autopsy.app.results."))}
+        # Stage 13: the live routes call the live recorder modules (receiver, session, store, practice, translate, config).
+        prefixes = ("annotation_autopsy.app.web", "annotation_autopsy.app.results.") + (("annotation_autopsy.app.live.", "annotation_autopsy.watch.formats") if path.name == "routes_live.py" else ())
+        own = {n for n in names if not n.startswith(prefixes)}
         allowed = ROUTE_ALLOWED if path.name.startswith("routes_") else ROUTE_ALLOWED | WIRING_ALLOWED
         assert own <= allowed, (path.name, own - allowed)
 

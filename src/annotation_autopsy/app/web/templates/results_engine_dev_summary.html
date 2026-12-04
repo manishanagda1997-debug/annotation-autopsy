@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block body_class %} class="page-wide"{% endblock %}
+{% import "results_macros.html" as rm %}
+{% block main %}
+<h1>{{ text.render('results.engine.summary.title') }}</h1>
+<p class="statement">{{ text.render('results.engine.summary.label') }}</p>
+<p class="statement">{{ text.render('results.engine.summary.not_included') }}</p>
+<p class="statement">{{ text.render('results.engine.summary.not_verified') }}</p>
+{% if unit.state == 'pending' %}
+{{ rm.pending(text, text.render('results.engine.summary.pending')) }}
+{% elif unit.state == 'error' %}
+{{ rm.error(text, unit) }}
+{% else %}
+{% for configuration in configurations %}
+<section class="panel-stitched">
+<h2>{{ text.render('results.engine.summary.configuration', name=configuration.name) }}</h2>
+{{ rm.engine_figures(text, configuration.figures, amendment, citation_measures, per_outcome_columns) }}
+</section>
+{% endfor %}
+{% endif %}
+<p><a href="{{ url_for('results_pages.engine_dev') }}">{{ text.render('results.engine.back') }}</a></p>
+{% endblock %}

@@ -346,3 +346,146 @@ class Catalogue:
 
 CATALOGUE = Catalogue()
 DEVELOPMENT = Catalogue(allow_blocked=True)
+
+
+# ---------------------------------------------------------------- Stage 13 live recorder wording (proposed, pending)
+#
+# Every entry here is proposed wording. It stays ``blocked`` until the owner approves it, so a page that needs it shows
+# the pending state, as the app-results approval route requires. These entries are kept out of ``ENTRIES`` so that the
+# release catalogue ``CATALOGUE`` keeps its "no blocked entry" property; the live pages read ``LIVE_CATALOGUE``.
+
+_LIVE_WHERE_PRACTICE = "Practice task page"
+_LIVE_WHERE_SESSION = "Practice task page, recording session panel"
+
+
+def _p(key: str, text: str, shown_where: str) -> Entry:
+    return Entry(key, text, "blocked", PENDING_SOURCE, shown_where)
+
+
+LIVE_APPROVED_SOURCE = "live recorder wording (approved by the owner)"
+
+
+def _a(key: str, text: str, shown_where: str) -> Entry:
+    """An entry whose wording the owner approved (switched by scripts/approve_live_wording.py)."""
+    return Entry(key, text, "approved", LIVE_APPROVED_SOURCE, shown_where)
+
+
+LIVE_ENTRIES: tuple[Entry, ...] = (
+    _a("live.title.practice", "Practice task", "Page title"),
+    _a("live.pending.not_set_up", "live recording is not set up on this computer yet", "Live pages, pending state"),
+    _a("live.pending.no_salt", "live recording cannot start because a required security value is missing or too short, so nothing is recorded", "Live pages, pending state"),
+    _a("live.pending.store_unavailable", "live recording cannot start because the storage folder is not available, so nothing is recorded", "Live pages, pending state"),
+    _a("live.practice.question", "Is the sentence \"The cat sat on the mat.\" about an animal? Write your answer and one short reason.", _LIVE_WHERE_PRACTICE),
+    _a("live.practice.answer_label", "Your answer", _LIVE_WHERE_PRACTICE),
+    _a("live.practice.submit", "Submit", _LIVE_WHERE_PRACTICE),
+    _a("live.practice.submitted", "The submit time of this practice task was recorded. No answer text was stored.", _LIVE_WHERE_PRACTICE),
+    _a("live.practice.again", "Open a new practice attempt", _LIVE_WHERE_PRACTICE),
+    _a("live.practice.answer_not_stored", "The answer text is not sent to any service and is not stored in any session record.", _LIVE_WHERE_PRACTICE),
+    _a("live.practice.timing_scope", "Practice timing belongs to this practice task only. The extension does not capture start or submit times on other platforms.", _LIVE_WHERE_PRACTICE),
+    _a("live.practice.own_session", "Only your own session is recorded, in your own browser. No other person is observed.", _LIVE_WHERE_PRACTICE),
+    _a("live.practice.switches.heading", "Task settings", _LIVE_WHERE_PRACTICE),
+    _a("live.practice.switches.note", "Applying these settings starts a new practice attempt. Any setting left as unknown stays unknown.", _LIVE_WHERE_PRACTICE),
+    _a("live.practice.switches.apply", "Apply task settings", _LIVE_WHERE_PRACTICE),
+    _a("live.practice.switch.ai_tools", "AI tools are part of this task", _LIVE_WHERE_PRACTICE),
+    _a("live.practice.switch.copy_paste", "Copying and pasting are expected for this task", _LIVE_WHERE_PRACTICE),
+    _a("live.practice.switch.outside_editor", "An outside editor is allowed", _LIVE_WHERE_PRACTICE),
+    _a("live.practice.switch.value.true", "Yes", _LIVE_WHERE_PRACTICE),
+    _a("live.practice.switch.value.false", "No", _LIVE_WHERE_PRACTICE),
+    _a("live.practice.switch.value.unknown", "Unknown", _LIVE_WHERE_PRACTICE),
+    _a("live.practice.modes.heading", "Recording modes", _LIVE_WHERE_PRACTICE),
+    _a("live.practice.mode.focus_mode", "Focus mode", _LIVE_WHERE_PRACTICE),
+    _a("live.practice.mode.ai_tool_mode", "AI tool mode", _LIVE_WHERE_PRACTICE),
+    _a("live.practice.mode.on", "On", _LIVE_WHERE_PRACTICE),
+    _a("live.practice.mode.off", "Off", _LIVE_WHERE_PRACTICE),
+    _a("live.practice.signals.heading", "Signals", _LIVE_WHERE_PRACTICE),
+    _a("live.practice.signal.page_hidden", "The task page is hidden", _LIVE_WHERE_PRACTICE),
+    _a("live.practice.signal.window_blur", "The browser window loses focus", _LIVE_WHERE_PRACTICE),
+    _a("live.practice.signal.paste", "The answer length changes", _LIVE_WHERE_PRACTICE),
+    _a("live.practice.signal.service", "The active tab is open to a site on the AI-service list", _LIVE_WHERE_PRACTICE),
+    _a("live.practice.signal.recorded", "Recorded", _LIVE_WHERE_PRACTICE),
+    _a("live.practice.signal.not_recorded", "Not recorded", _LIVE_WHERE_PRACTICE),
+    _a("live.practice.notice.intro", "When it is switched on, the extension records only these four things:", _LIVE_WHERE_PRACTICE),
+    _a("live.practice.notice.item.1", "The task page is hidden.", _LIVE_WHERE_PRACTICE),
+    _a("live.practice.notice.item.2", "The browser window loses focus.", _LIVE_WHERE_PRACTICE),
+    _a("live.practice.notice.item.3", "The answer length changes on this page.", _LIVE_WHERE_PRACTICE),
+    _a("live.practice.notice.item.4", "The active tab matches a site on the editable AI-service list.", _LIVE_WHERE_PRACTICE),
+    _a("live.practice.notice.never", "It does not record what you type, clipboard contents, screenshots, page titles or web addresses.", _LIVE_WHERE_PRACTICE),
+    _a("live.session.heading", "Recording session", _LIVE_WHERE_SESSION),
+    _a("live.session.none", "No session is open.", _LIVE_WHERE_SESSION),
+    _a("live.session.open", "A session is open. Enter its code in the extension.", _LIVE_WHERE_SESSION),
+    _a("live.session.declare_own", "Only the browser session of the person who starts the recording is recorded. No one else is observed.", _LIVE_WHERE_SESSION),
+    _a("live.session.choose_modes", "Modes to switch on for this session", _LIVE_WHERE_SESSION),
+    _a("live.session.start", "Start a session", _LIVE_WHERE_SESSION),
+    _a("live.session.stop", "Stop the session", _LIVE_WHERE_SESSION),
+    _a("live.session.code_heading", "Session code (shown once)", _LIVE_WHERE_SESSION),
+    _a("live.session.code_expiry", "This code expires at {expires} UTC and can be used once. Enter it in the extension now.", _LIVE_WHERE_SESSION),
+    _a("live.session.mode_refused", "{mode} stays off because the required checks for this mode are not complete.", _LIVE_WHERE_SESSION),
+    _a("live.session.own_required", "The session was not started. Confirm that this is your own session first.", _LIVE_WHERE_SESSION),
+    _a("live.session.start_failed", "The session could not be started. Nothing was recorded.", _LIVE_WHERE_SESSION),
+    _a("live.session.stopped", "The session was stopped. Its token no longer works.", _LIVE_WHERE_SESSION),
+    _a("live.session.stop_failed", "The session could not be stopped because it is not open.", _LIVE_WHERE_SESSION),
+    # Task 9.3: the Live_Session_Page and the deletion pages.
+    _a("live.title.session", "Recording session and events", "Page title"),
+    _a("live.title.delete", "Delete a recorded session", "Page title"),
+    _a("live.nav.title", "Live recording session", "Watch landing page card"),
+    _a("live.nav.description", "Start or stop your own recording session and see its recorded events in time order.", "Watch landing page card"),
+    _a("live.page.link_practice", "Open the practice task", _LIVE_WHERE_SESSION),
+    _a("live.page.link_sessions", "Back to recorded sessions", _LIVE_WHERE_SESSION),
+    _a("live.page.link_session_page", "Open the recording session page", _LIVE_WHERE_PRACTICE),
+    _a("live.page.own_marker", "This session records activity only in the browser of the person who starts it.", "Recording session page"),
+    _a("live.page.person_decides", "This page lists recorded events. It does not combine them, score them or reach a conclusion. A person decides what they mean.", "Recording session page"),
+    _a("live.page.none_yet", "no live session has been recorded yet", "Recording session page, pending state"),
+    _a("live.page.error", "The check \"{check}\" failed, so no event of this session is shown.", "Recording session page, error state"),
+    _a("live.page.check.sessions", "session list", "Recording session page, error state"),
+    _a("live.page.check.events", "event records", "Recording session page, error state"),
+    _a("live.page.check.store", "storage folder", "Recording session page, error state"),
+    _a("live.page.sessions_heading", "Recorded sessions", "Recording session page"),
+    _a("live.page.session_row", "Session started {start}: {count} events recorded", "Recording session page"),
+    _a("live.page.state.open", "open", "Recording session page"),
+    _a("live.page.state.stopped", "stopped", "Recording session page"),
+    _a("live.page.session_facts", "Started {start}. {state}. Modes switched on: {modes}.", "Recording session page"),
+    _a("live.page.modes_none", "none", "Recording session page"),
+    _a("live.page.events_heading", "Events in time order", "Recording session page"),
+    _a("live.page.no_events", "No event is recorded for this session.", "Recording session page"),
+    _a("live.page.column.kind", "Event", "Recording session page"),
+    _a("live.page.column.start", "Start", "Recording session page"),
+    _a("live.page.column.end", "End", "Recording session page"),
+    _a("live.page.column.duration", "Duration", "Recording session page"),
+    _a("live.page.column.expectation", "Task expectation", "Recording session page"),
+    _a("live.page.column.meaning", "What this event shows and does not show", "Recording session page"),
+    _a("live.page.seconds", "{seconds} s", "Recording session page"),
+    _a("live.page.not_applicable", "not applicable", "Recording session page"),
+    _a("live.event.page_hidden", "The task page was hidden.", "Recording session page"),
+    _a("live.event.window_blur", "The window lost focus while the task page remained visible.", "Recording session page"),
+    _a("live.event.both", "The task page was hidden and the window lost focus.", "Recording session page"),
+    _a("live.event.service", "The active tab matched the listed AI service {service}.", "Recording session page"),
+    _a("live.event.paste", "The answer length changed by {change} characters (from {before} to {after}).", "Recording session page"),
+    _a("live.event.end_unknown", "end not known, last confirmed at {time}", "Recording session page"),
+    _a("live.event.supports.focus", "It shows that the task page was hidden or the browser window lost focus during the time shown.", "Recording session page"),
+    _a("live.event.cannot.focus", "It cannot establish where the person went or what they did.", "Recording session page"),
+    _a("live.event.supports.service", "It shows that a listed AI service was in the active tab during the time shown.", "Recording session page"),
+    _a("live.event.cannot.service", "It cannot establish what was done on that service or whether it was used for the task.", "Recording session page"),
+    _a("live.event.supports.paste", "It shows how much the answer length changed. It does not show what text was pasted.", "Recording session page"),
+    _a("live.event.cannot.paste", "It cannot establish what text was added or where it came from.", "Recording session page"),
+    _a("live.label.allowed", "Allowed", "Recording session page"),
+    _a("live.label.not_allowed", "Not allowed", "Recording session page"),
+    _a("live.label.unknown", "Unknown", "Recording session page"),
+    _a("live.label.marker", "Marked: not allowed under the task settings", "Recording session page"),
+    _a("live.page.status.heading", "Signal status for this session", "Recording session page"),
+    _a("live.page.status.disabled", "Disabled: this signal was not recorded.", "Recording session page"),
+    _a("live.page.status.recorded", "Enabled: events were recorded.", "Recording session page"),
+    _a("live.page.status.none_observed", "Enabled: no events were observed.", "Recording session page"),
+    _a("live.page.limits_heading", "What this page cannot show", "Recording session page"),
+    _a("live.delete.control", "Delete this session", "Recording session page"),
+    _a("live.delete.facts", "Session {ref}, started {start}, with {count} recorded events.", "Deletion confirmation page"),
+    _a("live.delete.warning", "Deleting this session cannot be undone. Its events and its practice timing record are removed.", "Deletion confirmation page"),
+    _a("live.delete.confirm", "Delete this session now", "Deletion confirmation page"),
+    _a("live.delete.cancel", "Cancel and keep the session", "Deletion confirmation page"),
+    _a("live.delete.open_refused", "This session is still open. Stop the session first, then delete it.", "Recording session page, deletion"),
+    _a("live.delete.deleted", "The session was deleted.", "Recording session page, deletion"),
+    _a("live.delete.incomplete", "Deletion is incomplete. The session is still listed. Try again.", "Recording session page, deletion"),
+    _a("live.delete.not_found", "This session was not found.", "Recording session page, deletion"),
+)
+
+LIVE_CATALOGUE = Catalogue(LIVE_ENTRIES)
+DEV_LIVE_CATALOGUE = Catalogue(LIVE_ENTRIES, allow_blocked=True)

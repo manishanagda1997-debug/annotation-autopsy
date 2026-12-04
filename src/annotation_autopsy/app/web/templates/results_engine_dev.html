@@ -2,7 +2,7 @@
 {% block body_class %} class="page-wide"{% endblock %}
 {% import "results_macros.html" as rm %}
 {% block main %}
-<h1>{{ text.render('results.title.engine_dev') }}</h1>
+<h1>{{ text.render('results.title.engine_dev') }}</h1>{% if summary_link %}<p><a href="{{ url_for('results_pages.engine_dev_published') }}">{{ summary_link }}</a></p>{% endif %}
 {% if shared is none or shared.state == 'pending' %}
 {{ rm.pending(text, text.render('results.pending.engine_dev')) }}
 {% elif shared.state == 'error' %}

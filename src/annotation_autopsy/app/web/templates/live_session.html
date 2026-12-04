@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+{% block body_class %} class="page-wide"{% endblock %}
+{% import "results_macros.html" as rm %}
+{% block main %}
+<h1>{{ live.render('live.title.session') }}</h1>
+{% if pending_text %}
+{{ rm.pending(text, pending_text) }}
+{% else %}
+{% for notice in notices %}
+<p class="statement" role="status">{{ notice }}</p>
+{% endfor %}
+{% if code %}
+<section class="panel-stitched" role="status">
+<h2>{{ live.render('live.session.code_heading') }}</h2>
+<p class="evidence-figure"><code>{{ code }}</code></p>
+<p>{{ live.render('live.session.code_expiry', expires=expires) }}</p>
+</section>
+{% endif %}
+<p class="statement">{{ live.render('live.page.own_marker') }}</p>
+<p class="statement">{{ live.render('live.page.person_decides') }}</p>
+
+<section class="panel-stitched" aria-labelledby="session-heading">
+<h2 id="session-heading">{{ live.render('live.session.heading') }}</h2>
+{% if session_open %}
+<p>{{ live.render('live.session.open') }}</p>
+<form method="post" action="{{ url_for('live_pages.session_stop') }}">
+<input type="hidden" name="{{ token_field }}" value="{{ form_token }}">
+<p><button type="submit">{{ live.render('live.session.stop') }}</button></p>
+</form>
+{% else %}
+<p>{{ live.render('live.session.none') }}</p>
+<form method="post" action="{{ url_for('live_pages.session_start') }}">
+<input type="hidden" name="{{ token_field }}" value="{{ form_token }}">
+<p><label><input type="checkbox" name="own_session" value="yes" required> {{ live.render('live.session.declare_own') }}</label></p>
+<fieldset>
+<legend>{{ live.render('live.session.choose_modes') }}</legend>
+{% for mode in modes_order %}
+<p><label><input type="checkbox" name="{{ mode }}" value="yes"> {{ live.render('live.practice.mode.' ~ mode) }}</label></p>
+{% endfor %}
+</fieldset>
+<p><button type="submit">{{ live.render('live.session.start') }}</button></p>
+</form>
+{% endif %}
+<p><a href="{{ url_for('live_pages.practice') }}">{{ live.render('live.page.link_practice') }}</a></p>
+</section>
+
+{% if error_check %}
+<p class="results-error panel-stitched" role="alert">{{ live.render('live.page.error', check=live.render(error_check)) }}</p>
+{% elif session %}
+<section class="panel-stitched" aria-labelledby="facts-heading">
+<h2 id="facts-heading">{{ live.render('live.page.session_facts', start=session.start, state=live.render('live.page.state.open' if session.is_open else 'live.page.state.stopped'), modes=session.modes) }}</h2>
+<p><a href="{{ url_for('live_pages.session_index') }}">{{ live.render('live.page.link_sessions') }}</a></p>
+</section>
+
+<section class="panel-stitched" aria-labelledby="status-heading">
+<h2 id="status-heading">{{ live.render('live.page.status.heading') }}</h2>
+<ul>
+{% for signal, state in statuses %}
+<li>{{ live.render('live.practice.signal.' ~ signal) }}: <strong>{{ live.render('live.page.status.' ~ state) }}</strong></li>
+{% endfor %}
+</ul>
+</section>
+
+<section aria-labelledby="events-heading">
+<h2 id="events-heading">{{ live.render('live.page.events_heading') }}</h2>
+{% if not rows %}
+<p>{{ live.render('live.page.no_events') }}</p>
+{% else %}
+<ol class="timeline">
+{% for row in rows %}
+<li class="timeline-event{% if row.highlight %} timeline-flagged{% endif %}">
+<p class="timeline-sentence"><span class="timeline-label">{{ live.render('live.page.column.kind') }}</span> {{ live.render('live.event.' ~ row.kind, **row.values) }}</p>
+<p class="timeline-time"><span class="timeline-label">{{ live.render('live.page.column.start') }}</span> {{ row.start }}</p>
+<p class="timeline-time"><span class="timeline-label">{{ live.render('live.page.column.end') }}</span>
+{% if row.incomplete %}{{ live.render('live.event.end_unknown', time=row.last_confirmed) }}{% elif row.end %}{{ row.end }}{% else %}{{ live.render('live.page.not_applicable') }}{% endif %}</p>
+<p class="timeline-time"><span class="timeline-label">{{ live.render('live.page.column.duration') }}</span> {% if row.duration_seconds %}{{ live.render('live.page.seconds', seconds=row.duration_seconds) }}{% else %}{{ live.render('live.page.not_applicable') }}{% endif %}</p>
+<p class="timeline-expectation"><span class="timeline-label">{{ live.render('live.page.column.expectation') }}</span> <span class="tag tag-{{ row.label }}">{{ live.render('live.label.' ~ row.label) }}</span>{% if row.highlight %} <strong class="timeline-note">&#9888; {{ live.render('live.label.marker') }}</strong>{% endif %}</p>
+<p class="timeline-meaning"><span class="timeline-label">{{ live.render('live.page.column.meaning') }}</span>
+{% set family = 'service' if row.kind == 'service' else ('paste' if row.kind == 'paste' else 'focus') %}
+{{ live.render('live.event.supports.' ~ family) }} {{ live.render('live.event.cannot.' ~ family) }}</p>
+</li>
+{% endfor %}
+</ol>
+{% endif %}
+</section>
+
+{% if delete_allowed %}
+<p><a class="button" href="{{ url_for('live_pages.delete_confirm', session_ref=session.ref) }}">{{ live.render('live.delete.control') }}</a></p>
+{% endif %}
+{% else %}
+<section aria-labelledby="sessions-heading">
+<h2 id="sessions-heading">{{ live.render('live.page.sessions_heading') }}</h2>
+{% if not sessions %}
+{{ rm.pending(text, live.render('live.page.none_yet')) }}
+{% else %}
+<ul>
+{% for s in sessions %}
+<li><a href="{{ url_for('live_pages.session_detail', session_ref=s.ref) }}">{{ live.render('live.page.session_row', start=s.start, count=s.count) }}</a> ({{ live.render('live.page.state.open' if s.is_open else 'live.page.state.stopped') }})</li>
+{% endfor %}
+</ul>
+{% endif %}
+</section>
+{% endif %}
+
+<section class="panel-stitched" aria-labelledby="limits-heading">
+<h2 id="limits-heading">{{ live.render('live.page.limits_heading') }}</h2>
+<p class="statement">{{ limitation }}</p>
+</section>
+{% endif %}
+{% endblock %}

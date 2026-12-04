@@ -49,10 +49,14 @@ WATCH_CARDS = (
 SECTION_CARDS = {"autopsy": AUTOPSY_CARDS, "watch": WATCH_CARDS}
 
 
-def section_cards(text: Catalogue, section: str) -> list[Card]:
+def section_cards(text: Catalogue, section: str, live_text: Catalogue | None = None) -> list[Card]:
     cards = []
     for titles, descriptions, endpoint in SECTION_CARDS[section]:
         title, description = pick(text, titles), pick(text, descriptions)
         if title is not None and description is not None:
             cards.append(Card(title, description, endpoint))
+    if section == "watch" and live_text is not None:  # the Live_Session_Page, with wording from the live catalogue
+        title, description = pick(live_text, ("live.nav.title",)), pick(live_text, ("live.nav.description",))
+        if title is not None and description is not None:
+            cards.append(Card(title, description, "live_pages.session_index"))
     return cards

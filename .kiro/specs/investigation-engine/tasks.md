@@ -42,7 +42,7 @@ Stage 9. Tasks run in order. Manisha Nagda runs every command that uses the netw
   - `evaluation/score.py`, `scripts/score_engine.py`; the expected run set is fixed by the configurations file; refusal before the gold key is opened when an expected configuration is omitted, a held-out record is missing or duplicated, a record is incomplete or does not match its configuration name and hash or input-file hash, a case output is missing, duplicated or extra, or, for held-out, the `engine-v1` commit differs; hand-computed reference example; bootstrap seed; non-overlapping exercised-rule split; agreement figures from the sealed records.
   - _Requirements: 10.1 to 10.7_
 
-- [ ] 8. Checkpoint - full suite passes
+- [x] 8. Checkpoint - full suite passes
   - _Requirements: 11.1 to 11.4_
 
 - [x] 9. Configurations and the first dev run

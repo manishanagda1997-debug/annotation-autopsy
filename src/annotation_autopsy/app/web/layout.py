@@ -16,11 +16,14 @@ STATE_KEY = "autopsy_state"
 
 # Section of every page, by endpoint. The step list (Import, Select, Dossier) belongs to Annotation Autopsy.
 AUTOPSY_BLUEPRINTS = ("import_page", "select_page", "dossier_page", "decision_page")
-SECTION_OF = {"results_pages.autopsy": "autopsy", "results_pages.engine_dev": "autopsy", "results_pages.engine_case": "autopsy",
+SECTION_OF = {"results_pages.autopsy": "autopsy", "results_pages.engine_dev": "autopsy", "results_pages.engine_dev_published": "autopsy", "results_pages.engine_case": "autopsy",
               "results_pages.rubric": "autopsy", "results_pages.heldout": "autopsy", "results_pages.watch_section": "watch",
               "results_pages.watch": "watch", "results_pages.timeline": "watch", "results_pages.how_it_works": "watch",
               "results_pages.how_autopsy": "autopsy", "feedback_pages.outcome": "watch",
-              "feedback_pages.feedback": "watch", "feedback_pages.rules": "watch"}
+              "feedback_pages.feedback": "watch", "feedback_pages.rules": "watch",
+              "live_pages.practice": "watch", "live_pages.practice_submit": "watch", "live_pages.session_start": "watch",
+              "live_pages.session_stop": "watch", "live_pages.session_index": "watch", "live_pages.session_detail": "watch",
+              "live_pages.delete_confirm": "watch", "live_pages.delete_confirmed": "watch"}
 SECTION_LANDING = {"autopsy": "results_pages.autopsy", "watch": "results_pages.watch_section"}
 
 
@@ -50,6 +53,24 @@ def _optional(catalogue: Catalogue | None, key: str) -> str | None:
         return None
 
 
+BACK_LINK_KEY = {"autopsy": "results.nav.back.autopsy", "watch": "results.nav.back.watch"}
+
+
+@dataclass(frozen=True)
+class BackLink:
+    """The link to the card page of the section a page sits in. The card pages and the home page have none."""
+    label: str
+    href: str
+
+
+def back_link(results_text: Catalogue | None, endpoint: str | None) -> BackLink | None:
+    section = section_of(endpoint)
+    if section is None or endpoint == SECTION_LANDING[section]:
+        return None
+    label = _optional(results_text, BACK_LINK_KEY[section])  # proposed wording is left out, never shown
+    return BackLink(label, url_for(SECTION_LANDING[section])) if label is not None else None
+
+
 def navigation(results_text: Catalogue | None, endpoint: str | None) -> dict[str, object]:
     """The one main navigation row: Home, Annotation Autopsy, AI and Behaviour Watch. An item whose wording is not approved is left out."""
     section = section_of(endpoint)
@@ -61,7 +82,8 @@ def navigation(results_text: Catalogue | None, endpoint: str | None) -> dict[str
         label = _optional(results_text, key)
         if label is not None:
             items.append(NavItem(label, url_for(target), current))
-    return {"main_nav": tuple(items), "show_steps": (endpoint or "").split(".")[0] in AUTOPSY_BLUEPRINTS or (section is None and endpoint != "results_pages.home")}
+    return {"main_nav": tuple(items), "section_back_link": back_link(results_text, endpoint),
+            "show_steps": (endpoint or "").split(".")[0] in AUTOPSY_BLUEPRINTS or (section is None and endpoint != "results_pages.home")}
 
 @dataclass(frozen=True)
 class Step:

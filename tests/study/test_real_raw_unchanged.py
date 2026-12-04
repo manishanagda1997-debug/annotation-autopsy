@@ -28,6 +28,9 @@ def _fingerprints(folder: Path) -> dict[str, str]:
 def _temporary_root(tmp: Path, dataset_id: str) -> Path:
     shutil.copytree(ROOT / "data" / "study_datasets" / dataset_id, tmp / "data" / "study_datasets" / dataset_id)
     shutil.copytree(ROOT / "data" / "raw" / dataset_id, tmp / "data" / "raw" / dataset_id)
+    samples = ROOT / "data" / "samples" / dataset_id
+    if samples.is_dir():
+        shutil.copytree(samples, tmp / "data" / "samples" / dataset_id)
     return tmp
 
 

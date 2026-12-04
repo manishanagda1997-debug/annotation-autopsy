@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <title></title>
+  <link rel="stylesheet" href="../ui/pages.css">
+</head>
+<body class="page">
+  <header>
+    <img src="../icons/icon-48.png" alt="">
+    <h1 data-text="notice.title"></h1>
+  </header>
+
+  <main>
+    <h2 data-text="notice.signals_heading"></h2>
+    <ul>
+      <li data-text="notice.signal_focus"></li>
+      <li data-text="notice.signal_paste"></li>
+      <li data-text="notice.signal_service"></li>
+    </ul>
+
+    <h2 data-text="notice.never_heading"></h2>
+    <p data-text="notice.never_text"></p>
+
+    <h2 data-text="notice.when_heading"></h2>
+    <p data-text="notice.when_text"></p>
+
+    <h2 data-text="popup.mode_focus_label"></h2>
+    <p data-text="notice.mode_focus_text"></p>
+    <h2 data-text="popup.mode_ai_tool_label"></h2>
+    <p data-text="notice.mode_ai_tool_text"></p>
+
+    <p data-text="notice.not_consent"></p>
+
+    <div class="row">
+      <button type="button" id="acknowledge" data-text="notice.acknowledge"></button>
+    </div>
+    <p id="ack-state" role="status"></p>
+    <p class="message" id="message" role="status"></p>
+  </main>
+
+  <script type="module" src="notice.js"></script>
+</body>
+</html>

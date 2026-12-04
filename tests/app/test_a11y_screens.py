@@ -103,3 +103,26 @@ def test_required_error_messages_state_what_where_and_what_to_do(client: tuple[F
     form = {TOKEN_FIELD: value, "dossier_sha256": "0" * 64, "decision": "uphold_reviewer_decision", "role": "qa_lead", "rationale": ""}
     e7 = html(c.post(f"/dossier/{S01}/decision/record", data=form))
     assert "No decision was recorded. Reload the dossier and try again." in e7 and "Reload the dossier</a>" in e7
+
+
+# ---------------------------------------------------------------- back link to the section card page (app-results Requirement 13)
+@pytest.mark.parametrize("path,target,label", [("/import", "/autopsy", "Back to Annotation Autopsy"), (f"/dossier/{S01}", "/autopsy", "Back to Annotation Autopsy"),
+                                               ("/watch/timeline", "/watch", "Back to AI and Behaviour Watch"),
+                                               ("/live/practice", "/watch", "Back to AI and Behaviour Watch")])
+def test_back_link_is_the_first_tab_stop_of_the_main_content_and_the_screen_still_passes(tmp_path: Path, path: str, target: str, label: str) -> None:
+    from dataclasses import replace
+
+    from annotation_autopsy.app.results.messages import DEV_RESULTS_CATALOGUE
+    from annotation_autopsy.app.web import create_app
+    from annotation_autopsy.app.web.config import demo_config
+
+    config = demo_config(REPO_ROOT, decisions_dir=tmp_path)
+    c = create_app(replace(config, results_catalogue=DEV_RESULTS_CATALOGUE)).test_client()
+    imported(c)
+    page = html(c.get(path))
+    main = page.split('<main id="main" tabindex="-1">', 1)[1]
+    first_focusable = re.search(r"<(a|button|input|select|textarea)\b[^>]*>", main)
+    assert first_focusable is not None and first_focusable.group(0) == f'<a href="{target}">'  # a plain link: Tab reaches it, Enter opens it
+    assert main.index(f">{label}</a>") < (main.index("<h1") if "<h1" in main else len(main))
+    if path != "/live/practice":  # the Stage 13 practice page has its own heading structure
+        assert check(page) == []

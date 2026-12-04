@@ -1,0 +1,247 @@
+{
+  "schema": {
+    "name": "recorder_vectors",
+    "version": 1,
+    "purpose": "Shared_Test_Vectors for the Recorder_Logic_Module (extension/live-recorder/logic/recorder_logic.js). The Python Recorder_Model and the Node_Check both run every vector and compare the output with expected by deep equality.",
+    "data": "Made-up data only. Domains use the reserved .test suffix. No real website, person or answer text.",
+    "layout": {
+      "groups": "Object. Each key is a group name. Each value is a non-empty list of vectors. A vector is identified by its group and zero-based index.",
+      "vector": {
+        "id": "Short unique label within the group (for people only; runners print group and index).",
+        "op": "Operation name. Every vector of a group uses the operations listed in schema.operations for that group.",
+        "input": "JSON object passed to the operation as its only argument.",
+        "expected": "JSON object the operation must return, compared by deep equality. Object key order is not significant. List order is significant."
+      }
+    },
+    "number_rules": "All numbers are JSON integers. Times are whole milliseconds on one shared clock (the extension's own clock; only differences matter). No vector uses a number written with a decimal point or exponent where the value is a whole number, because Python and JavaScript read those differently. A non-integer such as 3.5 appears only to be refused. Booleans are never numbers: Python runners must refuse true and false where a whole number is required.",
+    "refusals": "A refused input returns {\"ok\": false} (or the group's own invalid result) and never raises.",
+    "operations": {
+      "paste_change": {
+        "group": "paste_lengths",
+        "input": "{before, after}",
+        "expected": "{ok: true, change: after - before} when both are JSON integers of 0 or more; otherwise {ok: false}. A change may be negative or zero."
+      },
+      "cut_off": {
+        "group": "interval_cutoffs",
+        "input": "{saved: {kind, event_id, start_ms, last_confirmed_ms, reason | service_id}}. kind is focus (needs reason: document_hidden, window_blur or both) or service (needs service_id). Other keys in saved are ignored and never copied.",
+        "expected": "{ok: true, payload} where payload holds kind (focus_interval or service_match), event_id, reason or service_id, start_ms, end_ms equal to last_confirmed_ms, duration_ms = last_confirmed_ms - start_ms, complete false and last_confirmed_ms. Refused ({ok: false}) when event_id is malformed, a time is not a whole number of 0 or more, last_confirmed_ms is before start_ms, or the kind data is missing or unknown. No end time is invented."
+      },
+      "merge_focus": {
+        "group": "interval_cutoffs",
+        "input": "{intervals: [{reason, start_ms, end_ms}]}",
+        "expected": "{intervals: [...]} ordered by start_ms then end_ms. Two intervals with different reasons that overlap for a positive time (a.start < b.end and b.start < a.end) become one interval with reason both, start the earlier start and end the later end. Touching intervals and intervals with the same reason are not merged."
+      },
+      "match_service": {
+        "group": "service_matching",
+        "input": "{site, entries: [{service_id, domain}]}",
+        "expected": "{matched: true, service_id} when site equals an entry domain as a whole string after ASCII-only case folding (A-Z to a-z; no other character is folded, no trimming, no trailing dot); otherwise {matched: false, service_id: null}. The first matching entry in list order wins."
+      },
+      "create_event_id": {
+        "group": "duplicate_events",
+        "input": "{bytes: [16 integers, each 0 to 255]}",
+        "expected": "{ok: true, event_id} with event_id the 32 lower-case hexadecimal characters of the bytes in order; otherwise {ok: false}."
+      },
+      "dedupe_events": {
+        "group": "duplicate_events",
+        "input": "{event_ids: [string]}",
+        "expected": "{kept, duplicates, invalid}, each a list of zero-based positions in event_ids in ascending order. The first use of a valid Event_Id is kept, a later use is a duplicate, and an Event_Id that does not match ^[a-z0-9][a-z0-9_.-]{0,63}$ is invalid."
+      },
+      "check_session_code": {
+        "group": "session_code_expiry",
+        "input": "{known, used, created_ms, now_ms}. known is true or false. used is true or false. created_ms is null for an unknown code.",
+        "expected": "{valid, reason}. reason precedence: unknown (known is not true), used (used is not false), invalid_time (a time is not a whole number of 0 or more, or now_ms is before created_ms), expired (now_ms - created_ms is 300000 or more), otherwise ok with valid true."
+      },
+      "recovery_decision": {
+        "group": "recovery_decisions",
+        "input": "{event_id, confirmed}",
+        "expected": "{action, event_id}. action is remove only when confirmed is exactly true. For false, null or any other value, action is retry. The Event_Id is returned unchanged."
+      },
+      "off_switch_plan": {
+        "group": "off_switch",
+        "input": "{listener_keys: [string]}",
+        "expected": "{stop: [...]} holding every listener key to stop: the fixed keys focus, paste and service_match plus any extra key in the input, without repeats, sorted in plain character order."
+      }
+    },
+    "running": "Each runner maps op to its own implementation, calls it with input and compares the result with expected. A runner reports the group name and index only on a difference. The Node_Check imports the real module; the Recorder_Model is a separate Python implementation. Neither compares function names."
+  },
+  "groups": {
+    "paste_lengths": [
+      { "id": "longer", "op": "paste_change", "input": { "before": 10, "after": 25 }, "expected": { "ok": true, "change": 15 } },
+      { "id": "from_empty", "op": "paste_change", "input": { "before": 0, "after": 40 }, "expected": { "ok": true, "change": 40 } },
+      { "id": "equal", "op": "paste_change", "input": { "before": 30, "after": 30 }, "expected": { "ok": true, "change": 0 } },
+      { "id": "both_zero", "op": "paste_change", "input": { "before": 0, "after": 0 }, "expected": { "ok": true, "change": 0 } },
+      { "id": "shorter", "op": "paste_change", "input": { "before": 50, "after": 20 }, "expected": { "ok": true, "change": -30 } },
+      { "id": "negative_before", "op": "paste_change", "input": { "before": -1, "after": 5 }, "expected": { "ok": false } },
+      { "id": "negative_after", "op": "paste_change", "input": { "before": 5, "after": -1 }, "expected": { "ok": false } },
+      { "id": "non_integer_before", "op": "paste_change", "input": { "before": 3.5, "after": 8 }, "expected": { "ok": false } },
+      { "id": "non_integer_after", "op": "paste_change", "input": { "before": 3, "after": 8.25 }, "expected": { "ok": false } },
+      { "id": "text_number", "op": "paste_change", "input": { "before": "12", "after": 20 }, "expected": { "ok": false } },
+      { "id": "text_word", "op": "paste_change", "input": { "before": 4, "after": "many" }, "expected": { "ok": false } },
+      { "id": "null_before", "op": "paste_change", "input": { "before": null, "after": 20 }, "expected": { "ok": false } },
+      { "id": "null_after", "op": "paste_change", "input": { "before": 20, "after": null }, "expected": { "ok": false } },
+      { "id": "boolean_before", "op": "paste_change", "input": { "before": true, "after": 20 }, "expected": { "ok": false } },
+      { "id": "boolean_after", "op": "paste_change", "input": { "before": 0, "after": false }, "expected": { "ok": false } },
+      { "id": "list_value", "op": "paste_change", "input": { "before": [1], "after": 2 }, "expected": { "ok": false } }
+    ],
+    "interval_cutoffs": [
+      {
+        "id": "focus_hidden_recovered",
+        "op": "cut_off",
+        "input": { "saved": { "kind": "focus", "event_id": "a1b2c3d4e5f60718293a4b5c6d7e8f90", "reason": "document_hidden", "start_ms": 1000000, "last_confirmed_ms": 1042000 } },
+        "expected": { "ok": true, "payload": { "kind": "focus_interval", "event_id": "a1b2c3d4e5f60718293a4b5c6d7e8f90", "reason": "document_hidden", "start_ms": 1000000, "end_ms": 1042000, "duration_ms": 42000, "complete": false, "last_confirmed_ms": 1042000 } }
+      },
+      {
+        "id": "focus_blur_recovered",
+        "op": "cut_off",
+        "input": { "saved": { "kind": "focus", "event_id": "0f1e2d3c4b5a69788796a5b4c3d2e1f0", "reason": "window_blur", "start_ms": 500, "last_confirmed_ms": 30500 } },
+        "expected": { "ok": true, "payload": { "kind": "focus_interval", "event_id": "0f1e2d3c4b5a69788796a5b4c3d2e1f0", "reason": "window_blur", "start_ms": 500, "end_ms": 30500, "duration_ms": 30000, "complete": false, "last_confirmed_ms": 30500 } }
+      },
+      {
+        "id": "focus_both_recovered",
+        "op": "cut_off",
+        "input": { "saved": { "kind": "focus", "event_id": "ev-both-1", "reason": "both", "start_ms": 2000, "last_confirmed_ms": 9000 } },
+        "expected": { "ok": true, "payload": { "kind": "focus_interval", "event_id": "ev-both-1", "reason": "both", "start_ms": 2000, "end_ms": 9000, "duration_ms": 7000, "complete": false, "last_confirmed_ms": 9000 } }
+      },
+      {
+        "id": "never_confirmed_again",
+        "op": "cut_off",
+        "input": { "saved": { "kind": "focus", "event_id": "ev-zero-1", "reason": "document_hidden", "start_ms": 7000, "last_confirmed_ms": 7000 } },
+        "expected": { "ok": true, "payload": { "kind": "focus_interval", "event_id": "ev-zero-1", "reason": "document_hidden", "start_ms": 7000, "end_ms": 7000, "duration_ms": 0, "complete": false, "last_confirmed_ms": 7000 } }
+      },
+      {
+        "id": "service_visit_recovered",
+        "op": "cut_off",
+        "input": { "saved": { "kind": "service", "event_id": "ev-visit-1", "service_id": "example-ai", "start_ms": 100000, "last_confirmed_ms": 160000 } },
+        "expected": { "ok": true, "payload": { "kind": "service_match", "event_id": "ev-visit-1", "service_id": "example-ai", "start_ms": 100000, "end_ms": 160000, "duration_ms": 60000, "complete": false, "last_confirmed_ms": 160000 } }
+      },
+      {
+        "id": "extra_keys_not_copied",
+        "op": "cut_off",
+        "input": { "saved": { "kind": "focus", "event_id": "ev-extra-1", "reason": "window_blur", "start_ms": 10, "last_confirmed_ms": 20, "title": "made-up title", "site": "other.test", "end_ms": 99999 } },
+        "expected": { "ok": true, "payload": { "kind": "focus_interval", "event_id": "ev-extra-1", "reason": "window_blur", "start_ms": 10, "end_ms": 20, "duration_ms": 10, "complete": false, "last_confirmed_ms": 20 } }
+      },
+      { "id": "no_last_confirmed", "op": "cut_off", "input": { "saved": { "kind": "focus", "event_id": "ev-nolc-1", "reason": "document_hidden", "start_ms": 10 } }, "expected": { "ok": false } },
+      { "id": "null_last_confirmed", "op": "cut_off", "input": { "saved": { "kind": "focus", "event_id": "ev-nulllc-1", "reason": "document_hidden", "start_ms": 10, "last_confirmed_ms": null } }, "expected": { "ok": false } },
+      { "id": "last_confirmed_before_start", "op": "cut_off", "input": { "saved": { "kind": "focus", "event_id": "ev-early-1", "reason": "document_hidden", "start_ms": 50, "last_confirmed_ms": 49 } }, "expected": { "ok": false } },
+      { "id": "negative_start", "op": "cut_off", "input": { "saved": { "kind": "focus", "event_id": "ev-neg-1", "reason": "window_blur", "start_ms": -5, "last_confirmed_ms": 20 } }, "expected": { "ok": false } },
+      { "id": "fractional_time", "op": "cut_off", "input": { "saved": { "kind": "focus", "event_id": "ev-frac-1", "reason": "window_blur", "start_ms": 10.5, "last_confirmed_ms": 20 } }, "expected": { "ok": false } },
+      { "id": "bad_event_id", "op": "cut_off", "input": { "saved": { "kind": "focus", "event_id": "Bad Id", "reason": "window_blur", "start_ms": 10, "last_confirmed_ms": 20 } }, "expected": { "ok": false } },
+      { "id": "missing_event_id", "op": "cut_off", "input": { "saved": { "kind": "focus", "reason": "window_blur", "start_ms": 10, "last_confirmed_ms": 20 } }, "expected": { "ok": false } },
+      { "id": "unknown_reason", "op": "cut_off", "input": { "saved": { "kind": "focus", "event_id": "ev-reason-1", "reason": "tab_switch", "start_ms": 10, "last_confirmed_ms": 20 } }, "expected": { "ok": false } },
+      { "id": "unknown_kind", "op": "cut_off", "input": { "saved": { "kind": "paste", "event_id": "ev-kind-1", "start_ms": 10, "last_confirmed_ms": 20 } }, "expected": { "ok": false } },
+      { "id": "service_without_id", "op": "cut_off", "input": { "saved": { "kind": "service", "event_id": "ev-noservice-1", "start_ms": 10, "last_confirmed_ms": 20 } }, "expected": { "ok": false } },
+      { "id": "saved_is_null", "op": "cut_off", "input": { "saved": null }, "expected": { "ok": false } },
+      {
+        "id": "merge_hidden_and_blur",
+        "op": "merge_focus",
+        "input": { "intervals": [ { "reason": "document_hidden", "start_ms": 1000, "end_ms": 9000 }, { "reason": "window_blur", "start_ms": 2000, "end_ms": 8000 } ] },
+        "expected": { "intervals": [ { "reason": "both", "start_ms": 1000, "end_ms": 9000 } ] }
+      },
+      {
+        "id": "merge_partial_overlap",
+        "op": "merge_focus",
+        "input": { "intervals": [ { "reason": "window_blur", "start_ms": 1000, "end_ms": 5000 }, { "reason": "document_hidden", "start_ms": 3000, "end_ms": 7000 } ] },
+        "expected": { "intervals": [ { "reason": "both", "start_ms": 1000, "end_ms": 7000 } ] }
+      },
+      {
+        "id": "merge_order_independent",
+        "op": "merge_focus",
+        "input": { "intervals": [ { "reason": "document_hidden", "start_ms": 3000, "end_ms": 7000 }, { "reason": "window_blur", "start_ms": 1000, "end_ms": 5000 } ] },
+        "expected": { "intervals": [ { "reason": "both", "start_ms": 1000, "end_ms": 7000 } ] }
+      },
+      {
+        "id": "no_merge_when_apart",
+        "op": "merge_focus",
+        "input": { "intervals": [ { "reason": "document_hidden", "start_ms": 1000, "end_ms": 2000 }, { "reason": "window_blur", "start_ms": 3000, "end_ms": 4000 } ] },
+        "expected": { "intervals": [ { "reason": "document_hidden", "start_ms": 1000, "end_ms": 2000 }, { "reason": "window_blur", "start_ms": 3000, "end_ms": 4000 } ] }
+      },
+      {
+        "id": "no_merge_when_touching",
+        "op": "merge_focus",
+        "input": { "intervals": [ { "reason": "document_hidden", "start_ms": 1000, "end_ms": 2000 }, { "reason": "window_blur", "start_ms": 2000, "end_ms": 3000 } ] },
+        "expected": { "intervals": [ { "reason": "document_hidden", "start_ms": 1000, "end_ms": 2000 }, { "reason": "window_blur", "start_ms": 2000, "end_ms": 3000 } ] }
+      },
+      {
+        "id": "no_merge_same_reason",
+        "op": "merge_focus",
+        "input": { "intervals": [ { "reason": "window_blur", "start_ms": 1000, "end_ms": 5000 }, { "reason": "window_blur", "start_ms": 2000, "end_ms": 6000 } ] },
+        "expected": { "intervals": [ { "reason": "window_blur", "start_ms": 1000, "end_ms": 5000 }, { "reason": "window_blur", "start_ms": 2000, "end_ms": 6000 } ] }
+      },
+      {
+        "id": "single_interval_unchanged",
+        "op": "merge_focus",
+        "input": { "intervals": [ { "reason": "window_blur", "start_ms": 4000, "end_ms": 6000 } ] },
+        "expected": { "intervals": [ { "reason": "window_blur", "start_ms": 4000, "end_ms": 6000 } ] }
+      },
+      { "id": "empty_list", "op": "merge_focus", "input": { "intervals": [] }, "expected": { "intervals": [] } }
+    ],
+    "service_matching": [
+      { "id": "exact", "op": "match_service", "input": { "site": "example-ai.test", "entries": [ { "service_id": "example-ai", "domain": "example-ai.test" } ] }, "expected": { "matched": true, "service_id": "example-ai" } },
+      { "id": "exact_second_entry", "op": "match_service", "input": { "site": "chat.sample-assist.test", "entries": [ { "service_id": "example-ai", "domain": "example-ai.test" }, { "service_id": "sample-assist", "domain": "chat.sample-assist.test" } ] }, "expected": { "matched": true, "service_id": "sample-assist" } },
+      { "id": "case_difference_site", "op": "match_service", "input": { "site": "Example-AI.TEST", "entries": [ { "service_id": "example-ai", "domain": "example-ai.test" } ] }, "expected": { "matched": true, "service_id": "example-ai" } },
+      { "id": "case_difference_entry", "op": "match_service", "input": { "site": "example-ai.test", "entries": [ { "service_id": "example-ai", "domain": "EXAMPLE-ai.Test" } ] }, "expected": { "matched": true, "service_id": "example-ai" } },
+      { "id": "subdomain", "op": "match_service", "input": { "site": "chat.example-ai.test", "entries": [ { "service_id": "example-ai", "domain": "example-ai.test" } ] }, "expected": { "matched": false, "service_id": null } },
+      { "id": "parent_domain", "op": "match_service", "input": { "site": "example-ai.test", "entries": [ { "service_id": "sample-assist", "domain": "chat.example-ai.test" } ] }, "expected": { "matched": false, "service_id": null } },
+      { "id": "different_suffix", "op": "match_service", "input": { "site": "example-ai.test.invalid", "entries": [ { "service_id": "example-ai", "domain": "example-ai.test" } ] }, "expected": { "matched": false, "service_id": null } },
+      { "id": "different_tld", "op": "match_service", "input": { "site": "example-ai.example", "entries": [ { "service_id": "example-ai", "domain": "example-ai.test" } ] }, "expected": { "matched": false, "service_id": null } },
+      { "id": "added_prefix_text", "op": "match_service", "input": { "site": "myexample-ai.test", "entries": [ { "service_id": "example-ai", "domain": "example-ai.test" } ] }, "expected": { "matched": false, "service_id": null } },
+      { "id": "added_prefix_dash", "op": "match_service", "input": { "site": "not-example-ai.test", "entries": [ { "service_id": "example-ai", "domain": "example-ai.test" } ] }, "expected": { "matched": false, "service_id": null } },
+      { "id": "trailing_dot", "op": "match_service", "input": { "site": "example-ai.test.", "entries": [ { "service_id": "example-ai", "domain": "example-ai.test" } ] }, "expected": { "matched": false, "service_id": null } },
+      { "id": "surrounding_space", "op": "match_service", "input": { "site": " example-ai.test ", "entries": [ { "service_id": "example-ai", "domain": "example-ai.test" } ] }, "expected": { "matched": false, "service_id": null } },
+      { "id": "with_port", "op": "match_service", "input": { "site": "example-ai.test:8080", "entries": [ { "service_id": "example-ai", "domain": "example-ai.test" } ] }, "expected": { "matched": false, "service_id": null } },
+      { "id": "with_path", "op": "match_service", "input": { "site": "example-ai.test/chat", "entries": [ { "service_id": "example-ai", "domain": "example-ai.test" } ] }, "expected": { "matched": false, "service_id": null } },
+      { "id": "look_alike_letter", "op": "match_service", "input": { "site": "ex\u0430mple-ai.test", "entries": [ { "service_id": "example-ai", "domain": "example-ai.test" } ] }, "expected": { "matched": false, "service_id": null } },
+      { "id": "kelvin_sign_not_folded", "op": "match_service", "input": { "site": "example-ai.\u212aest", "entries": [ { "service_id": "example-ai", "domain": "example-ai.kest" } ] }, "expected": { "matched": false, "service_id": null } },
+      { "id": "empty_site", "op": "match_service", "input": { "site": "", "entries": [ { "service_id": "example-ai", "domain": "example-ai.test" } ] }, "expected": { "matched": false, "service_id": null } },
+      { "id": "empty_list", "op": "match_service", "input": { "site": "example-ai.test", "entries": [] }, "expected": { "matched": false, "service_id": null } },
+      { "id": "site_not_text", "op": "match_service", "input": { "site": null, "entries": [ { "service_id": "example-ai", "domain": "example-ai.test" } ] }, "expected": { "matched": false, "service_id": null } },
+      { "id": "unrelated_site", "op": "match_service", "input": { "site": "other-site.test", "entries": [ { "service_id": "example-ai", "domain": "example-ai.test" }, { "service_id": "sample-assist", "domain": "chat.sample-assist.test" } ] }, "expected": { "matched": false, "service_id": null } }
+    ],
+    "duplicate_events": [
+      { "id": "create_ascending_bytes", "op": "create_event_id", "input": { "bytes": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15] }, "expected": { "ok": true, "event_id": "000102030405060708090a0b0c0d0e0f" } },
+      { "id": "create_all_zero", "op": "create_event_id", "input": { "bytes": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] }, "expected": { "ok": true, "event_id": "00000000000000000000000000000000" } },
+      { "id": "create_all_max", "op": "create_event_id", "input": { "bytes": [255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255] }, "expected": { "ok": true, "event_id": "ffffffffffffffffffffffffffffffff" } },
+      { "id": "create_mixed_bytes", "op": "create_event_id", "input": { "bytes": [171, 205, 239, 1, 35, 69, 103, 137, 16, 32, 48, 64, 80, 96, 112, 128] }, "expected": { "ok": true, "event_id": "abcdef01234567891020304050607080" } },
+      { "id": "create_too_few_bytes", "op": "create_event_id", "input": { "bytes": [1, 2, 3] }, "expected": { "ok": false } },
+      { "id": "create_byte_too_large", "op": "create_event_id", "input": { "bytes": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 256] }, "expected": { "ok": false } },
+      { "id": "create_negative_byte", "op": "create_event_id", "input": { "bytes": [-1, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15] }, "expected": { "ok": false } },
+      { "id": "create_not_a_list", "op": "create_event_id", "input": { "bytes": "0123456789abcdef" }, "expected": { "ok": false } },
+      { "id": "same_id_twice", "op": "dedupe_events", "input": { "event_ids": ["ev-one", "ev-one"] }, "expected": { "kept": [0], "duplicates": [1], "invalid": [] } },
+      { "id": "same_id_three_times", "op": "dedupe_events", "input": { "event_ids": ["ev-one", "ev-two", "ev-one", "ev-one"] }, "expected": { "kept": [0, 1], "duplicates": [2, 3], "invalid": [] } },
+      { "id": "all_different", "op": "dedupe_events", "input": { "event_ids": ["ev-one", "ev-two", "ev-three"] }, "expected": { "kept": [0, 1, 2], "duplicates": [], "invalid": [] } },
+      { "id": "uppercase_is_invalid", "op": "dedupe_events", "input": { "event_ids": ["ev-one", "EV-ONE"] }, "expected": { "kept": [0], "duplicates": [], "invalid": [1] } },
+      { "id": "malformed_ids", "op": "dedupe_events", "input": { "event_ids": ["", "ev one", "ev-ok", "-start", null, 7] }, "expected": { "kept": [2], "duplicates": [], "invalid": [0, 1, 3, 4, 5] } },
+      { "id": "malformed_repeated", "op": "dedupe_events", "input": { "event_ids": ["bad id", "bad id"] }, "expected": { "kept": [], "duplicates": [], "invalid": [0, 1] } },
+      { "id": "longest_valid_id", "op": "dedupe_events", "input": { "event_ids": ["a0000000000000000000000000000000000000000000000000000000000000000", "a000000000000000000000000000000000000000000000000000000000000000"] }, "expected": { "kept": [1], "duplicates": [], "invalid": [0] } },
+      { "id": "empty_list", "op": "dedupe_events", "input": { "event_ids": [] }, "expected": { "kept": [], "duplicates": [], "invalid": [] } }
+    ],
+    "session_code_expiry": [
+      { "id": "valid_just_created", "op": "check_session_code", "input": { "known": true, "used": false, "created_ms": 1000000, "now_ms": 1000000 }, "expected": { "valid": true, "reason": "ok" } },
+      { "id": "valid_after_one_minute", "op": "check_session_code", "input": { "known": true, "used": false, "created_ms": 1000000, "now_ms": 1060000 }, "expected": { "valid": true, "reason": "ok" } },
+      { "id": "valid_one_ms_before_limit", "op": "check_session_code", "input": { "known": true, "used": false, "created_ms": 1000000, "now_ms": 1299999 }, "expected": { "valid": true, "reason": "ok" } },
+      { "id": "expired_at_five_minutes", "op": "check_session_code", "input": { "known": true, "used": false, "created_ms": 1000000, "now_ms": 1300000 }, "expected": { "valid": false, "reason": "expired" } },
+      { "id": "expired_after_five_minutes", "op": "check_session_code", "input": { "known": true, "used": false, "created_ms": 1000000, "now_ms": 1300001 }, "expected": { "valid": false, "reason": "expired" } },
+      { "id": "expired_long_after", "op": "check_session_code", "input": { "known": true, "used": false, "created_ms": 1000000, "now_ms": 90000000 }, "expected": { "valid": false, "reason": "expired" } },
+      { "id": "used_within_time", "op": "check_session_code", "input": { "known": true, "used": true, "created_ms": 1000000, "now_ms": 1010000 }, "expected": { "valid": false, "reason": "used" } },
+      { "id": "used_and_expired", "op": "check_session_code", "input": { "known": true, "used": true, "created_ms": 1000000, "now_ms": 1400000 }, "expected": { "valid": false, "reason": "used" } },
+      { "id": "unknown_code", "op": "check_session_code", "input": { "known": false, "used": false, "created_ms": null, "now_ms": 1010000 }, "expected": { "valid": false, "reason": "unknown" } },
+      { "id": "unknown_wins_over_used", "op": "check_session_code", "input": { "known": false, "used": true, "created_ms": null, "now_ms": 1010000 }, "expected": { "valid": false, "reason": "unknown" } },
+      { "id": "clock_before_creation", "op": "check_session_code", "input": { "known": true, "used": false, "created_ms": 1000000, "now_ms": 999999 }, "expected": { "valid": false, "reason": "invalid_time" } },
+      { "id": "missing_creation_time", "op": "check_session_code", "input": { "known": true, "used": false, "created_ms": null, "now_ms": 1000000 }, "expected": { "valid": false, "reason": "invalid_time" } },
+      { "id": "fractional_now", "op": "check_session_code", "input": { "known": true, "used": false, "created_ms": 1000000, "now_ms": 1000000.5 }, "expected": { "valid": false, "reason": "invalid_time" } }
+    ],
+    "recovery_decisions": [
+      { "id": "confirmed_removes", "op": "recovery_decision", "input": { "event_id": "ev-one", "confirmed": true }, "expected": { "action": "remove", "event_id": "ev-one" } },
+      { "id": "not_confirmed_retries", "op": "recovery_decision", "input": { "event_id": "ev-one", "confirmed": false }, "expected": { "action": "retry", "event_id": "ev-one" } },
+      { "id": "no_answer_retries", "op": "recovery_decision", "input": { "event_id": "ev-two", "confirmed": null }, "expected": { "action": "retry", "event_id": "ev-two" } },
+      { "id": "text_answer_retries", "op": "recovery_decision", "input": { "event_id": "ev-two", "confirmed": "true" }, "expected": { "action": "retry", "event_id": "ev-two" } },
+      { "id": "number_answer_retries", "op": "recovery_decision", "input": { "event_id": "ev-two", "confirmed": 1 }, "expected": { "action": "retry", "event_id": "ev-two" } }
+    ],
+    "off_switch": [
+      { "id": "all_active", "op": "off_switch_plan", "input": { "listener_keys": ["focus", "paste", "service_match"] }, "expected": { "stop": ["focus", "paste", "service_match"] } },
+      { "id": "none_registered", "op": "off_switch_plan", "input": { "listener_keys": [] }, "expected": { "stop": ["focus", "paste", "service_match"] } },
+      { "id": "extra_key_stopped_too", "op": "off_switch_plan", "input": { "listener_keys": ["visibility_poll", "focus"] }, "expected": { "stop": ["focus", "paste", "service_match", "visibility_poll"] } },
+      { "id": "repeated_keys_once", "op": "off_switch_plan", "input": { "listener_keys": ["paste", "paste"] }, "expected": { "stop": ["focus", "paste", "service_match"] } }
+    ]
+  }
+}

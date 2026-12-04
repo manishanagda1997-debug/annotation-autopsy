@@ -27,6 +27,7 @@ class ResultsConfig:
     retention_days: int = 30
     access_log_retention_days: int = 365
     engine_v1_commit: str | None = None  # the commit of the engine-v1 tag, supplied by the owner (the App runs no Git)
+    engine_dev_published_summary: bool = False  # turns on the Published_Summary_Page; run_app.py sets it only with --demo
 
     def __post_init__(self) -> None:
         if self.protected_store is not None:

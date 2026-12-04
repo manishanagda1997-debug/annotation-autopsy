@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <title></title>
+  <link rel="stylesheet" href="../ui/pages.css">
+</head>
+<body class="page">
+  <header>
+    <img src="../icons/icon-48.png" alt="">
+    <h1 data-text="settings.title"></h1>
+  </header>
+
+  <main>
+    <p data-text="settings.scope"></p>
+
+    <form id="add-form" autocomplete="off">
+      <label for="domain" data-text="settings.add_label"></label>
+      <div class="row">
+        <input type="text" id="domain" name="domain" autocomplete="off" spellcheck="false" autocapitalize="off">
+        <button type="submit" id="add-button" data-text="settings.add_button"></button>
+      </div>
+    </form>
+
+    <section class="panel" id="explain-panel" hidden aria-labelledby="explain-domain">
+      <p><span class="domain" id="explain-domain"></span></p>
+      <p id="explain-text"></p>
+      <p data-text="settings.scope"></p>
+      <div class="row">
+        <button type="button" id="continue-button" data-text="settings.continue_button"></button>
+        <button type="button" class="secondary" id="cancel-button" data-text="settings.cancel_button"></button>
+      </div>
+    </section>
+
+    <p class="message" id="message" role="status"></p>
+
+    <h2 data-text="settings.sites_heading"></h2>
+    <p id="empty" hidden data-text="settings.empty_list"></p>
+    <ul class="sites" id="sites"></ul>
+
+    <p><span data-text="settings.list_version"></span>: <span id="list-version"></span></p>
+    <p><span data-text="settings.list_fingerprint"></span>: <span class="fingerprint" id="list-fingerprint"></span></p>
+  </main>
+
+  <script type="module" src="settings.js"></script>
+</body>
+</html>
