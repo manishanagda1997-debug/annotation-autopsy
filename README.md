@@ -152,3 +152,7 @@ Every stage is planned as a Kiro spec (`.kiro/specs/<stage>/requirements.md`, `d
 ## Data and licences
 
 Dataset attributions, licences and the changes made by this project are listed in `NOTICE`. The code is under the Apache License 2.0 (`LICENSE`).
+
+---
+**Author**
+Manisha Nagda
