@@ -2,8 +2,9 @@
   "allowed_redirect_hosts": [
     "cas-bridge.xethub.hf.co",
     "us.aws.cdn.hf.co"
+  ],
   "approval": {
-    "approved_pin_sha256": "PASTE_DIGEST",
+    "approved_pin_sha256": "e9d7d619ab2095bbb2290a6bdeaea6fb82b9f2874ba230b832c940604ba35187",
     "approved_revision": "2170e51c79ba52d8c8d1e0e224c8f7f42b004324",
     "by": "Manisha Nagda",
     "confirmed_query_urls": [],
